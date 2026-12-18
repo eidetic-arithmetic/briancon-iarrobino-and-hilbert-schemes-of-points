@@ -3,6 +3,8 @@ message: "If you use these results, please cite the paper."
 title: "The Briançon–Iarrobino Conjecture, Hall Mass of Line-Separated Modules, and Hankel Moments of Gorenstein Hilbert Schemes"
 type: software
 authors:
+  - family-names: Etz
+    given-names: Nick
   - family-names: Gray
     given-names: Jason
 version: "0.1"
@@ -10,6 +12,8 @@ preferred-citation:
   type: manuscript
   title: "The Briançon–Iarrobino Conjecture, Hall Mass of Line-Separated Modules, and Hankel Moments of Gorenstein Hilbert Schemes"
   authors:
+    - family-names: Etz
+      given-names: Nick
     - family-names: Gray
       given-names: Jason
   year: 2026

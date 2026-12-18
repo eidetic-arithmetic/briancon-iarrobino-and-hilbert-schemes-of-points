@@ -1,0 +1,78 @@
+import BrianconIarrobinoHallMassHankel
+
+-- Module 1: BrianconProfile (Part I, Sections 1–5) — 24 unconditional declarations
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_zero
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_one
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_two
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_succ
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_pascal
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_nat_eq_choose
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_nonneg
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_pos
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_strictMono
+#print axioms BrianconIarrobinoHallMassHankel.binPoly_neg_interval_nonpos
+#print axioms BrianconIarrobinoHallMassHankel.binPolyDeriv_logConcave
+#print axioms BrianconIarrobinoHallMassHankel.profFSlope_antitone
+#print axioms BrianconIarrobinoHallMassHankel.profF_concave_tangent
+#print axioms BrianconIarrobinoHallMassHankel.weighted_deriv_strictMono
+#print axioms BrianconIarrobinoHallMassHankel.profF_convex_diff_le
+#print axioms BrianconIarrobinoHallMassHankel.refWeight_ratio_ge_one
+#print axioms BrianconIarrobinoHallMassHankel.refWeight_antitone
+#print axioms BrianconIarrobinoHallMassHankel.refWeight_pos_sum
+#print axioms BrianconIarrobinoHallMassHankel.normalized_deficit_mono
+#print axioms BrianconIarrobinoHallMassHankel.chebyshev_weighted_sum_nonneg
+#print axioms BrianconIarrobinoHallMassHankel.briancon_profile_inequality
+#print axioms BrianconIarrobinoHallMassHankel.per_unit_length_strict_bound
+#print axioms BrianconIarrobinoHallMassHankel.per_unit_length_strictMono
+#print axioms BrianconIarrobinoHallMassHankel.briancon_small_cases
+
+-- Module 2: HallMassAndSubmodules (Part II, Sections 6–8) — 14 unconditional declarations
+#print axioms BrianconIarrobinoHallMassHankel.two_lines_dim_bound
+#print axioms BrianconIarrobinoHallMassHankel.adapted_tuple_exponent_saving
+#print axioms BrianconIarrobinoHallMassHankel.split_summand_identity
+#print axioms BrianconIarrobinoHallMassHankel.split_summand_zero_base
+#print axioms BrianconIarrobinoHallMassHankel.density_prod_pos_uniform
+#print axioms BrianconIarrobinoHallMassHankel.hall_step_lower_bound
+#print axioms BrianconIarrobinoHallMassHankel.hall_step_rewrite
+#print axioms BrianconIarrobinoHallMassHankel.hall_mass_telescoping
+#print axioms BrianconIarrobinoHallMassHankel.profile_count_bound
+#print axioms BrianconIarrobinoHallMassHankel.gl_card_le_pow_sq
+#print axioms BrianconIarrobinoHallMassHankel.submodule_quad_max
+#print axioms BrianconIarrobinoHallMassHankel.gaussian_binom_lower_bound
+#print axioms BrianconIarrobinoHallMassHankel.hom_dvr_dim_le_length
+#print axioms BrianconIarrobinoHallMassHankel.defect_quad_bound
+
+-- Module 3: HankelMoments (Part III, Sections 9–11) — 17 unconditional declarations
+#print axioms BrianconIarrobinoHallMassHankel.symmetric_table_offdiag_count
+#print axioms BrianconIarrobinoHallMassHankel.hankel_encoding_le_pow_mul
+#print axioms BrianconIarrobinoHallMassHankel.hankel_encoding_r_ge_3
+#print axioms BrianconIarrobinoHallMassHankel.hankel_encoding_unrestricted
+#print axioms BrianconIarrobinoHallMassHankel.downset_antichain_bound
+#print axioms BrianconIarrobinoHallMassHankel.parallelogram_sum_perm
+#print axioms BrianconIarrobinoHallMassHankel.parallelogram_perm_eq_id
+#print axioms BrianconIarrobinoHallMassHankel.boolean_cube_alt_sum_monomial
+#print axioms BrianconIarrobinoHallMassHankel.schur_complement_zero_pattern
+#print axioms BrianconIarrobinoHallMassHankel.schur_rank_total
+#print axioms BrianconIarrobinoHallMassHankel.gorenstein_C_r_regimes
+#print axioms BrianconIarrobinoHallMassHankel.support_type_global_cost
+#print axioms BrianconIarrobinoHallMassHankel.closed_points_degree_n_lower
+#print axioms BrianconIarrobinoHallMassHankel.unit_group_punctual_bounds
+#print axioms BrianconIarrobinoHallMassHankel.downset_exponent_lt_one
+#print axioms BrianconIarrobinoHallMassHankel.gorenstein_moment_dim_shift
+#print axioms BrianconIarrobinoHallMassHankel.late_socle_bound_combine
+
+-- Module 5: Paper (Headline interface declarations wired to LocalAlgebraFramework; zero custom axioms)
+#print axioms BrianconIarrobinoHallMassHankel.theorem_A
+#print axioms BrianconIarrobinoHallMassHankel.theorem_B
+#print axioms BrianconIarrobinoHallMassHankel.theorem_C
+#print axioms BrianconIarrobinoHallMassHankel.theorem_D
+#print axioms BrianconIarrobinoHallMassHankel.corollary_E
+
+-- Module 6: DeepBridges (v2 — 7 unconditional declarations)
+#print axioms BrianconIarrobinoHallMassHankel.level_downset_double_sum_identity
+#print axioms BrianconIarrobinoHallMassHankel.strongly_stable_2d_col_antitone
+#print axioms BrianconIarrobinoHallMassHankel.commuting_nilpotent_socle_rank_identity
+#print axioms BrianconIarrobinoHallMassHankel.hankel_second_difference_symm
+#print axioms BrianconIarrobinoHallMassHankel.downward_witness_recovery_unique
+#print axioms BrianconIarrobinoHallMassHankel.macaulay_perfect_pairing_dim_eq
+#print axioms BrianconIarrobinoHallMassHankel.macaulay_double_orth_eq

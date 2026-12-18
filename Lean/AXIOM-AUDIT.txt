@@ -1,0 +1,93 @@
+'BrianconIarrobinoHallMassHankel.binPoly_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_nat_eq_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPoly_neg_interval_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.binPolyDeriv_logConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.profFSlope_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.profF_concave_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.weighted_deriv_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.profF_convex_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.refWeight_ratio_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.refWeight_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.refWeight_pos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.normalized_deficit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.chebyshev_weighted_sum_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.briancon_profile_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.per_unit_length_strict_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.per_unit_length_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.briancon_small_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.two_lines_dim_bound' depends on axioms: [propext, Quot.sound]
+'BrianconIarrobinoHallMassHankel.adapted_tuple_exponent_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.split_summand_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.split_summand_zero_base' depends on axioms: [propext]
+'BrianconIarrobinoHallMassHankel.density_prod_pos_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.hall_step_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.hall_step_rewrite' depends on axioms: [propext, Quot.sound]
+'BrianconIarrobinoHallMassHankel.hall_mass_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.profile_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.gl_card_le_pow_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.submodule_quad_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.gaussian_binom_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.hom_dvr_dim_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.defect_quad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.symmetric_table_offdiag_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.hankel_encoding_le_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.hankel_encoding_r_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.hankel_encoding_unrestricted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.downset_antichain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.parallelogram_sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.parallelogram_perm_eq_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.boolean_cube_alt_sum_monomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.schur_complement_zero_pattern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.schur_rank_total' depends on axioms: [propext, Quot.sound]
+'BrianconIarrobinoHallMassHankel.gorenstein_C_r_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.support_type_global_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.closed_points_degree_n_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.unit_group_punctual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.downset_exponent_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.gorenstein_moment_dim_shift' depends on axioms: [propext, Quot.sound]
+'BrianconIarrobinoHallMassHankel.late_socle_bound_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.theorem_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.theorem_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.corollary_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrianconIarrobinoHallMassHankel.level_downset_double_sum_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.strongly_stable_2d_col_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.commuting_nilpotent_socle_rank_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.hankel_second_difference_symm' depends on axioms: [propext]
+'BrianconIarrobinoHallMassHankel.downward_witness_recovery_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.macaulay_perfect_pairing_dim_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrianconIarrobinoHallMassHankel.macaulay_double_orth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
