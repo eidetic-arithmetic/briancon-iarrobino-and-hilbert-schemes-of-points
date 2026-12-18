@@ -15,7 +15,7 @@ e32875a0143edcf6fb2429ae7b0bcc34ebce64cd996dbdf45089450baeac33db  ./Lean/Brianco
 5777851a25978bf7b8675a422843287fc95256ca60b2852eb52a349e29623f2c  ./Lean/lake-manifest.json
 11c459068163f9c68ca1bbb1d8a4b094beac9e729fdae4891e1db6bace9b4821  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-e8d523b196567e548a3be5b65200b8f8729bd9a584c961b87b952949e93ed415  ./README.md
+4ba0ccb5a294b9930841fb63606964261ec3fc0619b240628550eca1d14dfa5c  ./README.md
 a8d0366eaa1f2a631fa7c2e5c5b7e5d392a548019401a823bd97be7493e56c58  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/Briancon-Iarrobino-Conjecture-Hall-Mass-and-Hankel-Moments.pdf
 6f6d0fa0dd9303d11ac166746a01ff5de51c4be23c323218d8f5c7cf9b791797  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/Briancon-Iarrobino-Conjecture-Hall-Mass-and-Hankel-Moments.tex
 fa208b715bd2a0c5d90c886923692656a7f5ae89b4560308e04e3083f652243d  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/PROOF-AUDIT.md
