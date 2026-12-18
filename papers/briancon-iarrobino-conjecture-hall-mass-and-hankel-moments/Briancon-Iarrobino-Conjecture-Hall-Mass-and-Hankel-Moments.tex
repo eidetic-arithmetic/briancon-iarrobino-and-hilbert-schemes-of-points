@@ -1,0 +1,1398 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\T}{\mathsf{T}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Gor}{Gor}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Gal}{Gal}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries The Brian\c{c}on--Iarrobino Conjecture,\\Hall Mass of Line-Separated Modules,\\and Hankel Moments of Gorenstein Hilbert Schemes}
+\author{Jason Gray}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove three unconditional families of sharp structural, enumerative, and geometric theorems on zero-dimensional ideals, finite-length modules, and Gorenstein schemes over polynomial and power series rings, using only classical commutative algebra, linear algebra, and combinatorics.
+
+In \textbf{Part~I} (Sections~\ref{sec:part1-slices}--\ref{sec:part1-proof}), we prove the \emph{Brian\c{c}on--Iarrobino conjecture} in every dimension $r \ge 3$ and every characteristic: for $n = \binom{k+r-1}{r}$ ($k \ge 1$), the maximum Zariski tangent dimension on $\Hilb^n(\A^r_{\Bbbk})$ is $\binom{k+r-2}{r-1}\binom{k+r-1}{r-1}$, attained precisely at the $k$-th powers $\m_p^k$ of maximal ideals of points $p \in \A^r(\Bbbk)$, while every nonempty scheme of length $0 < n' < n$ has strictly smaller tangent dimension per unit length. Leaving two variables unsliced, predecessor restrictions and two-variable Koszul duality produce two colon-ideal corrections; aggregating them by slice orders and applying a strongly stable shadow inequality reduces the problem to a sharp profile inequality proved by a single-crossing weighted first variation.
+
+In \textbf{Part~II} (Sections~\ref{sec:part2-twolines}--\ref{sec:part2-submodules}), we bound the Hall mass of finite-length $\F_q[[x,y,z]]$-modules $U$ that embed into their restriction $\cD(U)$ along a single generic line: if $|U| = n$ and $\dim \cD(U) = a$, the sum of $1/\#\Aut(U)$ over isomorphism classes is at most $q^{-a^2 + O(n)}$ uniformly in $q$, with sharp leading coefficient~$1$. Comparing relations along the generic line and a fixed $\F_q$-rational line yields a per-step socle-extension bound whose cumulative fixed-line penalty telescopes nonnegatively. For every dimension $r \ge 3$, we show that generic-line separation is equivalent to embedding into $\bigoplus R_r/\m^d$ (and, after scalar extension, into $L = \dim\soc M$ generic truncated line modules), and deduce that every separated module $M$ of length $n$ satisfies $L^2/4 - O(1) \le \log_q \#\{U \subseteq M\} \le L^2/4 + O(n)$ uniformly in $q$, together with a defect bound $(L + |N|)^2/4 + O(|M|)$ for arbitrary finite-length modules.
+
+In \textbf{Part~III} (Sections~\ref{sec:part3-recovery}--\ref{sec:part3-global}), we establish exact universal dimension bounds and uniform-in-$q$ finite-field asymptotics for rank-$n$ multivariate Hankel moment sequences and Gorenstein Hilbert schemes in every dimension $r \ge 1$ and every characteristic. A symmetric rank table produces an explicit subset of at most $2^{r-1} n$ moments that uniquely determines a punctual rank-$n$ functional and reconstructs it in polynomial time, yielding $\dim\Gor^0_r(n) \le (2^{r-1}-1)n$ and $\dim\Gor_r(n) \le (\max(r+1,2^{r-1})-1)n$ for every $n \ge 1$ (attained at all $n$ for $r \le 3$). A compressed Hankel pairing with a one-variable extension yields matching lower bounds at every length over every field, including $\F_2$. Combining Parts~II and~III yields a sharp upper bound $\frac{1}{4}\binom{D+r-2}{r-1}^2 + O_r(D^r + sn)$ for punctual colength-$n$ ideals over $\F_q$ whose late socle $\soc A \cap \m^D A$ has dimension at most~$s$.
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+% ==============================================================================
+
+This paper establishes three unconditional, sharp theorems on the local geometry and arithmetic enumeration of zero-dimensional ideals and finite-length modules over polynomial and formal power series rings in $r$ variables. Throughout the paper we maintain the following uniform field and notation conventions:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item $\Bbbk$ denotes an algebraically closed field of arbitrary characteristic (used throughout Part~I, where $k \ge 1$ is an integer, and in the geometric dimension bounds of Part~III); in Parts~II and~III, $k$ denotes the base field (specializing to $k = \F_q$ in finite-field statements), and $\F_q$ denotes the finite field of $q$ elements.
+  \item $\N = \{0, 1, 2, \dots\}$ includes $0$. For $\alpha = (\alpha_1, \dots, \alpha_d) \in \N^d$, we write $|\alpha| = \alpha_1 + \dots + \alpha_d$, and $e_1, \dots, e_d$ for the standard basis vectors. For $u \in \R$, we write $u_+ = \max(u, 0)$.
+  \item For an integer $j \ge 1$, we define the simplicial polynomial
+  \[
+    F_j(x) = \binom{x+j-1}{j} = \frac{x(x+1)\cdots(x+j-1)}{j!},
+  \]
+  evaluated on real $x \in \R$, and set $F_0(x) = 1$. Thus $F_{j+1}(x) - F_{j+1}(x-1) = F_j(x)$ for all $j \ge 0$ and $x \in \R$.
+  \item In Part~II, the rational function field of the generic line over $k = \F_q$ is denoted $\cF = k(T, S)$ (in three variables) and $\cF_r = k(T_2, \dots, T_r)$ (in $r$ variables), keeping $F_j$ reserved exclusively for the simplicial polynomials of Part~I.
+\end{itemize}
+
+\subsection{Statements of the Main Results}
+
+\begin{maintheorem}[The Brian\c{c}on--Iarrobino Conjecture in Every Dimension and Characteristic]\label{thm:A}
+Let $\Bbbk$ be an algebraically closed field of arbitrary characteristic, let $r \ge 3$ and $k \ge 1$ be integers, and put $n = F_r(k) = \binom{k+r-1}{r}$. On the Hilbert scheme $\Hilb^n(\A^r_{\Bbbk})$ of $n$ points in affine $r$-space, the maximum Zariski tangent dimension is
+\[
+  F_{r-1}(k)\, F_{r-1}(k+1) = \binom{k+r-2}{r-1}\binom{k+r-1}{r-1}.
+\]
+This maximum is attained precisely at the ideals $\m_p^k$ for points $p \in \A^r(\Bbbk)$. Moreover, every nonempty zero-dimensional subscheme of $\A^r_{\Bbbk}$ of length $0 < n' < n$ has strictly smaller tangent dimension per unit length, with each tangent space taken on the Hilbert scheme of the respective length.
+\end{maintheorem}
+
+Theorem~\ref{thm:A} resolves the conjecture formulated by Brian\c{c}on and Iarrobino~\cite[\S III]{bi}. The three-dimensional case $r = 3$ was proved by Mackenzie and Rezaee~\cite{mr}, building on the work of Ramkumar and Sammartano~\cite{rs}; see also Rezaee and Saberi~\cite{rs2} for lengths between consecutive tetrahedral numbers. Our proof establishes the full conjecture in every dimension $r \ge 3$ and every characteristic.
+
+For the second family of results, let $k = \F_q$, $R = k[[x,y,z]]$, $\m = (x,y,z)$, and $\cF = k(T, S)$ with indeterminates $T, S$. For any finite-length $R$-module $U$, write $|U| = \dim_k U$ and define its restriction to the generic line by
+\[
+  \cD(U) = U \otimes_R \cF[[v]], \qquad (x, y, z) \longmapsto (v, Tv, Sv), \qquad A(U) = \dim_{\cF} \cD(U).
+\]
+Call $U$ \emph{separated} if the natural $k$-linear map $U \to \cD(U)$ is injective. This condition does not require $A(U) = |U|$: for instance, $R/\m^d$ is separated by homogeneous expansion and has $A(R/\m^d) = d$, while $|R/\m^d| = \binom{d+2}{3}$.
+
+\begin{maintheorem}[Hall Mass of Line-Separated Modules over \texorpdfstring{$\F_q[[x,y,z]]$}{Fq[[x,y,z]]}]\label{thm:B}
+For every prime power $q$ and all integers $n, a \ge 0$,
+\[
+  \sum_{\substack{[U]\ \text{\rm separated}\\ |U| = n,\ A(U) = a}} \frac{1}{\#\Aut_R(U)} \;\le\; q^{-a^2 + O(n)},
+\]
+with an absolute implied constant independent of $q, n, a$, where the sum runs over isomorphism classes of finite-length $R$-modules. Equivalently, the number of commuting nilpotent triples on a fixed $n$-dimensional $\F_q$-vector space defining a separated module with $A(U) = a$ is at most $q^{n^2 - a^2 + O(n)}$. The leading coefficient $1$ of $-a^2$ is sharp: at $n = a$, the semisimple module $k^a$ alone contributes at least $q^{-a^2}$.
+\end{maintheorem}
+
+More generally, for any $r \ge 3$, put $R_r = \F_q[[x_1,\dots,x_r]]$, $\m = (x_1,\dots,x_r)$, $\cF_r = \F_q(T_2,\dots,T_r)$, and $\cD_r(M) = M \otimes_{R_r} \cF_r[[v]]$ along $(x_1,\dots,x_r) \mapsto (v, T_2 v, \dots, T_r v)$, calling a finite-length $R_r$-module $M$ \emph{separated} if $M \to \cD_r(M)$ is injective. A \emph{truncated line module} over an extension field $\Omega / \F_q$ is $\Omega[[v]]/(v^d)$ ($d \ge 1$) with $(x_1,\dots,x_r)$ acting as $(v, \alpha_2 v, \dots, \alpha_r v)$; the line is \emph{generic over $\F_q$} if $\alpha_2, \dots, \alpha_r$ are algebraically independent over $\F_q$.
+
+\begin{maintheorem}[Line Embeddings and Sharp Submodule Counts in Dimension \texorpdfstring{$r \ge 3$}{r >= 3}]\label{thm:C}
+Let $r \ge 3$, $k = \F_q$, and $R_r = k[[x_1,\dots,x_r]]$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=3pt]
+  \item \emph{(Structural equivalence)} For a finite-length $R_r$-module $M$, the following are equivalent:
+  \begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=1.8em, itemsep=1pt]
+    \item $M$ is separated by its generic line;
+    \item after a coefficient extension $\Omega / k$, $M_\Omega$ embeds in a finite direct sum of truncated line modules on lines individually generic over $k$;
+    \item over $k$, $M$ embeds in a finite direct sum of copies of $R_r/\m^d$ for some $d \ge 1$.
+  \end{enumerate}
+  In \textup{(2)}, the least number of summands is precisely $L = \dim_k \soc M$, and they may be chosen on jointly independent lines.
+  \item \emph{(Sharp submodule count for separated modules)} If $M$ is a separated $R_r$-module of length $n$ with $L = \dim_k \soc M$, then
+  \[
+    \frac{L^2}{4} - O(1) \;\le\; \log_q \#\{U \subseteq M : U \text{ an } R_r\text{-submodule}\} \;\le\; \frac{L^2}{4} + O(n),
+  \]
+  with absolute implied constants independent of $q, r, n, L$. The upper bound holds for every subquotient of $M$, with $n, L$ still those of $M$.
+  \item \emph{(Defect bound for arbitrary modules)} For any finite-length $R_r$-module $M$, let $N = \ker(M \to \cD_r(M))$, $P = M/N$, $L = \dim_k \soc P$, and $b = |N|$. Then
+  \[
+    \log_q \#\{U \subseteq M : U \text{ an } R_r\text{-submodule}\} \;\le\; \frac{(L + b)^2}{4} + O(|M|),
+  \]
+  with an absolute implied constant.
+\end{enumerate}
+\end{maintheorem}
+
+For the third family of results, fix $r \ge 1$ and $R = k[x_1,\dots,x_r]$ over a field $k$. Identify a moment sequence $\nu = (\nu_\alpha)_{\alpha \in \N^r}$ with the $k$-linear functional $\nu \in R^*$ taking value $\nu_\alpha$ on $x^\alpha$, equipped with the $R$-module action $(f\nu)(g) = \nu(fg)$. Its \emph{Hankel rank} is the rank of the infinite Hankel matrix $(\nu_{\alpha+\beta})_{\alpha,\beta \in \N^r}$, which equals $\dim_k(R\nu)$ and also the colength of $I = \ann_R(\nu)$. When this rank is finite, the support of $\nu$ means the support of $R/I$, and \emph{punctual} means supported at the origin. Over $\F_q$, write $H_r^0(n, q)$ and $H_r(n, q)$ for the numbers of rank-$n$ moment sequences (punctual and unrestricted, respectively), and $G_r^0(n, q)$ and $G_r(n, q)$ for the numbers of colength-$n$ ideals in $\F_q[x_1,\dots,x_r]$ with Gorenstein quotient. Over an algebraically closed field $\Bbbk$, write $\Gor_r^0(n)$ and $\Gor_r(n)$ for the punctual and unrestricted Gorenstein loci in $\Hilb^n(\A^r_{\Bbbk})$. Set
+\[
+  c_r = 2^{r-1}, \qquad C_r = \max(r+1, c_r), \qquad \alpha_r = 1 - \frac{1}{r}.
+\]
+
+\begin{maintheorem}[Hankel Recovery, Gorenstein Dimensions, and Finite-Field Moment Counts]\label{thm:D}
+Fix an integer $r \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=3pt]
+  \item \emph{(Explicit recovery and polynomial-time reconstruction)} Over any field $k$, every punctual moment sequence $\nu$ of Hankel rank $n \ge 1$ is uniquely determined by $r+1$ downsets $T_0, \dots, T_r \subset \N^r$ of size at most $n$ together with the entries of $\nu$ on an explicit index set $\cE \subset \N^r$ satisfying $|\cE| \le c_r n$, $|\cE| + r \le C_r n$, and (for $r \ge 3$) $|\cE| \le c_r n - r$. Given $(T_0,\dots,T_r)$ and $(\nu_\alpha)_{\alpha \in \cE}$, the entire sequence $\nu$ is reconstructed by linear algebra in polynomial time in $n$ for fixed $r$.
+  \item \emph{(Exact universal dimensions)} Over every algebraically closed field $\Bbbk$,
+  \begin{align*}
+    (c_r - 1)n - O_r(n^{\alpha_r}) &\;\le\; \dim \Gor_r^0(n) \;\le\; (c_r - 1)n, \\
+    (C_r - 1)n - O_r(n^{\alpha_r}) &\;\le\; \dim \Gor_r(n) \;\le\; (C_r - 1)n.
+  \end{align*}
+  Both upper bounds hold for every $n \ge 1$. The dimensions of the corresponding rank-$n$ moment loci are obtained by adding $n$. For $r \le 3$, the unrestricted upper bounds are attained at every $n \ge 1$.
+  \item \emph{(Uniform finite-field asymptotics)} As $n \to \infty$, uniformly over all prime powers $q$ (including $q = 2$),
+  \begin{align*}
+    \log_q H_r^0(n, q) &= c_r n + O_r\big(n^{\alpha_r} \log(2n)\big), &
+    \log_q G_r^0(n, q) &= (c_r - 1)n + O_r\big(n^{\alpha_r} \log(2n)\big), \\
+    \log_q H_r(n, q) &= C_r n + O_r\big(n/\log(2n)\big), &
+    \log_q G_r(n, q) &= (C_r - 1)n + O_r\big(n/\log(2n)\big).
+  \end{align*}
+\end{enumerate}
+\end{maintheorem}
+
+Notice that already at $r = 4$ the two regimes diverge: a single punctual family produces leading coefficient $c_4 - 1 = 7$ on $\Gor_4(n)$, strictly exceeding the coefficient $r = 4$ of the smooth reduced locus. Combining the moment bound of Theorem~\ref{thm:D} with the sharp power-truncation submodule count of Theorem~\ref{thm:C} gives an immediate consequence outside the Gorenstein locus for arbitrary punctual ideals whose late socle is small.
+
+\begin{maincorollary}[Punctual Ideals with Bounded Late Socle]\label{cor:E}
+Fix $r \ge 3$ and a finite field $k = \F_q$. For every $n \ge 1$, $D \ge 1$, and $s \ge 0$, the base-$q$ logarithm of the number of punctual colength-$n$ ideals $I \subset k[x_1,\dots,x_r]$ whose quotient $A = k[x_1,\dots,x_r]/I$ satisfies $\dim_k(\soc A \cap \m^D A) \le s$ is at most
+\[
+  \frac{1}{4}\binom{D + r - 2}{r - 1}^{\!2} + O_r(D^r + sn),
+\]
+uniformly in $q$. In particular, the coefficient $1/4$ in units of $\big((r!n)^{1-1/r}/(r-1)!\big)^2$ remains an upper bound whenever $D \le (1 + o(1))(r!n)^{1/r}$ and $s = o(n^{1-2/r})$, with no restriction on the length of the tail $\m^D A$ beyond the ambient length $n$.
+\end{maincorollary}
+
+\subsection{Overview of Proof Ideas}
+
+Although the three parts address distinct invariants of zero-dimensional local algebras, each succeeds by isolating the exact low-dimensional algebraic shadow of an $r$-variable ideal or module:
+\begin{enumerate}[label=\textup{(\Roman*)}, leftmargin=2.2em, itemsep=4pt]
+  \item \textbf{Part~I (Two unsliced variables and a single-crossing variation).} For a strongly stable ideal $I \subset \Bbbk[x_1,\dots,x_m, y, z]$ ($r = m + 2$), we leave $y, z$ unsliced and organize $I$ by its two-variable slices $I_\alpha \subset S = \Bbbk[y,z]$ indexed by $\alpha \in \N^m$. Filtering $\Hom_R(I, R/I)$ by increasing $|\alpha|$ forces each slice map to vanish on the sum $P_\alpha$ of immediate predecessors. Koszul duality in $S$ yields $\dim \Hom_S(I_\alpha, S/I_\beta) = n_\beta + n_\alpha - \dim S/(I_\alpha : I_\beta)$, and passing to $I_\alpha/P_\alpha$ subtracts a second colon term $\dim S/(I_\beta : P_\alpha)$. Aggregating both corrections over the level sets $D_t = \{\alpha : \ord I_\alpha \ge t\}$ collapses $\T(I)$ to a single functional $B(a)$ of the cardinalities $a_t = |D_t|$ and their exterior boundaries $M_t = |\partial D_t|$. A shadow inequality for strongly stable complements bounds $M_t$ and enforces the step constraint $0 \le x_t - x_{t+1} \le 1$ in simplicial coordinates $a_t = F_m(x_t)$. Any competing profile crosses the simplex profile $y_t = (k-t+1)_+$ at most once; concavity of $f$, monotonicity of the normalized deficits $r_t = (X_t - a_t)/w_t$, and strict positivity of the weighted simplex first variation force strict inequality away from the simplex. Passage to arbitrary ideals in arbitrary characteristic uses flat initial-ideal degeneration, field independence of monomial tangent dimensions, characteristic-zero Galligo degeneration~\cite{galligo}, the strict per-unit-length bound to rule out multiple support points, and $\m_0$-adic associated graded degeneration for uniqueness.
+  \item \textbf{Part~II (Two directions and a self-paying fixed line).} To bound the Hall mass of separated modules over $\F_q[[x,y,z]]$, we build each module $U$ from $0$ by successive extensions by its full socle, so $V = U/\soc U$ remains separated. A fixed $\F_q$-rational line $p$ and the generic line $\eta$ span a plane on which Koszul $\Tor_1$ expresses the intersection of the two line-relation kernels $R_p \cap R_\eta$ inside the minimal relation space $C = I/\m I$ of $V$. Separation ensures that the socle-extension subspace $K \subset C$ avoids the $g$-dimensional hyperplane kernel and is saturated under projection $\pi_\eta$ to the generic line. Selecting a basis of $\pi_\eta(K_{\cF})$ first from the $\F_q$-defined subspace $K \cap R_p$ and then from $K$ produces a saving $b t + (A(V) + E(U) - b)_+ s$ in the $q$-exponent at each step. Remarkably, although the fixed-line length $E(U)$ may exceed $A(U)$ arbitrarily on individual modules, the quantity $\dim \soc U - E(U) = \rk(y : U/xU \to U/xU)$ is monotone along separated quotients, so summing by parts turns the cumulative fixed-line discrepancies into nonnegative terms leaving at least $A(U)^2$. Combining this mass bound with the equivalence between separation and embedding into $L = \dim\soc M$ generic truncated lines immediately optimizes $aL - a^2 \le L^2/4$.
+  \item \textbf{Part~III (Paired Hankel witnesses and Boolean-cube nonvanishing).} For a punctual functional $\nu$ of Hankel rank $n$, echelon reduction against a degree-compatible multiplicative monomial order $\prec$ assigns each exponent $\beta$ the minimal degree $d(\beta)$ of $(x^\beta + \text{later})\nu$. The rank array $r_{ij}$ of the pairing on $\m^i \times \m^j$ is symmetric, forcing the table $b_{ij} = \#\{\beta : |\beta|=i,\, d(\beta)=j\}$ to be symmetric—reflecting the symmetric decomposition of local Gorenstein algebras~\cite{macaulay,iarrobino}. Consequently, at most $(n-b)/2$ exponents have $d(\beta) > |\beta|$, and recording $\nu_{2\beta+\epsilon}$ only when $d(\beta) \ge |\beta| + |\epsilon|$ costs at most $2^{r-1} n$ entries. For any unrecorded $\alpha = 2\beta + \epsilon$, two distinct functionals $\nu, \nu'$ (or a solved witness $f$ and true witness $g$) annihilate $x^\epsilon f g$, whose $\prec$-leading term is $x^\alpha$, recovering $\nu_\alpha$ downward. For matching lower bounds at every length $n$ over every field including $\F_2$, we combine a compressed degree-$d$ pairing—whose diagonal squarefree monomial in the formal determinant is unique by the parallelogram identity and therefore survives an alternating Boolean-cube evaluation—with a pure one-variable extension of length $p = n - B_d$ whose Schur complement leaves all complementary mixed degree-$d$ blocks intact.
+\end{enumerate}
+
+\subsection{Dependency Map and Unconditionality}
+
+Every theorem and corollary in this paper is \textbf{completely unconditional}. No external conjectures, unproved hypotheses, or unpublished manuscripts are used anywhere. Table~\ref{tab:dependencies} summarizes the classical inputs and internal logical structure of all main results.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.6cm} X@{}}
+\toprule
+\textbf{Main Result} & \textbf{Classical Inputs} & \textbf{Internal Proof Chain} \\
+\midrule
+Theorem~\ref{thm:A} (Part~I) & Standard initial ideals, flat degeneration, Galligo's theorem~\cite{galligo} in $\operatorname{char} 0$ & Lemmas~\ref{lem:restr}--\ref{lem:colon}, Proposition~\ref{prop:aggregate}, Lemma~\ref{lem:shadow}, Lemmas~\ref{lem:weights}--\ref{lem:calculus}, Theorem~\ref{thm:profile}, Section~\ref{sec:part1-proof}. \\
+Theorem~\ref{thm:B} (Part~II) & Nakayama's lemma, two-variable Koszul $\Tor_1$, Krull--Schmidt & Lemmas~\ref{lem:line-prelim}--\ref{lem:twolines}, Lemma~\ref{lem:step}, Section~\ref{sec:part2-mass}. \\
+Theorem~\ref{thm:C} (Part~II) & Elementary divisors over a DVR $\Omega[[v]]$, Grassmannian counts & Proposition~\ref{prop:realize}, Theorem~\ref{thm:B}, Section~\ref{sec:part2-submodules}. \\
+Theorem~\ref{thm:D} (Part~III) & Classical inverse-system duality~\cite{macaulay}, constructibility, Galois descent over $\F_q$ & Lemma~\ref{lem:symmetric}, Proposition~\ref{prop:encode}, Lemma~\ref{lem:downsets}, Lemma~\ref{lem:lower}, Lemma~\ref{lem:gorenstein-duality}, Section~\ref{sec:part3-global}. \\
+Corollary~\ref{cor:E} (Parts~II+III) & Finite-dimensional $k$-vector space duality, Nakayama's lemma & Theorem~\ref{thm:C}\textup{(ii)} (power truncation $R_r/\m^D$) + Theorem~\ref{thm:D}\textup{(iii)} (punctual rank-$\le n$ moment count). \\
+\bottomrule
+\end{tabularx}
+\caption{Complete dependency map of the main results. All arguments are self-contained and unconditional.}
+\label{tab:dependencies}
+\end{table}
+
+% ==============================================================================
+\part*{Part I: The Brian\c{c}on--Iarrobino Conjecture in Every Dimension and Characteristic}
+\addcontentsline{toc}{part}{Part I: The Brian\c{c}on--Iarrobino Conjecture in Every Dimension and Characteristic}
+% ==============================================================================
+
+% ==============================================================================
+\section{Leaving Two Variables Free and Colon-Ideal Corrections}\label{sec:part1-slices}
+% ==============================================================================
+
+Let $\Bbbk$ be an algebraically closed field of arbitrary characteristic, and let $R$ be the polynomial ring in $r \ge 3$ variables over $\Bbbk$. For an ideal $I \subset R$ of finite colength $n = \dim_{\Bbbk} R/I$, the Zariski tangent space to $\Hilb^n(\A^r_{\Bbbk})$ at $[I]$ is canonically $\Hom_R(I, R/I)$, and we denote its dimension by
+\[
+  \T(I) = \dim_{\Bbbk} \Hom_R(I, R/I).
+\]
+Observe first that the value $F_{r-1}(k)F_{r-1}(k+1)$ in Theorem~\ref{thm:A} is a lower bound at $\m_p^k$ for every $p \in \A^r(\Bbbk)$. Translating $p$ to the origin, let $\m = \m_0$. Since $\m \cdot (\m^{k-1}/\m^k) = 0$ in $R/\m^k$, every $\Bbbk$-linear map $\m^k/\m^{k+1} \to \m^{k-1}/\m^k$ lifts to an $R$-module homomorphism $\m^k \to R/\m^k$, giving
+\[
+  \T(\m^k) \ge \dim_{\Bbbk}(\m^k/\m^{k+1}) \cdot \dim_{\Bbbk}(\m^{k-1}/\m^k) = F_{r-1}(k+1)\, F_{r-1}(k),
+\]
+because $\dim_{\Bbbk}(\m^j/\m^{j+1}) = \binom{j+r-1}{r-1} = F_{r-1}(j+1)$. Equality at $\m_p^k$ will therefore follow immediately once we establish the matching upper bound.
+
+Write $r = m + 2$ with $m \ge 1$, and express $R$ as
+\[
+  R = S[x_1, \dots, x_m], \qquad S = \Bbbk[y, z],
+\]
+using the variable order $x_1 > x_2 > \dots > x_m > y > z$. A monomial ideal $I \subset R$ is \emph{strongly stable} (with respect to this variable order) if whenever a monomial $u \in I$ is divisible by some variable $v$, replacing one factor of $v$ by any earlier variable $w > v$ produces a monomial in $I$. Throughout Sections~\ref{sec:part1-slices}--\ref{sec:part1-shadow}, we assume $I \subset R$ is a strongly stable monomial ideal of finite colength $n \ge 1$.
+
+For each exponent vector $\alpha \in \N^m$, define the slice ideal in $S$ and its associated invariants by
+\begin{align*}
+  I_\alpha &= \{g \in S : x^\alpha g \in I\}, &
+  n_\alpha &= \dim_{\Bbbk} S/I_\alpha, &
+  p_\alpha &= \ord I_\alpha, \\
+  P_\alpha &= \sum_{i : \alpha_i > 0} I_{\alpha - e_i}, &
+  b_\alpha &= \ord P_\alpha.
+\end{align*}
+Here $\ord J$ denotes the least total degree of a nonzero polynomial in an ideal $J \subseteq S$, with the convention $\ord(0) = \infty$ and $\ord(S) = 0$. In particular, $P_0 = 0$, $b_0 = \infty$, and $p_\alpha = 0$ if and only if $I_\alpha = S$. Since $I$ is an ideal, $I_{\alpha - e_i} \subseteq I_\alpha$ whenever $\alpha_i > 0$, so $P_\alpha \subseteq I_\alpha$ for every $\alpha \in \N^m$.
+
+Define the support downset
+\[
+  D = \{\alpha \in \N^m : p_\alpha > 0\} = \{\alpha \in \N^m : I_\alpha \neq S\}.
+\]
+Because $I$ has finite colength, $D$ is a finite downset in the componentwise partial order on $\N^m$, and $\sum_{\beta \in D} n_\beta = n$. For any finite downset $C \subset \N^m$, write $\partial C$ for the set of minimal elements of its complement $\N^m \setminus C$ under the componentwise order; in particular, $\partial \varnothing = \{0\}$. Set $E = D \cup \partial D$.
+
+\begin{lemma}[Predecessor Restrictions]\label{lem:restr}
+For any monomial ideal $I \subset R$ of finite colength,
+\[
+  \T(I) \;\le\; \sum_{\alpha \in E,\; \beta \in D} \dim_{\Bbbk} \Hom_S(I_\alpha / P_\alpha,\, S / I_\beta).
+\]
+\end{lemma}
+
+\begin{proof}
+As an $S$-module, $I = \bigoplus_{\alpha \in \N^m} x^\alpha I_\alpha$ and $R/I = \bigoplus_{\beta \in D} x^\beta (S/I_\beta)$. Order the index set $\N^m$ in a way that is nondecreasing in the total degree $|\alpha|$: say $\alpha^{(1)}, \alpha^{(2)}, \dots$. For each $j \ge 0$, define the subspace
+\[
+  V_j = \big\{\varphi \in \Hom_R(I, R/I) : \varphi(x^{\alpha^{(i)}} I_{\alpha^{(i)}}) = 0 \text{ for all } 1 \le i \le j\big\}.
+\]
+Then $V_0 = \Hom_R(I, R/I)$, and since $I$ is finitely generated as an $R$-module, $V_j = 0$ for all sufficiently large $j$. For each $j \ge 1$ with $\alpha = \alpha^{(j)}$, restriction to $x^\alpha I_\alpha$ gives an $S$-linear map $V_{j-1} \to \Hom_S(I_\alpha, R/I)$ whose kernel is $V_j$. If $\varphi \in V_{j-1}$ and $\alpha_i > 0$, then $\alpha - e_i$ precedes $\alpha$ in the ordering (having strictly smaller total degree), so for every $g \in I_{\alpha - e_i}$,
+\[
+  \varphi(x^\alpha g) = x_i \varphi(x^{\alpha - e_i} g) = 0.
+\]
+Hence $\varphi$ vanishes on $x^\alpha P_\alpha$, so restriction induces an injection
+\[
+  V_{j-1}/V_j \hookrightarrow \Hom_S(I_\alpha/P_\alpha,\, R/I) \cong \bigoplus_{\beta \in D} \Hom_S(I_\alpha/P_\alpha,\, S/I_\beta).
+\]
+For every $\alpha \notin E = D \cup \partial D$, we have $\alpha \notin D$ and at least one immediate predecessor $\alpha - e_i$ also lies outside $D$, which means $I_{\alpha - e_i} = S$, hence $P_\alpha = I_\alpha = S$ and $I_\alpha / P_\alpha = 0$. Summing $\dim_{\Bbbk}(V_{j-1}/V_j)$ over all $j$ yields the stated inequality.
+\end{proof}
+
+\begin{lemma}[Two-Variable Duality and Two Colon Corrections]\label{lem:colon}
+For each pair $(\alpha, \beta) \in E \times D$,
+\begin{equation}\label{eq:colbound}
+  \dim_{\Bbbk} \Hom_S(I_\alpha / P_\alpha,\, S / I_\beta)
+  \;\le\;
+  n_\alpha + n_\beta - F_2\big((p_\alpha - p_\beta)_+\big) - F_2\big((p_\beta - b_\alpha)_+\big),
+\end{equation}
+where the final term is understood to be $0$ when $b_\alpha = \infty$.
+\end{lemma}
+
+\begin{proof}
+We first establish the two-variable duality identity: for any finite-colength ideals $J, K \subseteq S = \Bbbk[y,z]$,
+\begin{equation}\label{eq:duality}
+  \dim_{\Bbbk} \Hom_S(J, S/K) = \dim_{\Bbbk}(S/K) + \dim_{\Bbbk} \Hom_S(S/K, S/J).
+\end{equation}
+Put $M = S/J$ and $N = S/K$, and let $Y_M, Z_M \in \End_{\Bbbk}(M)$ and $Y_N, Z_N \in \End_{\Bbbk}(N)$ denote the commuting multiplication operators by $y$ and $z$. Consider the Koszul complex on the free $S$-module $S \otimes_{\Bbbk} M$ for the two commuting $S$-linear operators $y - Y_M$ and $z - Z_M$ (where $y, z$ act on the first tensor factor and $Y_M, Z_M$ on the second):
+\[
+  0 \longrightarrow S \otimes_{\Bbbk} M
+    \xrightarrow{\,d_2\,} (S \otimes_{\Bbbk} M)^{\oplus 2}
+    \xrightarrow{\,d_1\,} S \otimes_{\Bbbk} M
+    \xrightarrow{\,\varepsilon\,} M \longrightarrow 0,
+\]
+with $\varepsilon(f \otimes m) = fm$, $d_1(a, b) = (y - Y_M)a + (z - Z_M)b$, and $d_2(c) = (-(z - Z_M)c,\, (y - Y_M)c)$. Viewing $S \otimes_{\Bbbk} M = (\Bbbk[z] \otimes_{\Bbbk} M)[y]$, the operator $y - Y_M$ is monic of degree $1$ in $y$, hence injective with cokernel isomorphic to $\Bbbk[z] \otimes_{\Bbbk} M$ via polynomial substitution $y \mapsto Y_M$. On this cokernel, $z - Z_M$ is monic of degree $1$ in $z$ over $M$, hence injective with cokernel $M$. Thus $(y - Y_M, z - Z_M)$ is a regular sequence on $S \otimes_{\Bbbk} M$, so the Koszul complex is a finite free $S$-resolution of $M$.
+
+Applying $\Hom_S(-, N)$ and using the canonical identification $\Hom_S(S \otimes_{\Bbbk} M, N) \cong \Hom_{\Bbbk}(M, N)$ produces the cochain complex
+\[
+  0 \longrightarrow \Hom_{\Bbbk}(M, N)
+    \xrightarrow{\,\delta^0\,} \Hom_{\Bbbk}(M, N)^{\oplus 2}
+    \xrightarrow{\,\delta^1\,} \Hom_{\Bbbk}(M, N) \longrightarrow 0,
+\]
+where $\delta^0(f) = (Y_N f - f Y_M,\, Z_N f - f Z_M)$ and $\delta^1(g, h) = -(Z_N g - g Z_M) + (Y_N h - h Y_M)$. Its cohomology groups are $H^0 = \Hom_S(M, N)$, $H^1 = \Ext^1_S(M, N)$, and $H^2 = \coker \delta^1$. Since the terms of the complex have dimensions in the ratio $1 : 2 : 1$, its Euler characteristic vanishes:
+\[
+  \dim_{\Bbbk} \Ext^1_S(M, N) = \dim_{\Bbbk} \Hom_S(M, N) + \dim_{\Bbbk} \coker \delta^1.
+\]
+Under the nondegenerate trace pairing $(\varphi, \psi) \mapsto \tr(\varphi \psi)$ between $\Hom_{\Bbbk}(N, M)$ and $\Hom_{\Bbbk}(M, N)$, an element $\varphi \in \Hom_{\Bbbk}(N, M)$ annihilates $\im \delta^1$ if and only if for all $g, h \in \Hom_{\Bbbk}(M, N)$,
+\[
+  \tr\big((\varphi Z_N - Z_M \varphi) g\big) = \tr\big(\varphi(Z_N g - g Z_M)\big) = 0
+  \quad\text{and}\quad
+  \tr\big((\varphi Y_N - Y_M \varphi) h\big) = \tr\big(\varphi(Y_N h - h Y_M)\big) = 0,
+\]
+which holds if and only if $\varphi Y_N = Y_M \varphi$ and $\varphi Z_N = Z_M \varphi$, that is, $\varphi \in \Hom_S(N, M)$. Hence $\dim_{\Bbbk} \coker \delta^1 = \dim_{\Bbbk} \Hom_S(N, M)$. Now apply $\Hom_S(-, N)$ to the short exact sequence $0 \to J \to S \to M \to 0$: since $\Ext^1_S(S, N) = 0$, we obtain
+\[
+  0 \longrightarrow \Hom_S(M, N) \longrightarrow \Hom_S(S, N) \longrightarrow \Hom_S(J, N) \longrightarrow \Ext^1_S(M, N) \longrightarrow 0.
+\]
+Taking the alternating sum of dimensions gives
+\begin{align*}
+  \dim_{\Bbbk} \Hom_S(J, N)
+  &= \dim_{\Bbbk} N - \dim_{\Bbbk} \Hom_S(M, N) + \dim_{\Bbbk} \Ext^1_S(M, N) \\
+  &= \dim_{\Bbbk} N + \dim_{\Bbbk} \Hom_S(N, M),
+\end{align*}
+which is~\eqref{eq:duality}.
+
+Now specialize~\eqref{eq:duality} to $J = I_\alpha$ and $K = I_\beta$. An $S$-module homomorphism $S/I_\beta \to S/I_\alpha$ is uniquely specified by the image of $1 + I_\beta$, which may be any element of $(I_\alpha : I_\beta)/I_\alpha$. Therefore
+\[
+  \dim_{\Bbbk} \Hom_S(S/I_\beta, S/I_\alpha)
+  = \dim_{\Bbbk}\big((I_\alpha : I_\beta)/I_\alpha\big)
+  = n_\alpha - \dim_{\Bbbk} S/(I_\alpha : I_\beta).
+\]
+Next, apply $\Hom_S(-, S/I_\beta)$ to $0 \to P_\alpha \to I_\alpha \to I_\alpha/P_\alpha \to 0$ to obtain the exact sequence
+\[
+  0 \longrightarrow \Hom_S(I_\alpha/P_\alpha, S/I_\beta)
+    \longrightarrow \Hom_S(I_\alpha, S/I_\beta)
+    \xrightarrow{\,\mathrm{res}\,} \Hom_S(P_\alpha, S/I_\beta).
+\]
+For every $s \in S$, multiplication by $s$ followed by projection modulo $I_\beta$ defines an element of $\Hom_S(I_\alpha, S/I_\beta)$ whose restriction to $P_\alpha$ vanishes if and only if $s P_\alpha \subseteq I_\beta$, i.e., $s \in (I_\beta : P_\alpha)$. Thus $\im(\mathrm{res})$ contains a copy of $S/(I_\beta : P_\alpha)$, whence
+\[
+  \dim_{\Bbbk} \Hom_S(I_\alpha/P_\alpha, S/I_\beta)
+  \;\le\; n_\alpha + n_\beta - \dim_{\Bbbk} S/(I_\alpha : I_\beta) - \dim_{\Bbbk} S/(I_\beta : P_\alpha).
+\]
+Finally, for any ideals $A, B \subseteq S$ with $B \neq 0$, pick a nonzero element $g \in B$ with $\ord g = \ord B$. Every nonzero $f \in (A : B)$ satisfies $fg \in A$, so $\ord f + \ord B = \ord(fg) \ge \ord A$, giving $\ord f \ge (\ord A - \ord B)_+$. Hence $(A : B) \subseteq (y,z)^{(\ord A - \ord B)_+}$, so
+\[
+  \dim_{\Bbbk} S/(A : B) \;\ge\; \dim_{\Bbbk} S/(y,z)^{(\ord A - \ord B)_+} = F_2\big((\ord A - \ord B)_+\big).
+\]
+Applying this to $(I_\alpha : I_\beta)$ (noting $I_\beta \neq 0$ since $n_\beta < \infty$) and, when $P_\alpha \neq 0$, to $(I_\beta : P_\alpha)$ (while for $P_\alpha = 0$ we have $b_\alpha = \infty$ and $\dim_{\Bbbk} S/(I_\beta : 0) = 0$) proves~\eqref{eq:colbound}.
+\end{proof}
+
+% ==============================================================================
+\section{Aggregating Corrections and the Strongly Stable Shadow Bound}\label{sec:part1-shadow}
+% ==============================================================================
+
+For each integer $t \ge 1$, introduce the level downset and its associated counts
+\[
+  D_t = \{\alpha \in \N^m : p_\alpha \ge t\}, \qquad
+  a_t = |D_t|, \qquad
+  M_t = |\partial D_t|, \qquad
+  U_t = \sum_{s \ge t} a_s.
+\]
+In particular, $D_1 = D$, and $D_t = \varnothing$ for all sufficiently large $t$. For any $\alpha \in \N^m$, $b_\alpha = \min_{i : \alpha_i > 0} p_{\alpha - e_i}$ (with $\min \varnothing = \infty$), so the condition $b_\alpha \ge t$ holds if and only if every immediate predecessor of $\alpha$ belongs to $D_t$. Since $D_t$ is a finite downset, the set of such $\alpha \in \N^m$ is precisely the disjoint union $D_t \cup \partial D_t$ (note that for $\alpha = 0$, $b_0 = \infty \ge t$, and $0 \in D_t$ if $D_t \neq \varnothing$ while $0 \in \partial D_t$ if $D_t = \varnothing$). Since $D_t \subseteq D_1 = D$, every element of $D_t \cup \partial D_t$ has all its immediate predecessors in $D$, hence $D_t \cup \partial D_t \subseteq D \cup \partial D = E$. Consequently,
+\begin{equation}\label{eq:bt-count}
+  \#\{\alpha \in E : b_\alpha \ge t\} = a_t + M_t \qquad (t \ge 1).
+\end{equation}
+Furthermore, since all monomials in $S$ of total degree less than $p_\alpha$ are linearly independent modulo $I_\alpha$, we have $n_\alpha = \dim_{\Bbbk} S/I_\alpha \ge F_2(p_\alpha)$ for every $\alpha \in \N^m$. Summing over $\alpha$ and using $F_2(p) = \sum_{t=1}^p t$ gives
+\begin{equation}\label{eq:n0star}
+  n_0^* := \sum_{\alpha \in D} F_2(p_\alpha) = \sum_{t \ge 1} t a_t = \sum_{t \ge 1} U_t \;\le\; n.
+\end{equation}
+
+\begin{proposition}[Aggregated Tangent Bound]\label{prop:aggregate}
+For any monomial ideal $I \subset R$ of finite colength $n$,
+\begin{equation}\label{eq:agg}
+  \T(I) \;\le\; (2a_1 + M_1)(n - n_0^*) + \sum_{t \ge 1} (2a_t + M_t) U_t.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Sum~\eqref{eq:colbound} over all $(\alpha, \beta) \in E \times D$ using Lemma~\ref{lem:restr}. Since $|D| = a_1$, $|E| = a_1 + M_1$, and $n_\alpha = 0$ for $\alpha \in \partial D$, the leading terms sum to
+\[
+  \sum_{\alpha \in E,\; \beta \in D} (n_\alpha + n_\beta) = |D| \sum_{\alpha \in E} n_\alpha + |E| \sum_{\beta \in D} n_\beta = (2a_1 + M_1) n.
+\]
+For any nonnegative integers $u, v$, we have $F_2((u - v)_+) = \binom{(u-v)_+ + 1}{2} = \#\{(t, s) \in \Z^2 : v < t \le s \le u\}$. Since $p_\beta \ge 1$ for every $\beta \in D$, summing the first correction gives
+\begin{align*}
+  \sum_{\alpha \in E,\; \beta \in D} F_2\big((p_\alpha - p_\beta)_+\big)
+  &= \sum_{t \ge 1} \#\{\beta \in D : p_\beta < t\} \cdot \sum_{s \ge t} \#\{\alpha \in E : p_\alpha \ge s\} \\
+  &= \sum_{t \ge 1} (a_1 - a_t) U_t.
+\end{align*}
+Similarly, for the second correction (where $b_\alpha = \infty$ contributes $0$ pairs and $b_\alpha \ge 0$ restricts $t \ge 1$), using~\eqref{eq:bt-count} we obtain
+\begin{align*}
+  \sum_{\alpha \in E,\; \beta \in D} F_2\big((p_\beta - b_\alpha)_+\big)
+  &= \sum_{t \ge 1} \#\{\alpha \in E : b_\alpha < t\} \cdot \sum_{s \ge t} \#\{\beta \in D : p_\beta \ge s\} \\
+  &= \sum_{t \ge 1} (a_1 + M_1 - a_t - M_t) U_t.
+\end{align*}
+Subtracting both sums from $(2a_1 + M_1)n$ and substituting $\sum_{t \ge 1} U_t = n_0^*$ from~\eqref{eq:n0star} proves~\eqref{eq:agg}.
+\end{proof}
+
+We now invoke the strong stability of $I$ to bound $M_t$ and link consecutive values of $a_t$.
+
+\begin{lemma}[Strongly Stable Shadow Inequality]\label{lem:shadow}
+Let $j \ge 1$ be an integer, and let $C \subset \N^j$ be a finite downset whose complement $\N^j \setminus C$ is strongly stable (with respect to the coordinate order $1 < 2 < \dots < j$). Write $|C| = F_j(x)$ with $x \ge 0$. Then
+\begin{equation}\label{eq:shadowbd}
+  |\partial C| \;\le\; F_j(x+1) - F_j(x) = F_{j-1}(x+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $C = \varnothing$, then $x = 0$ and $|\partial C| = |\{0\}| = 1 = F_{j-1}(1) = F_j(1) - F_j(0)$. If $j = 1$, then $|\partial C| = 1 = F_0(x+1)$. Proceed by induction on $j \ge 2$ for nonempty $C$.
+
+For each integer $i \ge 0$, let $C_i = \{\gamma \in \N^{j-1} : (\gamma, i) \in C\}$ be the slice at exponent $i$ of the last coordinate, and write $|C_i| = F_{j-1}(x_i)$ with $x_i \ge 0$. Each $C_i$ is a finite downset in $\N^{j-1}$ whose complement in $\N^{j-1}$ is strongly stable, so the induction hypothesis applies to every $C_i$.
+
+We claim that $C_i \subseteq C_{i+1} \cup \partial C_{i+1}$ for every $i \ge 0$. Indeed, take $\gamma \in C_i$ and any index $\ell \in \{1, \dots, j-1\}$ with $\gamma_\ell > 0$. If $(\gamma - e_\ell, i+1)$ belonged to the complement $\N^j \setminus C$, then by strong stability of $\N^j \setminus C$, replacing one factor of the last variable $j$ by the earlier variable $\ell$ would put $(\gamma, i) \in \N^j \setminus C$, contradicting $\gamma \in C_i$. Thus every immediate predecessor $\gamma - e_\ell$ of $\gamma$ lies in $C_{i+1}$, proving $\gamma \in C_{i+1} \cup \partial C_{i+1}$.
+
+Applying the induction hypothesis to $C_{i+1}$ therefore gives
+\[
+  F_{j-1}(x_i) = |C_i| \le |C_{i+1}| + |\partial C_{i+1}| \le F_{j-1}(x_{i+1}) + \big(F_{j-1}(x_{i+1}+1) - F_{j-1}(x_{i+1})\big) = F_{j-1}(x_{i+1}+1).
+\]
+Since $F_{j-1}$ is strictly increasing on $[0, \infty)$ (as $j - 1 \ge 1$), we obtain $x_i \le x_{i+1} + 1$ for all $i \ge 0$, and hence $x_i \ge x_0 - i$ for all $i \ge 0$. Since $C \neq \varnothing$, we have $x_0 > 0$. Put $N = \lceil x_0 \rceil \ge 1$, so $x_0 - i > 0$ for $0 \le i \le N - 1$ and $u := x_0 - N \in (-1, 0]$. By telescoping $F_{j-1}(t) = F_j(t) - F_j(t-1)$,
+\[
+  F_j(x) = |C| = \sum_{i \ge 0} |C_i| \ge \sum_{i=0}^{N-1} F_{j-1}(x_0 - i) = F_j(x_0) - F_j(u) \ge F_j(x_0),
+\]
+where $F_j(u) = \frac{1}{j!} u(u+1)\cdots(u+j-1) \le 0$ because $u \le 0$ and $u + 1, \dots, u + j - 1 > 0$. Strict monotonicity of $F_j$ on $[0, \infty)$ gives $x_0 \le x$.
+
+Now classify the elements of $\partial C$ by whether their last coordinate is $0$ or positive. An element $(\gamma, 0)$ lies in $\partial C$ if and only if $\gamma \in \partial C_0$. For each $\gamma \in C_0$, let $i(\gamma) = \min\{i \ge 1 : (\gamma, i) \notin C\}$; then $(\gamma, i(\gamma) - 1) \in C$, and for any $\ell \in \{1,\dots,j-1\}$ with $\gamma_\ell > 0$, strong stability of $\N^j \setminus C$ applied to $(\gamma, i(\gamma) - 1) \in C$ forces $(\gamma - e_\ell, i(\gamma)) \in C$ as above. Hence $(\gamma, i(\gamma)) \in \partial C$, and conversely every element $(\gamma, i) \in \partial C$ with $i \ge 1$ has $(\gamma, i-1) \in C$ (so $\gamma \in C_0$) and $i = i(\gamma)$. Therefore, by the induction hypothesis on $C_0$ and $x_0 \le x$,
+\[
+  |\partial C| = |C_0| + |\partial C_0| \le F_{j-1}(x_0 + 1) \le F_{j-1}(x + 1) = F_j(x+1) - F_j(x). \qedhere
+\]
+\end{proof}
+
+Returning to our strongly stable ideal $I \subset S[x_1,\dots,x_m]$, observe that each level set $D_t$ ($t \ge 1$) has strongly stable complement in $\N^m$: if $\alpha \notin D_t$, there exists a monomial $g \in I_\alpha$ of degree $< t$, so $x^\alpha g \in I$; for any $1 \le i < \ell \le m$ with $\alpha_\ell > 0$, strong stability of $I$ gives $x^{\alpha - e_\ell + e_i} g \in I$, hence $p_{\alpha - e_\ell + e_i} \le \deg g < t$ and $\alpha - e_\ell + e_i \notin D_t$.
+
+Moreover, for every $t \ge 1$,
+\begin{equation}\label{eq:Dt-inclusion}
+  D_t \subseteq D_{t+1} \cup \partial D_{t+1}.
+\end{equation}
+Indeed, take $\alpha \in D_t$ and any $i \in \{1,\dots,m\}$ with $\alpha_i > 0$. Since $I_{\alpha - e_i} \subseteq I_\alpha \neq S$, we have $p_{\alpha - e_i} \ge 1$. Pick a monomial $g \in I_{\alpha - e_i}$ of least degree $p_{\alpha - e_i}$; then $g$ is divisible by $y$ or $z$, say $g = v g'$ with $v \in \{y, z\}$. Because $x_i$ precedes $y, z$ in the variable order and $x^{\alpha - e_i} v g' \in I$, strong stability of $I$ yields $x^\alpha g' \in I$, so $g' \in I_\alpha$ and hence $p_{\alpha - e_i} - 1 = \deg g' \ge p_\alpha \ge t$. Thus $\alpha - e_i \in D_{t+1}$ for every immediate predecessor of $\alpha$, proving~\eqref{eq:Dt-inclusion}.
+
+Since $F_m : [0,\infty) \to [0,\infty)$ is a strictly increasing bijection, write $a_t = F_m(x_t)$ with $x_t \ge 0$ uniquely determined, and define $f : [0,\infty) \to [0,\infty)$ by
+\begin{equation}\label{eq:step}
+  f(F_m(x)) = F_m(x) + F_m(x+1) \qquad (x \ge 0).
+\end{equation}
+Applying Lemma~\ref{lem:shadow} to $D_t$ and $D_{t+1}$ together with~\eqref{eq:Dt-inclusion} yields, for all $t \ge 1$,
+\begin{equation}\label{eq:step-bounds}
+  0 \le x_t - x_{t+1} \le 1, \qquad 2 a_t + M_t \le F_m(x_t) + F_m(x_t + 1) = f(a_t).
+\end{equation}
+
+% ==============================================================================
+\section{The Sharp Profile Inequality}\label{sec:part1-profile}
+% ==============================================================================
+
+We now prove the sharp numerical inequality governing the upper bound~\eqref{eq:agg}--\eqref{eq:step-bounds}, allowing arbitrary nonnegative real profiles subject to the same unit-step constraint. Recall $f$ from~\eqref{eq:step}.
+
+\begin{theorem}[Sharp Profile Inequality]\label{thm:profile}
+Let $m, k \ge 1$ be integers and put $n = F_{m+2}(k)$. Suppose $(x_t)_{t \ge 1}$ is a sequence of nonnegative real numbers that is eventually zero and satisfies $0 \le x_t - x_{t+1} \le 1$ for all $t \ge 1$. Write $a_t = F_m(x_t)$ and $U_t = \sum_{s \ge t} a_s$. If $\sum_{t \ge 1} t a_t \le n$, then
+\begin{equation}\label{eq:goal}
+  B(a) := f(a_1)\left(n - \sum_{t \ge 1} t a_t\right) + \sum_{t \ge 1} f(a_t) U_t \;\le\; F_{m+1}(k)\, F_{m+1}(k+1).
+\end{equation}
+Equality holds if and only if $x_t = (k - t + 1)_+$ for every $t \ge 1$.
+\end{theorem}
+
+To prove Theorem~\ref{thm:profile}, we introduce the reference simplex profile. For integers $-1 \le t \le k$, set
+\[
+  y_t = k - t + 1, \qquad X_t = F_m(y_t), \qquad Y_t = F_{m+1}(y_t),
+\]
+and set $X_t = Y_t = 0$ for all $t > k$. By the Pascal identity $F_{m+1}(y) - F_{m+1}(y-1) = F_m(y)$, we have $Y_t - Y_{t+1} = X_t$ for all $t \ge 0$, whence $Y_t = \sum_{s \ge t} X_s$ for all $t \ge 0$ (including $t = 0$). Define
+\[
+  g_t = f(X_t) = X_t + X_{t-1} = Y_{t-1} - Y_{t+1} \qquad (0 \le t \le k).
+\]
+For the reference profile $X = (X_t)_{t \ge 1}$, we have
+\[
+  \sum_{t \ge 1} t X_t = \sum_{t=1}^k Y_t = \sum_{t=1}^k F_{m+1}(k - t + 1) = F_{m+2}(k) = n,
+\]
+and therefore $B(X)$ telescopes cleanly:
+\[
+  B(X) = \sum_{t=1}^k (Y_{t-1} - Y_{t+1}) Y_t = \sum_{t=1}^k (Y_{t-1} Y_t - Y_t Y_{t+1}) = Y_0 Y_1 = F_{m+1}(k+1)\, F_{m+1}(k).
+\]
+For $1 \le t \le k$, define the positive weights and reference variation coefficients
+\[
+  w_t = X_{t-1} - X_t > 0, \qquad
+  d_t = \frac{g_{t-1} - g_t}{w_t}, \qquad
+  c_t^* = d_t Y_t + \sum_{s=1}^t (g_s - g_1).
+\]
+
+\begin{lemma}[Weighted First Variation at the Simplex]\label{lem:weights}
+The sequence $(c_t^*)_{1 \le t \le k}$ is nonincreasing, and
+\begin{equation}\label{eq:weighted}
+  \sum_{t=1}^k w_t c_t^* > 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $1 \le t \le k$, we have $g_{t-1} - g_t = X_{t-2} - X_t = (X_{t-2} - X_{t-1}) + (X_{t-1} - X_t)$, so
+\[
+  d_t = 1 + \frac{X_{t-2} - X_{t-1}}{X_{t-1} - X_t} = 1 + \frac{F_{m-1}(y_t + 2)}{F_{m-1}(y_t + 1)} = 1 + \frac{y_t + m}{y_t + 1} = 2 + \frac{m - 1}{y_t + 1},
+\]
+where the formula holds for $m = 1$ as well since $F_0 \equiv 1$ gives $d_t = 2$. Hence
+\[
+  d_t Y_t = 2 F_{m+1}(y_t) + (m - 1) \frac{F_{m+1}(y_t)}{y_t + 1}.
+\]
+Because $F_{m+1}(y) = \frac{1}{(m+1)!} y(y+1)\cdots(y+m)$ and $\frac{F_{m+1}(y)}{y+1} = \frac{1}{(m+1)!} y(y+2)\cdots(y+m)$ (with the product equal to $y/2$ for $m=1$) are both increasing for $y \ge 1$, the sequence $d_t Y_t$ is decreasing in $t$. Since $g_s \le g_1$ for all $1 \le s \le k$, the sum $\sum_{s=1}^t (g_s - g_1)$ is also nonincreasing in $t$. Thus $c_t^*$ is nonincreasing.
+
+Now evaluate~\eqref{eq:weighted} by interchanging the order of summation in both terms, using $w_t d_t = g_{t-1} - g_t$, $Y_t = \sum_{s=t}^k X_s$, and $\sum_{t=s}^k w_t = X_{s-1} - X_k$:
+\begin{align*}
+  \sum_{t=1}^k w_t c_t^*
+  &= \sum_{t=1}^k (g_{t-1} - g_t) \sum_{s=t}^k X_s + \sum_{s=1}^k (g_s - g_1) \sum_{t=s}^k w_t \\
+  &= \sum_{s=1}^k X_s (g_0 - g_s) + \sum_{s=1}^k (X_{s-1} - X_k)(g_s - g_1) \\
+  &\ge \sum_{s=1}^k \big(X_s (g_0 - g_s) + X_{s-1}(g_s - g_1)\big),
+\end{align*}
+where the inequality drops $-X_k \sum_{s=1}^k (g_s - g_1) \ge 0$ (since $X_k = 1 > 0$ and $g_s \le g_1$). Using $\sum_{s=1}^k X_s = Y_1$, $\sum_{s=1}^k X_{s-1} = Y_1 + X_0 - X_k$, and $(X_{s-1} - X_s) g_s = (X_{s-1} - X_s)(X_{s-1} + X_s) = X_{s-1}^2 - X_s^2$, the right-hand side simplifies to
+\begin{align*}
+  g_0 Y_1 - g_1 (Y_1 + X_0 - X_k) + (X_0^2 - X_k^2)
+  &= Y_1(g_0 - g_1) + (X_0 - X_k)(X_0 + X_k - g_1) \\
+  &= Y_1(X_{-1} - X_1) - (X_0 - X_k)(X_1 - X_k),
+\end{align*}
+since $g_0 - g_1 = X_{-1} - X_1$ and $X_0 + X_k - g_1 = X_k - X_1$. Finally, using $Y_1 = \frac{k+m}{m+1} X_1$, $X_0 = \frac{k+m}{k} X_1$, and $X_{-1} = \frac{k+m+1}{k+1} X_0$, we compute
+\begin{align*}
+  \frac{Y_1(X_{-1} - X_1)}{X_0 X_1}
+  &= \frac{k+m}{m+1}\left(\frac{k+m+1}{k+1} - \frac{k}{k+m}\right) \\
+  &= \frac{m}{m+1}\left(1 + \frac{k+m}{k+1}\right)
+   = 1 + \frac{(m-1)(k+m+1)}{(m+1)(k+1)} \ge 1.
+\end{align*}
+Hence $Y_1(X_{-1} - X_1) \ge X_0 X_1$. Because $X_0 \ge X_1 \ge X_k = 1$, we have $(X_0 - X_k)(X_1 - X_k) = X_0 X_1 - (X_0 + X_1 - 1) < X_0 X_1$, so the weighted sum~\eqref{eq:weighted} is strictly positive.
+\end{proof}
+
+\begin{lemma}[Concavity and Monotonicity of \texorpdfstring{$f$}{f}]\label{lem:calculus}
+The function $f : [0,\infty) \to [0,\infty)$ defined by~\eqref{eq:step} is strictly increasing, concave, and differentiable on $(0, \infty)$. Moreover, the function $x \mapsto f'(F_m(x)) F_{m+1}(x)$ is strictly increasing on $(0, \infty)$.
+\end{lemma}
+
+\begin{proof}
+Since $F_m(x) = \frac{1}{m!} x(x+1)\cdots(x+m-1)$ has $m$ simple roots at $0, -1, \dots, -(m-1)$, by Rolle's theorem its derivative $F_m'$ is a positive constant for $m = 1$ and otherwise a polynomial of degree $m-1$ with $m-1$ simple strictly negative roots (interlacing the roots of $F_m$). Thus $F_m'(x) > 0$ on $[0, \infty)$ and
+\[
+  (\log F_m')''(x) = -\sum_{\rho} \frac{1}{(x - \rho)^2} \le 0 \qquad (x \ge 0),
+\]
+where $\rho < 0$ runs over the roots of $F_m'$; that is, $F_m'$ is log-concave on $[0, \infty)$, so $F_m'(x+1)/F_m'(x)$ is nonincreasing on $[0, \infty)$. By the chain rule applied to $f(F_m(x)) = F_m(x) + F_m(x+1)$,
+\[
+  f'(F_m(x)) = 1 + \frac{F_m'(x+1)}{F_m'(x)} \qquad (x > 0),
+\]
+which is strictly positive and nonincreasing in $x$ (hence in $F_m(x)$). This proves that $f$ is strictly increasing and concave on $[0, \infty)$.
+
+For the second assertion, $F_m$ is also log-concave on $(0, \infty)$ (all its roots are $\le 0$), so $F_m'/F_m$ is strictly decreasing on $(0, \infty)$ and hence $F_m/F_m'$ is strictly increasing on $(0, \infty)$. Writing
+\[
+  f'(F_m(x)) F_{m+1}(x) = F_{m+1}(x) + \frac{x + m}{m + 1}\cdot \frac{F_m(x)}{F_m'(x)} \cdot F_m'(x + 1),
+\]
+every factor on the right-hand side is positive and nondecreasing on $(0, \infty)$, with $F_{m+1}(x)$ strictly increasing. Hence $x \mapsto f'(F_m(x)) F_{m+1}(x)$ is strictly increasing on $(0, \infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+If $x_1 \ge k$, then repeated application of the step constraint $x_t - x_{t+1} \le 1$ gives $x_t \ge k - t + 1 = y_t$ for all $1 \le t \le k$, hence $a_t \ge X_t$ for all $t \ge 1$. Since $\sum_{t \ge 1} t a_t \le n = \sum_{t \ge 1} t X_t$, this forces $a_t = X_t$ and therefore $x_t = (k - t + 1)_+$ for all $t \ge 1$, giving equality in~\eqref{eq:goal}.
+
+Assume henceforth that $x_1 < k$. Put $\delta_t = a_t - X_t$ for $t \ge 1$. For $1 \le t \le k - 1$, the step constraint gives
+\[
+  (y_{t+1} - x_{t+1}) - (y_t - x_t) = (x_t - x_{t+1}) - 1 \le 0,
+\]
+so $y_t - x_t$ is nonincreasing on $1 \le t \le k$, with $y_1 - x_1 = k - x_1 > 0$. Since $X_t = 0$ and $a_t \ge 0$ for all $t > k$, there exists an index $h \in \{1, \dots, k\}$ such that
+\[
+  \delta_t < 0 \quad (1 \le t \le h), \qquad \delta_t \ge 0 \quad (t > h).
+\]
+Notice that $\sum_{t \ge 1} \delta_t < 0$: indeed, $\sum_{t \ge 1} t \delta_t = \sum_{t \ge 1} t a_t - n \le 0$, whence
+\[
+  (h + 1) \sum_{t \ge 1} \delta_t
+  = \sum_{t \ge 1} t \delta_t + \sum_{t=1}^h (h + 1 - t)\delta_t - \sum_{t > h} (t - h - 1)\delta_t
+  \le \sum_{t=1}^h (h + 1 - t)\delta_t < 0,
+\]
+because $h \delta_1 < 0$ and every remaining term in the final sum is $\le 0$.
+
+Now rewrite $B(a) - B(X)$ by adding and subtracting $\sum_{t \ge 1} f(a_t) Y_t$. Since $n - \sum_{t \ge 1} t a_t = -\sum_{t \ge 1} t \delta_t$ and $\sum_{s \ge 1} f(a_s)(U_s - Y_s) = \sum_{s \ge 1} f(a_s) \sum_{t \ge s} \delta_t = \sum_{t \ge 1} \delta_t \sum_{s=1}^t f(a_s)$ (all sums being finite), we obtain
+\[
+  B(a) - B(X) = \sum_{t=1}^k \big(f(a_t) - f(X_t)\big) Y_t + \sum_{t \ge 1} \delta_t \sum_{s=1}^t \big(f(a_s) - f(a_1)\big).
+\]
+For $1 \le t \le k$ we have $X_t \ge X_k = 1 > 0$, so concavity of $f$ (Lemma~\ref{lem:calculus}) gives $f(a_t) - f(X_t) \le f'(X_t) \delta_t$, and multiplying by $Y_t > 0$ yields
+\begin{equation}\label{eq:var}
+  B(a) - B(X) \;\le\; \sum_{t \ge 1} c_t \delta_t,
+  \qquad
+  c_t := \begin{cases}
+    f'(X_t) Y_t + \sum_{s=1}^t (f(a_s) - f(a_1)) & (1 \le t \le k), \\
+    \sum_{s=1}^t (f(a_s) - f(a_1)) & (t > k).
+  \end{cases}
+\end{equation}
+By Lemma~\ref{lem:calculus}, $f'(X_t) Y_t = f'(F_m(y_t)) F_{m+1}(y_t)$ is positive and strictly decreasing for $1 \le t \le k$. Since $f(a_s) \le f(a_1)$ for all $s \ge 1$, the sequence $(c_t)_{t \ge 1}$ is nonincreasing, with $c_1 = f'(X_1) Y_1 > 0$.
+
+\emph{Case 1: $c_h \ge 0$.} Since $c_t \ge c_h$ for $1 \le t \le h$ (where $\delta_t < 0$) and $c_t \le c_h$ for $t > h$ (where $\delta_t \ge 0$), we have $c_t \delta_t \le c_h \delta_t$ for all $t \ge 1$. If $c_h > 0$, then~\eqref{eq:var} gives $B(a) - B(X) \le c_h \sum_{t \ge 1} \delta_t < 0$. If $c_h = 0$, then $c_1 > 0$ and $\delta_1 < 0$ already give $B(a) - B(X) \le c_1 \delta_1 < 0$.
+
+\emph{Case 2: $c_h < 0$.} For every $t > h$, we have $c_t \le c_h < 0$ and $\delta_t \ge 0$, so $c_t \delta_t \le 0$ and we may discard all terms with $t > h$ from~\eqref{eq:var}. We claim that for every $1 \le t \le h$,
+\begin{equation}\label{eq:ct-lower}
+  c_t \ge c_t^*.
+\end{equation}
+First, since $X_{t-1} > X_t > 0$ and $f$ is concave, $f'(X_t) \ge \frac{f(X_{t-1}) - f(X_t)}{X_{t-1} - X_t} = d_t$, so $f'(X_t) Y_t \ge d_t Y_t$. Second, consider the function $\phi(x) = F_m(x) + F_m(x+1)$ on $[0, \infty)$, which satisfies $f(a_s) = \phi(x_s)$ and $g_s = \phi(y_s)$. Since $F_m(x) = \frac{1}{m!} x(x+1)\cdots(x+m-1)$ has nonnegative coefficients in $x$, the polynomial $\phi$ is strictly increasing and convex on $[0, \infty)$. For any $1 \le s \le h \le k$, set $\Delta = x_1 - x_s$. By the step constraint, $\Delta \in [0, s-1]$. We have $x_1 - \Delta = x_s \ge 0$ and $y_1 - \Delta = k - \Delta \ge k - (s - 1) = y_s \ge 1 > 0$, so every evaluation below lies in $[0, \infty)$. Because $\phi$ is convex and increasing on $[0, \infty)$ and $x_1 < y_1$,
+\[
+  f(a_1) - f(a_s) = \phi(x_1) - \phi(x_1 - \Delta) \le \phi(y_1) - \phi(y_1 - \Delta) \le \phi(y_1) - \phi(y_s) = g_1 - g_s.
+\]
+Hence $f(a_s) - f(a_1) \ge g_s - g_1$ for all $1 \le s \le h$, proving~\eqref{eq:ct-lower}.
+
+Now define the nonnegative normalized deficits
+\[
+  r_t = \frac{X_t - a_t}{w_t} = \frac{-\delta_t}{w_t} \quad (1 \le t \le h), \qquad r_t = 0 \quad (h < t \le k).
+\]
+We show that $(r_t)_{1 \le t \le k}$ is nonincreasing. For $1 \le t \le h$, put $\Delta_t = y_t - x_t > 0$; then
+\[
+  r_t = \frac{F_m(y_t) - F_m(y_t - \Delta_t)}{F_m(y_t + 1) - F_m(y_t)}
+      = \frac{\int_0^{\Delta_t} F_m'(y_t - z)\,dz}{\int_0^1 F_m'(y_t + v)\,dv}.
+\]
+Because $F_m' > 0$ on $[0, \infty)$, this ratio is manifestly increasing in $\Delta_t$. It is also nondecreasing in $y_t$ (for fixed $\Delta > 0$ and $y' \ge y \ge \Delta$): cross-multiplying gives
+\[
+  \int_0^\Delta \int_0^1 \big(F_m'(y' - z) F_m'(y + v) - F_m'(y - z) F_m'(y' + v)\big)\,dv\,dz \ge 0,
+\]
+since $F_m'$ is positive and log-concave on $[0, \infty)$, which implies $F_m'(u_1 + h_0)/F_m'(u_1) \ge F_m'(u_2 + h_0)/F_m'(u_2)$ for $0 \le u_1 = y - z \le y + v = u_2$ and $h_0 = y' - y \ge 0$. Because both $\Delta_t$ and $y_t$ are nonincreasing on $1 \le t \le h$ and $r_t = 0$ for $t > h$, the sequence $(r_t)_{1 \le t \le k}$ is nonincreasing.
+
+By~\eqref{eq:var}, \eqref{eq:ct-lower}, and $\delta_t < 0$ for $1 \le t \le h$, we have $B(a) - B(X) \le -\sum_{t=1}^k w_t r_t c_t^*$. Because $(r_t)_{1 \le t \le k}$ and $(c_t^*)_{1 \le t \le k}$ are both nonincreasing (Lemma~\ref{lem:weights}), Chebyshev's sum inequality gives
+\[
+  \left(\sum_{t=1}^k w_t\right)\left(\sum_{t=1}^k w_t r_t c_t^*\right)
+  - \left(\sum_{t=1}^k w_t r_t\right)\left(\sum_{t=1}^k w_t c_t^*\right)
+  = \frac{1}{2} \sum_{t, s = 1}^k w_t w_s (r_t - r_s)(c_t^* - c_s^*) \ge 0.
+\]
+Since $w_t > 0$ for all $t$, $\sum_{t=1}^k w_t r_t \ge w_1 r_1 > 0$, and $\sum_{t=1}^k w_t c_t^* > 0$ by Lemma~\ref{lem:weights}, it follows that $\sum_{t=1}^k w_t r_t c_t^* > 0$. Thus $B(a) - B(X) < 0$. This proves strict inequality for every profile other than $x_t = (k - t + 1)_+$, including all profiles with $\sum_{t \ge 1} t a_t < n$.
+\end{proof}
+
+% ==============================================================================
+\section{Equality, Smaller Lengths, and Arbitrary Ideals (Proof of Theorem~A)}\label{sec:part1-proof}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+We first establish the bound and uniqueness for a strongly stable monomial ideal $I \subset R$ of colength $n = F_r(k) = F_{m+2}(k)$. Combining Proposition~\ref{prop:aggregate} and~\eqref{eq:step-bounds} gives $\T(I) \le B(a)$, and Theorem~\ref{thm:profile} yields
+\[
+  \T(I) \le F_{m+1}(k)\, F_{m+1}(k+1) = F_{r-1}(k)\, F_{r-1}(k+1).
+\]
+Suppose equality holds for a strongly stable ideal $I$. Then equality must hold in Theorem~\ref{thm:profile}, forcing $x_t = (k - t + 1)_+$ and hence $|D_t| = F_m((k - t + 1)_+)$ for all $t \ge 1$. In particular $D_{k+1} = \varnothing$. We prove by downward induction on $t = k, k-1, \dots, 1$ that
+\[
+  D_t = \{\alpha \in \N^m : |\alpha| \le k - t\}.
+\]
+At $t = k$, \eqref{eq:Dt-inclusion} gives $D_k \subseteq D_{k+1} \cup \partial D_{k+1} = \{0\}$, and $|D_k| = F_m(1) = 1$ forces $D_k = \{0\}$. If $D_{t+1} = \{\alpha : |\alpha| \le k - t - 1\}$ for some $1 \le t \le k - 1$, then $\partial D_{t+1} = \{\alpha : |\alpha| = k - t\}$, so $D_{t+1} \cup \partial D_{t+1} = \{\alpha : |\alpha| \le k - t\}$ has cardinality $F_m(k - t + 1) = |D_t|$. By~\eqref{eq:Dt-inclusion}, this forces $D_t = \{\alpha : |\alpha| \le k - t\}$. Consequently, $p_\alpha = (k - |\alpha|)_+$ for every $\alpha \in \N^m$. Moreover, $\sum_\alpha F_2(p_\alpha) = \sum_{t=1}^k t |D_t| = n = \sum_\alpha n_\alpha$, and since $n_\alpha \ge F_2(p_\alpha)$ for every $\alpha$, we obtain $n_\alpha = F_2(p_\alpha)$ for every $\alpha$. Since $I_\alpha \subseteq (y,z)^{p_\alpha}$ and both ideals have the same colength $F_2(p_\alpha)$ in $S$, we conclude that $I_\alpha = (y,z)^{(k - |\alpha|)_+}$ for all $\alpha$, which means $I = \m_0^k$.
+
+We next pass to arbitrary ideals over $\Bbbk$ of arbitrary characteristic using standard initial-ideal degenerations. Fix any term order on $R$. For any ideal $I \subset R$ of finite colength $n$, there is a positive integer weight vector realizing the term order on a finite Gr\"obner basis of $I$, yielding a flat one-parameter family over $\A^1_{\Bbbk}$ with general fiber isomorphic to $I$ and special fiber equal to the monomial initial ideal $\operatorname{in}(I)$, where the standard monomials form a free basis of the quotient throughout the family. By upper semicontinuity of Zariski tangent dimension in flat families, $\T(I) \le \T(\operatorname{in}(I))$. When $I$ is homogeneous, the weight degeneration is graded and preserves the entire graded Hilbert function.
+
+We observe that for any monomial ideal $J$ of finite colength, the tangent dimension $\T(J)$ is independent of the base field. Let $m_1, \dots, m_s$ be the minimal monomial generators of $J$ and let $\mathcal{B}$ be the finite set of standard monomials forming a basis of $R/J$. An $R$-module homomorphism $\varphi : J \to R/J$ is specified by the coefficients $c_{i,u}$ in $\varphi(m_i) = \sum_{u \in \mathcal{B}} c_{i,u} u$, subject to the syzygies of $m_1, \dots, m_s$. All syzygies are generated by the pairwise $\lcm$ syzygies
+\[
+  \frac{\lcm(m_i, m_j)}{m_i} e_i - \frac{\lcm(m_i, m_j)}{m_j} e_j \qquad (1 \le i < j \le s):
+\]
+indeed, in each monomial multidegree $m$, the syzygies of multidegree $m$ form the kernel of $\bigoplus_{m_i \mid m} \Bbbk \cdot (m/m_i) e_i \to \Bbbk \cdot m$, which is spanned by $(m/m_i) e_i - (m/m_j) e_j$, each a monomial multiple of the corresponding pairwise $\lcm$ syzygy. For any monomial $w$ and $u \in \mathcal{B}$, the product $wu$ in $R/J$ is either another element of $\mathcal{B}$ or $0$ (if $wu \in J$). Hence each pairwise $\lcm$ syzygy imposes only scalar equations of the form $c_{i,u} = c_{j,u'}$ or $c_{i,u} = 0$. The solution space dimension equals the number of equivalence classes of pairs $(i, u)$ not equated to $0$, which is purely combinatorial and independent of the field.
+
+Now let $I \subset R$ be any ideal of colength $n$ over $\Bbbk$. Take any monomial initial ideal $J = \operatorname{in}(I)$, lift $J$ (with the same monomial generators) to a monomial ideal $J_{\mathbb{C}}$ over $\mathbb{C}$, and pass to its generic initial ideal $J' = \operatorname{gin}(J_{\mathbb{C}})$ in characteristic zero (with respect to a term order satisfying $x_1 > \dots > x_m > y > z$). By Galligo's theorem~\cite{galligo}, $J'$ is Borel-fixed and hence strongly stable in characteristic zero, with the same colength $n$ and the same graded Hilbert function as $J_{\mathbb{C}}$. By upper semicontinuity and field independence,
+\[
+  \T(I) \le \T(J) = \T(J_{\mathbb{C}}) \le \T(J') \le F_{r-1}(k)\, F_{r-1}(k+1),
+\]
+proving the upper bound of Theorem~\ref{thm:A} in every characteristic. Furthermore, if equality holds for $I$, then $\T(J') = F_{r-1}(k)F_{r-1}(k+1)$, which forces $J' = \m_0^k$. Since $J_{\mathbb{C}}$ is homogeneous and has the same graded Hilbert function as $J' = \m_0^k$, it has no generators of degree $< k$ and has colength $n = \dim R/\m_0^k$, forcing $J_{\mathbb{C}} = \m_0^k$ and hence $J = \m_0^k$.
+
+Next, we prove the strict per-unit-length bound for every nonempty subscheme of length $0 < n' < n$. By the same reduction (initial ideal, characteristic-zero lift, and generic initial ideal), it suffices to consider a strongly stable monomial ideal $I$ of colength $0 < n' < n$. Let $B_{n'}(a)$ denote the expression~\eqref{eq:goal} with $n'$ in place of $n$, and let $B(a)$ denote~\eqref{eq:goal} with $n$. Since $f$ is increasing and $a_t \le a_1$ for all $t \ge 1$, we have $f(a_t) \le f(a_1)$, whence
+\[
+  B_{n'}(a) = f(a_1)\left(n' - \sum_{t \ge 1} t a_t\right) + \sum_{t \ge 1} f(a_t) U_t
+  \le f(a_1)\left(n' - \sum_{t \ge 1} t a_t + \sum_{t \ge 1} U_t\right) = f(a_1) n'.
+\]
+Multiplying by $n - n' > 0$ and adding $n' B_{n'}(a)$ gives $n B_{n'}(a) \le n'\big(B_{n'}(a) + (n - n') f(a_1)\big) = n' B(a)$. Since $\sum_{t \ge 1} t a_t \le n' < n$, the profile $a$ cannot equal the reference profile of length $n$, so Theorem~\ref{thm:profile} gives strict inequality $B(a) < F_{r-1}(k)F_{r-1}(k+1)$, and therefore
+\[
+  \frac{\T(I)}{n'} \le \frac{B_{n'}(a)}{n'} \le \frac{B(a)}{n} < \frac{F_{r-1}(k)\, F_{r-1}(k+1)}{n}.
+\]
+This establishes the per-unit-length assertion of Theorem~\ref{thm:A}.
+
+Finally, we deduce uniqueness of the maximizers $\m_p^k$ in every characteristic. Suppose $I \subset R$ has colength $n$ and achieves $\T(I) = F_{r-1}(k)F_{r-1}(k+1)$. Write the primary decomposition of $I$ over its distinct support points $p_1, \dots, p_s \in \A^r(\Bbbk)$ as $I = \bigcap_{j=1}^s I_j$ with pairwise comaximal ideals $I_j$ of colengths $n_j \ge 1$ ($\sum_{j=1}^s n_j = n$). By the Chinese remainder theorem and localization of $\Hom_R(I, R/I)$ at each $p_j$, we have $\Hom_R(I, R/I) \cong \bigoplus_{j=1}^s \Hom_R(I_j, R/I_j)$ and hence $\T(I) = \sum_{j=1}^s \T(I_j)$. If $s \ge 2$, then $0 < n_j < n$ for every $j$, so the strict per-unit-length bound gives
+\[
+  \T(I) = \sum_{j=1}^s \T(I_j) < \sum_{j=1}^s n_j \frac{F_{r-1}(k)\, F_{r-1}(k+1)}{n} = F_{r-1}(k)\, F_{r-1}(k+1),
+\]
+a contradiction. Thus $I$ is supported at a single point $p \in \A^r(\Bbbk)$.
+
+Translate $p$ to the origin, so $\m_0^n \subseteq I$. Consider the $\m_0$-adic associated graded ideal $I^* = \gr_{\m_0}(I) \subset R$, generated by the lowest-degree homogeneous parts of all nonzero elements of $I$. It arises as the $t = 0$ fiber of the flat family $\mathcal{I} \subset R[t]$ generated by $\{t^{-\ord(f)} f(tx_1, \dots, tx_r) : 0 \neq f \in I\}$ (equivalently, working in $R/\m_0^n$, a $\Bbbk$-basis of $R/I$ adapted to the $\m_0$-adic filtration lifts to a free $\Bbbk[t]$-basis of $R[t]/\mathcal{I}$), whose fibers for $t \neq 0$ are isomorphic to $I$. By upper semicontinuity, $\T(I^*) \ge \T(I) = F_{r-1}(k)F_{r-1}(k+1)$, so $I^*$ also attains equality. By our equality analysis above, the monomial initial ideal $\operatorname{in}(I^*)$ must equal $\m_0^k$. Because $I^*$ is homogeneous, it has the same graded Hilbert function as $\operatorname{in}(I^*) = \m_0^k$, which forces $I^* = \m_0^k$. Therefore $I$ contains no nonzero polynomial of order $< k$, so $I \subseteq \m_0^k$. Equality of colengths $\dim_{\Bbbk} R/I = n = \dim_{\Bbbk} R/\m_0^k$ yields $I = \m_0^k$. Translating back to $p$ completes the proof of Theorem~\ref{thm:A}.
+\end{proof}
+
+% ==============================================================================
+\part*{Part II: Hall Mass and Submodule Counts for Line-Separated Modules}
+\addcontentsline{toc}{part}{Part II: Hall Mass and Submodule Counts for Line-Separated Modules}
+% ==============================================================================
+
+% ==============================================================================
+\section{Preliminaries on the Generic Line Test and Two-Direction Relations}\label{sec:part2-twolines}
+% ==============================================================================
+
+In Sections~\ref{sec:part2-twolines}--\ref{sec:part2-mass}, fix a finite field $k = \F_q$ and set
+\[
+  R = k[[x, y, z]], \qquad \m = (x, y, z), \qquad \cF = k(T, S),
+\]
+where $T, S$ are algebraically independent indeterminates over $k$. All $R$-modules considered are of finite length, and we write $|U| = \dim_k U$. Recall from Section~\ref{sec:intro} that
+\[
+  \cD(U) = U \otimes_R \cF[[v]], \qquad (x, y, z) \longmapsto (v, Tv, Sv), \qquad A(U) = \dim_{\cF} \cD(U),
+\]
+and that $U$ is \emph{separated} if the canonical $k$-linear map $U \to \cD(U)$ is injective. Equivalently, $U$ is separated over $R$ if the map $U \to U_{\cF}/(y - Tx, z - Sx)U_{\cF}$ is injective, where $U_{\cF} = U \otimes_k \cF$.
+
+We also fix once and for all a second line $p$ defined over $k$, namely the line $x = y = 0$ (direction $(0,0,1)$), and set
+\[
+  E(U) = \dim_k U/(x, y)U.
+\]
+For any element $f \in R$ (or in $R_K = K[[x,y,z]]$ for a field extension $K/k$), write $U[f] = \ker(f : U \to U)$, and write $\soc U = U[\m] = \{u \in U : \m u = 0\}$.
+
+\begin{lemma}[Properties of the Line Test and Monotonicity]\label{lem:line-prelim}
+Let $U$ be a finite-length $R$-module.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item Every submodule of a separated module is separated. Moreover, if $U$ is separated over $k$, then for every field extension $K/k$, the scalar extension $U_K = U \otimes_k K$ is separated over $K$ (with respect to fresh indeterminates $T', S'$ over $K$).
+  \item If $U$ is separated, then for every field extension $K/k$ and every nonzero linear form $l \in Kx + Ky + Kz$,
+  \begin{equation}\label{eq:socle}
+    U_K[l] = \soc(U_K).
+  \end{equation}
+  In particular, $U/\soc U \cong xU$ is separated.
+  \item For every finite-length $R$-module $U$, $E(U) \ge A(U)$.
+  \item If $U$ is separated, then
+  \begin{equation}\label{eq:monotone}
+    \dim_k \soc U - E(U) = \rk(y : U/xU \to U/xU).
+  \end{equation}
+  Consequently, whenever $U \twoheadrightarrow V$ is a surjection between separated modules,
+  \[
+    \dim_k \soc U - E(U) \;\ge\; \dim_k \soc V - E(V).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), if $U' \subseteq U$, the injection $U' \hookrightarrow U \hookrightarrow \cD(U)$ factors through $U' \to \cD(U') \to \cD(U)$, so $U' \to \cD(U')$ is injective. For persistence under a field extension $K/k$, choose $N \ge 1$ with $\m^N U = 0$, so $\cD(U) = U \otimes_{R/\m^N} \cF[v]/(v^N)$. Tensoring the $k$-linear injection $U \hookrightarrow \cD(U)$ over $k$ with $K$ gives an injection
+\[
+  U_K = U \otimes_k K \hookrightarrow \cD(U) \otimes_k K = \cD(U) \otimes_{\cF} (\cF \otimes_k K).
+\]
+Identify $\cF = k(T,S)$ with $k(T',S') \subset K(T',S') =: \cF_K$. The ring $\cF \otimes_k K$ is the localization of $K[T',S']$ at $k[T',S'] \setminus \{0\}$, hence embeds as a subring of $\cF_K$. Since $\cD(U)$ is a vector space (hence flat) over $\cF$, we obtain an injection
+\[
+  U_K \hookrightarrow \cD(U) \otimes_{\cF} (\cF \otimes_k K) \hookrightarrow \cD(U) \otimes_{\cF} \cF_K \cong U_K \otimes_{R_K} \cF_K[[v]] = \cD_K(U_K),
+\]
+proving that $U_K$ is separated over $K$.
+
+For~(ii), let $l = c_1 x + c_2 y + c_3 z \neq 0$ over $K$. Clearly $\soc(U_K) \subseteq U_K[l]$. Conversely, along the generic line $(v, T'v, S'v)$ over $\cF_K = K(T',S')$, the form $l$ evaluates to $(c_1 + c_2 T' + c_3 S') v$, where $c_1 + c_2 T' + c_3 S' \in \cF_K^\times$. If $u \in U_K[l]$, its image in $\cD_K(U_K)$ is annihilated by $v$, hence annihilated by $v, T'v, S'v$, so for every $m \in \m_K$ the element $mu$ maps to $0$ in $\cD_K(U_K)$. By~(i), $U_K \to \cD_K(U_K)$ is injective, whence $\m_K u = 0$, i.e., $u \in \soc(U_K)$. Taking $l = x$ over $k$ gives $U[x] = \soc U$, so $U/\soc U = U/U[x] \cong xU \subseteq U$ is separated by~(i).
+
+For~(iii), change variables in $\cF = k(T,S)$ via $T' = 1/S$, $S' = T/S$, $v' = Sv$; then $\cF = k(T', S')$ and $\cF[[v]] = \cF[[v']]$, with $(x, y, z) = (T'v', S'v', v')$. Hence
+\[
+  A(U) = \dim_{\cF} U_{\cF} / (x - T'z, y - S'z) U_{\cF},
+\]
+which is the cokernel dimension of the $k[T',S']$-linear map $U^{\oplus 2} \otimes_k k[T',S'] \to U \otimes_k k[T',S']$, $(u_1, u_2) \mapsto (x - T'z)u_1 + (y - S'z)u_2$, over the fraction field $\cF = k(T',S')$. Specializing $(T', S') = (0, 0)$ yields $(u_1, u_2) \mapsto xu_1 + yu_2$ on $U$, whose cokernel has dimension $E(U)$. Since matrix rank cannot increase under specialization, cokernel dimension cannot decrease: $E(U) \ge A(U)$.
+
+For~(iv), the exact sequence $0 \to U[x] \to U \xrightarrow{x} U \to U/xU \to 0$ and~\eqref{eq:socle} give $\dim_k(U/xU) = \dim_k U[x] = \dim_k \soc U$. Since $U/(x,y)U = (U/xU)/y(U/xU)$, rank-nullity for multiplication by $y$ on $U/xU$ yields
+\[
+  \dim_k \soc U - E(U) = \dim_k(U/xU) - \dim_k\big((U/xU)/y(U/xU)\big) = \rk(y : U/xU \to U/xU).
+\]
+A surjection $U \twoheadrightarrow V$ induces a surjection $U/xU \twoheadrightarrow V/xV$ compatible with $y$, so the rank of $y$ on $U/xU$ is at least its rank on $V/xV$.
+\end{proof}
+
+Now fix a separated $R$-module $V$ and choose a minimal presentation $V = P/I$, where $P = R^\mu$, $\mu = \dim_k(V/\m V)$, and $I \subseteq \m P$. Put
+\[
+  C = I/\m I, \qquad g = \dim_k \soc V.
+\]
+For any line $d$ through the origin defined over a field extension $K/k$, with coordinate ring $K[[v]]$ and projection $R_K \twoheadrightarrow K[[v]]$, let $P_d = P \otimes_R K[[v]] \cong K[[v]]^\mu$, let $I_d$ be the image of $I_K$ in $P_d$, and put $Q_d = I_d / v I_d$. Because $V$ has finite length, $\m^N P \subseteq I$ for some $N$, so $v^N P_d \subseteq I_d \subseteq P_d$. Over the principal ideal domain $K[[v]]$, the submodule $I_d$ is free of rank $\mu$, so $\dim_K Q_d = \mu$. Moreover, the composition $I_K \twoheadrightarrow I_d \twoheadrightarrow I_d/v I_d = Q_d$ annihilates $\m I_K$ and therefore induces a surjective $K$-linear map and kernel
+\[
+  \pi_d : C_K \twoheadrightarrow Q_d, \qquad R_d = \ker \pi_d \subseteq C_K,
+\]
+with $\dim_K R_d = \dim_k C - \mu$. We apply this to the fixed line $p = \{x = y = 0\}$ over $k$ (giving $R_p \subseteq C$ and $R_{p,\cF} = R_p \otimes_k \cF \subseteq C_{\cF}$) and to the generic line $\eta = \{y = Tx,\, z = Sx\}$ over $\cF$ (giving $R_\eta \subseteq C_{\cF}$).
+
+\begin{lemma}[Relations Along Two Directions]\label{lem:twolines}
+Let $V = P/I$ be a separated $R$-module with minimal presentation as above. Suppose $K \subseteq C$ is a $k$-subspace such that for every field extension $L/k$ and every nonzero linear form $l \in Lx + Ly + Lz$, the extended subspace $K_L \subseteq C_L$ meets the image of the map
+\[
+  \soc(V_L) \longrightarrow C_L, \qquad w \longmapsto l \widetilde{w} \bmod \m I_L
+\]
+only in $0$ (where $\widetilde{w} \in P_L$ denotes any lift of $w \in \soc(V_L) = V_L[l]$). Then
+\begin{equation}\label{eq:twolines}
+  \dim_{\cF}\big(K_{\cF} \cap R_{p,\cF} \cap R_\eta\big) \;\le\; \dim_k C - \mu - E(V) - A(V).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work over $\cF = k(T, S)$ and set $l = y - Tx$, which cuts out the plane spanned by the fixed line $p = \{x = y = 0\}$ and the generic line $\eta = \{y = Tx,\, z = Sx\}$. Inside this plane, take the independent linear forms $f = x$ (cutting out $p$) and $h = z - Sx$ (cutting out $\eta$). Put $B = R_{\cF}/(l) \cong \cF[[f, h]]$ and $W = V_{\cF}/l V_{\cF}$. By Lemma~\ref{lem:line-prelim}\textup{(ii)}, $\dim_{\cF} W = \dim_{\cF} V_{\cF}[l] = \dim_{\cF} \soc(V_{\cF}) = g$.
+
+Let $\overline{P} = P_{\cF}/l P_{\cF} \cong B^\mu$ and $\overline{I} = (I_{\cF} + l P_{\cF})/l P_{\cF} \subseteq \m_B \overline{P}$, so $W = \overline{P}/\overline{I}$ is a minimal presentation of $W$ over $B$, with minimal relation space $\widetilde{C} = \overline{I}/\m_B \overline{I}$. We claim there is a short exact sequence of $\cF$-vector spaces
+\begin{equation}\label{eq:plane-exact}
+  0 \longrightarrow \soc(V_{\cF}) \xrightarrow{\,l\,} C_{\cF} \longrightarrow \widetilde{C} \longrightarrow 0.
+\end{equation}
+First, if $w \in \soc(V_{\cF}) = V_{\cF}[l]$ and $\widetilde{w} \in P_{\cF}$ lifts $w$, then $l \widetilde{w} \in I_{\cF}$, and changing $\widetilde{w}$ by an element of $I_{\cF}$ changes $l\widetilde{w}$ by an element of $l I_{\cF} \subseteq \m I_{\cF}$, so the map $w \mapsto l\widetilde{w} \bmod \m I_{\cF}$ is well-defined. Surjectivity of $C_{\cF} \to \widetilde{C}$ is immediate from $I_{\cF} \twoheadrightarrow \overline{I}$. Its kernel is
+\[
+  \frac{I_{\cF} \cap (\m I_{\cF} + l P_{\cF})}{\m I_{\cF}} = \frac{\m I_{\cF} + (I_{\cF} \cap l P_{\cF})}{\m I_{\cF}},
+\]
+and an element $l \widetilde{w} \in l P_{\cF}$ lies in $I_{\cF}$ if and only if the class of $\widetilde{w}$ in $V_{\cF}$ lies in $V_{\cF}[l] = \soc(V_{\cF})$. For injectivity of $\soc(V_{\cF}) \xrightarrow{l} C_{\cF}$, suppose $l\widetilde{w} \in \m I_{\cF}$. Extend scalars to a fresh generic line $\eta'$ over $\cF' = \cF(T', S')$ along $(x, y, z) \mapsto (v', T'v', S'v')$. Then $l = y - Tx$ evaluates to $(T' - T) v'$, with $T' - T \in (\cF')^\times$, so in the free $\cF'[[v']]$-module $P_{\eta'}$ we get $(T' - T) v' \widetilde{w}_{\eta'} \in v' I_{\eta'}$. Cancelling the non-zerodivisor $(T' - T) v'$ yields $\widetilde{w}_{\eta'} \in I_{\eta'}$, meaning $w$ maps to $0$ in $\cD_{\cF'}(V_{\cF})$. Since $V_{\cF}$ is separated by Lemma~\ref{lem:line-prelim}\textup{(i)}, $w = 0$. This proves exactness of~\eqref{eq:plane-exact}.
+
+Because $l$ vanishes on both $p$ and $\eta$, every element $l \widetilde{w} \in I_{\cF}$ maps to $0$ in both $P_p$ and $P_\eta$, so the $g$-dimensional subspace $L_0 := \im(\soc(V_{\cF}) \xrightarrow{l} C_{\cF})$ is contained in $R_{p,\cF} \cap R_\eta$. Denote by $\overline{R}_p, \overline{R}_\eta \subseteq \widetilde{C}$ the images of $R_{p,\cF}, R_\eta$ in $\widetilde{C} = C_{\cF}/L_0$.
+
+We compute $\widetilde{C}/(\overline{R}_p + \overline{R}_\eta)$ via $\Tor_1^B(W, \cF)$. On the one hand, tensoring $0 \to \overline{I} \to \overline{P} \to W \to 0$ with $\cF = B/\m_B$ identifies $\Tor_1^B(W, \cF) \cong \overline{I}/\m_B \overline{I} = \widetilde{C}$ (since $\overline{I} \subseteq \m_B \overline{P}$). On the other hand, tensoring the Koszul resolution $0 \to B \xrightarrow{(h, -f)} B^2 \xrightarrow{(f, h)} B \to \cF \to 0$ with $W$ identifies
+\[
+  \widetilde{C} \cong \{(a, b) \in W^2 : fa + hb = 0\} \big/ \{(hw, -fw) : w \in W\},
+\]
+where the class of $(a, b)$ corresponds to $f \widetilde{a} + h \widetilde{b} \bmod \m_B \overline{I}$ for lifts $\widetilde{a}, \widetilde{b} \in \overline{P}$ of $a, b$.
+
+We claim that $\overline{R}_p$ consists precisely of the classes represented by pairs $(a, 0)$ with $fa = 0$. Indeed, on the line $p = \{f = 0\}$ inside $\operatorname{Spec} B$, the coordinate parameter is $h$. A relation $r \in \overline{I}$ reduces modulo $f \overline{P}$ into $h \overline{I}_p$ if and only if there exists $r' \in \overline{I}$ such that $r - h r' \in f \overline{P} \cap \overline{I}$. Since $h r' \in \m_B \overline{I}$, $r$ has the same class in $\widetilde{C}$ as $r - h r' = f \widetilde{a} \in \overline{I}$, whose image $a \in W$ satisfies $fa = 0$. Conversely, every $f \widetilde{a} \in \overline{I}$ vanishes modulo $f \overline{P}$ and therefore lies in $\overline{R}_p$. By the exact same argument with $f$ and $h$ interchanged, $\overline{R}_\eta$ consists precisely of the classes represented by pairs $(0, b)$ with $hb = 0$.
+
+Now consider the surjective $\cF$-linear map $\Phi : \{(a, b) \in W^2 : fa + hb = 0\} \to fW \cap hW$ defined by $\Phi(a, b) = fa = -hb$. Its kernel is $\{(a, b) : fa = 0,\, hb = 0\}$, which is precisely the sum of the preimages of $\overline{R}_p$ and $\overline{R}_\eta$, while $\Phi$ maps the Koszul boundary subspace $\{(hw, -fw) : w \in W\}$ onto $fhW$. Hence $\Phi$ induces an isomorphism
+\[
+  C_{\cF} / (R_{p,\cF} + R_\eta) \;\cong\; \widetilde{C}/(\overline{R}_p + \overline{R}_\eta) \;\cong\; (fW \cap hW)/fhW.
+\]
+Using $\dim_{\cF} fW = \dim_{\cF} W - \dim_{\cF}(W/fW) = g - E(V)$ (as $W/fW = V_{\cF}/(y-Tx, x)V_{\cF} = V_{\cF}/(x,y)V_{\cF}$), $\dim_{\cF} hW = g - \dim_{\cF}(W/hW) = g - A(V)$ (as $W/hW = \cD(V)$), and $\dim_{\cF}(fW + hW) = g - \dim_{\cF}(W/(f,h)W) = g - \mu$ (as $W/(f,h)W = V_{\cF}/\m V_{\cF}$), we compute
+\begin{align*}
+  \dim_{\cF} C_{\cF}/(R_{p,\cF} + R_\eta)
+  &= \dim_{\cF} fW + \dim_{\cF} hW - \dim_{\cF}(fW + hW) - \dim_{\cF}(fhW) \\
+  &= g + \mu - E(V) - A(V) - \dim_{\cF}(fhW) \\
+  &\le g + \mu - E(V) - A(V).
+\end{align*}
+Since $\dim_{\cF} R_{p,\cF} = \dim_{\cF} R_\eta = \dim_k C - \mu$, we deduce
+\begin{align*}
+  \dim_{\cF}(R_{p,\cF} \cap R_\eta)
+  &= \dim_{\cF} R_{p,\cF} + \dim_{\cF} R_\eta - \dim_{\cF}(R_{p,\cF} + R_\eta) \\
+  &= \dim_k C - 2\mu + \dim_{\cF} C_{\cF}/(R_{p,\cF} + R_\eta) \\
+  &\le \dim_k C + g - \mu - E(V) - A(V).
+\end{align*}
+By hypothesis, $K_{\cF} \cap L_0 = 0$. Since $L_0 \subseteq R_{p,\cF} \cap R_\eta$ has dimension $g$, the subspaces $K_{\cF} \cap R_{p,\cF} \cap R_\eta$ and $L_0$ have trivial intersection inside $R_{p,\cF} \cap R_\eta$, giving
+\[
+  \dim_{\cF}(K_{\cF} \cap R_{p,\cF} \cap R_\eta) \;\le\; \dim_{\cF}(R_{p,\cF} \cap R_\eta) - g \;\le\; \dim_k C - \mu - E(V) - A(V). \qedhere
+\]
+\end{proof}
+
+% ==============================================================================
+\section{Counting a Socle Extension and Proof of Theorem~B}\label{sec:part2-mass}
+% ==============================================================================
+
+Fix a separated $R$-module $V$ with minimal presentation $V = P/I$, $P = R^\mu$, $I \subseteq \m P$, $C = I/\m I$, $g = \dim_k \soc V$. Let $U$ range over isomorphism classes of separated $R$-modules with $U/\soc U \cong V$, and associate to each such $U$ the four nonnegative integer invariants
+\[
+  b = \dim_k \soc U, \qquad
+  t = A(U) - A(V), \qquad
+  s = E(U) - E(V), \qquad
+  e = \dim_k \frac{\soc U + \m U}{\m U}.
+\]
+By right exactness of restriction to $\eta$ and $p$ applied to $0 \to \soc U \to U \to V \to 0$, both $t$ and $s$ lie in $[0, b]$, and clearly $0 \le e \le b$.
+
+\begin{lemma}[Socle-Extension Mass Ratio]\label{lem:step}
+For any separated $R$-module $V$ and any prescribed integers $b, t, s, e \in [0, b]$,
+\begin{equation}\label{eq:bound}
+  \sum_{\substack{[U]\ \text{\rm separated},\; U/\soc U \cong V \\ (b(U), t(U), s(U), e(U)) = (b, t, s, e)}} \frac{1}{\#\Aut_R(U)}
+  \;\le\;
+  \frac{1}{\#\Aut_R(V)}\, q^{O(b) - b t - (A(V) + E(U) - b)_+\, s},
+\end{equation}
+with an absolute implied constant independent of $q, V, b, t, s, e$ (where $E(U) = E(V) + s$).
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: The nonsplit case $e = 0$.} Here $\soc U \subseteq \m U$. If $b = 0$, then $U = V = 0$ and~\eqref{eq:bound} is trivial; assume $b > 0$.
+
+Fix the minimal presentation $\pi_P : P \twoheadrightarrow V$ with kernel $I$. For a fixed separated module $U$ with $U/\soc U \cong V$ and $\soc U \subseteq \m U$, consider the set $\mathcal{S}(U)$ of pairs $(\theta, \psi)$ where $\theta : U/\soc U \xrightarrow{\sim} V$ is an $R$-isomorphism and $\psi : P \to U$ is an $R$-module homomorphism lifting $\theta^{-1} \circ \pi_P : P \to U/\soc U$. Since $\theta$ has $\#\Aut_R(V)$ choices and lifting each of the $\mu$ free generators of $P$ to a coset of $\soc U$ has $\#(\soc U) = q^b$ choices, we have $\#\mathcal{S}(U) = \#\Aut_R(V) \cdot q^{\mu b}$. Moreover, for every $(\theta, \psi) \in \mathcal{S}(U)$, the image $\psi(P)$ surjects onto $U/\soc U$, hence onto $U/\m U$ (as $\soc U \subseteq \m U$), so $\psi : P \to U$ is surjective by Nakayama's lemma. Its kernel $J = \ker \psi$ satisfies
+\[
+  \m I \subseteq J \subseteq I, \qquad K := J/\m I \subseteq C, \qquad I/J \cong \soc U,
+\]
+so $\dim_k(C/K) = b$. The group $\Aut_R(U)$ acts on $\mathcal{S}(U)$ by $\alpha \cdot (\theta, \psi) = (\theta \circ \overline{\alpha}^{-1}, \alpha \circ \psi)$, where $\overline{\alpha} \in \Aut_R(U/\soc U)$ is induced by $\alpha$. This action is free because $\psi$ is surjective. Furthermore, two pairs $(\theta_1, \psi_1), (\theta_2, \psi_2) \in \mathcal{S}(U)$ have the same kernel $J$ if and only if there exists $\alpha \in \Aut_R(U)$ with $\psi_2 = \alpha \circ \psi_1$; since $\psi_i$ determines $\theta_i^{-1} : P/I \xrightarrow{\sim} U/\soc U$, this automatically forces $\theta_2 = \theta_1 \circ \overline{\alpha}^{-1}$. Therefore, the number of subspaces $K \subseteq C$ arising from a given isomorphism class $[U]$ is precisely
+\begin{equation}\label{eq:K-multiplicity}
+  \frac{\#\Aut_R(V)}{\#\Aut_R(U)}\, q^{\mu b}.
+\end{equation}
+
+Next, we check that every $K = J/\m I$ arising from a separated $U = P/J$ satisfies the hypothesis of Lemma~\ref{lem:twolines}. Let $L/k$ be any field extension, $l \in Lx + Ly + Lz$ a nonzero linear form, and $w \in \soc(V_L)$ with lift $\widetilde{w} \in P_L$. If $l \widetilde{w} \bmod \m I_L$ lies in $K_L$, then $l \widetilde{w} \in J_L$, so the image of $\widetilde{w}$ in $U_L = P_L/J_L$ lies in $U_L[l] = \soc(U_L)$ by Lemma~\ref{lem:line-prelim}\textup{(ii)}, forcing its image $w$ in $V_L = U_L/\soc(U_L)$ to be $0$.
+
+Put
+\[
+  h = \dim_{\cF} \pi_\eta(K_{\cF}), \qquad h' = \dim_{\cF} \pi_\eta\big((K \cap R_p)_{\cF}\big).
+\]
+For any line $d \in \{p, \eta\}$ with parameter $v$, let $J_d \subseteq I_d \subseteq P_d$ be the images of $J, I$ in $P_d$. Since $\m I \subseteq J \subseteq I$, we have $v I_d \subseteq J_d \subseteq I_d$, and the restriction of $0 \to I/J \to P/J \to P/I \to 0$ to $d$ yields $\ker(U_d \to V_d) = I_d/J_d \cong (I_d/v I_d)/(J_d/v I_d) = Q_d/\pi_d(K)$. Therefore
+\[
+  t = \mu - h, \qquad s = \mu - \dim_k \pi_p(K), \qquad \dim_k(K \cap R_p) = \dim_k K - \dim_k \pi_p(K) = \dim_k C - b - \mu + s.
+\]
+By Lemma~\ref{lem:twolines}, $\dim_{\cF}(K_{\cF} \cap R_{p,\cF} \cap R_\eta) \le \dim_k C - \mu - E(V) - A(V)$, whence
+\begin{equation}\label{eq:gain}
+  h' = \dim_k(K \cap R_p) - \dim_{\cF}(K_{\cF} \cap R_{p,\cF} \cap R_\eta) \ge A(V) + E(V) + s - b = A(V) + E(U) - b.
+\end{equation}
+The decisive consequence of separation of $U = P/J$ is the saturation identity
+\begin{equation}\label{eq:saturation}
+  K = \{c \in C : \pi_\eta(c) \in \pi_\eta(K_{\cF})\}.
+\end{equation}
+Indeed, if $c \in C$ has lift $\widetilde{c} \in I$ satisfying $\pi_\eta(c) \in \pi_\eta(K_{\cF})$, then $\widetilde{c}_\eta \in J_\eta$ in $P_\eta$, so the image of $\widetilde{c}$ in $U = P/J$ vanishes in $\cD(U) = P_\eta/J_\eta$; separation of $U$ forces $\widetilde{c} \in J$, i.e., $c \in K$.
+
+We now count the subspaces $K \subseteq C$ with prescribed $(b, t, s)$ and fixed $h'$. Call an ordered tuple $(v_1, \dots, v_{h'}, w_1, \dots, w_{h - h'}) \in (R_p)^{h'} \times C^{h - h'}$ \emph{adapted to $K$} if $v_i \in K \cap R_p$, $w_j \in K$, and the images $\pi_\eta(v_1), \dots, \pi_\eta(v_{h'}), \pi_\eta(w_1), \dots, \pi_\eta(w_{h - h'})$ form an $\cF$-basis of $\pi_\eta(K_{\cF})$. By~\eqref{eq:saturation}, every adapted tuple uniquely determines $\pi_\eta(K_{\cF})$ and therefore uniquely determines $K$. The total number of ambient tuples in $(R_p)^{h'} \times C^{h - h'}$ is at most
+\[
+  q^{h' \dim_k R_p + (h - h') \dim_k C}.
+\]
+On the other hand, for a fixed $K$, choose $v_1, \dots, v_{h'} \in K \cap R_p$ sequentially. After selecting $v_1, \dots, v_{i-1}$ ($1 \le i \le h'$), let $W_{i-1} = \operatorname{span}_{\cF}\{\pi_\eta(v_1), \dots, \pi_\eta(v_{i-1})\}$. The quotient $\pi_\eta((K \cap R_p)_{\cF}) / W_{i-1}$ has $\cF$-dimension $j := h' - i + 1 \ge 1$. Because the image of the $k$-linear map $K \cap R_p \to \pi_\eta((K \cap R_p)_{\cF})/W_{i-1}$ spans a $j$-dimensional $\cF$-vector space, its $k$-dimension is at least $j$, so its kernel has $k$-codimension at least $j$ in $K \cap R_p$. Hence the fraction of valid choices for $v_i$ is at least $1 - q^{-j} \ge 1 - 2^{-j}$. Choosing $w_1, \dots, w_{h - h'} \in K$ sequentially in the same way shows that each $K$ admits at least
+\[
+  c_0^2\, q^{h' \dim_k(K \cap R_p) + (h - h') \dim_k K}, \qquad c_0 := \prod_{j=1}^\infty (1 - 2^{-j}) > 0,
+\]
+adapted tuples. Since $\dim_k R_p - \dim_k(K \cap R_p) = (\dim_k C - \mu) - (\dim_k C - b - \mu + s) = b - s$ and $\dim_k C - \dim_k K = b$, dividing the ambient count by the per-$K$ count bounds the number of subspaces $K$ with given $h'$ by
+\[
+  c_0^{-2}\, q^{h'(b - s) + (h - h')b} = O(1)\, q^{hb - h's}.
+\]
+Observe that $0 \le h' \le h \le \mu \le g \le b$, because $\mu = \dim_k(V/\m V) \le \dim_k(V/xV) = g$ (by Lemma~\ref{lem:line-prelim}\textup{(ii)}) and $V \cong xU \subseteq U$ embeds $\soc V$ into $\soc U$. Thus $h'$ takes at most $b + 1 \le q^{O(b)}$ values. Combining~\eqref{eq:K-multiplicity}, \eqref{eq:gain}, $h' \ge 0$, and $t = \mu - h$ gives
+\begin{align*}
+  \sum_{[U]} \frac{1}{\#\Aut_R(U)}
+  &\le \frac{1}{\#\Aut_R(V)}\, q^{-\mu b} \cdot (b + 1)\, O(1)\, q^{hb - (A(V) + E(U) - b)_+ s} \\
+  &= \frac{1}{\#\Aut_R(V)}\, q^{O(b) - bt - (A(V) + E(U) - b)_+ s},
+\end{align*}
+proving~\eqref{eq:bound} when $e = 0$.
+
+\emph{Step 2: Split summands ($e > 0$).} In general, let $W_1 \subseteq \soc U$ be a $k$-complement of $\soc U \cap \m U$ (so $\dim_k W_1 = e$), and choose a $k$-complement $T \subseteq U/\m U$ of the image of $W_1$. Lifting a basis of $T$ to $U$ generates an $R$-submodule $U_0 \subseteq U$ such that $U = U_0 \oplus W_1 \cong U_0 \oplus k^e$ and $\soc U_0 \subseteq \m U_0$. By the Krull--Schmidt theorem for finite-length $R$-modules, the isomorphism class of $U$ determines the isomorphism class of $U_0$ uniquely. We have $U_0/\soc U_0 \cong U/\soc U \cong V$, $\dim_k(U_0/\m U_0) = \dim_k(V/\m V) = \mu$, and
+\[
+  b_0 := \dim_k \soc U_0 = b - e, \qquad t_0 := A(U_0) - A(V) = t - e, \qquad s_0 := E(U_0) - E(V) = s - e.
+\]
+Every $R$-endomorphism of $U_0 \oplus k^e$ has block matrix $\begin{psmallmatrix} \alpha & \beta \\ \gamma & \delta \end{psmallmatrix}$ with $\alpha \in \End_R(U_0)$, $\delta \in \End_k(k^e)$, $\beta \in \Hom_R(k^e, U_0) = \Hom_k(k^e, \soc U_0)$ (dimension $e b_0$), and $\gamma \in \Hom_R(U_0, k^e) = \Hom_k(U_0/\m U_0, k^e)$ (dimension $e \mu$). Because $\soc U_0 \subseteq \m U_0$, the block $\beta$ induces $0$ on the top $(U_0/\m U_0) \oplus k^e$. By Nakayama's lemma and finiteness of $U$, the endomorphism is an automorphism if and only if its reduction on the top is invertible, which holds if and only if $\alpha \in \Aut_R(U_0)$ and $\delta \in \GL_e(k)$. Therefore
+\[
+  \#\Aut_R(U) = \#\Aut_R(U_0) \cdot \#\GL_e(k) \cdot q^{e(\mu + b_0)} \ge c_0\, \#\Aut_R(U_0) \cdot q^{e^2 + e(\mu + b_0)}.
+\]
+If $b_0 = 0$, then $U_0 = V = 0$, $\mu = A(V) = 0$, $b = t = s = e = E(U)$, so $E(U) - b = 0$ and the bound $q^{O(e) - e^2}$ matches~\eqref{eq:bound}. If $b_0 > 0$, apply Step~1 to $U_0$ for each value of $h' = h'(U_0)$ (satisfying $h' \le h = \mu - t_0$ and $h' \ge (A(V) + E(U_0) - b_0)_+ = (A(V) + E(U) - b)_+$). Using the algebraic identity
+\[
+  b_0 t_0 + h' s_0 + e^2 + e(\mu + b_0)
+  = (b - e)(t - e) + h'(s - e) + e^2 + e\mu + e(b - e)
+  = bt + h' s + e(\mu - t_0 - h')
+  \ge bt + h' s,
+\]
+we obtain the exact same exponent bound~\eqref{eq:bound} for $U$.
+\end{proof}
+
+We now assemble the socle-extension steps to prove Theorem~\ref{thm:B}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+If $n = 0$, the zero module has $a = 0$ and mass $1$, satisfying the bound. Suppose $n \ge 1$. Every separated $R$-module $U$ of length $n$ has a unique filtration obtained by repeatedly quotienting by the entire socle: $U = U_m \twoheadrightarrow U_{m-1} \twoheadrightarrow \dots \twoheadrightarrow U_1 \twoheadrightarrow U_0 = 0$, where $U_{i-1} = U_i / \soc U_i$ is separated by Lemma~\ref{lem:line-prelim}\textup{(ii)} and $b_i = \dim_k \soc U_i \ge 1$ for $1 \le i \le m$. Write $A_i = A(U_i)$, $E_i = E(U_i)$ (with $A_0 = E_0 = 0$, $A_m = a$), and let $t_i = A_i - A_{i-1}$, $s_i = E_i - E_{i-1}$, $e_i = e(U_i)$ be the step data at step~$i$.
+
+Because $b_1, \dots, b_m \ge 1$ satisfy $\sum_{i=1}^m b_i = n$, there are $2^{n-1}$ choices for the composition $(b_1,\dots,b_m)$, and for each $i$ the triple $(t_i, s_i, e_i) \in \{0, \dots, b_i\}^3$ has at most $(b_i + 1)^3 \le 2^{3 b_i}$ choices. Thus the total number of profiles $((b_i, t_i, s_i, e_i))_{i=1}^m$ is at most $2^{4n} \le q^{4n}$.
+
+Fix a profile. Multiplying the step bounds of Lemma~\ref{lem:step} inductively from $i = 1$ to $m$ (summing over the isomorphism class $[U_{i-1}]$ at each step) bounds the mass of this profile by $q^{O(n) - \Sigma}$, where
+\[
+  \Sigma := \sum_{i=1}^m \Big(b_i t_i + (A_{i-1} + E_i - b_i)_+\, s_i\Big).
+\]
+Set $\epsilon_i = E_i - A_i$ for $0 \le i \le m$; then $\epsilon_0 = 0$, $\epsilon_i \ge 0$ by Lemma~\ref{lem:line-prelim}\textup{(iii)}, and $t_i - s_i = -(\epsilon_i - \epsilon_{i-1})$. Define
+\[
+  B_i = \min(b_i, A_{i-1} + E_i) \qquad (1 \le i \le m).
+\]
+By Lemma~\ref{lem:line-prelim}\textup{(iv)}, $b_i - E_i = \dim_k \soc U_i - E(U_i)$ is nondecreasing in $i$, and $A_{i-1}$ is nondecreasing in $i$, so their minimum
+\[
+  B_i - E_i = \min(b_i - E_i, A_{i-1})
+\]
+is nondecreasing in $i$. At each step $i$, we check that
+\[
+  b_i t_i + (A_{i-1} + E_i - b_i)_+\, s_i \;\ge\; B_i(t_i - s_i) + (A_{i-1} + E_i) s_i:
+\]
+indeed, if $b_i \le A_{i-1} + E_i$, then $B_i = b_i$ and equality holds; if $b_i > A_{i-1} + E_i$, then $B_i = A_{i-1} + E_i$ and the left-hand side is $b_i t_i \ge (A_{i-1} + E_i) t_i = B_i(t_i - s_i) + (A_{i-1} + E_i) s_i$ because $t_i \ge 0$. Substituting $t_i - s_i = -(\epsilon_i - \epsilon_{i-1})$, $A_{i-1} = E_{i-1} - \epsilon_{i-1}$, and $s_i = E_i - E_{i-1}$ gives
+\[
+  B_i(t_i - s_i) + (A_{i-1} + E_i) s_i
+  = E_i^2 - E_{i-1}^2 - B_i(\epsilon_i - \epsilon_{i-1}) - \epsilon_{i-1}(E_i - E_{i-1}).
+\]
+Summing from $i = 1$ to $m$ (with $E_0 = \epsilon_0 = 0$) and summing by parts yields
+\begin{align*}
+  \Sigma
+  &\ge E_m^2 - B_m \epsilon_m + \sum_{i=1}^{m-1} \epsilon_i \big[(B_{i+1} - E_{i+1}) - (B_i - E_i)\big] \\
+  &\ge E_m^2 - B_m \epsilon_m \\
+  &\ge E_m^2 - (A_m + E_m)(E_m - A_m) = A_m^2 = a^2,
+\end{align*}
+where the second inequality uses $\epsilon_i \ge 0$ and the monotonicity of $B_i - E_i$, and the third uses $B_m \le A_{m-1} + E_m \le A_m + E_m$ together with $\epsilon_m \ge 0$. Summing over all $\le q^{4n}$ profiles gives total mass at most $q^{-a^2 + O(n)}$.
+
+Finally, the equivalence with commuting nilpotent triples follows from the orbit-stabilizer theorem for $\GL_n(k)$ acting by conjugation on commuting nilpotent triples on $k^n$, since $\#\GL_n(k) \le q^{n^2}$. For sharpness at $n = a$, the semisimple module $k^a$ is separated with $A(k^a) = a$ and $\#\Aut_R(k^a) = \#\GL_a(k) \le q^{a^2}$ (strict for $a \ge 1$), contributing mass $\ge q^{-a^2}$.
+\end{proof}
+
+\begin{remark}
+On individual modules, the fixed-line length $E(U)$ can be arbitrarily larger than $A(U)$. Its utility in Lemma~\ref{lem:step} is that the first $h'$ vectors of an adapted tuple can be selected inside the $k$-defined subspace $R_p \subseteq C$, while the rank identity~\eqref{eq:monotone} ensures that the cumulative discrepancy $\epsilon_i = E_i - A_i$ telescopes with nonnegative coefficients.
+\end{remark}
+
+% ==============================================================================
+\section{Line Embeddings and Submodule Counts in Arbitrary Dimension (Proof of Theorem~C)}\label{sec:part2-submodules}
+% ==============================================================================
+
+We now work in $r \ge 3$ variables: let $k = \F_q$, $R_r = k[[x_1,\dots,x_r]]$, $\m = (x_1,\dots,x_r)$, $\cF_r = k(T_2,\dots,T_r)$, and $\cD_r(M) = M \otimes_{R_r} \cF_r[[v]]$ along $(x_1,\dots,x_r) \mapsto (v, T_2 v, \dots, T_r v)$. The same localization argument as in Lemma~\ref{lem:line-prelim}\textup{(i)} shows that separation of finite-length $R_r$-modules is inherited by submodules and preserved under arbitrary field extensions $K/k$.
+
+\begin{proposition}[Line-Embedding Characterization of Separated Modules]\label{prop:realize}
+Let $M$ be a finite-length $R_r$-module ($r \ge 3$). The following are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=2pt]
+  \item $M$ is separated by its generic line.
+  \item After a coefficient extension $\Omega / k$, $M_\Omega$ embeds in a finite direct sum of truncated line modules $\Omega[[v]]/(v^{d_\ell})$ on lines individually generic over $k$.
+  \item Over $k$, $M$ embeds in a finite direct sum of copies of $R_r/\m^d$ for some $d \ge 1$.
+\end{enumerate}
+In~\textup{(2)}, the minimum number of summands is precisely $L = \dim_k \soc M$, and they may be chosen on jointly independent lines over $k$.
+\end{proposition}
+
+\begin{proof}
+\emph{(3) $\Rightarrow$ (1).} For any $d \ge 1$, the ring $R_r/\m^d$ is separated: writing $f \in R_r/\m^d$ as $\sum_{j=0}^{d-1} f_j(x_1,\dots,x_r)$ with $f_j$ homogeneous of degree $j$, its image in $\cD_r(R_r/\m^d) = \cF_r[[v]]/(v^d)$ is $\sum_{j=0}^{d-1} f_j(1, T_2, \dots, T_r) v^j$, which vanishes if and only if every $f_j = 0$. Hence any finite direct sum of copies of $R_r/\m^d$, and therefore any submodule $M$ of it, is separated.
+
+\emph{(2) $\Rightarrow$ (1).} Suppose $M_\Omega \hookrightarrow \bigoplus_{\ell=1}^s \Omega[[v]]/(v^{d_\ell})$, where the $\ell$-th summand lies on a line $(1, \alpha_{\ell,2}, \dots, \alpha_{\ell,r})$ generic over $k$ (so $\alpha_{\ell,2}, \dots, \alpha_{\ell,r}$ are algebraically independent over $k$). For each $\ell$, the ring homomorphism $R_r \to \Omega[[v]]/(v^{d_\ell})$ factors through $R_r \to k(\alpha_{\ell,2},\dots,\alpha_{\ell,r})[[v]] \cong \cF_r[[v]]$, so the $\ell$-th coordinate map $M \to \Omega[[v]]/(v^{d_\ell})$ factors through $M \to \cD_r(M)$. Consequently $\ker(M \to \cD_r(M))$ lies in the kernel of every coordinate map and must be $0$.
+
+\emph{(1) $\Rightarrow$ (2) with $L = \dim_k \soc M$ jointly independent lines.} Put $K_0 = k$ and $W_0 = \soc M$. For $j = 1, \dots, L$, construct inductively a tower of extensions $K_j = K_{j-1}(T_{j,2}, \dots, T_{j,r})$ with fresh independent indeterminates, an $R_r$-module homomorphism $\phi_j : M_{K_j} \to K_j[[v]]/(v^{d_j})$ along the line $(1, T_{j,2}, \dots, T_{j,r})$, and a subspace $W_j = \ker(\phi_j|_{W_{j-1} \otimes_{K_{j-1}} K_j}) \subseteq \soc(M_{K_j})$ of dimension $L - j$: at step $j$, since $\dim_{K_{j-1}} W_{j-1} = L - j + 1 \ge 1$, pick a nonzero vector $w \in W_{j-1}$. Because separation persists over $K_{j-1}$, $M_{K_{j-1}} \hookrightarrow M_{K_{j-1}} \otimes_{R_r} K_j[[v]]$. Over the discrete valuation ring $K_j[[v]]$, this finite-length module decomposes as a finite direct sum of cyclic modules $K_j[[v]]/(v^d)$; pick a cyclic summand $C_j = K_j[[v]]/(v^{d_j})$ to which $w$ projects nonzeroly, and let $\phi_j$ be the induced $K_j$-linear, $R_r$-linear map $M_{K_j} \to C_j$. Since $\phi_j(W_{j-1} \otimes_{K_{j-1}} K_j) \subseteq \soc(C_j)$ and $\dim_{K_j} \soc(C_j) = 1$, while $\phi_j(w) \neq 0$, we have $\dim_{K_j} W_j = \dim_{K_{j-1}} W_{j-1} - 1 = L - j$.
+
+Set $\Omega = K_L = k(\{T_{j,i}\}_{1 \le j \le L,\, 2 \le i \le r})$. The combined map $\Phi = (\phi_1, \dots, \phi_L) : M_\Omega \to \bigoplus_{j=1}^L \Omega[[v]]/(v^{d_j})$ uses $L$ jointly independent generic lines and satisfies $\ker(\Phi) \cap \soc(M_\Omega) = W_L = 0$. Since $M_\Omega$ has finite length, every nonzero submodule intersects $\soc(M_\Omega)$, so $\ker(\Phi) = 0$. Conversely, any embedding of $M_\Omega$ into $s$ truncated line modules injects $\soc(M_\Omega)$ into the direct sum of their one-dimensional socles, forcing $s \ge L$.
+
+\emph{(1) $\Rightarrow$ (3).} Over $\cF_r = k(T_2,\dots,T_r)$, decompose $\cD_r(M) \cong \bigoplus_{a=1}^m \cF_r[[v]]/(v^{d_a})$. Express the image of every vector in a fixed $k$-basis of $M$ inside the $a$-th summand as a polynomial $\sum_{j=0}^{d_a - 1} c_{a,j}(T) v^j$ with $c_{a,j}(T) \in \cF_r$. Choose a nonzero polynomial $Q(T) \in k[T_2,\dots,T_r]$ clearing all denominators of all $c_{a,j}(T)$ across all basis vectors and all $a, j$, and let $D_0$ be the maximum total degree in $T_2, \dots, T_r$ of all resulting numerators $Q(T) c_{a,j}(T)$. Choose $N \ge D_0$, and compose the $a$-th coordinate map with the injective $R_r$-linear map $\cF_r[[v]]/(v^{d_a}) \hookrightarrow \cF_r[[v]]/(v^{d_a + N})$ given by multiplication by $Q(T) v^N$. Now every monomial $T^\alpha v^j$ appearing in the image of $M$ satisfies $|\alpha| \le D_0 \le N \le j$. For each $a$, the canonical restriction map $R_r/\m^{d_a + N} \hookrightarrow \cF_r[[v]]/(v^{d_a + N})$ sends $x_1^{j - |\alpha|} x_2^{\alpha_2}\cdots x_r^{\alpha_r} \mapsto T^\alpha v^j$ and is therefore an injective $R_r$-module homomorphism whose image is the $k$-span of all monomials $T^\alpha v^j$ with $|\alpha| \le j < d_a + N$. Hence our scaled map lifts uniquely to an injective $R_r$-module homomorphism $M \hookrightarrow \bigoplus_{a=1}^m R_r/\m^{d_a + N}$ over $k$. Finally, setting $d = \max_a(d_a + N)$, each $R_r/\m^{d_a + N}$ embeds into $R_r/\m^d$ via multiplication by $x_1^{d - (d_a + N)}$, yielding $M \hookrightarrow (R_r/\m^d)^m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Part~\textup{(i)} is Proposition~\ref{prop:realize}.
+
+For~\textup{(ii)}, let $M$ be a separated $R_r$-module of length $n$ with $L = \dim_k \soc M$. For the lower bound, every $k$-subspace of $\soc M$ is an $R_r$-submodule of $M$; counting subspaces of dimension $k_0 = \lfloor L/2 \rfloor$ gives at least
+\[
+  \binom{L}{k_0}_q = \prod_{i=0}^{k_0 - 1} \frac{q^{L - i} - 1}{q^{k_0 - i} - 1} \ge q^{k_0(L - k_0)} \ge q^{L^2/4 - 1/4},
+\]
+so $\log_q \#\{U \subseteq M\} \ge L^2/4 - 1/4$.
+
+For the upper bound, view $M$ as a module over the three-variable subring $R = k[[x_1, x_2, x_3]] \subseteq R_r$, which only enlarges the set of submodules. By Proposition~\ref{prop:realize}, after a scalar extension $\Omega / k$ we have an $R_r$-embedding $M_\Omega \hookrightarrow \bigoplus_{\ell=1}^L \Omega[[v]]/(v^{d_\ell})$ along lines $(1, \alpha_{\ell,2}, \dots, \alpha_{\ell,r})$ individually generic over $k$. Retaining only the first three coordinates leaves each line $(1, \alpha_{\ell,2}, \alpha_{\ell,3})$ generic over $k$ in three variables, so by Proposition~\ref{prop:realize} (for $r = 3$), $M$ and all its $R$-submodules $U$ are separated as $R$-modules.
+
+Let $U \subseteq M$ be an $R$-submodule of length $m = |U|$ and three-variable generic line length $a = A(U)$. Because $\Hom_R(U, M)$ is defined by $k$-linear equations, its dimension commutes with scalar extension:
+\[
+  \dim_k \Hom_R(U, M) = \dim_\Omega \Hom_{R_\Omega}(U_\Omega, M_\Omega) \le \sum_{\ell=1}^L \dim_\Omega \Hom_{R_\Omega}\big(U_\Omega, \Omega[[v]]/(v^{d_\ell})\big).
+\]
+For each $\ell$, any $R_\Omega$-homomorphism $U_\Omega \to \Omega[[v]]/(v^{d_\ell})$ factors through the restriction $U_\ell := U_\Omega \otimes_{R_\Omega} \Omega[[v]] \cong \cD(U) \otimes_{\cF} \Omega$ (via the embedding $\cF = k(T_2, T_3) \hookrightarrow \Omega$, $(T_2, T_3) \mapsto (\alpha_{\ell,2}, \alpha_{\ell,3})$). Over the PID $\Omega[[v]]$, write $U_\ell \cong \bigoplus_j \Omega[[v]]/(v^{e_j})$ with $\sum_j e_j = A(U) = a$. Then
+\[
+  \dim_\Omega \Hom_{\Omega[[v]]}\big(U_\ell, \Omega[[v]]/(v^{d_\ell})\big) = \sum_j \min(e_j, d_\ell) \le \sum_j e_j = a.
+\]
+Hence $\dim_k \Hom_R(U, M) \le L a$. The number of $R$-submodules of $M$ isomorphic to $U$ is at most $\#\Hom_R(U, M)/\#\Aut_R(U) \le q^{La}/\#\Aut_R(U)$. Summing over isomorphism classes $[U]$ with $|U| = m$ and $A(U) = a$ via Theorem~\ref{thm:B} gives at most $q^{aL - a^2 + O(m)} \le q^{L^2/4 + O(n)}$ (since $aL - a^2 \le L^2/4$). Summing over the $(n+1)^2$ pairs $(m, a) \in \{0, \dots, n\}^2$ yields
+\[
+  \log_q \#\{U \subseteq M\} \;\le\; \frac{L^2}{4} + O(n).
+\]
+Finally, for any subquotient $M_1/M_2$ ($M_2 \subseteq M_1 \subseteq M$), taking inverse images in $M_1$ injects the submodules of $M_1/M_2$ into the submodules of $M$, giving the same upper bound.
+
+For~\textup{(iii)}, let $M$ be an arbitrary finite-length $R_r$-module, $N = \ker(M \to \cD_r(M))$, $P = M/N$, $L = \dim_k \soc P$, and $b = |N|$. If $|M| = 0$ the bound is trivial; assume $|M| \ge 1$. Applying the right-exact functor $-\otimes_{R_r} \cF_r[[v]]$ to $0 \to N \to M \to P \to 0$ gives an exact sequence $\cD_r(N) \to \cD_r(M) \to \cD_r(P) \to 0$. Since $N$ maps to $0$ in $\cD_r(M)$, the $\cF_r[[v]]$-linear map $\cD_r(N) \to \cD_r(M)$ is identically $0$, so $\cD_r(M) \xrightarrow{\sim} \cD_r(P)$. Thus $\ker(P \to \cD_r(P)) = 0$, i.e., $P$ is separated.
+
+For each $R_r$-submodule $U \subseteq M$, record its image $W = (U + N)/N \subseteq P$ and its intersection $V = U \cap N \subseteq N$. Fix the three integers $m = |W| \le |M|$, $a = A(W)$ (three-variable generic line length of $W$), and $c = |V| \le b$.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=2pt]
+  \item By the proof of~\textup{(ii)} applied to the separated module $P$, the number of choices for $W \subseteq P$ with $|W| = m$ and $A(W) = a$ is at most $q^{aL - a^2 + O(|M|)}$.
+  \item The number of $c$-dimensional $k$-subspaces $V \subseteq N$ is the Gaussian binomial coefficient $\binom{b}{c}_q \le c_0^{-1} q^{c(b - c)}$.
+  \item Fix $W$ and $V$. Any $R_r$-submodule $U \subseteq M$ projecting onto $W$ with $U \cap N = V$ corresponds to an $R_r$-submodule $U/V \subseteq M/V$ projecting isomorphically onto $W \subseteq (M/V)/(N/V) = P$. If at least one such $U_0$ exists, any other $U$ differs from $U_0$ by a unique $R_r$-module homomorphism $\varphi : W \to N/V$ (sending $w \in W$ to $u - u_0 \in N/V$ where $u \in U/V$ and $u_0 \in U_0/V$ both lift $w$). Over the three-variable ring $R = k[[x_1, x_2, x_3]]$ with maximal ideal $\m_3 = (x_1, x_2, x_3)$, the minimal number of generators of $W$ is
+  \[
+    \dim_k(W/\m_3 W) = \dim_{\cF}\big(\cD(W)/v\cD(W)\big) \le \dim_{\cF} \cD(W) = a,
+  \]
+  so $\varphi$ is determined by the images of at most $a$ generators in the $(b - c)$-dimensional space $N/V$, giving at most $q^{a(b - c)}$ choices.
+\end{enumerate}
+We claim that $a \le L$. Indeed, as in the proof of~\textup{(ii)}, Proposition~\ref{prop:realize} embeds $P_\Omega$ as an $R$-module into $\bigoplus_{\ell=1}^L \Omega[[v]]/(v^{d_\ell})$. Since $x_1$ acts as $v$ on each summand, each summand has one-dimensional $R$-socle, so $\dim_k \soc_R(W) \le \dim_\Omega \soc_{R_\Omega}(P_\Omega) \le L$. Meanwhile, along the three-variable generic line $\{x_2 - T_2 x_1 = 0,\, x_3 - T_3 x_1 = 0\}$ over $\cF = k(T_2, T_3)$, Lemma~\ref{lem:line-prelim}\textup{(ii)} gives
+\begin{align*}
+  a = \dim_{\cF} W_{\cF}/(x_2 - T_2 x_1,\, x_3 - T_3 x_1) W_{\cF}
+  &\le \dim_{\cF} W_{\cF}/(x_2 - T_2 x_1) W_{\cF} \\
+  &= \dim_{\cF} W_{\cF}[x_2 - T_2 x_1] = \dim_k \soc_R(W) \le L.
+\end{align*}
+Using $c \ge 0$ and $a \le L$, the sum of the main exponents from~(a)--(c) satisfies
+\[
+  (aL - a^2) + c(b - c) + a(b - c) = (a + c)(L + b - a - c) - c(L - a) \le (a + c)(L + b - a - c) \le \frac{(L + b)^2}{4}.
+\]
+Summing over the at most $(|M| + 1)^3$ triples $(m, a, c)$ proves~\textup{(iii)}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:C}\textup{(ii)} applies to every submodule of $\bigoplus_j R_r/\m^{d_j}$, using its own length and socle dimension. In particular, for $M = (R_r/\m^d)^b$ it establishes the sharp leading constant $1/4$ in $\log_q \#\{U \subseteq M\} = \frac{1}{4} L^2 + O(n)$ with $L = b\binom{d+r-2}{r-1}$. Changing the ambient module can alter $L$ dramatically: for example, a principal submodule generated by a nonzero homogeneous polynomial of degree $c < d$ inside $R_r/\m^d$ has socle dimension $\binom{d - c + r - 2}{r - 1}$.
+\end{remark}
+
+% ==============================================================================
+\part*{Part III: Hankel Moments, Gorenstein Hilbert Schemes, and Bounded Late Socle}
+\addcontentsline{toc}{part}{Part III: Hankel Moments, Gorenstein Hilbert Schemes, and Bounded Late Socle}
+% ==============================================================================
+
+% ==============================================================================
+\section{Symmetric Rank Table and Recovery by Paired Witnesses}\label{sec:part3-recovery}
+% ==============================================================================
+
+Fix $r \ge 1$ and an arbitrary field $k$, and put $R = k[x_1, \dots, x_r]$, $\m = (x_1, \dots, x_r)$, $c_r = 2^{r-1}$, $C_r = \max(r+1, c_r)$, and $\alpha_r = 1 - 1/r$. We work directly with linear functionals $\nu \in R^*$ (rather than divided-power inverse systems) so that every argument holds in arbitrary characteristic without dividing by factorials.
+
+Let $\nu \in R^*$ be a punctual functional of Hankel rank $n \ge 1$, so $A = R/I$ ($I = \ann_R \nu$) is a local $k$-algebra of dimension $n$ supported at the origin. In the descending chain $A \supseteq \m A \supseteq \m^2 A \supseteq \cdots$, Nakayama's lemma forces strict drops until zero, so $\m^n A = 0$ and hence $\m^n \subseteq I$. Define the \emph{degree} $\deg \nu$ of a nonzero punctual functional $\nu$ to be the largest total degree $|\alpha|$ of a monomial $x^\alpha$ with $\nu(x^\alpha) \neq 0$, and put $\deg 0 = -1$. In particular $\deg \nu \le n - 1$.
+
+Fix a degree-compatible multiplicative monomial order $\prec$ on $\N^r$ (that is, $|\alpha| < |\beta| \implies \alpha \prec \beta$, and $\alpha \prec \beta \implies \alpha + \gamma \prec \beta + \gamma$ for all $\gamma \in \N^r$). For each exponent $\beta \in \N^r$, define
+\[
+  d(\beta) = \min\Big\{\deg(f \nu) : f = x^\beta + \sum_{\gamma \succ \beta} c_\gamma x^\gamma \in R\Big\}.
+\]
+Because $\m^n \subseteq \ann \nu$, every term of degree $\ge n$ annihilates $\nu$, so the minimization may be carried out modulo $\m^n$, and $d(\beta) = -1$ for all $|\beta| \ge n$. If $f = x^\beta + \sum_{\gamma \succ \beta} c_\gamma x^\gamma$ witnesses $d(\beta)$, then $x_i f = x^{\beta + e_i} + \sum_{\gamma \succ \beta} c_\gamma x^{\gamma + e_i}$ has $\prec$-lowest term $x^{\beta + e_i}$ (by multiplicativity of $\prec$) and satisfies $\deg(x_i f \nu) \le \max(-1, \deg(f\nu) - 1)$, whence
+\begin{equation}\label{eq:decrease}
+  d(\beta + e_i) \;\le\; \max\big(-1,\, d(\beta) - 1\big) \qquad (\beta \in \N^r,\; 1 \le i \le r).
+\end{equation}
+Notice that $d(\beta) = -1$ if and only if $I$ contains a polynomial with $\prec$-lowest term $x^\beta$. Hence $\{\beta \in \N^r : d(\beta) \ge 0\}$ is the complement of the set of $\prec$-lowest terms of $I$ inside $\{|\beta| < n\}$, which forms a $k$-basis of $R/I$; in particular, $\#\{\beta : d(\beta) \ge 0\} = n$.
+
+\begin{lemma}[Symmetric Table of Ranks]\label{lem:symmetric}
+For any punctual functional $\nu \in R^*$ of Hankel rank $n \ge 1$, the nonnegative integer array
+\[
+  b_{ij} = \#\{\beta \in \N^r : |\beta| = i,\; d(\beta) = j\} \qquad (i, j \ge 0)
+\]
+is symmetric: $b_{ij} = b_{ji}$ for all $i, j \ge 0$. Moreover, if $D = \deg \nu \ge 0$, then $b_{i, D - i} > 0$ for every $0 \le i \le D$.
+\end{lemma}
+
+\begin{proof}
+For integers $i, j \ge 0$, let $r_{ij}$ be the rank of the bilinear pairing $(f, g) \mapsto \nu(fg)$ on $(\m^i/\m^n) \times (\m^j/\m^n)$. Its left kernel is
+\[
+  K_{ij} = \{f \in \m^i/\m^n : \nu(fg) = 0 \text{ for all } g \in \m^j/\m^n\} = \{f \in \m^i/\m^n : \deg(f\nu) < j\}.
+\]
+For any $\beta$ with $i \le |\beta| < n$, there exists $f \in K_{ij}$ with $\prec$-lowest term $x^\beta$ if and only if $d(\beta) < j$. By Gaussian elimination on $\m^i/\m^n$ ordered by $\prec$, the dimension of $K_{ij}$ equals $\#\{\beta : i \le |\beta| < n,\, d(\beta) < j\}$, and therefore
+\[
+  r_{ij} = \dim_k(\m^i/\m^n) - \dim_k K_{ij} = \#\{\beta : i \le |\beta| < n,\; d(\beta) \ge j\} = \#\{\beta : |\beta| \ge i,\; d(\beta) \ge j\},
+\]
+since $d(\beta) = -1 < j$ for $|\beta| \ge n$. Because the pairing $(f, g) \mapsto \nu(fg)$ is symmetric, we have $r_{ij} = r_{ji}$ for all $i, j \ge 0$. Taking second differences gives
+\[
+  b_{ij} = r_{ij} - r_{i+1, j} - r_{i, j+1} + r_{i+1, j+1} = b_{ji}.
+\]
+Finally, let $D = \deg \nu \ge 0$ and $0 \le i \le D$, $j = D - i$. Since $\nu(fg) = 0$ whenever $\deg f + \deg g > D$, we have $r_{i+1, j} = r_{i, j+1} = r_{i+1, j+1} = 0$. On the other hand, some monomial $x^\gamma$ of degree $D$ has $\nu(x^\gamma) \neq 0$, and factoring $x^\gamma = x^\alpha x^\beta$ with $|\alpha| = i, |\beta| = j$ shows $r_{ij} \ge 1$. Thus $b_{ij} = r_{ij} > 0$.
+\end{proof}
+
+\begin{remark}
+The array $b_{ij}$ records simultaneously the input order $|\beta|$ and output degree $d(\beta)$ in an echelon basis of $R/I$; its symmetry reflects the symmetric decomposition of the Hilbert function of a local Artinian Gorenstein algebra~\cite{macaulay,iarrobino}.
+\end{remark}
+
+For each $a \in \{0, 1, \dots, r\}$, define the set
+\[
+  T_a = \{\beta \in \N^r : d(\beta) \ge |\beta| + a\}.
+\]
+Each $T_a$ has size at most $n$, and is a downset in $\N^r$ by~\eqref{eq:decrease}: if $\beta + e_i \in T_a$, then $d(\beta) - 1 \ge d(\beta + e_i) \ge |\beta| + 1 + a$, so $d(\beta) \ge |\beta| + a + 2 > |\beta| + a$ and hence $\beta \in T_a$. Write every exponent $\alpha \in \N^r$ uniquely as $\alpha = 2\beta + \epsilon$ with $\beta \in \N^r$ and $\epsilon \in \{0, 1\}^r$, and define the recovering index set
+\begin{equation}\label{eq:recover}
+  \cE = \{2\beta + \epsilon : \epsilon \in \{0, 1\}^r,\; \beta \in T_{|\epsilon|}\}.
+\end{equation}
+
+\begin{proposition}[Recovery by Paired Witnesses and Reconstruction Algorithm]\label{prop:encode}
+Let $\nu \in R^*$ be a punctual functional of Hankel rank $n \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item The tuple of downsets $(T_0, \dots, T_r)$ and the restricted moments $(\nu_\alpha)_{\alpha \in \cE}$ determine $\nu$ uniquely among all punctual functionals of rank at most $n$.
+  \item One has $|\cE| \le c_r n$ and $|\cE| + r \le C_r n$ for every $r \ge 1$, and $|\cE| \le c_r n - r$ for every $r \ge 3$.
+  \item Given $(T_0, \dots, T_r)$ and $(\nu_\alpha)_{\alpha \in \cE}$, all remaining moments $\nu_\alpha$ can be reconstructed by linear algebra in polynomial time in $n$ for fixed $r$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(i)}, let $\nu, \nu'$ be two punctual functionals of rank at most $n$ having the same downsets $T_0, \dots, T_r$ and agreeing on $\cE$. We prove $\nu(x^\alpha) = \nu'(x^\alpha)$ by downward induction in the monomial order $\prec$, starting from all $\alpha$ with $|\alpha| \ge n$, where both functionals vanish (since $\m^n \subseteq \ann \nu \cap \ann \nu'$).
+
+Suppose $\alpha = 2\beta + \epsilon \notin \cE$ (with $|\alpha| < n$, $\epsilon \in \{0, 1\}^r$) and that $\nu(x^\delta) = \nu'(x^\delta)$ for every $\delta \succ \alpha$. Because $\alpha \notin \cE$, we have $\beta \notin T_{|\epsilon|}$, so $d_\nu(\beta) < |\beta| + |\epsilon|$ and $d_{\nu'}(\beta) < |\beta| + |\epsilon|$. Pick witnesses $f = x^\beta + \sum_{\gamma \succ \beta} a_\gamma x^\gamma$ for $\nu$ and $g = x^\beta + \sum_{\gamma \succ \beta} b_\gamma x^\gamma$ for $\nu'$ (which may differ), so
+\[
+  \deg(f\nu) < |\beta| + |\epsilon|, \qquad \deg(g\nu') < |\beta| + |\epsilon|.
+\]
+Because $\prec$ is degree-compatible, every monomial in $f$ and in $g$ has degree at least $|\beta|$, so every monomial in $x^\epsilon g$ and in $x^\epsilon f$ has degree at least $|\beta| + |\epsilon|$. Therefore
+\[
+  \nu(x^\epsilon f g) = (f\nu)(x^\epsilon g) = 0, \qquad \nu'(x^\epsilon f g) = (g\nu')(x^\epsilon f) = 0.
+\]
+By multiplicativity of $\prec$, $x^\epsilon f g = x^\alpha + \sum_{\delta \succ \alpha} c_\delta x^\delta$. Since $\nu(x^\delta) = \nu'(x^\delta)$ for all $\delta \succ \alpha$, we obtain
+\[
+  \nu(x^\alpha) = -\sum_{\delta \succ \alpha} c_\delta \nu(x^\delta) = -\sum_{\delta \succ \alpha} c_\delta \nu'(x^\delta) = \nu'(x^\alpha).
+\]
+This proves~\textup{(i)}.
+
+For~\textup{(ii)}, put $b = \sum_{i \ge 0} b_{ii} = \#\{\beta : d(\beta) = |\beta|\}$. By Lemma~\ref{lem:symmetric}, $\#\{\beta : d(\beta) > |\beta|\} = \#\{\beta : d(\beta) < |\beta|\}$ among the $n$ exponents with $d(\beta) \ge 0$, so $\#\{\beta : d(\beta) > |\beta|\} = (n - b)/2$. Each exponent with $d(\beta) > |\beta|$ contributes at most $2^r$ choices of $\epsilon \in \{0, 1\}^r$ to $\cE$, while each diagonal exponent ($d(\beta) = |\beta|$) belongs only to $T_0$ and contributes only $\epsilon = 0$ (one entry). Therefore
+\[
+  |\cE| \le 2^r \cdot \frac{n - b}{2} + b = c_r n - (c_r - 1)b \le c_r n.
+\]
+For $r \ge 3$, consider the top degree $D = \deg \nu \ge 0$. If $D = 2j$ is even, then $b_{jj} > 0$ by Lemma~\ref{lem:symmetric}, so $b \ge 1$ and $|\cE| \le c_r n - (c_r - 1) \le c_r n - r$ (as $2^{r-1} - 1 \ge r$ for $r \ge 3$). If $D = 2j + 1$ is odd, then $b_{j, j+1} > 0$ by Lemma~\ref{lem:symmetric}, so some $\beta$ satisfies $d(\beta) = |\beta| + 1$; this $\beta$ lies only in $T_0$ and $T_1$, contributing only $1 + r$ entries ($\epsilon = 0$ and $|\epsilon| = 1$) instead of $2^r$, which saves $2^r - 1 - r \ge r$ from $c_r n$. Thus $|\cE| \le c_r n - r$ and $|\cE| + r \le c_r n \le C_r n$ for all $r \ge 3$. For $r = 2$, $c_2 = 2$ and $C_2 = 3$: if $n \ge 2$ then $|\cE| + 2 \le 2n + 2 \le 3n$, while if $n = 1$ then $b = 1$ gives $|\cE| = 1$ and $|\cE| + 2 = 3 = C_2 \cdot 1$. For $r = 1$, $c_1 = 1$, $C_1 = 2$, and $|\cE| + 1 \le n + 1 \le 2n$ for all $n \ge 1$. This proves~\textup{(ii)}.
+
+For~\textup{(iii)}, proceed in descending $\prec$-order through all $\alpha = 2\beta + \epsilon \notin \cE$ with $|\alpha| < n$, assuming all moments $\nu(x^\delta)$ with $\delta \succ \alpha$ are already known (with $\nu(x^\delta) = 0$ for $|\delta| \ge n$). Solve the inhomogeneous linear system for the coefficients $a_\gamma$ of $f = x^\beta + \sum_{\beta \prec \gamma,\, |\gamma| < n} a_\gamma x^\gamma$ defined by
+\[
+  \nu(f x^\eta) = 0 \qquad \text{for all } \eta \succ \beta + \epsilon \text{ with } |\eta| < n.
+\]
+For every term $x^\gamma$ of $f$ ($\gamma \succeq \beta$) and every $\eta \succ \beta + \epsilon$, multiplicativity of $\prec$ gives $\gamma + \eta \succ 2\beta + \epsilon = \alpha$, so every moment appearing in this linear system is already known. Moreover, the system is consistent because a true witness $g$ for $d_\nu(\beta) < |\beta| + |\epsilon|$ satisfies $(g\nu)(x^\eta) = 0$ for every $\eta$ of degree $\ge |\beta| + |\epsilon|$, in particular for every $\eta \succ \beta + \epsilon$. Let $f$ be any solution of this system and $g$ a true witness for $\nu$. As in~\textup{(i)}, $\nu(x^\epsilon f g) = (g\nu)(x^\epsilon f) = 0$. On the other hand, writing
+\[
+  x^\epsilon f g = f x^{\beta + \epsilon} + f \cdot x^\epsilon(g - x^\beta),
+\]
+every monomial $x^\eta$ appearing in $x^\epsilon(g - x^\beta)$ satisfies $\eta \succ \beta + \epsilon$ (by multiplicativity of $\prec$), so $\nu(f x^\eta) = 0$ (by construction of $f$ if $|\eta| < n$, and trivially from $\m^n \subseteq \ann \nu$ if $|\eta| \ge n$). Hence $\nu(f x^{\beta + \epsilon}) = 0$, which expresses $\nu(x^\alpha) = -\sum_{\gamma \succ \beta} a_\gamma \nu(x^{\gamma + \beta + \epsilon})$ explicitly in terms of already known moments. Because there are $\binom{n + r - 1}{r} = O_r(n^r)$ monomials of degree $< n$, solving one linear system of size $O_r(n^r)$ at each of the at most $O_r(n^r)$ missing indices runs in polynomial time in $n$ for fixed $r$.
+\end{proof}
+
+Proposition~\ref{prop:encode} already establishes Theorem~\ref{thm:D}\textup{(i)}. We next bound the combinatorial cost of the downsets $T_0, \dots, T_r$ and check constructibility of the strata.
+
+\begin{lemma}[Downset Count and Punctual Upper Bounds]\label{lem:downsets}
+For fixed $r \ge 1$ and every $n \ge 1$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item The number of downsets $T \subset \N^r$ of size at most $n$ is at most $\exp\big(O_r(n^{\alpha_r} \log(2n))\big)$.
+  \item Over every finite field $\F_q$, $\log_q H_r^0(n, q) \le c_r n + O_r\big(n^{\alpha_r} \log(2n)/\log q\big)$.
+  \item Over every algebraically closed field $\Bbbk$, the locus of punctual rank-$n$ functionals has dimension at most $c_r n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~\textup{(i)}, put $s = \lceil n^{1/r} \rceil$. Any downset $T \subset \N^r$ of size at most $n$ is uniquely determined by its set $A(T)$ of maximal elements, which is an antichain contained in $\{0, 1, \dots, n - 1\}^r$. Cover $A(T)$ by $A_0 = \{\alpha \in A(T) : \alpha_i < s \text{ for all } i\}$ and $A_i = \{\alpha \in A(T) : \alpha_i \ge s\}$ ($1 \le i \le r$). On $A_0$, projection omitting the last coordinate is injective (two distinct elements with the same first $r - 1$ coordinates are comparable), so $|A_0| \le s^{r-1}$. For each $\alpha \in A_i$, the $s$ elements $\alpha, \alpha - e_i, \dots, \alpha - (s - 1)e_i$ lie in $T$; for distinct $\alpha, \alpha' \in A_i$ these segments are disjoint (otherwise $\alpha$ and $\alpha'$ agree in all coordinates except $i$ and are comparable), so $|A_i| \le |T|/s \le n/s$. Hence $|A(T)| \le s^{r-1} + r n/s = O_r(n^{\alpha_r})$. Choosing at most $M = \lfloor s^{r-1} + rn/s \rfloor$ elements from $\{0, \dots, n-1\}^r$ gives at most $(n^r + 1)^M = \exp\big(O_r(n^{\alpha_r} \log(2n))\big)$ downsets.
+
+For~\textup{(ii)}, sum $q^{|\cE|} \le q^{c_r n}$ over all $(r+1)$-tuples of downsets $(T_0, \dots, T_r)$ of size at most $n$, using Proposition~\ref{prop:encode}\textup{(i)--(ii)} and~\textup{(i)} above.
+
+For~\textup{(iii)}, punctual functionals of rank $n$ are embedded in the affine space of moment vectors $(\nu_\alpha)_{|\alpha| < n}$. For each $|\beta| < n$ and $j \ge 0$, the condition $d(\beta) < j$ holds if and only if the rank of the Hankel submatrix with rows $\{\gamma \succeq \beta,\, |\gamma| < n\}$ and columns $\{|\delta| \ge j,\, |\delta| < n\}$ equals the rank after deleting row $\beta$. These are polynomial rank conditions, so the locus of punctual rank-$n$ functionals with prescribed $(T_0, \dots, T_r)$ is constructible, and by Proposition~\ref{prop:encode}\textup{(i)--(ii)} the coordinate projection to $\A^{|\cE|}_{\Bbbk}$ is injective on it. Hence each stratum has dimension at most $|\cE| \le c_r n$, and taking the maximum over the finitely many choices of $(T_0, \dots, T_r)$ proves~\textup{(iii)}.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Lengths over Every Field}\label{sec:part3-lower}
+% ==============================================================================
+
+For $j \ge 0$, write $N_j = \binom{j + r - 1}{r - 1}$ for the number of monomials of degree $j$ in $r$ variables, and define
+\[
+  B_d = \sum_{j=0}^d \min(N_j, N_{d - j}) \qquad (d \ge 0).
+\]
+Notice that $B_0 = 1$, $B_{2h+1} - B_{2h} = N_h \ge 1$, and $B_{2h+2} - B_{2h+1} = N_{h+1} \ge 1$, so $(B_d)_{d \ge 0}$ is strictly increasing with $B_d \to \infty$; thus every integer $n \ge 1$ lies in a unique interval $B_d \le n < B_{d+1}$. Moreover, $B_d$ is the maximum possible Hankel rank of a functional of degree at most $d$: the Hankel matrix vanishes on all pairs of degrees $i + j > d$, so every nonzero entry lies either in a row of degree $\le \lfloor d/2 \rfloor$ or in a column of degree $< d - \lfloor d/2 \rfloor$, contributing rank at most $\sum_{i \le \lfloor d/2 \rfloor} N_i + \sum_{j < d - \lfloor d/2 \rfloor} N_j = B_d$.
+
+\begin{lemma}[Compressed Pairings with One-Variable Extension]\label{lem:lower}
+Let $k$ be any field (including $\F_2$), let $r \ge 1$, and let $n \ge 1$ satisfy $B_d \le n < B_{d+1}$ ($d \ge 0$). Then there exists an affine family of punctual rank-$n$ functionals in $R^*$ defined over $k$ of dimension $\sum_{j < d} N_j = \binom{d + r - 1}{r}$.
+\end{lemma}
+
+\begin{proof}
+Distinguish the last variable $t = x_r$, and call a monomial \emph{mixed} if it is divisible by at least one of $x_1, \dots, x_{r-1}$ (that is, not a pure power $t^j$). Put
+\[
+  p = n - B_d \ge 0, \qquad h = \lfloor d/2 \rfloor.
+\]
+We specify all moments of degree $\ge d$ once and for all, leaving every moment of degree $< d$ completely free (an affine space over $k$ of dimension $\sum_{j < d} N_j$).
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item If $p = 0$, set all moments of degree $> d$ to $0$, and let $\cM_h$ be the set of all monomials of degree $h$.
+  \item If $p > 0$, set $\nu(t^{d + p}) = 1$, set all other pure-power moments $\nu(t^a)$ with $a \ge d$ ($a \neq d + p$) to $0$, set all mixed moments of degree $> d$ to $0$, and let $\cM_h$ be the set of all mixed monomials of degree $h$.
+\end{itemize}
+We first choose the remaining moments of degree $d$ (mixed moments of degree $d$ if $p > 0$, all moments of degree $d$ if $p = 0$) over $k$ so that the $|\cM_h| \times |\cM_h|$ matrix
+\begin{equation}\label{eq:middle-matrix}
+  M = \big(\nu(t^{d - 2h} u v)\big)_{u, v \in \cM_h}
+\end{equation}
+is invertible over $k$ (using the empty-matrix convention when $\cM_h = \varnothing$).
+
+To prove that such a choice exists over every field $k$ (including $\F_2$), write $\cM_h = \{x^{\beta_1}, \dots, x^{\beta_m}\}$ ($m = |\cM_h| \ge 1$) and treat the relevant degree-$d$ moments $z_\gamma = \nu(x^\gamma)$ as formal indeterminates. In the Leibniz expansion
+\[
+  \det M = \sum_{\sigma \in S_m} \operatorname{sgn}(\sigma) \prod_{i=1}^m z_{(d - 2h) e_r + \beta_i + \beta_{\sigma(i)}},
+\]
+the identity permutation $\sigma = \mathrm{id}$ produces the monomial $\prod_{i=1}^m z_{(d - 2h) e_r + 2\beta_i}$. Its $m$ variables $y_i := z_{(d - 2h) e_r + 2\beta_i}$ ($1 \le i \le m$) are pairwise distinct because $\beta_i \neq \beta_j \implies 2\beta_i \neq 2\beta_j$, so this monomial $y_1 y_2 \cdots y_m$ is squarefree of degree $m$. Moreover, no other permutation $\sigma \in S_m$ can produce the same monomial: if the multisets $\{\beta_i + \beta_{\sigma(i)}\}$ and $\{2\beta_i\}$ coincide, then summing squared Euclidean norms gives $\sum_{i=1}^m \|\beta_i + \beta_{\sigma(i)}\|^2 = 4 \sum_{i=1}^m \|\beta_i\|^2$. By the parallelogram identity,
+\[
+  \sum_{i=1}^m \|\beta_i + \beta_{\sigma(i)}\|^2 + \sum_{i=1}^m \|\beta_i - \beta_{\sigma(i)}\|^2
+  = 2 \sum_{i=1}^m \|\beta_i\|^2 + 2 \sum_{i=1}^m \|\beta_{\sigma(i)}\|^2
+  = 4 \sum_{i=1}^m \|\beta_i\|^2,
+\]
+forcing $\sum_{i=1}^m \|\beta_i - \beta_{\sigma(i)}\|^2 = 0$, hence $\beta_{\sigma(i)} = \beta_i$ for all $i$, i.e., $\sigma = \mathrm{id}$.
+
+Now set all variables $z_\gamma$ other than $y_1, \dots, y_m$ to $0$. The resulting specialization $P(y_1, \dots, y_m) \in k[y_1, \dots, y_m]$ has total degree $m$ and contains the monomial $y_1 \cdots y_m$ with coefficient $1$. Consider the alternating sum over the Boolean cube $\{0, 1\}^m \subseteq k^m$:
+\[
+  \sum_{\varepsilon \in \{0, 1\}^m} (-1)^{m - |\varepsilon|} P(\varepsilon_1, \dots, \varepsilon_m).
+\]
+For any monomial $y_1^{a_1} \cdots y_m^{a_m}$ of total degree $\le m$, if some $a_i = 0$ then summing over $\varepsilon_i \in \{0, 1\}$ with opposite signs gives $0$; the unique monomial of degree $\le m$ with every $a_i \ge 1$ is $y_1 \cdots y_m$, whose alternating sum is $1$. Hence the alternating sum equals $1 \neq 0$ in $k$, so there exists $\varepsilon \in \{0, 1\}^m \subseteq k^m$ with $P(\varepsilon) \neq 0$. This yields an invertible matrix $M$ over $k$.
+
+Consequently, for every $j \le h$, the pairing $(u, v) \mapsto \nu(uv)$ between monomials of degree $j$ and degree $d - j$ (restricted to mixed monomials when $p > 0$) has full row rank: if $\sum_u c_u \nu(uv) = 0$ for all $v$ of degree $d - j$ (mixed when $p > 0$), then specializing $v = t^{d - h - j} w$ for $w \in \cM_h$ gives
+\[
+  \sum_u c_u \nu\big(t^{d - 2h} (t^{h - j} u) w\big) = 0 \qquad (\text{for all } w \in \cM_h),
+\]
+and since the monomials $t^{h - j} u$ are distinct elements of $\cM_h$, invertibility of $M$ forces every $c_u = 0$. By symmetry, for $j > h$ (so $d - j \le h$), the complementary block $(j, d - j)$ has full column rank.
+
+If $p = 0$, the Hankel matrix is supported on rows and columns of degree $\le d$ and vanishes for $i + j > d$. Choosing an invertible square minor of size $\min(N_j, N_{d-j})$ in each complementary block $(j, d - j)$ ($0 \le j \le d$) and combining them gives a block antitriangular invertible minor of size $\sum_{j=0}^d \min(N_j, N_{d-j}) = B_d = n$, matching the upper bound $B_d$.
+
+Now suppose $p > 0$. Every row or column indexed by a pure power $t^a$ with $a > d + p$ or by a mixed monomial of degree $> d$ is identically zero. Partition the remaining basis into the pure powers $\{1, t, \dots, t^{d+p}\}$ (size $d + p + 1$) and the mixed monomials of degree $\le d$, writing the truncated Hankel matrix as a block matrix $\begin{psmallmatrix} A & B^T \\ B & C \end{psmallmatrix}$. The pure-power block $A = (\nu(t^{a+b}))_{0 \le a, b \le d+p}$ satisfies $A_{a,b} = 1$ on the antidiagonal $a + b = d + p$ and $A_{a,b} = 0$ for $a + b > d + p$, so $A$ is invertible of size $d + p + 1$. Let $J$ be the column-reversal permutation matrix $J_{c, b} = \delta_{c + b, d+p}$; then $AJ$ is unit upper-triangular, so $(AJ)^{-1}$ is upper-triangular, and therefore $A^{-1} = J(AJ)^{-1}$ satisfies
+\[
+  (A^{-1})_{a, b} = \big((AJ)^{-1}\big)_{d + p - a,\, b} = 0 \qquad \text{whenever } a + b < d + p.
+\]
+For any mixed monomial $u$ of degree $i \le d$ and pure power $t^a$ ($0 \le a \le d + p$), the product $u t^a$ is mixed of degree $i + a$, so $B_{u, a} = \nu(u t^a) = 0$ whenever $a > d - i$. Therefore, in the Schur complement $S = C - B A^{-1} B^T$, the correction $(B A^{-1} B^T)_{u, v}$ at mixed monomials $u, v$ of degrees $i, j$ can be nonzero only if there exist $a \le d - i$ and $b \le d - j$ with $a + b \ge d + p$, which forces
+\[
+  (d - i) + (d - j) \ge d + p \implies i + j \le d - p < d.
+\]
+Hence $S_{u, v} = C_{u, v} = 0$ for all $i + j > d$, and $S_{u, v} = C_{u, v} = \nu(uv)$ is completely unchanged on every complementary block $i + j = d$. Writing $m_j = N_j - 1$ for the number of mixed monomials of degree $j$ ($0 \le j \le d$), the same block-antitriangular minor and row/column rank bound as above show that
+\[
+  \rk S = \sum_{j=0}^d \min(m_j, m_{d - j}) = \sum_{j=0}^d \big(\min(N_j, N_{d - j}) - 1\big) = B_d - (d + 1).
+\]
+By the Schur complement identity, the full Hankel rank is
+\[
+  \rk H = \rk A + \rk S = (d + p + 1) + (B_d - (d + 1)) = B_d + p = n,
+\]
+independently of all $\sum_{j < d} N_j$ free moments of degree $< d$.
+\end{proof}
+
+Since $N_j = \frac{j^{r-1}}{(r-1)!} + O_r((j+1)^{r-2})$, summing gives
+\[
+  B_d = \frac{d^r}{2^{r-1} r!} + O_r\big((d+1)^{r-1}\big), \qquad
+  \sum_{j < d} N_j = \binom{d + r - 1}{r} = \frac{d^r}{r!} + O_r\big((d+1)^{r-1}\big).
+\]
+Because $0 \le n - B_d < B_{d+1} - B_d = N_{\lfloor (d+1)/2 \rfloor} = O_r((d+1)^{r-1}) = O_r(n^{\alpha_r})$, Lemma~\ref{lem:lower} yields an affine family of punctual rank-$n$ functionals over every field $k$ of dimension
+\begin{equation}\label{eq:punctual-lower}
+  \sum_{j < d} N_j = c_r B_d - O_r\big((d+1)^{r-1}\big) = c_r n - O_r(n^{\alpha_r}).
+\end{equation}
+In particular, neither a large-field genericity assumption nor passage to a subsequence of lengths is required.
+
+% ==============================================================================
+\section{Multiple Supports, Gorenstein Quotients, and Bounded Late Socle (Proofs of Theorem~D and Corollary~E)}\label{sec:part3-global}
+% ==============================================================================
+
+We first recall the characteristic-free inverse-system correspondence between Gorenstein quotients and perfect functionals~\cite{macaulay}.
+
+\begin{lemma}[Gorenstein Quotients and Perfect Functionals]\label{lem:gorenstein-duality}
+Let $k$ be any field and let $I \subset R = k[x_1, \dots, x_r]$ be an ideal of finite colength $n$ with quotient $A = R/I$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item A functional $\nu \in A^*$ satisfies $\ann_R(\nu) = I$ if and only if the bilinear pairing $(a, b) \mapsto \nu(ab)$ on $A \times A$ is perfect.
+  \item Such a perfect functional exists if and only if $A$ is Gorenstein (that is, every local factor $(A_i, \m_i)$ of $A$ has $\dim_{k_i} \soc A_i = 1$, where $k_i = A_i/\m_i$).
+  \item Once a perfect functional $\nu \in A^*$ is fixed, the map $u \mapsto u\nu$ gives a bijection from the unit group $A^\times$ onto the set of all perfect functionals in $A^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~\textup{(i)}, the radical of $(a, b) \mapsto \nu(ab)$ is $\{a \in A : \nu(aA) = 0\} = \ann_A(\nu) = \ann_R(\nu)/I$, which vanishes if and only if $\ann_R(\nu) = I$.
+
+For~\textup{(ii)}, write the Artinian ring $A$ as the finite direct product of its localizations $A = \prod_i A_i$, where $(A_i, \m_i)$ is a local $k$-algebra with residue field $k_i = A_i/\m_i$. A functional $\nu = (\nu_i) \in A^* = \prod_i A_i^*$ induces a perfect pairing on $A$ if and only if each $\nu_i$ induces a perfect pairing on $A_i$. In a local factor $A_i$, the socle $\soc A_i = A_i[\m_i]$ is a $k_i$-vector space, and every nonzero ideal of $A_i$ meets $\soc A_i$. Note that $\Hom_k(k_i, k)$ is a one-dimensional $k_i$-vector space (via $(c \cdot \lambda)(d) = \lambda(cd)$), since $\dim_k \Hom_k(k_i, k) = [k_i : k]$. If $\dim_{k_i} \soc A_i \ge 2$, then for any $\nu_i \in A_i^*$ the $k_i$-linear map $\soc A_i \to \Hom_k(k_i, k)$ sending $s \mapsto (c \mapsto \nu_i(cs))$ has a nonzero kernel element $s$; since $\m_i s = 0$, we get $\nu_i(A_i s) = 0$, so the pairing is degenerate. Conversely, if $\dim_{k_i} \soc A_i = 1$, then $\soc A_i \cong k_i$ is a simple $A_i$-module contained in every nonzero ideal of $A_i$; choosing any $k$-linear functional $\nu_i : A_i \to k$ nonzero on $\soc A_i$ ensures that $\nu_i$ vanishes on no nonzero ideal of $A_i$, so $\ann_{A_i}(\nu_i) = 0$.
+
+For~\textup{(iii)}, if $\nu \in A^*$ is perfect, then $a \mapsto a\nu$ is an injective (hence bijective, by dimension) $A$-module isomorphism $A \xrightarrow{\sim} A^*$. Thus every $\nu' \in A^*$ is uniquely of the form $a\nu$ with $a \in A$, and $\ann_A(a\nu) = 0$ holds if and only if $a$ is a non-zerodivisor in the Artinian ring $A$, i.e., $a \in A^\times$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Part~\textup{(i)} has already been proved in Proposition~\ref{prop:encode}.
+
+\emph{Proof of~\textup{(ii)} (Dimensions over an algebraically closed field $\Bbbk$).} Over $\Bbbk$, let $\mathcal{U} \to \Hilb^n(\A^r_{\Bbbk})$ be the rank-$n$ tautological bundle whose fiber over $[I]$ is $R/I$, and let $\mathcal{U}^*|_{\Gor_r(n)}$ be its dual restricted to the locally closed Gorenstein locus $\Gor_r(n)$. By Lemma~\ref{lem:gorenstein-duality}, the perfect functionals form a Zariski-open subset $\mathcal{P}_r(n) \subset \mathcal{U}^*|_{\Gor_r(n)}$ whose fiber over every $[I] \in \Gor_r(n)$ is a torsor for $(R/I)^\times$, hence nonempty and of dimension $n$. The moments $(\nu_\alpha)$ are regular functions on $\mathcal{P}_r(n)$, and truncating to $|\alpha| \le 2n$ already gives an injective morphism into $\A^{\binom{2n+r}{r}}_{\Bbbk}$: indeed, for any colength-$n$ quotient $A = R/I$, the monomials of degree $< n$ span $A$ (since the subspaces spanned by monomials of degree $\le j$ must grow strictly until stabilizing at $A$), so the relations in $I$ of degree $\le n$ generate $I$, and testing against all monomials of degree $< n$ using moments of degree $< 2n$ recovers $\ann_R(\nu)$ among polynomials of degree $\le n$ and hence recovers $I$ and $\nu$. Thus the moment locus has dimension $\dim \Gor_r(n) + n$, and the punctual moment locus has dimension $\dim \Gor_r^0(n) + n$.
+
+For punctual schemes, Lemma~\ref{lem:downsets}\textup{(iii)} and~\eqref{eq:punctual-lower} immediately give
+\[
+  c_r n - O_r(n^{\alpha_r}) \le \dim \Gor_r^0(n) + n \le c_r n,
+\]
+with the upper bound valid for every $n \ge 1$. Subtracting $n$ proves the punctual dimension bounds.
+
+For unrestricted support, any rank-$n$ functional $\nu$ over $\Bbbk$ decomposes uniquely (up to permutation) into a sum $\nu = \sum_{j=1}^s \nu_j$ of functionals supported at distinct points $p_1, \dots, p_s \in \A^r(\Bbbk)$ with local ranks $h_1, \dots, h_s \ge 1$ summing to $n$. Translating $p_j$ to the origin makes $\nu_j$ punctual of rank $h_j$. By Proposition~\ref{prop:encode}\textup{(ii)} and Lemma~\ref{lem:downsets}\textup{(iii)}, choosing $p_j \in \A^r(\Bbbk)$ together with a punctual rank-$h_j$ functional has dimension at most $|\cE_j| + r \le C_r h_j$. Summing over $j = 1, \dots, s$ bounds the global moment dimension by $\sum_{j=1}^s C_r h_j = C_r n$ for every $n \ge 1$, giving $\dim \Gor_r(n) \le (C_r - 1)n$ for every $n \ge 1$. For the lower bound, take either the punctual family of~\eqref{eq:punctual-lower} (dimension $c_r n - O_r(n^{\alpha_r})$) or the smooth reduced locus of $n$ distinct points with arbitrary nonzero scalar weights (dimension $(r + 1)n$), whichever is larger; this gives $(C_r - 1)n - O_r(n^{\alpha_r}) \le \dim \Gor_r(n)$. Finally, when $r \le 3$ we have $c_r = 2^{r-1} \le r + 1$, so $C_r = r + 1$, and the smooth reduced locus of $n$ distinct points attains $\dim \Gor_r(n) = rn = (C_r - 1)n$ (and moment dimension $(r+1)n = C_r n$) at every $n \ge 1$.
+
+\emph{Proof of~\textup{(iii)} (Uniform finite-field asymptotics over $\F_q$).} For punctual moments over $\F_q$, Lemma~\ref{lem:downsets}\textup{(ii)} and Lemma~\ref{lem:lower} (via~\eqref{eq:punctual-lower}) directly give
+\[
+  \log_q H_r^0(n, q) = c_r n + O_r\big(n^{\alpha_r} \log(2n)\big)
+\]
+uniformly in $q$. For any punctual colength-$n$ quotient $(A, \m_A)$ over $\F_q$, $\#A^\times = \#A - \#\m_A = q^n(1 - q^{-1}) \in [\tfrac{1}{2} q^n, q^n]$. By Lemma~\ref{lem:gorenstein-duality}\textup{(iii)}, $H_r^0(n, q) = \sum_I \#(R/I)^\times = q^n(1 - q^{-1}) G_r^0(n, q)$, so subtracting $n + O(1)$ gives $\log_q G_r^0(n, q) = (c_r - 1)n + O_r(n^{\alpha_r} \log(2n))$.
+
+Now consider unrestricted support over $\F_q$. Every rank-$n$ functional $\nu$ over $\F_q$ decomposes uniquely as a sum of local functionals supported at distinct closed points $x_1, \dots, x_s$ of $\A^r_{\F_q}$. A closed point $x_i$ of degree $f_i$ has $f_i$ geometric conjugates in $\F_{q^{f_i}}^r$; choosing one geometric representative $p_i \in \F_{q^{f_i}}^r$ and translating it to the origin identifies a local functional at $x_i$ with a punctual functional $\nu_i$ over $\F_{q^{f_i}}$ (recovering the $\F_q$-functional as $\sum_{\sigma \in \Gal(\F_{q^{f_i}}/\F_q)} \sigma(\nu_i)$). If $\nu_i$ has geometric rank $h_i$ over $\F_{q^{f_i}}$, its contribution to the rank over $\F_q$ is $f_i h_i$, since the $f_i$ conjugates have disjoint supports over $\overline{\F}_q$. Thus $\sum_{i=1}^s f_i h_i = n$.
+
+Call the multiset of pairs $\{(f_i, h_i)\}_{i=1}^s$ the \emph{support type} of $\nu$. We count the number of support types with $\sum f_i h_i = n$:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item Pairs $(f, h)$ with $fh \le n^{1/3}$: the number of distinct such pairs is at most $\sum_{m \le n^{1/3}} m \le n^{2/3}$, and each appears with multiplicity in $\{0, \dots, n\}$, giving at most $(n + 1)^{n^{2/3}}$ choices.
+  \item Pairs $(f, h)$ with $fh > n^{1/3}$: at most $n^{2/3}$ such pairs (counting multiplicity) can appear since their products sum to $n$; listing them gives at most $(n^2 + 1)^{n^{2/3}}$ choices.
+\end{itemize}
+Hence there are at most $\exp\big(O(n^{2/3} \log(2n))\big)$ support types.
+
+Fix a support type $\{(f_i, h_i)\}_{i=1}^s$. For each $i$, there are at most $q^{r f_i}$ choices for the representative $p_i \in \F_{q^{f_i}}^r$; by Lemma~\ref{lem:downsets}\textup{(i)}, at most $\exp\big(O_r(h_i^{\alpha_r} \log(2h_i))\big)$ choices for the downsets $(T_0, \dots, T_r)$ at $p_i$; and by Proposition~\ref{prop:encode}\textup{(i)--(ii)}, at most $(q^{f_i})^{|\cE_i|}$ choices for the moments on $\cE_i$ over $\F_{q^{f_i}}$, with $|\cE_i| + r \le C_r h_i$. Thus the point and moments together cost at most $q^{f_i(|\cE_i| + r)} \le q^{C_r f_i h_i}$, whose product over $i$ is at most $q^{C_r n}$.
+
+To bound the cumulative base-$q$ logarithm of the downset costs, separate the support points into \emph{small points} ($q^{f_i} < n^{1/(2r)}$) and \emph{large points} ($q^{f_i} \ge n^{1/(2r)}$):
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Small points:} The total number $M$ of distinct closed points in $\A^r_{\F_q}$ with $q^f < n^{1/(2r)}$ satisfies
+  \[
+    M \le \sum_{f :\, q^f < n^{1/(2r)}} q^{rf} \le \frac{q^r}{q^r - 1}\big(n^{1/(2r)}\big)^r \le 2 n^{1/2}.
+  \]
+  Let $M' \le M$ be the number of small points occurring in the support. If $M' = 0$ their contribution is $0$; if $M' \ge 1$, concavity of $h \mapsto h^{\alpha_r}$ on $[0, \infty)$ ($\alpha_r = 1 - 1/r \in [0, 1)$) and $\sum_{\text{small}} h_i \le n$ give
+  \[
+    \sum_{\text{small}} h_i^{\alpha_r} \le M' \left(\frac{n}{M'}\right)^{\alpha_r} = (M')^{1/r} n^{1 - 1/r} \le M^{1/r} n^{1 - 1/r} = O_r\big(n^{1 - 1/(2r)}\big),
+  \]
+  contributing $O_r\big(n^{1 - 1/(2r)} \log(2n)\big)$ to the base-$q$ logarithm.
+  \item \emph{Large points:} Assume $n \ge 2$ (for $n = 1$ the bound is trivial). Here $f_i \log q \ge \frac{1}{2r} \log n$. Because $h^{-1/r} \log(2h) = O_r(1)$ for all $h \ge 1$, each large point contributes
+  \[
+    O_r\left(\frac{h_i^{\alpha_r} \log(2h_i)}{\log q}\right)
+    = O_r\left(\frac{h_i}{\log q}\right)
+    = O_r\left(\frac{f_i h_i}{f_i \log q}\right)
+    = O_r\left(\frac{f_i h_i}{\log(2n)}\right).
+  \]
+  Summing over all large points gives $O_r\big(n/\log(2n)\big)$.
+\end{itemize}
+Combining support types, small points, and large points yields the upper bound $\log_q H_r(n, q) \le C_r n + O_r\big(n/\log(2n)\big)$ uniformly in $q$.
+
+For the matching lower bound on $H_r(n, q)$, we may either use punctual functionals (giving $c_r n - O_r(n^{\alpha_r})$) or closed points of degree $n$: the number of tuples in $\F_{q^n}^r$ not lying in any proper subfield $\F_{q^d}^r$ ($d \mid n$, $d < n$) is at least
+\[
+  q^{rn} - \sum_{j=1}^{\lfloor n/2 \rfloor} q^{rj} \ge \frac{1}{2} q^{rn}
+\]
+for every $n \ge 2$, $r \ge 1$, and $q \ge 2$ (and trivially $q^r \ge \frac{1}{2} q^r$ for $n = 1$). Dividing by $n$ gives at least $q^{rn}/(2n)$ closed points of degree $n$. For each such closed point $x$ with residue field $k(x) \cong \F_{q^n}$, every nonzero $\F_q$-linear functional $\nu : k(x) \to \F_q$ is perfect and hence has Hankel rank $n$, yielding $q^n - 1$ rank-$n$ moment sequences per point. Thus $\log_q H_r(n, q) \ge (r + 1)n - O(\log(2n))$, and taking the maximum of the two constructions proves the asymptotic for $\log_q H_r(n, q)$.
+
+Finally, for any colength-$n$ quotient $A = \prod_{i=1}^s A_i$ with support type $\{(f_i, h_i)\}_{i=1}^s$, each local factor satisfies $\#A_i^\times = q^{f_i h_i}(1 - q^{-f_i})$, so
+\[
+  \#A^\times = q^n \prod_{i=1}^s (1 - q^{-f_i}).
+\]
+Using $-\log_q(1 - u) \le \frac{2}{\log q} u$ for $0 \le u \le 1/2$ (and $-\log_q(1 - q^{-f_i}) \le 1$), the same split into small and large points gives
+\begin{align*}
+  0 \le n - \log_q \#A^\times
+  &= \sum_{i=1}^s \log_q \frac{1}{1 - q^{-f_i}}
+   \le \sum_{\text{small}} 1 + \sum_{\text{large}} \frac{2}{\log q} n^{-1/(2r)} \\
+  &= O_r(n^{1/2}) + O_r\big(n^{1 - 1/(2r)}\big) = O_r\big(n^{1 - 1/(2r)}\big).
+\end{align*}
+Since $H_r(n, q) = \sum_I \#(R/I)^\times$ over all Gorenstein colength-$n$ ideals $I$ by Lemma~\ref{lem:gorenstein-duality}\textup{(iii)}, it follows that $\log_q G_r(n, q) = \log_q H_r(n, q) - n + O_r(n^{1 - 1/(2r)}) = (C_r - 1)n + O_r(n/\log(2n))$. This completes the proof of Theorem~\ref{thm:D}.
+\end{proof}
+
+We conclude by deriving Corollary~\ref{cor:E}, which combines the moment count of Theorem~\ref{thm:D} with the separated submodule count of Theorem~\ref{thm:C}. Notice first that for any punctual quotient $A = R/I$ of colength $n$ over $\F_q$ with total socle dimension $s = \dim_k \soc A$, the minimal number of functionals in $R^*$ whose common annihilator is $I$ is precisely $s$: they must generate $A^* = \Hom_k(A, k)$ as an $R$-module, and by Nakayama's lemma and finite-dimensional duality, $(A^*/\m A^*)^* \cong \soc A$. Since each generator is a punctual functional of rank at most $n$, Theorem~\ref{thm:D}\textup{(iii)} immediately bounds the base-$q$ logarithm of the number of such ideals by $O_r(sn)$; in particular, for $r \ge 3$, any socle dimension $s = o(n^{1 - 2/r})$ is negligible on the scale $n^{2 - 2/r}$. Corollary~\ref{cor:E} refines this so that only the late part of the socle need be small.
+
+\begin{proof}[Proof of Corollary~\ref{cor:E}]
+Let $I \subset k[x_1, \dots, x_r]$ ($k = \F_q$, $r \ge 3$) be a punctual ideal of colength $n$ with quotient $A = k[x_1, \dots, x_r]/I$ satisfying $\dim_k(\soc A \cap \m^D A) \le s$. Inside the $n$-dimensional $R$-module $A^* = \Hom_k(A, k) \subset R^*$, consider the submodule
+\[
+  W = (A / \m^D A)^* = \{\nu \in A^* : \nu(\m^D A) = 0\}.
+\]
+Then $A^*/W \cong (\m^D A)^*$ as $R$-modules. By Nakayama's lemma and vector-space duality, the minimal number of $R$-module generators of $A^*/W$ is
+\[
+  \dim_k \frac{A^*/W}{\m(A^*/W)} = \dim_k \left(\frac{(\m^D A)^*}{\m(\m^D A)^*}\right)^{\!*} = \dim_k \soc(\m^D A) = \dim_k(\soc A \cap \m^D A) \le s.
+\]
+Choose at most $s$ elements of $A^*$ whose classes generate $A^*/W$, and pad with zeros to form an $s$-tuple $(\nu_1, \dots, \nu_s) \in (A^*)^s$. Each $\nu_j$ is a punctual functional in $R^*$ of Hankel rank $\dim_k(R \nu_j) \le \dim_k A^* = n$ (possibly $0$). By Lemma~\ref{lem:downsets}\textup{(ii)} (and Theorem~\ref{thm:D}\textup{(iii)}) summed over ranks $1 \le m \le n$, the number of punctual functionals of rank at most $n$ is at most $1 + \sum_{m=1}^n H_r^0(m, q) \le q^{O_r(n)}$, so the tuple $(\nu_1, \dots, \nu_s)$ has at most $q^{O_r(sn)}$ choices.
+
+Together with $W$, the $R$-translates of $\nu_1, \dots, \nu_s$ span $A^* = W + \sum_{j=1}^s R \nu_j$, which uniquely determines $I = \ann_R(A^*)$ by finite-dimensional double duality. It remains only to count the possibilities for $W = (A/\m^D A)^*$, which is uniquely determined by the ideal $(I + \m^D)/\m^D$ of the truncated power series ring $M = R_r/\m^D$. The module $M = R_r/\m^D$ has length $|M| = \binom{D + r - 1}{r} = O_r(D^r)$, is separated by its generic line (Theorem~\ref{thm:C}\textup{(i)}), and has socle $\m^{D-1}/\m^D$ of dimension $L = \binom{D + r - 2}{r - 1}$. Applying Theorem~\ref{thm:C}\textup{(ii)} bounds the base-$q$ logarithm of the number of ideals of $R_r/\m^D$ by
+\[
+  \frac{L^2}{4} + O(|M|) = \frac{1}{4}\binom{D + r - 2}{r - 1}^{\!2} + O_r(D^r).
+\]
+Adding the $O_r(sn)$ cost of $(\nu_1, \dots, \nu_s)$ proves the stated bound.
+
+Finally, when $D \le (1 + o(1))(r! n)^{1/r}$ and $s = o(n^{1 - 2/r})$, we have $\binom{D + r - 2}{r - 1} \le (1 + o(1)) \frac{(r!n)^{1 - 1/r}}{(r - 1)!}$, while both $D^r = O_r(n)$ and $sn = o(n^{2 - 2/r})$ are $o_r(n^{2 - 2/r})$ since $r \ge 3$ implies $2 - 2/r \ge 4/3 > 1$. Hence the leading coefficient $1/4$ in units of $\big((r!n)^{1 - 1/r}/(r - 1)!\big)^2$ persists with no bound on the tail length $\dim_k(\m^D A)$ beyond $n$.
+\end{proof}
+
+% ==============================================================================
+\begin{thebibliography}{9}
+% ==============================================================================
+
+\bibitem{bi}
+J.~Brian\c{c}on and A.~Iarrobino,
+\emph{Dimension of the punctual Hilbert scheme},
+J.~Algebra \textbf{55} (1978), 536--544.
+
+\bibitem{galligo}
+A.~Galligo,
+\emph{\`A propos du th\'eor\`eme de pr\'eparation de Weierstrass},
+in \emph{Fonctions de plusieurs variables complexes},
+Lecture Notes in Mathematics, vol.~409, Springer, Berlin, 1974, pp.~543--579.
+
+\bibitem{iarrobino}
+A.~Iarrobino,
+\emph{Associated Graded Algebra of a Gorenstein Artin Algebra},
+Mem. Amer. Math. Soc. \textbf{107} (1994), no.~514.
+
+\bibitem{macaulay}
+F.~S.~Macaulay,
+\emph{The Algebraic Theory of Modular Systems},
+Cambridge Tracts in Mathematics and Mathematical Physics, no.~19,
+Cambridge University Press, Cambridge, 1916.
+
+\bibitem{mr}
+O.~Mackenzie and F.~Rezaee,
+\emph{A proof of the Brian\c{c}on--Iarrobino conjecture in three dimensions},
+\href{https://arxiv.org/abs/2508.21717}{arXiv:2508.21717} (2025).
+
+\bibitem{rs}
+R.~Ramkumar and A.~Sammartano,
+\emph{On the tangent space to the Hilbert scheme of points in $\mathbb{P}^3$},
+Trans. Amer. Math. Soc. \textbf{375} (2022), 6179--6203.
+
+\bibitem{rs2}
+F.~Rezaee and P.~Saberi,
+\emph{An obstruction to the maximal singularity of the Hilbert scheme of points on threefolds},
+\href{https://arxiv.org/abs/2609.04054}{arXiv:2609.04054} (2026).
+
+\end{thebibliography}
+
+\end{document}
