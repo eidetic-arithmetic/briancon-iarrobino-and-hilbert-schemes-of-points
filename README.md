@@ -84,3 +84,5 @@ Part of the Eidetic Arithmetic release program.
 - [Graph translation: near-full thresholds and few-term profiles (26 December 2026)](research-drafts/graph-translation-2026-12-26/README.md): dated research drafts, exact sources and finite-check material, with verification boundaries preserved.
 
 - [All-ideal Briançon–Iarrobino Theorem A Lean proof draft (26 December 2026)](research-drafts/all-ideal-lean-2026-12-26/README.md): full proposed ideal-coordinate proof and exact transitive Lean source package, including the earlier profile inequality. The historical interface description above remains correct for the original library. Fresh independent replay of this continuation is pending.
+
+- [Random arrow counts and splitting (26 December 2026)](research-drafts/random-arrow-counts-2026-12-26/README.md): two exact drafts on simultaneous random-plane image counts and extension comparison for independent triples of arbitrary relative dimensions. Verification is limited to source identities in this release.

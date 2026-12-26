@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={How many planes have a given joint image?},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\DeclareMathOperator{\rk}{rank}
+\title{How many planes have a given joint image?\\
+\large A second moment for independent random arrows}
+\author{Local algebras research program}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take $p\ge3$ independent uniform linear maps between two spaces
+over a finite field. Suppose the ratio of target to source
+dimension stays in a compact subinterval of the open interval
+between the roots of $x^2-px+1$. Simultaneously at every
+attained pair of dimensions, the number of planes with prescribed
+dimension and joint image dimension agrees with the first moment
+up to polynomial factors, with high probability. A polynomially
+large mean suffices for a constant fraction of that mean.
+We retain incidences satisfying two expansion inequalities,
+using only one when a source is small. At the boundary of
+full column rank the common columns in the second moment
+require a separate calculation.
+\end{abstract}
+
+\section{The estimate}\label{sec:main}
+Let $p\ge3$ be fixed,
+$\lambda_\pm=(p\pm\sqrt{p^2-4})/2$.
+Let $X,Y$ have dimensions $n,y$ and suppose that
+$B=y/n$ lies in a fixed compact subinterval of
+$(\lambda_-,\lambda_+)$. Take $p$ independent uniform
+linear maps $A_i:X\to Y$ over $\F_q$. Write
+$\Gamma J=\sum A_iJ$. For integers $0\le L\le n$,
+$0\le M\le y$ with $s=y-M\le pL$, set
+\[
+ Z_{L,M}=\#\{J\le X:\dim J=L,\ \dim\Gamma J=s\},\qquad
+ E_{L,M}=L(n-L)-M(pL-s).
+\]
+All error bounds are uniform over the finite field. Logarithms
+are to base $q$.
+
+\begin{theorem}\label{thm:main}
+For every fixed $D>0$ there are $c,C>0$ depending only on
+$D,p$ and the compact interval such that, with probability
+$1-O(n^{-D})$, all the following hold simultaneously:
+\begin{enumerate}
+\item $Z_{L,M}\le(n+2)^C q^{E_{L,M}}$ for every size.
+\item If $E_{L,M}\ge C\log(n+2)$ then $Z_{L,M}\ge c q^{E_{L,M}}$.
+In particular at every realized size
+$\log Z_{L,M}=E_{L,M}+O(\log(n+2))$.
+\item Every $J\le X$ satisfies $\dim\Gamma J\ge B\dim J$.
+\end{enumerate}
+\end{theorem}
+
+The first moment is exactly
+\begin{equation}\label{eq:mean}
+ \mathbb E Z_{L,M}
+   =\gb nL\gb yM q^{-pLM}
+                \prod_{i=0}^{s-1}(1-q^{i-pL})
+   \asymp q^{E_{L,M}} .
+\end{equation}
+Here $\gb nL$ denotes the number of $L$-planes in an $n$-space.
+Throughout,
+$q^{L(n-L)}\le\gb nL\le4q^{L(n-L)}$, and the displayed
+product is at least $1/4$. To prove \eqref{eq:mean}, choose an
+$L$-plane $J$ and an $M$-plane $P\le Y^*$. The event
+$P A_i J=0$ for all $i$ costs $pLM$ scalar conditions. Given
+that event, the combined row from $J^p$ into $P^\perp$ is
+uniform. Full image makes $P$ unique. The first assertion follows
+by Markov and a union bound. For the consequence at realized
+sizes below the threshold use $Z_{L,M}\ge1$.
+
+Counting incidences without full image counts subrepresentations
+of the $p$-arrow Kronecker quiver. The equality of the joint
+image with the lower space matters when using a generator budget.
+The result concerns independent arrows over the counting field.
+For systems constructed by restriction of scalars even the order
+of magnitude of a first moment can be misleading
+\cite[Proposition 3.2]{third}.
+
+\section{Expansion tests over the ground field}\label{sec:exp}
+Fix a small $\epsilon>0$ so that $B,1/B$ are both in
+$[\lambda_-+4\epsilon,\lambda_+-4\epsilon]$ throughout.
+Write $b_+=\lambda_+-\epsilon$, $b_-=p-b_+$.
+\begin{lemma}\label{lem:expand}
+Consider a uniform independent system on a source of dimension $t>0$
+and target of dimension $bt$, where $b\ge b_-+\epsilon$.
+Put $b_0=\min(b,b_+)$. There is a fixed $\eta>0$ such that
+\begin{equation}\label{eq:expansion}
+       \dim\Gamma U\ge b_0 x+\eta x(t-x)/t
+       \qquad(\dim U=x)
+\end{equation}
+simultaneously except with probability
+$O((t+1)^2q^{-\Omega(t)})$. For bounded positive $t$, dropping the
+term with $\eta$ gives probability bounded below by a positive
+constant. If $b\le p$ the latter event can also require full
+image on the whole source.
+\end{lemma}
+\begin{proof}
+For $0<x<t$ use the rectangular rank bound and a union over
+$x$-planes. At the threshold $r$ in \eqref{eq:expansion} the
+exponent is at most
+\[
+ x(t-x)-(px-r)(bt-r)
+ \le [1-(p-b_0-\eta)(b_0-\eta)]x(t-x).
+\]
+Indeed a uniform $u$ by $v$ matrix has rank $j$ with probability
+at most $4q^{-(u-j)(v-j)}$ by choosing its image.
+Summing over the ranks costs at most $O_p(t+1)$ as the
+combined map has $pt$ columns. The last bracket is uniformly
+negative for sufficiently small $\eta$. At $x=t$ use the ordinary
+rank bound, since a failing integer rank $j$ satisfies $bt-j\ge1$ and $p-b_0\ge p-b_+>0$. This proves the first part
+and also assertion 3 of Theorem~\ref{thm:main}.
+
+We give the finite-field detail for bounded $t$. For large $q$
+the first estimate suffices for the weak inequality and, when
+$b\le p$, full image fails with probability $O(q^{-1})$.
+For $b\ge p$ one can use full column rank, of probability at
+least $1/4$. Thus it suffices to prove existence over every field
+in the finitely many remaining cases.
+
+Say a system of dimensions $(t,u)$ with $t>0$ has slope $u/t$.
+We want every subrepresentation with nonzero source to have
+slope at least this value. This is equivalent to the image bound
+with coefficient $u/t$. It is preserved by taking direct sums
+of systems of the same slope, by intersection and projection.
+It is also equivalent to the reciprocal condition
+on the transpose. Indeed, an $x$-plane mapping into an $r$-plane
+gives a $(u-r)$-plane mapping into a $(t-x)$-plane on the dual
+side, and conversely.
+
+For $\lambda_-<u/t<\lambda_+$ argue by induction on $t+u$,
+reducing to coprime dimensions and transposing if necessary
+to have $u/t\ge1$. For $u/t>p-1$, put $d=pt-u<t$ and use a
+system of dimensions $(d,t)$ by induction, since
+$t/d=1/(p-u/t)\in(1,\lambda_+)$. Its joint map into $(\F_q^t)^p$
+is injective. Use the $p$ coordinate inclusions followed by the
+quotient by its image. For an $x$-plane $U$ the subspace of the
+$d$-space mapping into $U^p$ has dimension at most $dx/t$.
+The new image dimension is at least $px-dx/t=ux/t$.
+
+For slopes in $[1,p-1]$ the case $t=1$ is immediate by spanning.
+Otherwise write $(t,u)=(t_1,u_1)+(t_2,u_2)$ with positive entries,
+both slopes in $[1,p-1]$ and $t_1u_2-t_2u_1=1$.
+Take $t_1$ inverse to $u$ modulo $t$, $1\le t_1<t$ and
+$u_1=(t_1u-1)/t$. The slope inequalities follow from the
+strictly interior rational slope of denominator $t$.
+Use the induction hypothesis on the two systems. Take a nonsplit
+extension with the lower slope as quotient. Such a choice exists
+since $pt_1u_2>t_1t_2+u_1u_2$ by $u_1/t_1<p-1$ and $u_2/t_2>1$.
+Indeed the left side counts scalar entries in all the cross maps
+and the right side bounds the dimension accounted for by changing
+the two linear sections. Every subrepresentation of positive
+source has slope at least $u_1/t_1$. Equality would require zero
+intersection and full projection by primitivity, splitting the
+extension. A fraction strictly between $u_1/t_1$ and $u/t$
+has denominator at least $t_1+t$ by the determinant-one identity.
+So the system has the required property.
+
+Finally the integer pairs
+$(0,1),(1,p),(p,p^2-1),\ldots$ given by
+$v_{i+1}=pv_i-v_{i-1}$ have consecutive determinants of absolute
+value one, and their positive-source slopes decrease to
+$\lambda_+$. Each positive-source pair has a system with
+the slope property by the same quotient construction, starting
+at $(1,p)$. A pair with slope between $\lambda_+$ and $p$ is a
+nonnegative integral combination of two consecutive positive-source
+pairs. Their direct sum has full image and the weaker slope
+bound $b_+$. This proves the lemma.
+\end{proof}
+
+\section{The pairs that survive}\label{sec:pairs}
+For the lower bound assume $E_{L,M}\ge C\log(n+2)$, with $C$
+chosen sufficiently large. In the rest of the proof scale dimensions
+by $n$ and exponents by $n^2$. Write
+\[
+ \ell=L/n,\quad m=M/n,\quad e=p\ell-B+m\ge0,\qquad
+ E=E_{L,M}/n^2=\ell(1-\ell)-me>0 .
+\]
+Call $(J,P)$ incident if $P A_iJ=0$ for all $i$. We will count
+a subset of the incidences. For $m>0$ the two induced systems
+\[
+      J\longrightarrow P^\perp,\qquad P\longrightarrow J^\perp
+\]
+are independent uniform conditional on incidence, the latter
+using the transpose. These are two disjoint blocks in adapted
+bases. Their target to source ratios satisfy
+\begin{equation}\label{eq:slopes}
+ \alpha=(B-m)/\ell>B,\qquad \gamma=(1-\ell)/m>1/B .
+\end{equation}
+In fact $E=\ell m(\alpha+\gamma-p)$ and $m\ge B(1-\ell)$
+would give $\alpha\le B,\gamma\le1/B$ simultaneously, contrary
+to $B+1/B<p$. In particular
+\[
+ \min(\alpha,b_+)+\min(\gamma,b_+)-p
+                       \ge\min(\epsilon,E/(\ell m)).
+\]
+It is important here to use the two inequalities together.
+For example at $p=3,B=1,\ell=3/5,m=1/10$ we have $E>0$
+but $\alpha=3/2<3-1/B$.
+
+Choose a small constant $\rho>0$ depending only on the fixed
+interval and $p$, and then $0<\kappa\ll\rho$. Take $\rho$
+small enough that $B-p\rho>\rho$. Thus at most one of $\ell,m$
+is less than $\rho$. Retain the following tests of
+Lemma~\ref{lem:expand}, in actual dimensions:
+\begin{itemize}
+\item If $\ell,m\ge\rho$, test both systems.
+\item If $0<\min(\ell,m)<\rho$, test only the one on the
+smaller source. Use the strong test above a fixed integer source
+dimension $t_0$, the weak one at or below it. Take $t_0$ large
+enough that strong-test failure above it costs probability at
+most $1/8$.
+\item For $m=0$ take no expansion test.
+\end{itemize}
+If $\ell<\rho$ or $e<\kappa$, also require
+$\Gamma J=P^\perp$ at this stage. In the other cases we will
+impose this after the second moment.
+
+Let $U$ count retained incidences. The conditional retention
+probability is bounded below by a positive constant.
+For $\ell<\rho$ use the last assertion of the lemma for bounded
+source since $\alpha\le p$, and for larger source use the
+$1/4$ lower probability of full image and the $1/8$ error above.
+For $\ell\ge\rho,e<\kappa$ the expansion failures are
+exponentially rare. Indeed both tested sources are large unless
+$0<m<\rho$. In the latter case
+$1-\ell-pm\ge 1-(B+\kappa)/p-p\rho$ is bounded below by
+a positive constant, so the dual system has injective combined
+row except with exponentially small probability. This implies
+the expansion test, taking $\eta<p-b_+$. In all remaining
+cases the expansion lemma alone suffices.
+
+\paragraph{Overlaps.}
+Take two independent uniform choices of candidate pairs and let
+$x,z$ be the scaled dimensions of the intersections on the
+$J$ and $P$ sides respectively. For fixed candidates the two
+incidences share $p n^2xz$ scalar conditions. Indeed the two
+rectangles of conditions on each map intersect in the tensor
+product of the two intersections, by adapted bases. Thus at
+specified $x,z$ the contribution to $\mathbb E U^2/(\mathbb E U)^2$
+is at most a constant times $q^{n^2 F}$, with
+\begin{equation}\label{eq:F}
+ F=-x(1-2\ell+x)-z(B-2m+z)+p xz.
+\end{equation}
+Here the two negative terms come from the Grassmannians. For
+instance the number of choices of the second $J$ given the first,
+at intersection dimension $nx$, is
+\[
+        \gb{\ell n}{xn}\gb{(1-\ell)n}{(\ell-x)n}
+                 q^{n^2(\ell-x)^2}.
+\]
+The bound uses the positive lower probability of retention.
+We first show that all specified positive overlaps contribute
+negligibly, then check the leading constant separately.
+
+\subsection{Two sources of linear dimension}
+Suppose $\ell,m\ge\rho$ and $x,z>0$. The images of the
+intersections must lie in both annihilators. Thus
+\begin{align*}
+ B-2m+z &\ge x\big(\min(\alpha,b_+)+\eta(1-x/\ell)\big),\\
+ 1-2\ell+x &\ge z\big(\min(\gamma,b_+)+\eta(1-z/m)\big).
+\end{align*}
+Substitution gives
+\[
+ F\le-xz\big(\min(\epsilon,E/(\ell m))
+                            +\eta(2-x/\ell-z/m)\big).
+\]
+If $x,z$ are both at least a small fixed $\rho'\ll\rho$,
+this is at most $-c_1\min(1,E)$ for a fixed $c_1>0$.
+If only one is at least $\rho'$, the $\eta$ term gives
+$F\le-\Omega(1/n)$ since positive dimensions are at least $1/n$.
+If both are smaller, at least one of $1-2\ell,B-2m$ is
+bounded below by a fixed positive constant. Otherwise
+$\alpha+\gamma$ would be at most $B+1/B$ plus an arbitrarily
+small error, contradicting the strict uniform margin in
+\eqref{eq:slopes}. Use that negative term in \eqref{eq:F}
+against $p xz$, taking $\rho'$ sufficiently small, to get
+$F\le-\Omega(1/n)$ again.
+
+\subsection{One small positive source}
+Suppose the smaller source has scaled dimension $0<t<\rho$.
+Use $r$ for the other dimension and $(N_0,Y_0)=(1,B)$
+or $(B,1)$ for the two ambient sizes in this order.
+Relabel the two overlaps as $x,z$ in this order too,
+so $x$ is on the smaller source. We handle every $x>0$ here.
+Write $b=(Y_0-r)/t$. We have
+\[
+ E=t(N_0-t)-r(pt-Y_0+r),\qquad
+ F=-x(N_0-2t+x)-z(Y_0-2r+z)+pxz.
+\]
+If $b\ge b_+$, then $Y_0-2r+z\ge b_+ x$ and
+\[
+ F\le-x(N_0-2t-(p-b_+)Y_0)\le-\Omega(x),
+\]
+since $N_0/Y_0\ge\lambda_-+4\epsilon$.
+Otherwise put $i=Y_0-2r+z$. Then $i\ge b x$ and
+\[
+ F=-x(N_0-2t+x)+(px-i)(Y_0-2bt+i).
+\]
+Its derivative in $i$ is at most $p\rho-Y_0+2b_+\rho$,
+uniformly negative. At $i=b x$ the exact value is
+\begin{equation}\label{eq:sub}
+          -x E/t-(b(p-b)-1)x(t-x).
+\end{equation}
+Here $b(p-b)>1$ by \eqref{eq:slopes}. If $x\ge t/2$ or
+$nt\le t_0$ the first term gives $F\le-\Omega(E)$. Otherwise
+$i\ge b x+\eta x(t-x)/t$ gives $F\le-\Omega(x)$.
+
+In both subsections there are only $O_p(n^2)$ overlap sizes.
+Since $n^2E\ge C\log(n+2)$, by increasing $C$ the total just
+estimated is $O(n^{-D-3})$. All constants implicit in the tests
+and in the overlap estimates are independent of $C$.
+
+\section{The coefficient of the leading term}\label{sec:zero}
+Return to $x,z$ in the original order. It remains to bound
+the other overlaps by $1+O(n^{-D-3})$ collectively, in the
+second moment divided by the square of the retained mean.
+Unretained incidences are independent whenever $x=0$ or $z=0$.
+
+When full image is not required in retention, there are three
+possibilities. With both sources large, ignore the two tests
+for an upper bound at $x=0$ or $z=0$. The normalization is
+changed by a factor $1+q^{-\Omega(n)}$ since failures of the
+tests are exponentially rare. With one small positive source,
+only overlap zero on that side remains. The two retained events
+are independent there, since they test disjoint input subspaces
+in that orientation. For $m=0$ the incidences themselves are
+deterministic. When $\ell<\rho$ and full image is required,
+the tested side is $J$ and the retained events are again
+independent for $x=0$.
+
+It remains to handle $\ell\ge\rho$ and $e<\kappa$.
+The expansion tests here have exponentially small conditional
+failure probability as shown in Section~\ref{sec:pairs}. Hence
+we may count full-image incidences alone on the remaining
+overlaps. At $x=0$ they are independent. Consider $z=0$, including
+$m=0$. Choose a small fixed $\delta>0$. By the Grassmannian
+intersection estimate the fraction with
+$x>(2\ell-1)_++\delta$ is $O(n q^{-\delta^2 n^2})$.
+If $1-2\ell>\delta$, all positive $x$ together have probability
+$q^{-\Omega(n)}$. We may ignore these tails since at $z=0$
+the incidence probabilities multiply and the extra marginal
+full-image probabilities are bounded below.
+
+For the remaining positive $x$,
+\begin{equation}\label{eq:shared}
+ B-2m-px=2p\ell-B-2e-px\ge p-B-2e-2p\delta>0
+\end{equation}
+with a uniform gap for sufficiently small $\kappa,\delta$.
+Given both incidences, the $pnx$ columns on the common input
+are uniform in the intersection of the two target spaces, of
+dimension $n(B-2m)$. In particular they are linearly independent
+except with probability $q^{-\Omega(n)}$.
+Given any independent common columns, extend a common input basis
+to bases of the two input planes. The two remaining blocks are
+independently uniform in the respective target spaces.
+The probability of completing full image on either side depends
+only on the number of common columns, by changes of target basis.
+It differs by $q^{-\Omega(n)}$ from the single-incidence
+probability of full image, since for one incidence the common
+columns are also independent with this accuracy. Thus the joint
+full-image probability is bounded by the product of the marginal
+ones times $1+q^{-\Omega(n)}$. This proves the required estimate
+on all remaining terms.
+
+We have proved
+\[
+               \mathbb E U^2/(\mathbb E U)^2
+                          \le1+O(n^{-D-3}).
+\]
+Chebyshev gives $U\ge\mathbb E U/2\gg q^{E_{L,M}}$ with the
+required probability. Whenever full image was deferred we have
+$e\ge\kappa$, so the expected number of incidences failing full
+image is $O(q^{E_{L,M}-\kappa n})$ by the rectangular rank
+bound or the product in \eqref{eq:mean}. Discard these by Markov.
+Each surviving $J$ determines $P$ uniquely. A union bound over
+$O_p(n^2)$ sizes finishes Theorem~\ref{thm:main}.
+
+\paragraph{Why allow a logarithmic error?}
+A label with negative first-moment exponent can occur
+with probability bounded away from zero. For example take $p=3$,
+$y=2n+2$, $L=2$, $s=5$. Then $E_{L,M}=-1$.
+The number of lines of rank-two $n$ by $3$ matrices is
+$\asymp q^{2n+1}$. Their events of lying in the kernel of
+the combined row are pairwise independent, each with
+probability $q^{-y}$. The mean is $\asymp q^{-1}$ and the
+second moment is at most the mean plus its square. At fixed
+$q$ the probability of at least one such line therefore stays
+bounded away from zero. Its two-dimensional coordinate support
+has image dimension at most five. The expected number of
+$2$-planes with image dimension at most four is
+$q^{-\Omega(n)}$ by \eqref{eq:mean}. Hence the specified
+label occurs with probability bounded away from zero, despite
+its negative exponent.
+
+\begin{thebibliography}{9}
+\bibitem{third} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/third-arrow.tex}
+{\emph{The third arrow and the ground field}}, 2026.
+\end{thebibliography}
+\end{document}
