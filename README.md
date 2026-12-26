@@ -80,3 +80,5 @@ Part of the Eidetic Arithmetic release program.
 - [Generator spans and regular pencils (26 December 2026)](research-drafts/regular-pencils-and-generator-spans-2026-12-26/): two exact PDF/TeX research drafts on sharp generator-span specialization, fixed-field counting obstructions, and regular-pencil cumulative loss. Three original checkers and fresh finite verification are included.
 
 - [Two and three radical arrows (26 December 2026)](research-drafts/two-and-three-arrows-2026-12-26/): three exact PDF/TeX drafts extend arbitrary two-arrow split comparisons, identify the quadratic geometric/finite-field count gap at three arrows, and prove a same-field small-defect comparison with a sharp one-unit allowance. Original checker routines freshly replayed; unrestricted large coupled three-arrow splits remain open.
+
+- [Graph translation: near-full thresholds and few-term profiles (26 December 2026)](research-drafts/graph-translation-2026-12-26/README.md): dated research drafts, exact sources and finite-check material, with verification boundaries preserved.

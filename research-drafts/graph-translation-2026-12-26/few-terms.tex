@@ -1,0 +1,494 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Two terms and a rectangular third term},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Hom}{Hom}
+\newtheorem{cor}[theorem]{Corollary}
+\title{Two terms and a rectangular third term\\
+\large Uniform translation bounds on individual graph spaces}
+\author{Local algebras research program}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any four fixed rectangular maps over a finite field, translating
+$S_1 f T_1+S_2 f T_2$ increases the number of low-rank outputs
+by at most $q$ to a constant times the smaller output dimension.
+We prove the same result for three terms when the larger reduced
+dimension is at least eighteen times the smaller one. A second
+three-term criterion uses changes drawn from just a subspace of
+the available matrices. The criteria give all-budget splitting
+bounds for radical modules, including examples with quadratic excess
+in the ordinary submodule count.
+\end{abstract}
+
+\section{The graph estimates}\label{sec:main}
+
+Over $\F_q$ take $T_i:K\to X$, $S_i:U\to W$, $1\le i\le p$,
+and arbitrary $Z:K\to W$. Let
+\[
+  \Phi f=\sum_{i=1}^p S_i f T_i,\qquad
+  A_h(Z)=\#\{f\in\Hom(X,U):\rk(Z+\Phi f)\le h\}.
+\]
+Unless specified otherwise restrict $K$ to a complement of the common
+kernel of the $T_i$ and project $W$ onto $\sum_i S_i U$.
+This leaves centered ranks unchanged and can only lower shifted
+ranks. With these reductions the two tuples $T=(T_i)$ and
+$S^*=(S_i^*)$ are jointly injective. Write
+$n=\dim K$, $m=\dim W$, $\ell=\min(n,m)$ after reduction.
+
+\begin{theorem}\label{thm:main}
+At every rank cutoff $h\ge0$,
+\begin{equation}\label{eq:main}
+             A_h(Z)\le q^{O(\ell)} A_h(0)
+\end{equation}
+in either of the following cases.
+\begin{enumerate}
+\item $p\le2$.
+\item $p=3$ and $\max(m,n)\ge18\ell$.
+\end{enumerate}
+The constants are absolute. Moreover, for $p=3$, if $K$ splits
+into blocks of dimensions at most $w$ whose coordinate supports
+$\sum_i T_i K_j$ are independent, the exponent $O(n+w^2)$
+suffices at all cutoffs. One may transpose.
+\end{theorem}
+
+The comparison for pairs of arrows in \cite{two} bounds a sum
+over all projected planes and intersections. Equation~\eqref{eq:main}
+handles every single pair of such planes, including those arising
+in a larger arrow system. A matrix space translated by $Z$ has
+a common multiplicity of parameter lifts. Thus any of the estimates
+for $\Phi$ is also a comparison of numbers of distinct matrices.
+
+\paragraph{Two uses of the theorem.}
+At $p=3$ a linear combination of the $S_i$ of bounded rank
+with nonzero coefficients as a vector suffices for
+$q^{O(n+m)}$ at any aspect ratio. The same holds for the $T_i$.
+In Section~\ref{sec:applications} we give the precise perturbation
+estimate and apply it to all generator and length budgets.
+The rectangular condition also allows a comparison on a single
+group of columns after the other groups have been frozen, provided
+the variables on this group are independent and the residual
+dimension is large. We first prove that part for two terms,
+then treat arbitrary pencils, then return to three terms.
+
+\section{Changing one vector and one functional}\label{sec:changes}
+
+We recall the rank-one calculation in \cite{updates}.
+For $G=\Phi f$ put $B=\ker G$, $D=\ker G^*$ and $j=\rk G$.
+For $\lambda\in X^*$ and $y\in U$ put
+\[
+  g=f+y\lambda,\qquad G'=\Phi g=G+VR,\qquad
+  Rx=(\lambda T_i x)_i,\qquad Ve_i=S_i y .
+\]
+Use primes for $G'$ and put $\delta=j'-j$.
+In the coefficient space and its dual let
+\[
+ P=R(B),\quad Q=V^*D,\qquad P'=R(B'),\quad Q'=V^*D'.
+\]
+With $r,s,r',s'$ their respective dimensions,
+\begin{equation}\label{eq:ident}
+ r'=r-\delta,\qquad s'=s-\delta,\qquad
+ P'\subseteq Q^\perp,\qquad Q'\subseteq P^\perp .
+\end{equation}
+Indeed $B\cap\ker R=B'\cap\ker R$ and $VR(B')\subseteq\im G$.
+Transpose to obtain the two other statements. In particular
+$r'+s'\le p-\delta$.
+
+For coefficient subspaces $H$ write $T_H B$ for the span
+of the images of $B$ under all combinations $T_w=\sum_i w_iT_i$,
+$w\in H$, and likewise for $S^*$. At fixed $g,P',Q'$ the number of
+preimages $(f,\lambda,y)$ is at most
+\begin{equation}\label{eq:reverse}
+  q^{\dim X+\dim U-E},\qquad
+  E=\dim T_{(P')^\perp} B'+\dim S^*_{(Q')^\perp}D' .
+\end{equation}
+Indeed $\lambda,y$ annihilate these two spaces and determine $f$.
+Both \eqref{eq:ident} and \eqref{eq:reverse} hold also at
+$G$ in any larger matrix space containing $\im\Phi$,
+when one counts matrices instead of parameters and changes
+$G$ by $\Phi(y\lambda)$.
+
+Suppose $0\le h<\ell$, and use $k=\ell-h$.
+Denote the number at centered rank $j$ by $C_j$.
+Counting a $k$-plane in the kernel, after transposition if necessary,
+gives
+\begin{equation}\label{eq:inc}
+ A_h(Z)\le 4\sum_{0\le j\le h} C_j q^{k(h-j)}.
+\end{equation}
+Each marked system is affine linear. The factor four comes from
+$\gb{\ell-j}k\le4q^{k(h-j)}$. For $p\le3$ we shall use the
+following observation. At a given $j\le h-p$ suppose that for each
+centered point at least a quarter of the changes yield a property
+of $(G,G',P',Q')$. Suppose these changes always have $E\ge b(\delta)$.
+Then
+\begin{equation}\label{eq:max}
+           C_j\le q^{23}\max_\delta C_{j+\delta}q^{-b(\delta)},
+\end{equation}
+where the maximum is over the allowed changes. This follows by
+counting both ways in \eqref{eq:reverse}. There are at most
+$q^{2p^2}$ choices of $P',Q'$ by listing $p$ spanning vectors
+for each, and $4(2p+1)\le q^5$.
+
+\begin{lemma}\label{lem:many}
+Assume $0\le h<n\le m$ and $k=n-h$.
+Suppose the span of all coefficient vectors $v$ with
+$\rk S_v<2n$ has dimension at most one. For $p=2$ the bound
+\eqref{eq:main} holds. For $p=3$ it holds if $m\ge 9n$.
+\end{lemma}
+\begin{proof}
+If $k\le 50$, \eqref{eq:inc} suffices. Assume $k>50$
+and some centered rank exceeds $h$.
+Use a coefficient basis with all the low directions on
+the last line, changing $T$ dually. Call $1,\ldots,p-1$
+the first group. Fix $G$ of rank $j\le h-p$.
+
+If some $T_i$ in the first group is nonzero on $B$, with probability
+at least $1/2$ the projection of $P$ to this group is nonzero.
+Then $Q'\subset P^\perp$ cannot contain every first-group vector.
+Thus $(Q')^\perp$ contains some coefficient $v$ outside the last line.
+In \eqref{eq:reverse} the second summand alone is at least
+\[
+                  \rk S_v-j'\ge2n-h\ge 2k .
+\]
+If $\delta=3$, then $Q'=0$ and the second summand is at least
+$(m-j')/3$ by joint injectivity. This is at least $3k$
+under $m\ge9n$ since $j'\le h$.
+
+It remains that all first-group maps $T_i$ vanish on $B$.
+Here $P$ is contained in the last line and $\delta\le 1$.
+With probability at least $1/4$ the last basis vector $e_p$
+does not belong to $P'$. In fact if $I=\im G$ and $J:I\to K$
+is a right inverse, every $u\in P'$ satisfies
+\[
+               Vu\in I,\qquad u+RJVu\in P,
+\]
+by writing $u=Rx$ with $x\in B'$. The first test fails for $e_p$
+with probability at least $1/2$ unless $S_p U\subseteq I$.
+In that event the second fails with probability at least $1/4$
+if any $T_i J S_p$, $i<p$, is nonzero, by testing
+$\lambda T_i J S_p y$. If they all vanish, every centered
+matrix sends $G^{-1}(S_p U)=B+J S_p U$ into $S_p U$,
+bounding its rank by $j$, a contradiction.
+
+Consequently on these changes $(P')^\perp$ contains a vector with
+nonzero last coordinate. The corresponding combination of $T$
+is injective on $B$ by joint injectivity. Restricting to $B\cap B'$
+in \eqref{eq:reverse} gives $E\ge n-j-p\ge k$.
+
+In both cases the designated changes have
+$E\ge k\max(1,\delta)$. Maximize $C_j q^{(k-40)(h-j)}$ for
+$j\le h$. If $j\le h-p$, \eqref{eq:max} would give
+\[
+        1\le q^{23}\max_\delta q^{(k-40)\delta-k\max(1,\delta)}<1 .
+\]
+Hence $h-j<p$. Replacing the tilt by the original one costs at most
+$40h$ in the logarithm. Now \eqref{eq:inc} proves the lemma.
+\end{proof}
+
+\section{Two terms on a single graph}\label{sec:two}
+
+For $p=2$ and $m\ge5n>0$, the lemma applies automatically.
+Otherwise two independent combinations of rank less than $2n$
+would together span a target of dimension less than $4n$.
+Transposition is allowed throughout since the transpose of the
+variable still varies freely.
+
+\paragraph{Resetting one block.}
+Suppose $K$ has a decomposition into subspaces whose images under
+all $T_i$ have independent joint supports across the blocks.
+Then the columns in each block are parametrized independently
+of the other blocks by specifying $f$ on that support.
+At a block of width $u$ freeze all other columns and quotient
+$W$ by their span, of dimension $z$. The remaining test has
+cutoff $h-z$. Negative cutoffs are empty and cutoffs at least
+$\min(u,m-z)$ are automatic. The projected row $S$ is still
+onto. Thus if $m-h\ge 5u$, the rectangular two-term estimate
+resets that block at cost $q^{O(u)}$ regardless of the shifts
+on all the other columns. Sum over the frozen choices.
+This argument applies to rows by transposition.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $p\le2$]
+One term can be padded by zero. By the rectangular cases and
+transposition it suffices to prove a cost $q^{O(L)}$,
+$L=m+n$, for all pairs. Assume $h<\ell$ and $k=\ell-h>\sqrt L$,
+using the rank deficit bound \cite[Theorem 1.1]{near} otherwise.
+
+Decompose $T_1,T_2$ into Kronecker blocks over $\F_q$.
+We use only the elementary properties of the canonical form
+recalled in \cite{two}. Each block has generic nullity at most
+one, measured over $\F_q(z)$ for $T_1+zT_2$. Indeed a regular
+pencil has generic nullity zero, and the two singular types
+are multiplication by $1,z$ between consecutive spaces of
+polynomials, and the transpose pairs. Their generic nullities
+are zero and one. Ignore blocks of source dimension zero.
+The source dimensions are the widths for resetting columns,
+and the joint supports are independent across blocks.
+
+Reset every block of width at most $k/5$ as just described.
+The total logarithmic cost is $O(n)$. Freeze those reset columns
+and quotient by their span. On the remaining tuple $T$
+there are at most $5n/k$ blocks. Thus every $v$-plane in its
+domain satisfies
+\begin{equation}\label{eq:generic}
+         \dim(T_1 E+T_2 E)\ge v-5n/k\qquad(\dim E=v),
+\end{equation}
+by applying the generic pencil on that plane. This holds also
+on every subsequent restriction.
+
+At this stage compute the new deficit $k'$ using the current
+cutoff and smaller dimension. If the test is trivial we are done.
+For $k'\le\sqrt L$ use \cite[Theorem 1.1]{near} on the remaining
+graph. Otherwise decompose the \emph{current} dual tuple $S^*$
+into Kronecker blocks, reset those of width at most $k'/5$
+and freeze their rows. This costs $O(m)$ in the logarithm.
+Quotienting by their span on the transposed side restricts the
+previously retained $T$ and hence preserves \eqref{eq:generic}.
+The retained dual tuple has the analogous bound $v-5m/k'$.
+
+Now use the support estimate \cite[Theorem 2.1]{updates}.
+In its notation the two minimum support dimensions on $v$-planes
+sum to at least $2v-5\sqrt L$, since $k,k'>\sqrt L$.
+The logarithmic loss is $O(L+(5\sqrt L)^2)=O(L)$.
+Sum the comparisons over the frozen data in reverse order.
+This proves the result with cost $q^{O(\ell)}$ since the
+nonrectangular ratios have $L<6\ell$.
+\end{proof}
+
+\section{Three terms with a large opposite dimension}\label{sec:three}
+
+\begin{proof}[Remaining cases of Theorem~\ref{thm:main}]
+By transposition suppose $m\ge18n$, with $0\le h<n$.
+By Lemma~\ref{lem:many} we are left with two independent
+combinations of the $S_i$ having ranks less than $2n$.
+Choose them as $S_1,S_2$ and change $T$ dually.
+
+Let $U_1=\ker S_1\cap\ker S_2$ and
+$F=\im S_1+\im S_2$. The map $S_3:U\to W/F$ is onto,
+$\dim F\le4n$, and $U_1$ has codimension at most $4n$.
+Consequently $S_3 U_1$ contains a space $W_e$ disjoint from $F$
+of dimension $m_e\ge m-8n$. Choose a complement $W_c$ containing
+$F$ of dimension $m_c\le8n$. In particular
+\begin{equation}\label{eq:margin}
+                     m_e\ge m_c+2n .
+\end{equation}
+Take $U_e\le U_1$ mapped isomorphically to $W_e$, and
+$U_c=S_3^{-1}(W_c)$. This splits the tuple into two independent
+parts, since $U=U_e\oplus U_c$ and both $S_1,S_2$ vanish on $U_e$.
+
+The $W_e$ rows are independent arbitrary members of
+$L=\im T_3^*\le K^*$, with a fixed parameter multiplicity.
+Remove their shifts row by row at cost one. Indeed after quotient
+by the other rows each single row either passes freely or must
+vanish in that quotient. Group the reset rows by their span
+$J\le L$, of dimension $r\le r_*=\min(h,\dim L)$.
+For each $J$ there are between $q^{m_e r}/4$ and $q^{m_e r}$
+such matrices, since $m_e\ge r$.
+For the other rows the remaining test is rank at most $h-r$
+on $J^\perp$.
+
+Select one $r_*$-plane $J'\le L$ containing $J$ and put
+$\delta=r_*-r$. Restricting the shifted remaining rows further
+to $(J')^\perp$ gives rank at most $h-r_*+\delta$.
+Subtract one of at most $q^{(n+m_c)\delta}$ matrices of rank
+at most $\delta$ to reduce this rank to at most $h-r_*$.
+Indeed use a rank factorization for the subtracted matrix.
+For each such fixed new shift compare to the center at $h-r_*$.
+If $r_*=h$, the test is linear vanishing. Otherwise $J'=L$ and
+$T_3$ vanishes on $(J')^\perp$. In that case the two-term
+result just proved gives cost $q^{O(n)}$.
+
+Restore the exterior rows with span $J'$. Their number grows by
+at least $q^{m_e\delta}/4$. Each $J'$ comes from at most
+$4q^{r\delta}$ old spaces of dimension $r$. By \eqref{eq:margin}
+these gains pay both the correction and the multiplicity, up to
+an absolute factor. Sum over $r$ to finish the rectangular case.
+
+Finally take the independent blocks of width at most $w$.
+When $h<\ell$ and $\ell-h\le18w$ the estimate in \cite{near}
+has exponent $O(w^2)$. Otherwise freeze the other columns one
+block at a time. After quotienting, the opposite dimension
+is at least $m-h>18w$ whenever the frozen choice can pass.
+Each block of width $u$ therefore costs $q^{O(u)}$ to reset.
+Summing the widths gives the assertion.
+\end{proof}
+
+\section{Using only some of the changes}\label{sec:selected}
+
+\begin{prop}\label{prop:subspace}
+In this proposition use the original dimensions $m,n$.
+Let $\mathcal E\subseteq\Hom(K,W)$ be any linear space containing
+all $S_1 f T_1+S_2 f T_2$. Suppose for some integer $d\ge0$ that
+every nonzero combination in the pencil $T$ (meaning its coefficient
+vector is nonzero) has rank at least $n-d$, and some combination in
+$S$ has rank at least $m-d$.
+At every cutoff, translating $\mathcal E$ increases the number
+of matrices passing the rank test by a factor at most
+$q^{O(1+\ell+d^2)}$.
+\end{prop}
+\begin{proof}
+Use the changes of Section~\ref{sec:changes} within $\mathcal E$.
+Assume $0\le h<\ell$, and let $k=\ell-h$.
+At $j\le h-2$ with $\ell-j>d+10$, with probability at least $1/4$
+one has $r=2$ and $s\ge1$. Indeed on $B$ every nontrivial
+combination of $T$ has rank at least $n-j-d$, and on $D$
+some combination of $S^*$ has rank at least $m-j-d$.
+Test the $q+1$ lines on the first side and one on the second.
+
+Now $Q'=0$, so $\delta=s\ge1$.
+For $\delta=1$ the reverse count earns at least $m-j'-d$
+from $S^*$, and for $\delta=2$ it also earns $n-j'-d$
+from $T$, since $P'=0$. Thus
+\[
+               E\ge\delta(\ell-j'-d).
+\]
+Put $F(u)=(k-40)u-d\min(u,d+2)$ and maximize $C_j q^{F(h-j)}$.
+In the range just considered, $u=h-j$ satisfies
+\[
+         F(u)-F(u-\delta)\le \delta(k+u-\delta-d)-40\delta .
+\]
+For $u-\delta\ge d$ drop the nonnegative excess
+$u-\delta-d$. Otherwise both minimum terms are in the linear part.
+This contradicts \eqref{eq:max}. Thus $u<2$ or $k+u\le d+10$
+at the maximum. The difference $ku-F(u)$ is at most
+$40h+d(d+2)$, and \eqref{eq:inc} finishes the proof.
+\end{proof}
+
+For example write $\mathcal D=\mathcal E^\perp\subseteq\Hom(W,K)$
+under the trace pairing. If $A\in\operatorname{End}(K)$ and
+$B\in\operatorname{End}(W)$ satisfy $AG=GB$ for all $G\in\mathcal D$,
+then $\mathcal E$ contains all $fA-Bf$.
+It suffices that every rational eigenspace of $A$ have dimension
+at most $d$, since the first pencil is $(A,I)$ and the second
+contains $I$. This test allows the dual space to have full-rank
+members and large dimension.
+
+\section{All budgets in a two-step split}\label{sec:applications}
+
+Let the module $M$ have top $V\oplus U$, bottom $Y\oplus W$,
+and radical actions, zero on the bottom, given by
+\[
+          (v,u)\longmapsto(R_i v,Z_i v+S_i u),\qquad 1\le i\le3 .
+\]
+Let $M_0$ have $Z_i=0$, and put $N=\dim M$. Let $T_i$
+be the projections from $K=\ker([R_1\ R_2\ R_3])\le V^3$.
+As usual $H_M(t,s)$ counts top $t$-planes with combined image
+dimension at most $s$, $S_{b,e}(M)$ counts submodules of
+dimension $e$ generated by at most $b$ elements and
+$L_{b,D}=\sum_{e\le D}q^{-b(D-e)}S_{b,e}$.
+
+\begin{theorem}\label{thm:applications}
+The bounds
+\[
+ H_M(t,s)\le q^C H_{M_0}(t,s),\qquad
+ S_{b,D}(M)\le L_{b,D}(M)\le q^C L_{b,D}(M_0)
+\]
+hold at all cutoffs with the following exponents.
+\begin{enumerate}
+\item If some combination with nonzero coefficient vector of
+the $S_i$ or of the $T_i$ has rank at most $d$, take $C=O((1+d)N)$.
+\item Suppose, in some arrow basis, the following two conditions hold.
+For every $(u,v)\ne(0,0)$ the map
+\[
+     (x,z)\longmapsto (uR_1+vR_2)x+R_3 z
+                    \quad\text{from }V^2\text{ to }Y
+\]
+has nullity at most $d$. Some combination of $S_1,S_2$ maps
+$\ker S_3$ into $W$ with image of codimension at most $d$.
+Then take $C=O(1+N+d^2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a top projection $P\le V$ and intersection $J\le U$.
+By the graph formula of \cite[Section 2]{blocks}, the remaining
+test has $T_i$ restricted to $K\cap P^3$ and $S_i$ induced on
+$U/J$ with target $W/\sum_i S_i J$.
+Only the constant depends on the extension.
+
+In the first case the small rank survives these operations.
+Use dual coefficient changes on the two tuples to write the graph as
+$\Psi f+H f$ where $\Psi$ has two terms and $\rk(H f)\le d$
+for every $f$. If $h<d$ use \eqref{eq:inc} for the whole graph,
+whose factor is at most $4q^{h\ell}$ when $h<\ell$.
+If $h\ge d$, each shifted success at $h$ gives
+$\rk(Z+\Psi f)\le h+d$. Subtract one of at most
+$q^{2d(m+n)}$ matrices of rank at most $2d$ to reach rank at
+most $h-d$, using the dimensions before any further reduction.
+For each fixed new shift apply Theorem~\ref{thm:main} to $\Psi$.
+All centered solutions thus counted have
+$\rk(\Psi f+H f)\le h$. This gives the first bound.
+
+In the second case a vector in the kernel of
+$\alpha T_1+\beta T_2$, with $(\alpha,\beta)\ne(0,0)$,
+has coordinates $(-\beta x,\alpha x,z)$, giving exactly the
+stated nullity test. It persists on $K\cap P^3$.
+Restrict changes of $f$ to maps into the image of $\ker S_3$
+in $U/J$. Then the third term vanishes, and the cokernel
+dimension of the chosen combination in the projected bottom
+cannot increase. Apply Proposition~\ref{prop:subspace} inside
+the full graph image, restoring the common lift multiplicity.
+
+In both cases sum over $P,J$ and use the nonnegative weights
+in the summation by parts of \cite[Proposition 1.2]{blocks}.
+\end{proof}
+
+\paragraph{An example with large excess.}
+Let $a=mz$, $m$ even and $z\ge3$. On $V=\F_q^a$ let $A$
+act on $m$ copies of $\F_{q^z}$ as multiplication by a generator
+of the field over $\F_q$. Take $K=\{(x,Ax,A^2x)\}$ and use the
+quotient row $V^3\to V^3/K$.
+Let $P:\F_q^{a/2}\hookrightarrow V$ include the first half of
+the copies. On $U=V\oplus\F_q^{a/2}$ take the maps into $W=V$
+\[
+          S_1=(-A,-A^2 P),\qquad S_2=(I,0),\qquad S_3=(0,P).
+\]
+All nonzero coefficient vectors give invertible $T$-combinations
+and $S$-combinations of rank at least $a/2$. Yet the second test
+in Theorem~\ref{thm:applications} holds with $d=0$.
+
+At full projection and zero intersection the graph is
+\[
+          f_1 A-A f_1 + P f_2 A^2-A^2 P f_2 .
+\]
+The second difference is in the image of the first operation,
+by using $P f_2 A+A P f_2$ in place of $f_1$.
+The codimension is the dimension $zm^2$ of the centralizer
+of $A$, superlinear if $m$ grows. At support size $a$ the
+deficit in \cite{updates} is at least $3a-a-3a/2=a/2$.
+For the ordinary count of \cite{profile}, the total top is $5a/2$
+and the total bottom $3a$. In either module take the entire
+subobject top and subobject bottom with arbitrary graph into the
+quotient bottom. Their weighted ordinary exponent is
+$3a^2-a^2/8$, exceeding $(11a/8)^2$ by $63a^2/64$.
+Thus the ordinary test, the support test,
+and a bound by the graph codimension alone can all miss the
+linear comparison.
+
+\begin{thebibliography}{9}
+\bibitem{blocks} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/graph-blocks.tex}
+{\emph{Splitting three arrows over one field}}, 2026.
+\bibitem{near} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/near-full.tex}
+{\emph{A comparison depending only on the rank deficit}}, 2026.
+\bibitem{two} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/two-arrows.tex}
+{\emph{Two arrows with a length cutoff}}, 2026.
+\bibitem{updates} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/rank-updates.tex}
+{\emph{Rank-one changes of a shared graph map}}, 2026.
+\bibitem{profile} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/ordinary-profile.tex}
+{\emph{Every generator budget from one ordinary count}}, 2026.
+\end{thebibliography}
+\end{document}
