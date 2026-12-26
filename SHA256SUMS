@@ -18,7 +18,7 @@ e32875a0143edcf6fb2429ae7b0bcc34ebce64cd996dbdf45089450baeac33db  ./Lean/Brianco
 a8d0366eaa1f2a631fa7c2e5c5b7e5d392a548019401a823bd97be7493e56c58  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/Briancon-Iarrobino-Conjecture-Hall-Mass-and-Hankel-Moments.pdf
 6f6d0fa0dd9303d11ac166746a01ff5de51c4be23c323218d8f5c7cf9b791797  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/Briancon-Iarrobino-Conjecture-Hall-Mass-and-Hankel-Moments.tex
 fa208b715bd2a0c5d90c886923692656a7f5ae89b4560308e04e3083f652243d  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/PROOF-AUDIT.md
-9c2e67c9f6b4b1e766c87a680633491868e6ffe54fa01bcf2e4f10be9e947e02  ./README.md
+65ad3b0b23c3af0447d238fae46bbda64efb7d4ef39ec72cc681cfb5f4a9f194  ./README.md
 63bcfae2b494d0d5870e810ab563155b1ecae0814510cb6cc16d79e8d0888d42  ./research-drafts/fixed-field-quarter-2026-12-26/bands.pdf
 a2ae24f46381f045bc00d615d2a0ce58d8acb0e4e71a57968b349f95d1c04a8c  ./research-drafts/fixed-field-quarter-2026-12-26/bands.tex
 81ea843d644923fe86c4858afbdf906ce8f7939fe49df9daec9ebfad7121d740  ./research-drafts/fixed-field-quarter-2026-12-26/betti.pdf
@@ -115,9 +115,13 @@ ccf8fe574cae61c96455e0d9ae81767f4c04ca677593e9f1c676a74a9c50e774  ./research-dra
 a61c8cf19010bfff21fab7e2e43fc53b2da875abd7639f8c1e9fa7b7631ee13b  ./research-drafts/threefold-cap-and-determinants-2026-12-26/notes-2026-12-26/astra-subcritical.md
 2014e56fa8a99c0e87aa06333b42376172c00459eeba26c2616a68058bd13c45  ./research-drafts/threefold-cap-and-determinants-2026-12-26/pencils.pdf
 8cdcaded8d2da8fc20e33f11cbd9f00fb5a0d62ee3e255c18b391b8a2ca367bd  ./research-drafts/threefold-cap-and-determinants-2026-12-26/pencils.tex
-b4a5ae5df2752b67be658223f422d4719b224e9c88f6420af201156143d3bf52  ./research-drafts/threefold-cap-and-determinants-2026-12-26/README.md
-8ec13c3c50b3784e44f9d21f6d14a2d5b11ac073076391e5c52a66aaf1e68c3c  ./research-drafts/threefold-cap-and-determinants-2026-12-26/REPLAY.txt
-d34aa104977abfcb0273b28732dd7f293ead40cbe3d2fc5bd15056311ab7ec08  ./research-drafts/threefold-cap-and-determinants-2026-12-26/SHA256SUMS
-34c78fdca71e6d3c0f79faf27f06b818503313559c98b5346a29929c2afe8457  ./research-drafts/threefold-cap-and-determinants-2026-12-26/SOURCE-PINS.tsv
+29a2c98785281dea61f58f4db2aa325867299e5e21575a8bae64ca17762584d8  ./research-drafts/threefold-cap-and-determinants-2026-12-26/README.md
+2568c97bf16f356a22be0d92b6b58f185ee53ee464e73d4c3a54f6745da782cb  ./research-drafts/threefold-cap-and-determinants-2026-12-26/REPLAY.txt
+b78095db072ccecc9db84d7e9e15ab68cbf6b48c618ebe19c62066d1e56636bc  ./research-drafts/threefold-cap-and-determinants-2026-12-26/SHA256SUMS
+3f0506b969b0768f9fb57d440d813a33c7d5d6696d0f47463652e917dcec85c7  ./research-drafts/threefold-cap-and-determinants-2026-12-26/SOURCE-PINS.tsv
 22cd66d0f3aad6370a1ddfc2bc5252d31d81000c13210a03af53b412cf7cab5a  ./research-drafts/threefold-cap-and-determinants-2026-12-26/unrestricted-three.pdf
 429fad5b8903a99c229e7543536984eec1ac4592f73fa400e31cb0b8afd37dc8  ./research-drafts/threefold-cap-and-determinants-2026-12-26/unrestricted-three.tex
+9c5ae6d96d4dc5254ae0b028f0884ccdc64249cb39c65d3bfb4c1571f875698a  ./research-drafts/threefold-cap-and-determinants-2026-12-26/smith-balance.md
+2c1f3ce6b1e46abb624e8fd55ca296738ecc745fc815f2734e78c3855ada2374  ./research-drafts/threefold-cap-and-determinants-2026-12-26/first-mixed.md
+f0f40676dbb7db6f23e6cd5bc634792335ef11c1936c08ee5ddd0da54faf6fab  ./research-drafts/threefold-cap-and-determinants-2026-12-26/checks/smith_balance.py
+ffae7158f0f1c0326295e8c19713b40923889bf9ceb7778abca3224b5952bf7a  ./research-drafts/threefold-cap-and-determinants-2026-12-26/checks/first_mixed.py

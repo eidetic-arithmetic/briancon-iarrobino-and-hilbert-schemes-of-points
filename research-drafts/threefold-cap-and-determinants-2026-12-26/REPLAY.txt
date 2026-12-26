@@ -28,3 +28,12 @@ Newton volumes, lattice counts, and erosion: {'single halfspaces': 1440, 'exact 
 Fractional covers, marked Stirling bounds, and stability: {'uniform covers': 7317, 'marked covers': 32589, 'marked Stirling bounds': 7317, 'marked minimum facets': 1731, 'strict facets': 15}
 Coordinate-component multiplicity with generic lengths: 6750 cases
 Nonmonomial parameter ideal (x²+y³,xy): powers 1–3 over F2/F3, e(I)=5; initial multiplicity 6
+
+Continuation checks replayed 26 December 2026 UTC from exact pinned bytes in memory. Both exit codes 0. These finite checks do not independently certify the written asymptotic proofs.
+
+checks/smith_balance.py:
+Six binary nodes and four independent cubic residues verified.
+49 arrangements, 2009 higher layers and 1029 contact identities verified.
+
+checks/first_mixed.py:
+200 mixed caps, 4200 exceptional strata, 9400 depth comparisons verified.
