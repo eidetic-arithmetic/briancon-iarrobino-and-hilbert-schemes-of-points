@@ -1,0 +1,576 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Counting almost invariant spaces after splitting},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cA}{\mathcal A}
+\title{Counting almost invariant spaces after splitting\\
+\large A linear error in the logarithm for regular pencils}
+\author{Local algebras research program}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over a finite field, splitting a filtration of an operator can
+destroy every subspace in a given growth stratum. We show that
+the cumulative count up to the same growth loses at most a
+factor $q^{6n}$ in dimension $n$. It suffices that the counts
+of invariant subspaces increase weakly in each dimension.
+The result holds for every regular matrix pencil, including those
+with no invertible member over the ground field. The proof builds
+many invariant direct summands whose quotients still support the
+required chains. We deduce the same bound for submodule counts
+with a generator budget and a length cutoff, weighting each lost
+dimension by $q^{-b}$ for budget $b$. Examples force a linear
+error in the logarithm even for a fixed local algebra.
+\end{abstract}
+
+\section{Where the smaller spaces enter}
+
+Write $k=\F_q$. A pencil $\cP=(A,B)$ consists of two maps
+$V\to W$ between $n$-dimensional $k$-spaces. It is regular if
+$A+sB$ is invertible over $k(s)$. For $C\le V$ define
+\[
+ g_\cP(C)=\dim(AC+BC)-\dim C,\qquad
+ a_\cP(t,g)=\#\{C\in\Gr_t(V):g_\cP(C)=g\}.
+\]
+Write $\cA_\cP(t,h)=\sum_{g\le h}a_\cP(t,g)$ and
+$I_\cP(t)=a_\cP(t,0)$. Regularity gives
+$0\le g_\cP(C)\le\min(t,n-t)$. For $(1,T)$ this is the
+growth of $C$ under one application of $T$, and $I_\cP(t)$
+counts the invariant $t$-planes.
+
+\begin{theorem}\label{thm:growth}
+Let $\cP,\cQ$ be regular pencils of the same size over $k$.
+If $I_\cP(j)\le I_\cQ(j)$ for every $j$, then
+\begin{equation}\label{eq:bounds}
+ a_\cP(t,g)\le q^{5n}\cA_\cQ(t,g),\qquad
+ \cA_\cP(t,h)\le q^{6n}\cA_\cQ(t,h).
+\end{equation}
+The hypothesis holds when we split off a subpencil on spaces of
+equal dimension, or pass to the associated graded of any such flag.
+\end{theorem}
+
+For example, let $T$ be multiplication by $z$ modulo $p^2$ for
+$p$ irreducible of degree $r\ge 2$. Split off the ideal $(p)$.
+The counts of $r$-planes at growth zero and one are
+\[
+\begin{array}{c|rr}
+ &0&1\\ \hline
+ \text{before}&1&(q^{2r}-q^r)/(q-1)\\
+ \text{after}&q^r+1&0 .
+\end{array}
+\]
+See \cite[Section~6]{span}. Even the cumulative count drops from
+13 to 5 at $q=r=2$. The error in its logarithm can be linear in
+$n=2r$. There is a further issue in using the extra growth-zero
+planes. A smaller radical can cost generators at fixed length.
+Section~\ref{sec:modules} shows how to spend the difference.
+
+Exact enumeration provides a useful comparison. For $(1,T)$,
+Prasad and Ram \cite[Propositions 3.3 and 3.4]{PR} recover the
+counts from $I$ by a triangular recurrence. Their intersection
+dimension is $t-g$ by rank-nullity for $C\to V/C$ induced by $T$,
+including for singular $T$. Ram \cite[Theorem 5.3]{Ram} counts the
+full profile of successive growth by symmetric functions. Inverting
+the incidence count in \cite[Section~6]{span} involves subtraction.
+The point of \eqref{eq:bounds} is to compare two operators despite
+this cancellation. We will give an upper count and a construction
+with the same quadratic exponent up to $O(n)$.
+
+\section{Two normalizations}
+
+\paragraph{Finite part and infinity.}
+After changes of bases we may identify $V$ and $W$ and write
+\begin{equation}\label{eq:normal}
+             (A,B)=(1,T)\oplus(N,1),\qquad N\ \text{nilpotent}.
+\end{equation}
+Here is a proof over $k$. Set $D_0=V$ and $D_{i+1}=B^{-1}(A D_i)$.
+The sequence decreases to a space $D$ with $BD\subseteq AD$.
+On $D$, $A$ is injective. Otherwise $A+sB$ sends $D$ into a
+space of smaller dimension. On $V/D\to W/AD$, $B$ is an
+isomorphism since $B^{-1}(AD)=D$. In these coordinates the
+quotient map induced by $A$ is nilpotent, since the images of
+$D_i$ in the quotient are its successive image spaces. The
+upper triangular pair now has diagonal blocks as in
+\eqref{eq:normal} and off-diagonal blocks $E,F$ respectively.
+Changing the two complements by graphs $Z,Y$ removes these blocks
+if $Z+E=YN$ and $TZ+F=Y$. The equation
+$Z-TZN=FN-E$ has a solution by nilpotence.
+
+The spaces of growth zero are precisely the direct sums of
+$T$-invariant and $N$-invariant spaces in \eqref{eq:normal}.
+Indeed, after extension to $k(s)$ a space of growth zero is
+invariant under $(A+sB)^{-1}B$. Its two blocks
+$(1+sT)^{-1}T$ and $(N+s)^{-1}$ have coprime minimal polynomials.
+Only the second has eigenvalue $1/s$ when present. Polynomial
+projections split the space, and on the two blocks we recover
+$T$ and $N$ from the respective operators $R$ by
+$(1-sR)^{-1}R$ and $R^{-1}-s$. The resulting projection and
+invariance conditions descend to $k$ by linear algebra. Conversely
+every such sum $U$ satisfies $AU+BU=U$.
+
+If a subpencil has spaces of equal dimension on both sides,
+the latter observation identifies both with the same $U$.
+To see that splitting increases $I$, work on each block with
+operator $\left(\begin{smallmatrix}S&E\\0&H\end{smallmatrix}\right)$
+relative to the invariant subspace. Fix an invariant intersection
+$J$ and an invariant projection $P$. Lifts correspond to maps
+$f:P\to U_{\rm block}/J$ satisfying
+$\bar S f+\bar E|_P=fH|_P$. The split count is the size of
+the homogeneous solution space, bounding the affine count.
+Multiply the two block counts and sum. Iteration gives the
+flag assertion.
+
+\paragraph{Small dimension.}
+In \eqref{eq:normal}, $A,B$ commute. The kernel of
+$(x,y)\mapsto Bx-Ay$ is exactly the image of $v\mapsto(Av,Bv)$,
+by the two blocks. Consequently
+\begin{equation}\label{eq:preimage}
+ H(C)=\{v:Av,Bv\in C\},\qquad
+ \dim H(C)=t-g_\cP(C).
+\end{equation}
+Taking annihilators gives
+$g_{(A^*,B^*)}(C^\perp)=g_\cP(C)$. We can replace both pencils
+by their transposes, reversing the invariant counts, and assume
+$t\le n/2$. This argument uses the same bases to identify the
+source and target before taking annihilators.
+
+\section{How many descriptions does a plane have?}
+
+A chain of length $k_0>0$ is a list $x_0,\ldots,x_{k_0-1}$
+with $Bx_i=Ax_{i+1}$ wherever both terms occur. Its image list
+has one more entry, $Ax_0,\ldots,Ax_{k_0-1},Bx_{k_0-1}$.
+In \eqref{eq:normal} the chain is
+\[
+                  x_i=(T^i v,N^{k_0-1-i}w).
+\]
+Thus a chain is parametrized linearly and bijectively by $(v,w)$.
+Its image list has the same formula with $k_0$ increased by one.
+A length-zero chain means an empty list with one arbitrary image
+vector, used only in the lower bound.
+
+\begin{lemma}\label{lem:chains}
+The largest growth-zero space inside $C$ exists. Quotienting
+by it leaves growth unchanged. In the quotient the image of
+$C$ has a basis of $g=g_\cP(C)$ positive-length chains whose
+image lists together are independent.
+
+Conversely, if such chains have independent image lists then
+their terms are independent, their span has growth equal to
+their number, and its largest growth-zero subspace is zero.
+For a span with chain lengths $k_i$, the dimension of the space
+of length-$b$ chains in it, $b\ge 1$, is
+\begin{equation}\label{eq:start}
+                       \sum_i(k_i-b+1)_+ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Growth-zero spaces in \eqref{eq:normal} are closed under sums.
+Call the largest one in $C$ its core. Since $AU+BU=U$ for the
+core $U$, passage to the quotient preserves growth. Any
+growth-zero space there inside $C/U$ lifts to one inside $C$.
+
+Assume the core is zero. Induct on $t$, starting with the empty
+basis. If $t>0$, $H=H(C)$ in \eqref{eq:preimage} has dimension
+$t-g<t$ and zero core, since a growth-zero space $D$ inside
+$H$ would have $D=AD+BD\subseteq C$. Apply induction to $H$.
+Its $g'$ chains give $g'$ independent image lists spanning
+$AH+BH\subseteq C$. By commutativity these lists are themselves
+chains, of total length $t-g+g'$. Complete by $g-g'$ singletons.
+Their combined image lists span $AC+BC$ with just $t+g$ terms,
+so are independent.
+
+For the converse, the $A$-images alone give independence of the
+original terms. The formula for growth follows by counting all
+images. In a chain inside the span, $Bx=Ay$ forces the coefficients
+of $y$ to be the coefficients of $x$ shifted one step forward in
+each basis chain, with no coefficients allowed to fall off the
+end. This gives \eqref{eq:start} and rules out arbitrarily long
+chains with nonzero first term. On a growth-zero subspace $D$,
+$A$ would be injective and $BD\subseteq AD$, allowing such chains
+from every nonzero vector of $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:grid}
+A polynomial of total degree at most $s$ with a nonzero evaluation
+on a finite $k$-vector space is nonzero on at least a fraction
+$q^{-s}$ of that space.
+\end{lemma}
+\begin{proof}
+Reduce each variable using $z^q=z$. This preserves evaluations
+and never increases degree. Induct on the number of variables for
+a nonzero reduced polynomial. If its degree in the last variable
+is $a>0$, the leading coefficient is nonzero on fraction at least
+$q^{-(s-a)}$ by induction. Above each such point at least one
+value of the last variable works, since $a<q$. Ignore unused
+variables. The constant case starts the induction.
+\end{proof}
+
+\paragraph{The upper count.}
+Fix $1\le g\le t\le n/2$. A core of dimension $l$ leaves
+$g$ positive lengths summing to $t-l$, so $l\le t-g$. Fix one
+ordered list of lengths. The ambient space of chain parameters
+in the quotient has dimension $g(n-l)$. For each plane that
+occurs, its chain tuples of these lengths lie in a linear space
+of dimension
+\begin{equation}\label{eq:mult}
+ M=\sum_{i,j}(k_i-k_j+1)_+\ \ge\ g^2.
+\end{equation}
+Indeed use \eqref{eq:start} for each $j$ and pair the two orders
+of each distinct pair of indices. The basis determinant on that
+space has degree $t-l$ and a nonzero value. By Lemma~\ref{lem:grid}
+at least $q^{g^2-(t-l)}$ tuples give this plane. Every basis so
+obtained has independent image lists by the growth count.
+There are at most $2^{t-l}$ possible lists. Hence
+\begin{equation}\label{eq:firstupper}
+ a_\cP(t,g)\le
+ \sum_{0\le l\le t-g} I_\cQ(l)\,q^{g(n-l-g)+2(t-l)}.
+\end{equation}
+
+\section{Cores which leave room for chains}
+
+Use the primary partitions of $\cQ$. For each monic irreducible
+$p$ of the finite part take its partition of block lengths
+(exponents of $p$), and for infinity take the nilpotent partition.
+Index their columns by $i=(p,j)$, adding infinity in the same
+fashion. Denote heights by $m_i$ and weights by $d_i=\deg p$,
+with weight one at infinity. Thus $\sum_i d_i m_i=n$.
+Define
+\begin{align}
+ R_g&=\sum_i d_i\min(m_i,g),\label{eq:R}\\
+ F_g&=g(n-g)+
+ \max_{\substack{u_i\ge0\\ \sum d_i u_i\le t-g}}
+                  \sum_i d_i u_i(m_i-g-u_i). \label{eq:F}
+\end{align}
+The maximum is over real numbers. The contribution to $R_g$
+from the finite part is the total degree of its $g$ largest
+invariant factors, padding with units. Indeed each primary
+partition contributes its $g$ longest rows, and different
+primes combine by the Chinese remainder theorem. The remaining
+contribution is the sum of the $g$ longest rows at infinity.
+
+For an invariant subspace of type $u$ the column heights are
+integers at most $m_i$. On each primary module $L$ its $j$th
+height is the residue-field dimension of
+$p^{j-1}L\cap\ker p$, giving the bound by inclusion. Here and
+below $p$ acts by evaluation at the operator, with $p=z$ on
+the separately treated nilpotent part. The dimension of maps
+commuting with the operators block by block from type $u$ into
+type $m$ is $\sum_i d_i u_i m_i$. This follows by counting the
+minimum of the two lengths on each pair of cyclic blocks for
+the same prime. Count embeddings by all maps and divide by
+the automorphism count of type $u$. For dimension $l$ the
+determinant on the endomorphism space has degree $l$ and takes
+value one at the identity. Lemma~\ref{lem:grid} bounds the
+number of spaces of this type by
+\[
+                   q^{l+\sum_i d_i u_i(m_i-u_i)}.
+\]
+There are at most $\prod_i(m_i+1)\le 2^n$ types across all
+dimensions, since a type fixes $l$. In \eqref{eq:firstupper}
+we lose at most $n+l+2(t-l)\le 2n$ in the exponent besides $F_g$.
+This proves
+\begin{equation}\label{eq:upper}
+                        a_\cP(t,g)\le q^{F_g+2n}.
+\end{equation}
+
+If $R_g<2g$, some column must exceed $g$ since $n\ge2g$.
+Exactly one does, it has weight one and is a first column.
+There is a rational linear combination of the arrows with
+kernel of dimension $m_i$ (at infinity take $A$). Its rank is
+$n-m_i=R_g-g<g$. Together with an independent combination this
+shows every $t$-plane has growth at most $g$ for $\cQ$.
+The desired comparison follows immediately in this case.
+
+\begin{lemma}\label{lem:round}
+For $R_g\ge2g$ there are integers $v_i$ with
+$0\le v_i\le(m_i-g)_+$ such that both $v_i$ and $m_i-v_i$
+decrease weakly along each partition,
+\begin{equation}\label{eq:range}
+           t+g-R_g\ \le\ l=\sum_i d_i v_i\ \le\ t-g+1
+\end{equation}
+and
+\[
+        g(n-g)+\sum_i d_i v_i(m_i-g-v_i)\ge F_g-n .
+\]
+\end{lemma}
+\begin{proof}
+Take $u_i=(m_i-g-\lambda)_+/2$, with $\lambda\ge0$ chosen to
+make $\sum_i d_i u_i=\min(t-g,(n-R_g)/2)$, using zero multiplier
+when possible. Continuity gives such a choice. Maximizing each
+quadratic after subtracting $\lambda u_i$ shows optimality in
+\eqref{eq:F}. This mass lies between $t+g-R_g$ and $t-g$, since
+$t\le n/2$ and $R_g\ge2g$.
+
+Round simultaneously by $v_i=\lfloor u_i+\theta\rfloor$,
+$0\le\theta<1$. When an integer height increases by one the
+rounded value increases by zero or one. This proves both
+monotonicities. The bounds on $v_i$ hold even after rounding up.
+On $[0,(m_i-g)_+]$ the absolute derivative of the quadratic is
+at most $m_i-g$ for $m_i>g$, so the total loss is at most $n$.
+
+At $\theta=0$ we are below or at the real mass. If below the
+lower bound in \eqref{eq:range}, take the first jump reaching
+it, which exists since rounding all the way up suffices.
+Every jump has size at most
+\[
+                  \sum_{m_i>g}d_i\le R_g/g\le R_g-2g+2.
+\]
+The last inequality uses $(g-1)(R_g-2g)\ge0$. Since the
+previous mass was at most $t+g-R_g-1$, the result is at most
+$t-g+1$.
+\end{proof}
+
+For example at $n=4,t=2,g=1$ with two copies of the same
+irreducible quadratic module we have $R_g=2$. The only way to
+hit the interval $[1,2]$ is to take $l=2$. The extra unit on
+the right of \eqref{eq:range} lets one chain have empty prefix.
+
+The two monotonicities make $v_i$ and $m_i-v_i$ the columns of
+two direct summands $U,Z$ of the pencil $\cQ$, since heights
+add under direct sum. Graphs of maps $U\to Z$ intertwining
+the two finite operators and the two nilpotent operators
+separately give
+\begin{equation}\label{eq:graphs}
+                    q^{\sum_i d_i v_i(m_i-v_i)}
+\end{equation}
+distinct growth-zero subspaces of dimension $l$, all with
+quotient $Z$. The bounds on $v_i$ leave $R_g$ unchanged in $Z$.
+
+\section{Joining chains at infinity}
+
+Call a list of nonnegative lengths balanced if any two differ
+by at most one.
+
+\begin{lemma}\label{lem:balance}
+For a regular pencil in \eqref{eq:normal}, let $L_1,\ldots,L_g$
+be balanced with $\sum L_i\le R_g$. There are parameters $v_i,w_i$
+such that the lists
+\begin{equation}\label{eq:lists}
+            (T^a v_i,N^{L_i-1-a}w_i),\qquad 0\le a<L_i
+\end{equation}
+are jointly independent.
+\end{lemma}
+\begin{proof}
+First take an operator $T$ alone. Its $g$ largest cyclic summands
+give independent lists of forward powers with total length the
+finite contribution to $R_g$. Shorten to any smaller total.
+To balance, take lengths $a\ge b+2$ with starts $v,w$. Shorten
+the first by one and replace the second by length $b+1$ with start
+\[
+                          w+cT^{a-b-1}v .
+\]
+Use $w=0$ if $b=0$. The changes in the first $b$ terms use
+only retained vectors of the first list. The last term is
+$T^b w+cT^{a-1}v$. At most one scalar $c$ fails, since the
+discarded vector is independent of everything retained.
+The sum of squares of the lengths decreases. This proves the
+claim for one operator, also for the reversed lists of $N$ alone.
+
+Now let $F$ denote the finite contribution to $R_g$ and write
+$D=\sum L_i$. If $D\le F$ the preceding argument works.
+Otherwise restrict the finite operator to those $g$ cyclic
+summands and put $H=D-F$. Choose balanced lists $s_i,t_i$ with
+sums $F,H$ and $s_i+t_i=L_i$. To do this distribute the two
+sets of entries rounded up from the two means disjointly if
+possible, and otherwise with union all indices. Reorder the
+sums to match the prescribed lengths.
+
+Take $v_i$ whose first $s_i$ powers form a basis together on
+the selected finite summands, with $v_i=0$ when $s_i=0$. Write
+\[
+ T^{s_j}v_j=\sum_i C_{ij}(T)v_i,\qquad
+ \deg C_{ij}<s_i,\qquad
+ P_{ij}(x)=\delta_{ij}x^{s_i}-C_{ij}(x).
+\]
+Use degree $-\infty$ for zero. The kernel of
+$(u_i)\mapsto\sum_i u_i(T)v_i$ on $\deg u_i<L_i$ is exactly
+\begin{equation}\label{eq:kernel}
+                  u=P h,\qquad \deg h_j<t_j .
+\end{equation}
+Indeed $t_j\le t_i+1$ gives the required row bounds on the
+product, and the relations give inclusion. The determinant of
+$P$ is monic of degree $F$ from the leading terms in each row.
+The displayed subspace therefore has dimension $H$, the full
+kernel dimension by the basis property.
+
+Reverse the relations at the specified lengths. The entries
+\[
+                 Q_{ij}(z)=z^{L_i-t_j} P_{ij}(z^{-1})
+\]
+are polynomials by the same row bounds, interpreting zero
+entries as zero. The diagonal has constant term one. An
+off-diagonal constant can occur only when $t_j=t_i+1$.
+Thus $Q(0)$ is unitriangular after ordering by $t_i$.
+Because $N$ is nilpotent the system
+$\sum_i Q_{ij}(N)w_i=w'_j$ is invertible in the $w_i$
+(reduce modulo $N$ and then use a finite geometric series).
+Choose $w'_j$ whose first $t_j$ powers under $N$ are together
+independent, possible since $H\le R_g-F$. Solve for $w_i$.
+
+In a relation among \eqref{eq:lists} let the coefficients on
+list $i$ be those of $u_i$ in ascending order. Its finite part
+forces \eqref{eq:kernel}. Write
+$\operatorname{rev}_a(f)=z^{a-1}f(z^{-1})$ for $\deg f<a$,
+with $\operatorname{rev}_0(0)=0$. Its infinite part is
+\[
+ 0=\sum_i(\operatorname{rev}_{L_i} u_i)(N)w_i
+  =\sum_j(\operatorname{rev}_{t_j} h_j)(N)w'_j .
+\]
+The second equality follows by substituting $Ph$ and grouping
+by $j$. Independence gives $h=0$ and then $u=0$, as required.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:growth}]
+For $g=0$ the assertion is the hypothesis. Use the preceding
+reductions to take $1\le g\le t\le n/2$ and $R_g\ge2g$.
+For each core in \eqref{eq:graphs}, take $g$ balanced
+nonnegative lengths $k_i$ summing to $t-l$. By \eqref{eq:range}
+at most one is zero, and if so all others are one. In $Z$ the
+image lists of chains of these lengths can be independent by
+Lemma~\ref{lem:balance}, since $\sum_i(k_i+1)=t-l+g\le R_g$.
+A witnessing minor of degree $t-l+g\le n$ in the parameters
+is nonzero somewhere over $k$. Lemma~\ref{lem:grid} gives at
+least $q^{g(n-l)-n}$ successful parameter tuples.
+
+Take the span of the chains themselves, ignoring the empty
+chain. Its dimension is $t-l$, its growth is at most $g$ and
+its core is zero by Lemma~\ref{lem:chains}. For fixed span with
+all lengths positive, \eqref{eq:mult} gives $M=g^2$ by balance.
+With one empty chain the positive lengths give $(g-1)^2$ and
+the unused parameter has dimension at most $n$. Thus each
+span occurs at most $q^{g^2+n}$ times. Its full inverse image
+has exactly the prescribed core, so different cores count
+disjoint sets of planes. We obtain
+\begin{align*}
+ \cA_\cQ(t,g)
+ &\ge q^{\sum_i d_i v_i(m_i-v_i)+g(n-l)-g^2-2n}\\
+ &\ge q^{F_g-3n}.
+\end{align*}
+Compare \eqref{eq:upper} and sum over at most $n+1\le q^n$
+possible growth values. This proves \eqref{eq:bounds}.
+\end{proof}
+
+\begin{cor}[Estimating the cumulative count from the columns]\label{cor:estimate}
+Fix one regular pencil $\cQ$ and $1\le h\le t\le n/2$.
+If $R_g<2g$ for some $1\le g\le h$, every $t$-plane qualifies.
+Otherwise put
+\[
+    D=\max\left\{I_\cQ(t),\ \max_{1\le g\le h}q^{F_g}\right\}.
+\]
+Then $q^{-3n}D\le \cA_\cQ(t,h)\le q^{3n}D$. In fact for each
+$1\le g\le h$ the two adjacent strata of growth $g-1$ and $g$
+together already have at least $q^{F_g-3n}$ members.
+\end{cor}
+\begin{proof}
+Apply the proof with $\cP=\cQ$. The construction has at most one
+empty chain. For the upper bound use \eqref{eq:upper} and sum.
+\end{proof}
+
+\section{Spending a smaller radical}\label{sec:modules}
+
+Put $B_0=k[x,y]/(x,y)^2$. On $M_\cP=V\oplus(W\oplus K)$ let
+$x,y$ act by $A,B$ from $V$ to $W$ and kill $W\oplus K$.
+The common trivial summand $K$ is arbitrary. Let $S_{b,e}(M)$
+count submodules of dimension $e$ generated by at most $b$
+elements, and put
+\[
+            L_{b,d}(M)=\sum_{e=0}^d q^{-b(d-e)} S_{b,e}(M).
+\]
+
+\begin{theorem}\label{thm:modules}
+Under the hypotheses of Theorem~\ref{thm:growth}, for all
+integers $b,d\ge0$,
+\[
+ S_{b,d}(M_\cP)\le q^{6n} L_{b,d}(M_\cQ),\qquad
+ L_{b,d}(M_\cP)\le q^{7n} L_{b,d}(M_\cQ).
+\]
+The exponents are independent of $\dim K$, of the field and
+of the number of steps in a split flag of equal-sided subpencils.
+\end{theorem}
+
+\begin{proof}
+Write $m=n+\dim K$. Fix the projection $C\le V$ of a submodule
+onto the first summand. With parameters $t,g$ as above, the
+radical $AC+BC$ has dimension $r=t+g$. Choose the intersection
+with $W\oplus K$ to contain the radical with extra dimension
+$a$, then a graph from $C$ to the remaining quotient. Every
+choice works. For fixed $t$ the count, length and minimum
+generator number are
+\begin{equation}\label{eq:sub}
+ G(g,a)=\gb{m-r}{a}q^{t(m-r-a)},\qquad
+ e=2t+g+a,\qquad \mu=t+a .
+\end{equation}
+Brackets denote Gaussian coefficients. The last formula is
+the dimension modulo the radical, by Nakayama's lemma.
+
+Suppose $e\le d$, $t+a\le b$. For \emph{every} growth value
+$g'=g-k_0\le g$ on the other side, take
+\[
+ j=\min(k_0,b-t-a),\qquad a'=a+j,\qquad
+ e'=e-(k_0-j).
+\]
+The new choices are feasible and $e'\le e$. We claim
+\begin{equation}\label{eq:price}
+                G(g',a')\ge q^{b(e-e')}G(g,a).
+\end{equation}
+The Gaussian ambient dimension increases by $k_0$. Decompose
+the enlarged space as the old space plus $k_0$ new dimensions.
+Choose a $j$-space in the latter in at least $q^{j(k_0-j)}$
+ways by graphs. With this intersection and any old $a$-space
+as projection, take a graph into the new part modulo that
+intersection in $q^{a(k_0-j)}$ ways. The separate graph factor
+in \eqref{eq:sub} gains $q^{t(k_0-j)}$. If $k_0>j$ then
+$t+a+j=b$. This gives \eqref{eq:price} in both cases.
+
+For fixed $t,g,a$ multiply the first bound in \eqref{eq:bounds}
+by $q^{-b(d-e)}G(g,a)$. Replace that weight for every target
+growth $g'$ by $q^{-b(d-e')}G(g',a')$ using \eqref{eq:price}.
+When $e=d$, a target submodule determines $t,g',a'$ and the
+only ambiguity is the old $g$, with at most $n+1$ choices,
+since $a=d-2t-g$. For the sum over $e\le d$ there are also at
+most $k_0+1\le n+1$ choices of $a$ at fixed $g$, since
+$a'=\min(a+k_0,b-t)$ and $a\le b-t$. Use $n+1\le q^n$.
+\end{proof}
+
+In \cite[Theorem 6.1]{span} the total dimension is $36r$,
+$n=2r$, $b=8r$, $d=b+r+1$. The ratio of the first left side
+to $L_{b,d}(M_\cQ)$ is
+$(q^r-2)/(q-1)+O_q(r^2q^{-r})$. Thus at fixed $q$ the worst
+loss has linear logarithm along this family, and the same order
+holds for the second comparison. The theorem leaves open
+singular pencils and filtrations with unequal dimensions on
+the two sides. For a third arrow the numerical argument
+\eqref{eq:price} still applies to a drop of the dimension of
+the radical at fixed projection dimension. What replaces the
+core and independent chains in that case?
+
+\begin{thebibliography}{9}
+\bibitem{PR}
+A.~Prasad and S.~Ram,
+\href{https://arxiv.org/html/2205.11076v1}{Splitting subspaces
+and a finite field interpretation of the Touchard--Riordan formula},
+European J. Combin. \textbf{110} (2023), 103705.
+\bibitem{Ram}
+S.~Ram, \href{https://arxiv.org/html/2309.16607v3}{Subspace profiles
+over finite fields and $q$-Whittaker expansions of symmetric functions},
+Forum Math. Sigma \textbf{14} (2026), e48.
+\bibitem{span}
+Local algebras research program, \emph{What a lost generator
+span must pay}, companion note, 26 December 2026,
+\texttt{research/local-algebras/span-loss.tex}.
+\end{thebibliography}
+\end{document}

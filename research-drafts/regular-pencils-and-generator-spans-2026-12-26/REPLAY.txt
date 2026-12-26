@@ -1,0 +1,14 @@
+Fresh finite verification on copied source bytes, 26 December 2026 UTC.
+
+python3 -B checks/span_loss.py: exit 0; 105 Jordan tuples, three cyclic examples, q=2 r=m inequality for m=2..20.
+
+Targeted original functions (exit 0):
+fixed_span.check_small(): binary growth tables and full small-module profiles agree with enumeration.
+fixed_span.check_ratio(2,3): ratio=6.22219928998.
+growth_pencils.check_pencils(2): repeated quadratic cumulative count 13 > 5; nilpotent J4 and mixed J3(0)+J1(1) checked.
+growth_pencils.check_singular_rational_members(2): all rational members singular; rank [3,3,3] -> [2,3,3], comparison verified.
+growth_pencils.check_transitions(2,10): 1,806 exact Gaussian transitions.
+growth_pencils.check_rounding(8): 360 roundings, 14 empty prefixes, 36 small-capacity cases.
+Other source-script ranges are not claimed freshly replayed except as noted below. No Lean or full written proof audit.
+
+Full growth_pencils.py exit 0: both F2/F3 pencil and singular-rational-member tests; 24,739 Gaussian transitions for each field through m=18; 9,158 roundings, 113 empty prefixes, 267 small-capacity cases; mixed-chain checks. Full fixed_span.py exceeded 75-second local cap; targeted run above passed, no failure reported. No claims of completion of larger fixed-span ranges.

@@ -18,7 +18,7 @@ e32875a0143edcf6fb2429ae7b0bcc34ebce64cd996dbdf45089450baeac33db  ./Lean/Brianco
 a8d0366eaa1f2a631fa7c2e5c5b7e5d392a548019401a823bd97be7493e56c58  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/Briancon-Iarrobino-Conjecture-Hall-Mass-and-Hankel-Moments.pdf
 6f6d0fa0dd9303d11ac166746a01ff5de51c4be23c323218d8f5c7cf9b791797  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/Briancon-Iarrobino-Conjecture-Hall-Mass-and-Hankel-Moments.tex
 fa208b715bd2a0c5d90c886923692656a7f5ae89b4560308e04e3083f652243d  ./papers/briancon-iarrobino-hall-mass-and-hankel-moments/PROOF-AUDIT.md
-65ad3b0b23c3af0447d238fae46bbda64efb7d4ef39ec72cc681cfb5f4a9f194  ./README.md
+64e1786a3be59b164bb72d7dd50866ff5b49328eb017eab5955285ffe08a9d7c  ./README.md
 63bcfae2b494d0d5870e810ab563155b1ecae0814510cb6cc16d79e8d0888d42  ./research-drafts/fixed-field-quarter-2026-12-26/bands.pdf
 a2ae24f46381f045bc00d615d2a0ce58d8acb0e4e71a57968b349f95d1c04a8c  ./research-drafts/fixed-field-quarter-2026-12-26/bands.tex
 81ea843d644923fe86c4858afbdf906ce8f7939fe49df9daec9ebfad7121d740  ./research-drafts/fixed-field-quarter-2026-12-26/betti.pdf
@@ -125,3 +125,14 @@ b78095db072ccecc9db84d7e9e15ab68cbf6b48c618ebe19c62066d1e56636bc  ./research-dra
 2c1f3ce6b1e46abb624e8fd55ca296738ecc745fc815f2734e78c3855ada2374  ./research-drafts/threefold-cap-and-determinants-2026-12-26/first-mixed.md
 f0f40676dbb7db6f23e6cd5bc634792335ef11c1936c08ee5ddd0da54faf6fab  ./research-drafts/threefold-cap-and-determinants-2026-12-26/checks/smith_balance.py
 ffae7158f0f1c0326295e8c19713b40923889bf9ceb7778abca3224b5952bf7a  ./research-drafts/threefold-cap-and-determinants-2026-12-26/checks/first_mixed.py
+a2ff7c67ab1facb65666996faa115dc2bb79faad9fe8f20029a5ebc413f75cf1  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/span-loss.tex
+5edbbe937bb38df968158dcd3fcb6497ec145963e97def91b73097bb49f8f8b6  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/span-loss.pdf
+fc792ad8817c195b5ddb70a322c32c46e1f9a97ab1e39b147c7dd72d72c20b34  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/growth-pencils.tex
+4295dfb7b2e1c6e9259ff9a57cf34624e572c588d7bae2f7b1e3393e7a0dc5aa  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/growth-pencils.pdf
+22992f459cb75e88aa1eab4e6a95b8d6976af1a83c09232d48d685a4c4f8a64a  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/checks/span_loss.py
+1a219945fa6e59197232be7f9216a98f89d117ff17ece7345a8ae600470cc976  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/checks/fixed_span.py
+98e5f943a3651660b8d8d9bdb6dfc55812e27a440e27292a32def223e65493b3  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/checks/growth_pencils.py
+d3b8f439ec61ab689a6eaa198e4572bba434c495a754c6e01439516efcabb19f  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/README.md
+3da788f98b7227089bfc1b0b2923aac48bdf27ab66abc3dfba1b8425af248d64  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/SOURCE-PINS.tsv
+b836c454a8f409ea9711ddf87f92777cbe88d8abff0bf150cc8051c1285d6522  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/REPLAY.txt
+04b394f8446e8cf8b1aa4d9b09d41aea0b41fd3db2adeb754278b4b7f896800b  ./research-drafts/regular-pencils-and-generator-spans-2026-12-26/SHA256SUMS

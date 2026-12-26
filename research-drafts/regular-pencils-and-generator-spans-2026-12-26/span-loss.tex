@@ -1,0 +1,728 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={What a lost generator span must pay},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Mat}{Mat}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ov}[1]{\overline{#1}}
+\title{What a lost generator span must pay\\
+\large Specialization of submodule families at a prescribed length}
+\author{Local algebras research program}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A family of $d$-dimensional submodules has dimension $s$.
+Modulo a fixed common submodule each member has $b$ generators.
+After a degeneration of the ambient action, there is a family of
+$b$-generated submodules of some dimension $e\le d$ with at least
+$s+b(d-e)$ parameters. Every possible drop is sharp. We can take
+these submodules inside actual limits and recover a general such
+limit up to finitely many choices. We give a simultaneous version
+for flags and a rectangular matrix identity over finite fields.
+The corresponding bound on counts at individual lengths can fail
+by a factor exponential in the ambient dimension for a fixed
+three-dimensional algebra over the binary field.
+\end{abstract}
+
+\section{The missing map}
+
+Suppose a submodule $I$ is known to lie in two fixed intervals,
+\[
+ J_-\subseteq I\subseteq J_+,\qquad K_-\subseteq I\subseteq K_+ .
+\]
+We know that $I/J_-$ has at most $b$ generators. We want to
+degenerate the action on $K_+/K_-$. The first difficulty precedes
+any degeneration. There need be no surjection
+$I/J_-\longrightarrow I/K_-$. Take a two-dimensional vector space
+$I$, a line $J_-$, and $K_-=0$, with just the scalars acting.
+In fact the natural map exists precisely when $J_-\subseteq K_-$.
+
+There is a way to keep the larger dimension. Work in $M=K_+/K_-$ and put
+\begin{equation}\label{eq:interval}
+ U=I/K_-,\qquad L=(J_-+K_-)/K_-,\qquad
+ d=\dim U=\dim I/(J_-+K_-)+\dim L .
+\end{equation}
+Only $U/L$ is known to have the generator bound. Lift generators to
+$U$ and take their span under the algebra. The span can be smaller
+than $U$. All the lift parameters still count, since adding $L$
+recovers $U$. A small span must explain a large set of lifts.
+
+Throughout the geometric results work over an algebraically closed
+field. Let $M$ have dimension $N$ with an action of a unital
+associative algebra $B$. Write $\mu$ for minimal generator number and
+\[
+ D_{b,e}(M)=\dim\{E\le_B M:\dim E=e,\ \mu(E)\le b\},
+ \qquad D_b(M)=\max_e D_{b,e}(M).
+\]
+These are dimensions of constructible sets in Grassmannians.
+The empty set has dimension $-\infty$. Length here means vector
+space dimension. It is also composition length in the commutative
+local case. A specialization $M\rightsquigarrow W$ comes from
+algebraic matrices for a finite list of generators over a variety,
+going from a geometric generic fiber to a special fiber.
+We can equally take finitely many operators and their unital
+algebra in each fiber. No commutativity is needed.
+
+\begin{theorem}\label{thm:span}
+Let $\cS$ be a nonempty constructible family of distinct submodules
+$U\subseteq M$ of dimension $d$, of parameter dimension $s$. Suppose
+a fixed submodule $L$ lies in all $U$ and $\mu(U/L)\le b$, $b\ge1$.
+For every specialization $M\rightsquigarrow W$, some
+$\min(b,d)\le e\le d$ satisfies
+\begin{equation}\label{eq:span}
+                  D_{b,e}(W)\ \ge\ s+b(d-e).
+\end{equation}
+In particular the statement holds with $W=M$.
+\end{theorem}
+
+\begin{proof}
+Put $h=\min(b,d)$. Consider
+\[
+ \cP_{h,d}(M)=\{A\in\Gr(h,M):\dim BA\le d\}.
+\]
+This is a closed rank condition. One may take all words of length
+at most $N^2$ in the operators, including the empty word. Indeed
+the span of words stabilizes as soon as it stops growing.
+The relative locus is projective over the base, so its fiber
+dimension is upper semicontinuous.
+
+Over a given $U$ the $h$-planes $A\subseteq U$ with
+$L+BA=U$ form a nonempty open subset of $\Gr(h,U)$. Lift a
+generating list of $U/L$ and extend its vector space span if
+needed. Forgetting $U$ loses no dimension since $U=L+BA$. Thus
+\[
+           \dim\cP_{h,d}(W)\ge \dim\cP_{h,d}(M)
+                                      \ge s+h(d-h).
+\]
+On the stratum $\dim BA=e$, the map $A\mapsto BA$ is regular by
+the constant rank condition. Over each $E$ in its image the fiber
+is the open set of generating $h$-planes in $E$. Consequently
+\begin{equation}\label{eq:profile}
+ \dim\cP_{h,d}(W)=
+ \max_{h\le e\le d}\{D_{h,e}(W)+h(e-h)\}.
+\end{equation}
+Subtract. If $h<b$ the only possibility is $e=d$.
+\end{proof}
+
+The all-length bound $s\le D_b(W)$ in the commutative setting
+also follows from \cite[Section~1]{capped} by passing first to the
+subquotient $M/L$. Formula~\eqref{eq:profile} records how much
+one must gain at a shorter length. A convenient bound for $d\ge b$ is
+\[
+ s\le \max_{b\le e\le d}\{D_{b,e}(W)-b(d-e)\}.
+\]
+Taking the dual gives the corresponding statement for a bound
+on the number of generators of the dual of a quotient. The
+annihilator reverses the order of the endpoints. For a local
+commutative algebra this is a socle bound.
+
+\section{Which limits carry the bound?}
+
+We now work over a smooth pointed curve. Suppose $\cS$ is an
+irreducible locally closed family in the generic fiber, after
+finite base change if needed. Take its closure in the relative
+Grassmannian. Write $\cS_0$ for the support of the special fiber.
+Limits here allow the member of $\cS$ to vary along the curve.
+For any submodule $V$, put
+\[
+ \rho_b(V)=\max\{\dim BA:A\subseteq V,\ \dim A\le b\}.
+\]
+For $\dim V=d$ this maximum is attained on a dense open subset
+of $\Gr(h,V)$, $h=\min(b,d)$.
+
+\begin{theorem}\label{thm:limits}
+Under the hypotheses of Theorem~\ref{thm:span} there is an
+$s$-dimensional irreducible component $C$ of $\cS_0$ with the
+following properties. For general $V\in C$ and general $h$-plane
+$A\subseteq V$ put $E=BA$ and $e=\dim E=\rho_b(V)$.
+\begin{enumerate}
+\item As both $V$ and $A$ vary, the $E$ form a family of dimension
+exactly $s+b(d-e)$. A general $E$ is contained in only finitely
+many members of the whole $\cS_0$.
+\item For $\eta=D_b(W)-s$ one has
+\begin{equation}\label{eq:cost}
+             d-e\le\lfloor\eta/b\rfloor,\qquad
+             \mu(V)\le b+\lfloor\eta/b\rfloor .
+\end{equation}
+In particular, if $\eta<b$ the generator bound holds on a dense
+open subset of $C$ at the original dimension $d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Over $\ov{\cS}$ take the relative Grassmannian of $h$-planes in
+the tautological $d$-plane. It is projective over the curve.
+Retain only $A$ by the proper map to the ambient Grassmannian
+of $h$-planes. Its image in the generic fiber has dimension
+$p=s+h(d-h)$ by the reconstruction in Theorem~\ref{thm:span}.
+Its special image has dimension at least $p$ by properness.
+Here the image is closed, and over the special point it consists
+of actual images of special pairs.
+
+Each component of $\cS_0$ has dimension $s$. Indeed the
+irreducible closure has dimension $s+1$ and the special fiber
+is cut out by one nonzero local parameter. Thus every component
+of the special incidence has dimension $p$. At least one,
+the Grassmannian over some $C$, has image of dimension $p$.
+Over a general point of that image the entire fiber is finite.
+Indeed every component mapping onto that image has dimension $p$,
+and the other components miss a dense open of the image.
+
+The number $e$ is constant on a dense open of this incidence.
+On that rank stratum take the image in pairs $(V,E)$. Its fibers
+are precisely the generating $h$-planes in $E$, of dimension
+$h(e-h)$. For a general pair there are only finitely many
+$V'\in\cS_0$ containing $E$. Indeed, for a general lift $(V,A)$
+every such $V'$ contains the very same $A$, and the projection
+to $A$ has finite fiber there. Hence forgetting $V$ loses no
+further dimension. The resulting dimension is
+$p-h(e-h)=s+b(d-e)$. This is bounded by $D_b(W)$.
+Adjoin lifts of a vector space basis of $V/E$ to a generating
+list of $E$ to obtain \eqref{eq:cost}.
+\end{proof}
+
+\paragraph{Application to the second interval on a threefold.}
+Use the notation of \cite[Section~3]{three}.
+Write $\Lambda=f(6n/f)^{2/3}/2$ for free rank $f$, and take
+$b/\Lambda\to c>0$, $n/f\to\infty$. Follow an asymptotically
+leading family through the geometric records, choosing a largest
+fiber as there. In the geometric case take $J_-=0$, $J_+=F$.
+In the arithmetic case first take a maximizing length stratum
+in the geometric lift, writing $I$ below for the lifted kernel
+called $I'$ there. Let the record parameter tend to infinity
+sufficiently slowly. Take a top-dimensional irreducible piece of
+the second record fiber before degenerating the second interval
+to its monomial bands $W$. The estimates in that section give
+\[
+ s\ge(B(c)-o(1))\Lambda^2,\qquad D_b(W)\le(B(c)+o(1))\Lambda^2.
+\]
+Here $B(c)$ is the threefold cap coefficient.
+Apply \eqref{eq:interval} in the generator orientation. In the
+socle orientation use the annihilator of $I/K_-$ in
+$(K_+/K_-)^*$ with common submodule annihilating
+$(K_+\cap J_+)/K_-$. Its quotient is the dual of
+$(K_+\cap J_+)/I$, so the cap follows by restricting the original
+socle bound. Use $D_b(W^*)=D_b(W)$ from \cite[Section~1]{capped}.
+In both cases the one-parameter initial degeneration satisfies
+Theorem~\ref{thm:limits}. On at least one full-dimensional
+component of its limiting family a general member contains a
+$b$-generated submodule of codimension $o(\Lambda)$ in the chosen
+orientation. Its own generator count is at most $b+o(\Lambda)$.
+This is a statement about the geometric lift in the arithmetic
+case. It does not assert a bound on rational point counts of that
+component or on the initial of a prescribed member.
+
+\section{Sharpness and a bad component}
+
+\begin{prop}\label{prop:sharp}
+For every $N\ge d\ge e\ge b\ge1$ one can take $L=0$ and
+$s=b(N-d)$ such that only $e$ works in \eqref{eq:span}, and
+equality holds.
+\end{prop}
+\begin{proof}
+Use $B=k[x]/(x^{d-b+1})$. On $M$ take one Jordan block of
+length $d-b+1$ and all remaining blocks of size one. Keep the
+first $e-b$ arrows along the block and multiply the remaining
+arrows by the curve parameter. Away from zero the diagonal
+basis change along the chain restores the block. At zero
+the large block has length $e-b+1$, with the other positions
+now singletons.
+
+On $M$, a $b$-plane $A$ has $BA\subseteq A+xM$, so
+$\dim BA\le d$. Equality holds for the cyclic head and
+$b-1$ singleton vectors, hence generically. Passing to these
+spans gives $s=b(N-b)-b(d-b)=b(N-d)$. The same calculation
+gives $D_{b,e}(W)=b(N-e)$. Every other possible span length
+occupies a strictly smaller stratum of the irreducible
+$\Gr(b,W)$. By the fiber computation in \eqref{eq:profile}
+none of those lengths meets \eqref{eq:span}.
+\end{proof}
+
+\paragraph{Why the component matters.}
+Take the constant module with basis $e_1,e_2,e_3,h_1,h_2,h_3$
+and square-zero action $x h_i=e_i$, $x e_i=0$. For nonzero
+curve parameter $t$ take the two-parameter family of cyclic planes
+\[
+ \left\langle e_1+u e_2,\quad
+          e_3+v e_2+t(h_1+u h_2)\right\rangle,\qquad u,v\in k .
+\]
+The parameters are recovered in the chart with pivots $e_1,e_3$.
+Setting $t=0$ with $u,v$ fixed gives a dense chart in
+$\Gr(2,\ker x)$, a component of dimension two. None of these
+planes is cyclic. Here $b=1$, $s=2$, and $D_{1,1}=2$ since the
+invariant lines are precisely the lines in $\ker x$. Thus $e=1$
+would require the false inequality $2\ge3$ in \eqref{eq:span}.
+
+The other behavior is visible without a compactification calculation.
+Set $u=z/t$ and $v=-c z/t$, with $z\ne0$. Divide the first vector
+by $u$ and add $c$ times the original first vector to the second.
+The limiting planes
+\[
+                \langle e_2,\ e_3+c e_1+z h_2\rangle
+\]
+are cyclic and have two free parameters. They give a second
+component. Following only the individual limits in the first chart
+would have missed it.
+
+\section{Several lengths at once}
+
+Let $\cS$ now be a nonempty constructible family of distinct
+submodule flags in $M$, of parameter dimension $s$, with
+\[
+ L=U_0\subseteq U_1\subseteq\cdots\subseteq U_l,\qquad
+ \dim U_i=d_i,\qquad \mu(U_i/U_{i-1})\le b_i\quad(1\le i\le l).
+\]
+The common $L$ stays fixed. Allow $b_i=0$. Starting with $h_0=0$,
+put $h_i=\min(d_i,h_{i-1}+b_i)$ and $g_i=h_i-h_{i-1}$.
+
+\begin{theorem}\label{thm:flag}
+After specialization there is a single sequence
+$h_i\le e_i\le d_i$ and a family of flags
+$0=E_0\subseteq E_1\subseteq\cdots\subseteq E_l$ in $W$ such that
+\[
+ \dim E_i=e_i,\qquad \mu(E_i/E_{i-1})\le g_i,\qquad
+ \dim\{\text{these flags}\}\ge s+\sum_{i=1}^l b_i(d_i-e_i).
+\]
+\end{theorem}
+\begin{proof}
+Take an ordinary flag $A_i\subseteq U_i$ of dimensions $h_i$.
+At step $i$ one chooses a $g_i$-plane in $U_i/A_{i-1}$. We can
+impose $U_{i-1}+BA_i=U_i$ as a nonempty open condition because
+\[
+ \mu(U_i/U_{i-1})\le \min(b_i,d_i-d_{i-1})\le g_i .
+\]
+The whole flag is recovered by $U_i=L+BA_i$.
+Thus the projective locus of flags $A_i$ satisfying
+$\dim BA_i\le d_i$ has dimension at least
+$s+\sum_i g_i(d_i-h_i)$ in the generic fiber, hence also in the
+special fiber. On a largest simultaneous rank stratum put $E_i=BA_i$.
+Each successive quotient needs at most the $g_i$ new directions.
+Over a given $E_\bullet$ the choices of the $A_i$ have dimension
+at most $\sum_i g_i(e_i-h_i)$ by the same flag construction.
+Subtract, observing that $g_i<b_i$ forces $e_i=h_i=d_i$.
+\end{proof}
+
+\paragraph{Keeping the other end as well.}
+Fix also a common upper endpoint $U_{l+1}=T$ and suppose
+$\mu((U_{i+1}/U_i)^*)\le a_i$ for $1\le i\le l$, with the
+dual a right module. Set $k_{l+1}=0$ and
+$k_i=\min(N-d_i,k_{i+1}+a_i)$ in decreasing order.
+One obtains two flags in $W$,
+\[
+ E_i\subseteq F_i,\qquad
+ \dim E_i=e_i\le d_i\le f_i=\dim F_i,
+\]
+with the generator conclusions above and
+$\mu((F_{i+1}/F_i)^*)\le k_i-k_{i+1}$, where $F_{l+1}=W$.
+The dimension of the family of \emph{pairs} is at least
+\begin{equation}\label{eq:two}
+          s+\sum_i b_i(d_i-e_i)+\sum_i a_i(f_i-d_i).
+\end{equation}
+Indeed start with the zero marking in $T^\perp$ and choose
+independently a reverse flag
+$C_i\subseteq U_i^\perp$ of dimensions $k_i$, generating modulo
+the preceding annihilator as in the proof. In the relative product
+of flag varieties impose both sets of closed rank conditions and
+$C_i B A_i=0$. The latter equations imply
+$E_i\subseteq F_i=(C_i B)^\perp$ in the special fiber. The
+fiber bound for the two markings is the sum of the two separate
+bounds. Subtracting it gives \eqref{eq:two}. The two flags can
+separate. Closing their gaps while retaining both original caps
+would require more.
+
+\begin{cor}\label{cor:middle}
+Over a smooth pointed curve with irreducible generic family as
+in Theorem~\ref{thm:limits}, take the limits $V_0,V_{l+1}$ of
+the fixed endpoints. There is a family of pairs of flags of
+dimension exactly \eqref{eq:two} for some $e_i,f_i$. For a general
+pair the set of actual limit flags $V_\bullet$ satisfying
+$E_i\subseteq V_i\subseteq F_i$ for all $i$ is nonempty and finite.
+They obey
+\[
+ \mu(V_i/V_{i-1})\le g_i+d_i-e_i,\qquad
+ \mu((V_{i+1}/V_i)^*)\le k_i-k_{i+1}+f_i-d_i .
+\]
+\end{cor}
+\begin{proof}
+Over the closure of the flag family take both relative flag
+bundles of markings. They have total relative dimension
+\[
+ \sum_i g_i(d_i-h_i)+
+ \sum_i(k_i-k_{i+1})(N-d_i-k_i).
+\]
+The proper projection retaining the two markings has generically
+finite fibers in the generic family by reconstruction. As in
+Theorem~\ref{thm:limits}, on some full-dimensional special
+component the projection has finite fibers over a dense open of
+its image. Work on the simultaneous generic rank stratum there.
+For fixed $(V_\bullet,E_\bullet,F_\bullet)$ in its image, the
+markings form a nonempty open in the product of the two iterated
+Grassmann bundles inside $E_i$ and $F_i^\perp$. Indeed the span
+equalities are open there. Hence the fiber dimension is the
+displayed sum with $d_i$ replaced by $e_i$ in the first term and
+by $f_i$ in the second. Any other intermediate limit flag would
+admit the same markings. There are only finitely many of them,
+so subtraction gives the exact dimension asserted.
+
+In $V_i/V_{i-1}$ the image of $E_i$ is generated by at most
+$g_i$ elements since $E_{i-1}\subseteq V_{i-1}$. Its codimension
+is at most $d_i-e_i$. Adjoin that many generators. Apply the
+same argument to the reverse flag of annihilators.
+\end{proof}
+
+\section{A finite field obstruction}
+
+Over $\F_q$ let $S_{b,e}(M)$ count $e$-dimensional submodules
+generated by at most $b$ elements over the ground field algebra.
+Does splitting a filtration give some $\min(b,d)\le e\le d$ with
+\[
+              S_{b,e}(W)\ \ge\ q^{b(d-e)}S_{b,d}(M)?
+\]
+Even multiplying the left side by an absolute constant cannot
+suffice. The examples will be commutative local with radical square
+zero. We vary the number of operators.
+
+\begin{prop}\label{prop:count}
+For $q=2$ and every $m\ge2$ there are a module $M$ and a splitting
+$W$ of a two-step filtration such that
+\[
+       S_{1,m}(M)>\frac m2
+          \max_{1\le e\le m} 2^{e-m} S_{1,e}(W).
+\]
+\end{prop}
+\begin{proof}
+For the moment take arbitrary $q$ and $r\ge1$. The algebra has
+identity and $mr$ radical basis elements $H_{ij}$ with all products
+of two radical elements zero. Take
+\[
+ M=(\F_q^r)^m\oplus\F_q^m,\qquad
+ H_{ij}(x_1,\ldots,x_m,y)=x_{ij}u_i,
+\]
+where the $u_i$ are the basis of the last summand.
+Use the submodule $x_1=\cdots=x_m$ and split off the quotient,
+which has trivial radical action. In $W$ every $H_{ij}$ now
+uses $x_{1j}$ in place of $x_{ij}$. Equivalently substitute
+$x_1+t(x_i-x_1)$ for $x_i$. This is an invertible change on the
+input for $t\ne0$ and leaves the bottom summand fixed.
+
+In $M$, a nonzero vector generates a space of dimension one plus
+the number of nonzero $x_i$. Each cyclic submodule of positive
+dimension $j$ has $(q-1)q^{j-1}$ generators by reduction modulo
+the radical. Thus exactly one vanishing block gives
+\[
+ S_{1,m}(M)=\frac{m q^m(q^r-1)^{m-1}}{(q-1)q^{m-1}}.
+\]
+In $W$, a vector with $x_1\ne0$ generates a space of dimension
+$m+1$. All other nonzero vectors generate lines. Hence
+\[
+ S_{1,e}(W)=0\quad(2\le e\le m),\qquad
+ S_{1,1}(W)=\frac{q^{m+(m-1)r}-1}{q-1}.
+\]
+The ratio in question is
+\[
+ \frac{q^{m-1}S_{1,m}(M)}{S_{1,1}(W)}
+   =\frac{m(1-q^{-r})^{m-1}}{1-q^{-m-(m-1)r}}.
+\]
+Take $q=2$, $r=m$ and use
+$(1-2^{-m})^{m-1}\ge 1-(m-1)2^{-m}>1/2$.
+\end{proof}
+
+The smallest instance $q=m=2$, $r=1$ already gives the following
+counts of nonzero cyclic submodules.
+\[
+\begin{array}{c|rrr}
+ \text{dimension}&1&2&3\\ \hline
+ M&3&4&1\\
+ W&7&0&2
+\end{array}
+\]
+The four planes would require eight lines if they all dropped.
+The same example defeats the comparison weighted by the probability
+that a random element generates, since this probability is
+$1-1/q$ in each positive dimension. Geometrically the $m$ choices
+of a vanishing block have the same dimension. In fact
+$D_{1,m}(M)=(m-1)r$ by the identical vector count in dimensions,
+and $D_{1,1}(W)=(m-1)r+m-1$. The geometric inequality is sharp.
+
+\section{Exponential loss for one fixed algebra}\label{sec:fixed}
+
+Here is a sharper failure over the same field and algebra in
+every dimension of the construction. The obstruction is that an
+almost invariant space can be a long segment of an orbit before
+splitting. After splitting, a segment of that length already
+fills a vector space over an extension field.
+
+\begin{theorem}\label{thm:fixed}
+Fix a prime power $q$ and $B=\F_q[x,y]/(x,y)^2$. For every $n\ge3$ put
+\[
+             N=36n,\qquad b=8n,\qquad d=b+n+1.
+\]
+There is an $N$-dimensional $B$-module $M$ and the associated graded
+$W$ of a two-step filtration of $M$ for which
+\begin{equation}\label{eq:fixed}
+ \frac{S_{b,d}(M)}
+      {\displaystyle\sum_{e=0}^{d} q^{-b(d-e)} S_{b,e}(W)}
+       =\frac{q^n-2}{q-1}+O_q(n^2q^{-n}).
+\end{equation}
+For every $n\ge3$ the ratio is at least $(q^n-1)/(15(q-1))$.
+In particular even summing over all shorter lengths with the
+geometric compensation leaves an exponential loss.
+\end{theorem}
+
+\paragraph{The modules.}
+Take an irreducible polynomial $p$ of degree $n$ over $\F_q$.
+Let $X,Y$ be two copies of $\F_q[z]/(p^2)$, write $T$ for
+multiplication by $z$, and take $M=X\oplus Y\oplus K$ with $K$
+a trivial summand of dimension $32n$. The maps $x,y$ act from
+$X$ into $Y$ by the identity and $T$ respectively and kill
+$Y\oplus K$. Split off $pX\oplus pY$. On the resulting $W$ the
+same description holds with $X,Y$ each a pair of copies of
+$\F_q[z]/(p)$.
+
+\begin{lemma}\label{lem:chain}
+For either operator $T$ on $X$ as above and an $\F_q$-subspace $C$
+put $t=\dim C$ and $h=\dim(C+TC)-t$.
+The number of $C$ at given $t,h$ is at most
+\[
+                    (q^n+3)\,q^{3nh}.
+\]
+The counts in the two cases of interest are
+\[
+ \begin{array}{c|cc}
+   (t,h)& M & W\\ \hline
+   (n,0)&1&q^n+1\\
+   (n,1)&(q^{2n}-q^n)/(q-1)&0.
+ \end{array}
+\]
+Neither operator has an invariant space of dimension $n+1$.
+\end{lemma}
+
+\begin{proof}
+The invariant spaces for the first operator are the three ideals.
+For the second they are the $\F_{q^n}$-subspaces of a plane.
+Pass to the quotient by the largest invariant subspace contained
+in $C$. This preserves $h$ and leaves no nonzero invariant subspace
+in the image of $C$.
+
+Without invariant part, $C$ has a basis made of $h$ chains
+$v,Tv,\ldots,T^{j-1}v$ for any operator $T$. Induct on $t$,
+starting with zero. For $t>0$ the space $D=C\cap T^{-1}C$ has
+dimension $t-h<t$. Apply induction to $D$, with
+$h'=\dim(D+TD)-\dim D\le h$. Extend each of the $h'$ chains by
+one vector. The new vectors belong to $C$ and span $(D+TD)/D$,
+hence are independent modulo $D$. Complete the basis by $h-h'$
+singletons. Choosing each starting vector in at most $q^{2n}$ ways
+and each length in at most $2n\le q^n$ ways gives the bound.
+
+An $n$-space with growth one contains no invariant part and
+therefore consists of one chain of length $n$. On the split side
+this chain already spans an extension-field line, a contradiction.
+On the other side it must start at a unit $v$, since a nonunit
+belongs to $pX$. Conversely every unit works because the vectors
+$v,\ldots,T^{2n-1}v$ are independent. If $w=f(T)v$ with $\deg f<n$
+and $T^{n-1}w$ belongs to the first $n$-span, then $f$ is constant.
+Divide the unit count by $q-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Project a submodule $U$ to $C\subseteq X$. Its radical is
+$R=C+TC\subseteq Y$, of dimension $r=t+h$. Put $m=34n$ for
+the dimension of the bottom space $Y\oplus K$. Choose
+$H=U\cap(Y\oplus K)$ containing $R$, with $\dim(H/R)=\ell$.
+Then choose a graph from $C$ to $(Y\oplus K)/H$. Every choice
+works. Writing Gaussian coefficients in brackets, for fixed $C,\ell$
+the count, generator number and length are
+\begin{equation}\label{eq:graph}
+ \gb{m-r}{\ell}\,q^{t(m-r-\ell)},\qquad
+ \mu(U)=t+\ell,\qquad e=r+t+\ell .
+\end{equation}
+
+Write $t=n+u$, $t+\ell=b-j$. The restrictions $\mu(U)\le b$,
+$e\le d$ give $j\ge (u+h-1)_+$. Define
+\[
+ G_q(a,k)=q^{-k(a-k)}\gb{a}{k}
+     =\prod_{i=1}^k\frac{1-q^{-(a-k+i)}}{1-q^{-i}},
+ \quad Q=m-b=26n,\quad P=q^{b(Q-1)} .
+\]
+For $0\le k\le a$ the product lies between one and four.
+Indeed $\gamma_q=\prod_{i\ge1}(1-q^{-i})>1/4$ by keeping the
+first two factors and using $1-\sum_{i\ge3}q^{-i}$ for the tail.
+After multiplying the count in \eqref{eq:graph} by $q^{-b(d-e)}$
+and dividing by $P$, the contribution is exactly
+\begin{equation}\label{eq:costgraph}
+       G_q(m-r,\ell)\ q^{bu-j(Q-h+j)} .
+\end{equation}
+
+Since $h\le\min(t,2n-t)\le n$, summing in $j$ and applying
+Lemma~\ref{lem:chain} bounds the normalized contribution of a
+pair $(u,h)$ by
+\[
+       5(q^n+3)\,q^{n[3h+8u-24(u+h-1)_+]} .
+\]
+Except at $(0,0),(0,1)$, the bracket is at most $-2$.
+For $u\le-1$ it is largest at $h=1-u$, where it equals $3+5u$.
+For $u\ge0$ all remaining possibilities have $u+h\ge2$, since
+$(1,0)$ is impossible. Thus it is at most $24-16(u+h)$.
+There are at most $(2n+1)^2$ pairs. Their total outside the
+two displayed cases is $O(n^2q^{-n})$ after normalization.
+
+In the numerator $e=d$, so at $u=0$ only $h=1,j=0$ contributes
+among the two cases. In the denominator only $h=0$ is available
+there and $j\ge1$ contributes $O(q^{-24n})$ after normalization.
+Thus the two totals divided by $P$ are respectively
+\[
+ \frac{q^{2n}-q^n}{q-1}\,G_q(m-n-1,7n)+O(n^2 q^{-n}),
+ \qquad
+ (q^n+1)G_q(m-n,7n)+O(n^2 q^{-n}).
+\]
+Both products are $\gamma_q^{-1}+O(q^{-7n})$. Division gives
+\eqref{eq:fixed} since $(q^{2n}-q^n)/(q^n+1)=q^n-2+2/(q^n+1)$.
+For the explicit bound, the normalized numerator is at least
+$(q^{2n}-q^n)/(q-1)$. The denominator is at most
+$5(q^n+1)+5(q^n+3)(2n+1)^2 q^{-2n}\le15q^n$ after normalization,
+as $(2n+1)^2\le q^{2n}$.
+\end{proof}
+
+\paragraph{An exact check without enumerating all modules.}
+Let $I_t(j)$ count the $t$-planes $C$ with
+$\dim(C\cap T^{-1}C)=j$. For $0\le i<t$,
+\begin{equation}\label{eq:rec}
+ \sum_{j=i}^t \gb{j}{i} I_t(j)=
+ \sum_{k=0}^i I_i(k)\gb{2n-2i+k}{t-2i+k} ,
+\end{equation}
+with impossible choices contributing zero. Count pairs of an
+$i$-plane $A$ and $C$ with $A+TA\subseteq C$. Holding $C$ fixed
+gives the left side, holding $A$ fixed the right. Start each
+row at $I_t(t)$, the invariant count, and solve in decreasing
+$i$. The growth in \eqref{eq:graph} is $h=t-j$. Together these
+identities compute every finite count in the theorem. For $q=2$ the
+ratios at $n=3,6,12,24$ are approximately $6.2222$, $62.0308$,
+$4094.0005$ and $16777214.0000$.
+
+The discrepancy in logarithmic count is linear in $N$.
+This leaves room for the subquadratic error in \cite[Section~2]{capped},
+which compares with geometric dimension over all lengths.
+
+\section{What a rectangular matrix still sees}
+
+There is an exact arithmetic substitute if one sums over lengths
+with an exponential weight. Fix a finite-dimensional unital
+algebra $B$, including a noncommutative one. For integers $a,b\ge0$
+and $P\in\Mat_{a\times b}(B)$ let $\nu_M(P)$ be the nullity
+of $P:M^b\to M^a$ over the ground field. Write $p_b(U)$ for
+the probability that $b$ independent uniform draws from $U$ generate
+it. Include the zero submodule with $p_b(0)=1$.
+
+\begin{prop}\label{prop:tilt}
+Over $\F_q$ one has, with $P$ uniform,
+\begin{align}
+ Z_{a,b}(M)
+  &:=\sum_{U\le_B M}p_b(U) q^{(b-a)\dim U}
+      =\mathbb E_P q^{\nu_M(P)},\label{eq:rect}\\
+ Z_{a,b}(M)&=q^{(b-a)N} Z_{b,a}(M^*).\label{eq:dual}
+\end{align}
+This quantity can only increase on splitting a filtration.
+Geometrically put
+\[
+ H_{a,b}(M)=\max_{0\le e\le N}\{D_{b,e}(M)+(b-a)e\}.
+\]
+Then
+\begin{align}
+ H_{a,b}(M)
+ &=\max_j\{j-\codim\{P:\nu_M(P)\ge j\}\}\label{eq:geom}\\
+ &=(b-a)N+H_{b,a}(M^*).\nonumber
+\end{align}
+Here the dual uses the opposite algebra. The geometric maximum
+is upper semicontinuous under specialization of the action.
+\end{prop}
+\begin{proof}
+Count pairs $(P,X)$ with $PX=0$, $X\in M^b$.
+If $X$ generates $U$ of dimension $e$, then evaluation of one
+row of $P$ maps onto $U$. Hence the probability of annihilation
+is $q^{-ae}$. There are $p_b(U)q^{be}$ generating lists. Summing
+gives \eqref{eq:rect}. In geometry the space of generating lists
+over each such $U$ has dimension $be$, and the matrix condition
+costs $ae$. Subtract the dimension of the matrix space and project
+instead to $P$. Stratification by exact nullity gives
+\eqref{eq:geom}, since replacing each stratum by the corresponding
+threshold gives the same maximum. The thresholds are closed cones.
+Their dimensions are upper semicontinuous by projectivization,
+with the zero cone of dimension zero.
+
+The dual linear map has nullity $\nu_M(P)-(b-a)N$ and corresponds
+to the transposed rectangular matrix over the opposite algebra.
+This proves both dualities. Finally, the kernel of a filtered
+linear map has associated graded space inside the kernel of the
+induced graded map. Apply this pointwise in $P$.
+\end{proof}
+
+At $a=b$ these are the square matrix formulas of
+\cite[Section~1]{capped} in the commutative case. Taking $a\ne b$
+changes the slope of the reward for length and transposition
+exchanges the two generator budgets. Theorem~\ref{thm:fixed}
+shows why even a simultaneous comparison at all these slopes
+cannot justify the asserted finite-field inequality at a single
+length.
+
+\section{Questions left by the comparison}
+
+For a fixed finite local algebra and a two-step filtration,
+how large can the logarithm of the ratio in \eqref{eq:fixed} be
+as a function of $N$? There is a direct test for the two-arrow
+examples. In \eqref{eq:graph} the count is controlled by the number
+of subspaces with prescribed growth under one operator. The
+recurrence \eqref{eq:rec} recovers those numbers from the invariant
+spaces, but uses subtraction. Comparing two sets of invariant
+counts term by term cannot simply be passed through this inversion.
+It would be useful to bound the amplification of that subtraction
+for the special pairs furnished by splitting a filtration.
+
+In geometry, can one recognize the components in
+Theorem~\ref{thm:limits} before taking a limit? A necessary and
+sufficient test on an individual component of the special family
+for the finite recovery argument there is that its incidence of
+marked $h$-planes have image of dimension $s+h(d-h)$. It is the
+components losing dimension in this projection that can evade
+the argument. For an initial degeneration in a fixed system of
+coordinates, one would like to read this test directly from the
+original family and the filtration.
+
+\paragraph{Origin and checks.}
+In the six historical passage experiments \cite{pilot},
+three independent readers used the unjustified quotient in the
+opening paragraph. The frozen key also misplaced a subquotient.
+One of the answers then specialized tuples
+while allowing their spans to shrink. Keeping the lifts and
+counting their full dimension leads to Theorem~\ref{thm:span}.
+Using planes retains the lower cutoff on $e$. The accompanying
+\texttt{checks/span\_loss.py} independently enumerates small
+Jordan examples, cyclic submodules and the weighted sums.
+The script \texttt{checks/fixed\_span.py} checks \eqref{eq:rec}
+and \eqref{eq:graph} against enumeration, then uses them for
+the larger fixed-algebra examples.
+
+\begin{thebibliography}{9}
+\bibitem{capped} Local algebras research program.
+\emph{Counting submodules with a bound on generators}.
+December 2026, \texttt{capped.tex}.
+\bibitem{three} Local algebras research program.
+\emph{The full cap profile on a smooth threefold}.
+December 2026, \texttt{unrestricted-three.tex}.
+\bibitem{pilot} Proof discovery program.
+\emph{Which proof passages change the next line?}
+26 December 2026,
+\href{https://github.com/Jason1649/Math/tree/f83e2bf7544f706880d60ad5d72906587b373ee2/proof-discovery/passage-study}{archived responses and judgments},
+case \texttt{length-0}.
+\end{thebibliography}
+\end{document}
