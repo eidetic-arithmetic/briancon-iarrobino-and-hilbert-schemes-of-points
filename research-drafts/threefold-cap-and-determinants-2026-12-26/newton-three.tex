@@ -1,0 +1,494 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\ord}{ord}
+\title{The Newton volume of a three-variable determinant\\
+\large Sharp contact codimension beyond ordinary order}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a square power series matrix in three variables over any
+field, take the Newton polyhedron of its determinant. Write
+$A$ for the cube root of six times the complementary volume.
+On any irreducible cylinder with this generic volume, the
+codimension is bounded below by the exact ordinary contact
+cost at $A$, including its fractional correction. For size $b$,
+this cost divided by $b^2$ is the square of $A/b$ plus the
+linear interpolant of $\binom j3$ at the integers. We expose
+two planes, retain the mixed determinant equations in the
+remaining fiber, and carry one Smith condition into the next
+step. At a fixed positive limiting radius per row, asymptotic
+equality forces ordinary order asymptotic to $A$.
+\end{abstract}
+
+\section{What a Newton volume costs}\label{sec:main}
+Work geometrically over an algebraic closure in
+$R=k[[x,y,z]]$. A cylinder is given by constructible conditions
+on finitely many coefficients, with all higher coefficients
+free. Use its codimension in any sufficiently long jet space.
+For a generic $b$ by $b$ matrix $T$ on an irreducible cylinder
+let $\Delta$ be the closed convex upper hull of the exponents
+in $\det T$. All axis intercepts are finite by the free higher
+coefficients. Put
+\[
+                 A=(6\operatorname{covol}\Delta)^{1/3},
+     \qquad \operatorname{covol}\Delta=|\mathbb R_+^3\setminus\Delta|.
+\]
+For $s\ge0$ define
+\begin{align*}
+ F(s)&=s^2+\binom j3+\binom j2(s-j),\\
+ M(s)&=j+(s-j)^2,\qquad P(s)=F(s)-M(s)/2,\qquad j=\lfloor s\rfloor .
+\end{align*}
+The formulas on either side of each integer agree.
+The functions $F,P$ are increasing and convex, also on
+extension by zero to the negative axis.
+
+\begin{theorem}\label{thm:main}
+If the cylinder has codimension $C$, then
+\begin{equation}\label{eq:main}
+                        C\ge b^2 F(A/b).
+\end{equation}
+Equality is possible for every nonnegative integer $A$.
+When $A>0$, equality requires
+$\Delta=\{v\ge0:\sum_i v_i\ge A\}$. More generally,
+along any sequence with $A/b$ in a compact subinterval
+of $(0,\infty)$ and $C/b^2-F(A/b)\to0$, one has
+\[
+                         (\ord\det T)/ A\longrightarrow1
+\]
+for ordinary order at the maximal ideal.
+\end{theorem}
+
+The ordinary examples of \cite[Section 2]{contact} have
+generic determinant order $A$ and cost $b^2F(A/b)$.
+The leading form can be required to be nonzero on each
+axis. Indeed each condition holds generically by permuting
+variables in the construction with a common image subspace.
+This gives the asserted Newton body. In general
+$\ord\det T\le A$, and the difference can be large
+when some directions of the boundary are much steeper
+than others.
+
+\section{A condition retained through the induction}\label{sec:mark}
+Use a prescribed closed convex upper set $D$ with bounded
+complement in the nonnegative octant. Suppose $\Delta/b\subseteq D$.
+Write
+\[
+ s=(6\operatorname{covol}D)^{1/3},\qquad
+ p_i=\frac{2\operatorname{covol}D_i}{s^2}\quad(s>0),
+                  \qquad D_i=D\cap\{x_i=0\}
+\]
+using the area on that coordinate plane. Distinguish
+these prescribed weights from the actual radii
+$B_i=(2\operatorname{covol}(\Delta_i/b))^{1/2}\ge s\sqrt{p_i}$.
+Write $e_i$ for the Smith codimension divided by $b^2$ on a
+generic line in the $i$th plane for the actual matrix.
+For a list of Smith exponents the codimension is the sum of
+squares of the column lengths of its partition
+\cite[Section 2]{contact}. On such a line the exponent sum
+is the plane order, at most $b B_i$. Concentrating the column
+lengths subject to the cap $b$ gives
+\begin{equation}\label{eq:smith}
+                           e_i\le M(B_i).
+\end{equation}
+The ambient cost $c=C/b^2$ is at least $e_i$ by projecting
+to that line.
+
+\begin{prop}\label{prop:mark}
+For every such target and every ordered pair of distinct
+planes $i,l$,
+\begin{equation}\label{eq:mark}
+     c\ge F(s),\qquad
+     c-e_i/2\ge P(s)-\mathbf1_{s>2}(p_i+p_l-2)_+ .
+\end{equation}
+At $s=0$ take the penalty to be zero.
+\end{prop}
+
+We record three inputs. First, by the pyramid and shift
+lemmas of \cite[Section 2]{lech},
+\begin{equation}\label{eq:faces}
+                \prod_i p_i\ge1,\qquad
+        \sum_i p_i v_i\ge s\quad(v\in D).
+\end{equation}
+Shifting the origin by one along each of two axes $i,l$
+leaves radius at least $(s-p_i-p_l)_+$. At positive residual
+radius the sum of the normalized weights on those same
+planes is at most $p_i+p_l$. This last assertion is the
+convexity of the radius along that translation. We may
+lower a positive target radius by homothety about zero,
+enlarging the upper set while leaving its weights unchanged.
+
+Second, revealing any two plane restrictions costs at least
+\begin{equation}\label{eq:star}
+                              (B_i^2+B_l^2)/2
+\end{equation}
+in units of $b^2$. Indeed stratify by their common axis
+Smith type of normalized codimension $e$. On each plane,
+the axis type and the actual Newton polygon together cost
+at least $(B_i^2+e)/2$ by \cite[Corollary 1.3]{plane}.
+The conditional cost given the axis is constant on its
+orbit, as both invertible changes of basis lift from the
+axis to the plane and preserve the polygon. The remaining
+coefficients are disjoint, so the single common axis cost
+cancels the two half costs. It suffices throughout to impose
+containment in the generic polygon and to work on the generic
+Smith stratum.
+
+Third, on two line matrices the mixed determinant conditions
+have an additional cost inside the second Smith orbit. If
+the normalized Smith costs are $e,e'$ and the coefficient
+of $u^k$ in their pencil has order at least $b a-dk$ for
+every $0\le k\le b$, the cost is at least
+\begin{equation}\label{eq:pencil}
+                         \big(a-d/2-e/2-e'/2\big)_+
+\end{equation}
+in the same units, by \cite[Section 3]{pencils}. The freedom
+to change both bases on the second matrix is essential.
+
+\section{Expose two planes and keep the mixed equations}\label{sec:cuts}
+\begin{proof}[Proof of Proposition~\ref{prop:mark} up to a scalar inequality]
+Induct on $\lceil s/2\rceil$. The case $s=0$ is immediate.
+Let $p\ge q\ge r$ be the three weights in decreasing order.
+Then $p\ge1$, $p^{-1/2}\le q\le p$ and $H=p+q\ge2$.
+For $s\le2$ the two largest prescribed faces and
+\eqref{eq:star} give $c\ge s^2=F(s)$.
+
+For the second assertion in this range let $S=A/b\ge s$
+be the actual radius and $B$ the largest actual plane
+radius. Applying \eqref{eq:faces} to the actual body gives
+$B\ge S$ and the second largest squared radius at least
+$S^3/B$. Hence
+\[
+               c\ge (B^2+S^3/B)/2\ge S^2 .
+\]
+For $S\ge1$ the derivative of $v^2+S^3/v$ at $v\ge S$ is at
+least $v\ge M'(v)$ between integers. Using \eqref{eq:smith}
+yields $c-e_i/2\ge S^2-M(S)/2$. For $S<1$ use
+$c\ge\max(S^2,e_i)$ to obtain the same result. The function
+$v^2-M(v)/2$ is increasing and agrees with $P$ up to two.
+This proves the base even if $S$ is much larger than $s$.
+
+Now let $s>2$. Call a plane of weight $p$ the plane $x=0$.
+Choose a second plane $y=0$, usually of weight $q$, by the
+rule below. Expose the coefficients modulo $xy$. Over a
+generic exposed record write
+\[
+                            T=T_*+xy Z
+\]
+with $T_*$ fixed. Take the top ordinary homogeneous parts
+in the coefficients of $Z$ of the equations requiring
+$\operatorname{supp}\det T\subseteq bD$. This operation
+can only increase the dimension bound for the fiber, by
+the degree filtration of its coordinate ring. All the
+conditions use finite jets, which may be enlarged freely.
+The terms of degree $b$ require
+\[
+              (\operatorname{Newt}\det Z)/b\subseteq
+                     D'=\{v\ge0:v+(1,1,0)\in D\}.
+\]
+There are further terms. In the coefficient of $x^k$,
+$0\le k\le b$, the degree $k$ part is
+\[
+             [u^k]\det(T_*(0,y,z)+u y Z(0,y,z)).
+\]
+Indeed each use of $Z$ already consumes one factor of $x$.
+For any exponent $(k,i,j)$ in $bD$, \eqref{eq:faces} gives
+$kp+q(i+j)\ge bs$. Thus on a generic line $y=v,z=\gamma v$
+of $x=0$, with $\gamma$ independent, put
+$A_0=T_*(0,v,\gamma v)$ and $B_0=Z(0,v,\gamma v)$.
+Removing the factor $v^k$ gives
+\begin{equation}\label{eq:mixed}
+           \ord_v [u^k]\det(A_0+uB_0)\ge (bs-Hk)/q .
+\end{equation}
+For an individual coefficient whose degree $k$ part is
+identically zero the requirement on that part is automatic.
+
+Choose a component of maximum dimension of the top-part
+locus and restrict to its generic line Smith type for $Z$.
+Take its union of translates under invertible left and right
+matrices in three variables. Denote the normalized codimension
+of this union by $c'$ and the normalized Smith cost of $B_0$
+by $e'_x$. The union is irreducible since the groups are
+connected. The shifted support constraint remains true
+under both actions. The projection to the line is now onto
+the whole Smith orbit with equidimensional fibers, since
+the line operations lift to ambient operations. This
+argument may be carried out over the extension by $\gamma$.
+The generic line type can be fixed before extension since
+only finitely many minor orders are needed and the line
+is generic. The preimage of the pencil condition inside
+this union contains the original piece. Thus before taking
+translates the normalized fiber cost was at least
+\begin{equation}\label{eq:fiber}
+              c'+\left((s-H/2)/q-e_x/2-e'_x/2\right)_+
+\end{equation}
+by \eqref{eq:pencil}. Free high jets give finite generic
+Smith lengths also in the enlarged fiber.
+
+Put $t=(s-H)_+$, $h=H-2$ and $w=\mathbf1_{s>4}$.
+As the sum of the two selected weights is at most $H$,
+the shifted target has radius at least $t$. When $t>0$
+lower its radius to $t$ by homothety. The resulting weights
+on the selected planes still sum to at most $H$.
+Apply \eqref{eq:mark} inductively to the union of translates,
+using $t\le s-2$, to obtain
+\[
+                    c'\ge F(t),\qquad c'-e'_x/2\ge P(t)-wh .
+\]
+At $t=0$ these inequalities are immediate. Only the weights
+of the prescribed set enter this induction.
+
+To estimate $c$ itself choose $y$ of weight $q$. Use the
+same choice to estimate $c-e_x/2$. In this latter case the
+penalty allowed in \eqref{eq:mark} is at least
+$\pi=(p+1/(pq)-2)_+$ by \eqref{eq:faces}.
+There are then up to two deductions of $e_x/2$ in
+\eqref{eq:star} and \eqref{eq:fiber} together. We can
+replace $B_x$ by $s\sqrt p$ after bounding $e_x$ by
+$M(B_x)$, since $v^2/2-M(v)$ is nondecreasing for $v\ge1$,
+and $v^2-M(v)$ for $v\ge0$.
+
+For a mark $i\ne x$ use a plane $y$ of weight $q$ if
+$e_i\le M(s\sqrt q)$. Otherwise choose $y=i$. Indeed
+$B_i\ge s\sqrt q$ in the latter case, so after the mark
+deduction we still have at least $(s^2q-M(s\sqrt q))/2$
+from the second plane. Neither \eqref{eq:mixed} nor the
+inductive bounds change. Discard any allowed penalty.
+
+Thus with $\delta=M(s\sqrt p)-M(s)$ it remains to show
+\begin{equation}\label{eq:step}
+ \frac{s^2H}2+
+ \max\left\{F(t),\frac{s-H/2}{q}-\frac{M(s\sqrt p)}2+P(t)-wh\right\}
+                 \ge F(s)+L ,
+\end{equation}
+where the three possible charges are
+\[
+                L=0,\qquad \delta/2-\pi,\qquad
+                          (M(s\sqrt q)-M(s))/2.
+\]
+This is the next lemma.
+\end{proof}
+
+\section{The scalar step and its strictness}\label{sec:scalar}
+\begin{lemma}\label{lem:scalar}
+For $s>2$, $1\le p$, $p^{-1/2}\le q\le p$, inequality
+\eqref{eq:step} holds for all three charges. For $L=0$ it
+is strict if $p>1$, including each one-sided limit in $s$.
+\end{lemma}
+\begin{proof}
+For $p=1$ necessarily $q=1$. The second alternative gives
+equality. Assume $p>1$ and write
+\[
+ u=p-1,\quad v=q-1,\quad h=u+v,\quad x=v/u\in[-1/2,1],
+ \quad s=j+d,\quad j\ge2,\quad 0<d\le1.
+\]
+Set
+\[
+ \phi=d(1-d),\quad D=j/2+1+(j-1)d+d^2/2,\quad
+ J=D-1/2-w,\qquad w=\mathbf1_{j\ge4}.
+\]
+All ensuing estimates allow $d=0$ by continuity with the
+indicated $j,w$. The left derivatives of $F,P$ at $s-2$
+are $s^2/2-D+d$ and $s^2/2-D$ respectively for $0<d\le1$.
+The limiting derivatives for $d=0$ are still subgradients.
+Use these supporting lines and
+\[
+ F(s)-F(s-2)=s^2+\phi,\qquad
+ (s-1)-M(s)/2+P(s-2)=F(s)-s^2.
+\]
+The two alternatives in \eqref{eq:step}, after subtracting
+the right side, are bounded below respectively by
+\begin{equation}\label{eq:options}
+ \begin{aligned}
+ A_0&=h(D-d)-\phi-L,\\
+ A_1&=hJ-(s-1-h/2)v/q-\delta/2-L .
+ \end{aligned}
+\end{equation}
+Also
+\begin{equation}\label{eq:delta}
+ 0<\delta\le\min\{s^2u/(j+1),\ sdu+jsu^2/4,\ su/2+\phi\}.
+\end{equation}
+For the first bound the derivative of $M(y)$ with respect
+to $y^2$ is at most $1/(j+1)$ for $y\ge s$. For the second
+put $z=s(\sqrt{1+u}-1)$. Then $M(s+z)\le j+(d+z)^2$
+by comparing consecutive quadratics, and
+$2dz+z^2=sdu+(j/s)z^2$. The last bound uses $M(s+z)\le s+z$.
+
+Suppose both $A_0,A_1$ are negative. For the unmarked
+case $L=0$ suppose more generally that both are nonpositive.
+Every $L$ is at most $\delta/2$, strictly so in the
+unmarked case. Since $h\ge u/2$, the last bound gives
+\[
+                 A_0\ge h(D-d-s/2)-3\phi/2 .
+\]
+Here $D-d-s/2=1+(j-5/2)d+d^2/2\ge7/8$.
+Thus $h<1/2$ and $\phi>0$.
+
+\paragraph{When $v\ge0$.}
+Put $B=(1+x)(D-d)$ and $K=(1+x)J-(s-1)x$.
+Using \eqref{eq:delta} for the charges in \eqref{eq:options}
+gives
+\[
+ A_0\ge u\left(B-\frac{s^2}{2(j+1)}\right)-\phi,\qquad
+ A_1\ge u(K-sd)-jsu^2/4 ,
+\]
+both strict for $L=0$. The coefficient in parentheses is
+positive by $D-d\ge s/2+7/8$ and $s\le j+1$. It suffices that
+\begin{equation}\label{eq:plus}
+      4(K-sd)\left(B-\frac{s^2}{2(j+1)}\right)\ge js\phi .
+\end{equation}
+Indeed the two strict upper bounds of zero on the displayed
+lower estimates would force $u$ below and above incompatible
+thresholds. We verify \eqref{eq:plus} below.
+
+\paragraph{When $v<0$.}
+Now put $B=(1+x)(D-d)-x$ and $K=(1+x)J-sx$.
+For the mark $i=x$ (here the coordinate name), one has
+\[
+       \pi+v\ \ge\ p+1/(pq)-2+v
+                 =\frac{h^2+(1-h)u|v|}{pq}\ \ge 0 .
+\]
+Hence $L\le\delta/2-|v|$. In the other cases $L\le0$, and
+$A_1\le0$ would imply $\delta/2\ge hJ\ge3h/2>|v|$,
+so the same upper bound holds strictly. Thus
+\begin{equation}\label{eq:a0}
+                A_0\ge u(B-s/4)-3\phi/2 ,
+\end{equation}
+strictly for $L=0$. The coefficient is positive since
+$1+x\ge1/2$ and $D-d>s/2$. When $j\ge4$ one even has
+\[
+ \frac{B-s/4}{1+x}
+   =D-d-\frac{s/4+x}{1+x}\ge D-d-s/2+1\ge2
+\]
+by maximizing the fraction at $x=-1/2$. In this case
+$h<3/16$.
+
+We claim
+\begin{equation}\label{eq:a1}
+                    A_1\ge uK-\delta+w u^2/2
+\end{equation}
+with strict inequality for $L=0$. Indeed subtract $uK-\delta$
+from $A_1$ to obtain
+\[
+             \delta/2-L+v+\frac{v((s-1)v+h/2)}q .
+\]
+The last term is at least $-h^2/(16(s-1)q)$ by completing
+the square. For the first mark the preceding terms equal
+$\pi+v$, at least $h^2/(1+h)$ since $pq\le1+h$.
+This proves the claim for that mark when $w=0$, as
+$q\ge1-h>1/2$. When $w=1$, use
+\[
+ \pi+v\ge u^2\frac{(1+x)^2-(13/16)x}{19/16}
+                           \ge(21/38)u^2 .
+\]
+The possible negative term is at most $u^2/39$ in magnitude.
+For either other charge the difference is at least
+$h/2-h^2/8$ by $\delta/2\ge3h/2$. This is positive and
+exceeds $u^2/2$ for $h<3/16$, as $u\le2h$.
+Thus \eqref{eq:a1} holds. Using the middle estimate in
+\eqref{eq:delta}, we get a contradiction from
+\eqref{eq:a0} and \eqref{eq:a1} as before provided
+\begin{equation}\label{eq:minus}
+             4(K-sd)(B-s/4)\ge\tfrac32(js-2w)\phi .
+\end{equation}
+
+\paragraph{The two polynomial inequalities.}
+For fixed $j,d$ the left side in each case is a product
+of two affine functions of $x$, with the second positive.
+Once the inequality holds at both endpoints the first factor
+is nonnegative throughout and the product is at least its
+smaller endpoint value, by the weighted geometric mean
+inequality on each factor.
+
+Take the difference of the two sides of \eqref{eq:plus}
+times $j+1$, or of \eqref{eq:minus} times $4$.
+Put $d=z/(1+z)$ and multiply by $(1+z)^4$.
+Direct expansion gives the following nonnegative coefficients
+in order from $z^0$ through $z^4$. Use $+$ for \eqref{eq:plus}
+and $-$ for \eqref{eq:minus}. The first table treats $j=2,3$.
+\[
+\begin{array}{cc|rrrrr|rrrrr}
+ & x & \multicolumn{5}{c|}{j=2}&\multicolumn{5}{c}{j=3}\\ \hline
+ +&0&24&56&36&6&0&44&126&135&72&16\\
+ +&1&80&252&310&180&42&124&500&808&624&192\\
+ -&0&36&90&70&20&0&56&166&188&106&24\\
+ -&-1/2&28&65&38&4&0&40&92&64&21&6
+\end{array}
+\]
+For $j=4+k$ list each polynomial in $k$ by its coefficients
+in increasing order, omitting trailing zeros.
+{\scriptsize
+\[
+\begin{array}{cc|ccccc}
+ &x&0&1&2&3&4\\ \hline
+ +&0&(42,23,3)&(96,78,17,1)&(70,123,42,4)&(20,99,44,5)&(0,30,16,2)\\
+ +&1&0&(8,60,17,1)&(148,343,123,12)&(310,537,200,21)&(170,254,94,10)\\
+ -&0&(48,22,2)&(118,74,10)&(94,118,24)&(28,100,26)&(0,34,10)\\
+ -&-1/2&(44,12)&(93,23)&(50,20,2)&(4,17,4)&(0,8,2)
+\end{array}
+\]}
+This proves both inequalities, including $d=1$ by continuity.
+The script \texttt{checks/newton.py} recomputes these tables
+by exact interpolation. This finishes the scalar
+step and Proposition~\ref{prop:mark}.
+\end{proof}
+
+\section{Rigidity of the determinant order}\label{sec:rigid}
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Apply Proposition~\ref{prop:mark} with $D=\Delta/b$.
+For positive $s=A/b$ the unmarked bound is strict if
+$p>1$. Indeed through $s=2$ use
+$c\ge s^2(p+p^{-1/2})/2$ from \eqref{eq:star}. Above
+two use Lemma~\ref{lem:scalar}. Thus equality requires
+$p=1$ and all three weights equal one. Now
+\eqref{eq:faces} and volume equality force the ordinary
+simplex boundary.
+
+In the limiting assertion $p$ is bounded by \eqref{eq:star}
+because $s$ is bounded away from zero and $c$ is bounded.
+If $p$ failed to tend to one, pass to a subsequence on
+which $s,p,q$ converge and the limiting $p$ exceeds one.
+Take a fixed interval of the scalar calculation, including
+one-sided endpoint values, or use the bound for $s\le2$.
+By strictness at the limiting parameters we get a
+contradiction. Finally \eqref{eq:faces} gives
+\[
+                      1/p\le (\ord\det T)/A\le1 ,
+\]
+as required.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{contact} Local algebras research program,
+\emph{The order of a multivariable determinant},
+\texttt{contact.tex}.
+\bibitem{lech} Local algebras research program,
+\emph{Colength, multiplicity and order}, \texttt{lech.tex}.
+\bibitem{plane} Local algebras research program,
+\emph{A plane determinant with prescribed residue data},
+\texttt{plane-determinants.tex}.
+\bibitem{pencils} Local algebras research program,
+\emph{Determinant pencils with prescribed Smith types},
+\texttt{pencils.tex}.
+\end{thebibliography}
+\end{document}

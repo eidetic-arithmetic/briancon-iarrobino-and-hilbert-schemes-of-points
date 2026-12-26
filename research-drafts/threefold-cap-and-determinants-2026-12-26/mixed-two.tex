@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\soc}{soc}
+\title{Two forced layers of the dual module\\
+\large A tangent test for the first mixed interval in three variables}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a socle cap between $3/17$ and $1/5$ of the boundary scale
+we determine the first two layers of the dual of a leading family,
+the length of the two layers available at the double colon, and
+the separate costs of the base and the fiber. This holds over fixed
+finite fields as well as in dimension. The same pair count in two
+ambient modules gives an order bound and an exact length. One test
+on the constant part of the cap curve rules out a residual ideal
+of colength one.
+\end{abstract}
+
+\section{A consequence of the unrestricted cap theorem}
+Put $R=k[[x,y,z]]$, $F=R^e$, $A=F/I$ of length $n$,
+$M=A^*$, $d=(6n/e)^{1/3}$ and $\Lambda=ed^2/2$. Assume
+$n/e\to\infty$. Use geometric dimension over an algebraically
+closed field or logarithmic count to base $q$ over $\mathbb F_q$.
+A leading family under a socle cap $(c+o(1))\Lambda$ has cost
+$(B(c)+o(1))\Lambda^2$ in the notation of \cite[Theorem 1.1]{cap}.
+Here we treat
+\[
+ \frac3{17}<c<\frac15,\qquad v=\frac{1-5c}{2},\qquad
+ B(c)=2c-4c^2+v^2=\frac14-\frac c2+\frac94c^2 .
+\]
+Convergence on leading families means that any fixed positive
+deviation has strictly smaller leading cost. For costs of projections
+and fibers first restrict to strata of leading cost with the
+indicated numerical invariants fixed.
+
+\begin{theorem}\label{th:two}
+Put $J=I:\m^2$ and $b=\mu(M)$. On leading families
+\begin{align}
+ b&=(c+o(1))\Lambda,\qquad
+ \ell(M/\m^2M)=4b-o(\Lambda),\label{eq:free}\\
+ \ell(J/\m^2J)&=(2-5v+o(1))\Lambda .\label{eq:ambient}
+\end{align}
+Thus the natural surjection $(R/\m^2)^b\to M/\m^2M$ from
+any minimal generating list has kernel of length $o(\Lambda)$.
+In units of $\Lambda^2$, the cost of the bases $J$ and the
+largest cost of the fibers over them are respectively
+\begin{equation}\label{eq:cost}
+               v(1-v)+o(1),\qquad c(2-5v)-4c^2+o(1).
+\end{equation}
+Both $\dim\soc(F/J)$ and $\mu(\m^2J)$ are at most
+$(1-v+o(1))\Lambda$ on leading families.
+\end{theorem}
+
+At $c=9/50$ the first two layers have sizes $.18\Lambda$
+and $.54\Lambda$ to leading order. The available length at $J$
+is $1.75\Lambda$. The base costs $.0475$ and the fiber $.1854$
+in units of $\Lambda^2$, adding to $.2329$. Whether one of the
+two upper bounds $.95\Lambda$ must be attained over a fixed
+finite field remains open here. For $X=M/\m M$ the kernel
+\[
+ K_2=\ker\big((\m^2/\m^3)\otimes_k X\longrightarrow
+                         \m^2 M/\m^3 M\big)
+\]
+has dimension at least $(c-v-o(1))\Lambda$, since the target has
+dimension $\dim\soc(F/J)$ and $6c-(1-v)=c-v$.
+The orientation test of \cite{mixed} needs finer information
+about this kernel and its coefficient support.
+
+\section{A common ideal for deletion and addition}
+We detail the quotient argument of \cite{delete}, since the choice
+of ambient module matters. All dual modules sit in
+$\mathcal W=\bigcup_{l\ge1}W_l$, $W_l=(F/\m^lF)^*$.
+Stratify by bounded lists of ranks and lengths of polynomial size
+in $n$, keeping leading strata. In geometry use constructible
+incidences and the fiber dimension theorem. In counting the loss
+is $O(\log n)$. One may start on any putative leading stratum
+violating a conclusion.
+
+Strict increase of $B$ up to $1/4$ gives $b\sim c\Lambda$.
+By stability and the deep socle estimate at the end of
+\cite[Section 3]{cap}, there is $D\sim d$ on leading strata
+such that $\dim\soc(\m^D A)=o(\Lambda)$.
+Lift minimal generators of $(\m^D A)^*$ to $M$, and let
+$H$ be their span over $R$. Then $\mu(H)=o(\Lambda)$ and
+$M\subset W_D+H$. We will enlarge $H$ by $o(\Lambda)$ generators.
+All possible final $H$ together cost $o(\Lambda^2)$.
+Indeed their lengths are at most $n$, and their annihilators are
+kernels with type $o(\Lambda)$. For lengths comparable to $n$ use
+the cap theorem with successively smaller fixed positive caps,
+since $B(z)\to0$ as $z\downarrow0$. For lengths $n'=o(n)$ with
+$n'/e\to\infty$ use the quarter bound of \cite{fixed} on the
+smaller scale. For bounded $n'/e$ specify the quotient by three
+matrices and $e$ vectors at cost $O(n'^2+en')=o(\Lambda^2)$.
+
+\paragraph{A bounded jet.}
+Take $T=64$, $S=R/\m^T$, $U=M/H$ and lift a basis of
+$X=U/\m U$. Form
+\[
+             K=\ker(S\otimes_k X\longrightarrow U/\m^T U).
+\]
+For $\xi\in S^*$ consider the rank of contraction $K\to X$ by
+$\xi$. Choose successively independent directions of smallest
+rank outside the preceding span. Pass to a subsequence on which
+all these ranks divided by $\Lambda$ converge. Use rational directions
+over the finite field and all directions over the algebraically
+closed field. Stratify on this fixed list of ranks, allowing
+any witnessing lists and lifts. The span $L$ of the initial
+directions of limiting rank zero has rank $o(\Lambda)$ for every
+contraction in it, uniformly, by subadditivity. Off $L$ the ranks
+are at least $\delta\Lambda$ for some fixed $\delta>0$ unless
+$L=S^*$. Stability of $K$ under $S$ implies stability of $L$,
+since contraction by $s\xi$ factors through multiplication by $s$
+on $K$. Write $Q$ for the inverse image in $R$ of its annihilator
+in $S$. This is a proper ideal, as the constant coefficient
+functional kills $K$.
+
+Delete the sum of the contraction images for a basis of $L$ by
+adjoining the corresponding lifted generators to $H$. This adds
+$o(\Lambda)$ generators. Continue to write $U,X,K$ for the new
+objects. Indeed $X$ is replaced by the quotient by this sum, and
+$K$ projects onto the new relation kernel by right exactness.
+Writing $Q_S=Q/\m^T$, $b'=\dim X\sim c\Lambda$, $w=\ell(R/Q)$,
+we now have
+\begin{equation}\label{eq:contract}
+ K\subset Q_S\otimes X,\qquad U/QU\simeq(R/Q)^{b'},\qquad
+ \operatorname{rank}(\xi:K\to X)\ge\delta\Lambda/2
+                      \quad(0\ne\xi\in Q_S^*).
+\end{equation}
+For the last assertion extend $\xi$ to $S^*$ and subtract at most
+the dimension deleted from $X$. Fix the final $H$ and $Q$ on
+a leading family by the negligible cost just proved and the bounded
+dimension of the ideal parameter space in $S$. No generator basis
+is recorded. In geometry the existence of witnesses is constructible
+by the rank conditions and projection.
+
+\paragraph{The jet is long enough.}
+Put $J_Q=I:Q$, the annihilator of $QM$. We have
+\[
+ wb'\le\ell(M/QM)\le\ell(J_Q/QJ_Q)
+             \le ((6w)^{1/3}+o(1))\Lambda .
+\]
+Indeed $M/QM$ embeds in $(QM:_{\mathcal W}Q)/QM$,
+dual to $J_Q/QJ_Q$. For the last inequality use
+\cite[Lemma 2.1]{inc} with $h=\ell(F/J_Q)\le n$, giving the
+bound $(h^{1/3}+(ew)^{1/3})^3-h$. Thus $w\le\sqrt{6/c^3}$
+in the limit, with $w$ fixed after stratification. In particular
+$w<T-1$ and $\m^T\subset\m Q$.
+
+\section{The two ambient spaces}
+Take $E=QU$ and either one of
+\[
+ \mathcal V_0=(W_D+H)/H,\qquad \mathcal V_1=\mathcal W/H .
+\]
+In each space put $B_E=(E:_{\mathcal V_i}Q)/E$ and pass to
+strata with $\dim B_E/\Lambda\to h_i$. These dimensions are
+bounded on this scale. In fact
+\begin{equation}\label{eq:two}
+ h_0\le\ord Q,\qquad
+ h_1\Lambda=\ell(J_Q/QJ_Q)+o(\Lambda).
+\end{equation}
+For the first, a member of $Q$ of order $t=\ord Q$ has kernel
+of dimension $e(\binom{D+2}3-\binom{D-t+2}3)\sim t\Lambda$
+on $W_D$, by duality and injectivity on the truncated inputs.
+Kernel dimension cannot increase on its quotient $\mathcal V_0/E$,
+by equality with cokernel dimension. For the second,
+$(QM+H)/QM$ has length at most $w\mu(H)=o(\Lambda)$.
+In $\mathcal W/QM$ passage to the quotient by this small space
+loses at most its length from the common kernel and gains at most
+$\mu(Q)$ times its length by testing the individual generators.
+Here $\mu(Q)$ is bounded since $\m^T\subset\m Q$.
+The same small space shows $\ell(M/QM)=wb'+o(\Lambda)$.
+
+\begin{lemma}\label{lem:tangent}
+For either $h=h_i$ the function $G_w(z)=B(z)+wz^2$ satisfies
+\[
+      G_w(z)\ \ge\ G_w(c)+h(z-c)
+\]
+for all $z\ge c$ and in a left neighborhood of $c$.
+In particular $h_0=h_1=B'(c)+2cw$.
+\end{lemma}
+\begin{proof}
+In both counts below, inverse images of the new modules in
+$\mathcal W$ contain the fixed $H$, have length $n+O(\Lambda)$
+and require at most the new generator bound plus $\mu(H)$.
+Thus \cite[Theorem 1.1]{cap} applies to these inverse images
+at the same scale, in either ambient. Only $O(\Lambda)$ lengths
+occur. All common kernels used in $\mathcal W$ lie in finite
+jets since the submodules have bounded length and $\m^T\subset Q$.
+
+For deletion let $p=\lfloor x\Lambda\rfloor$ with $x>0$
+sufficiently small. A full exponent of surjections $X\to k^p$
+maps $K$ onto $Q_S\otimes k^p$. Indeed a nonzero functional on
+the target gives $p$ directions in $Q_S^*$, at least one nonzero.
+Vary the corresponding row of the matrix before imposing
+surjectivity. By \eqref{eq:contract} the bad linear condition has
+codimension at least $\delta\Lambda/2$. There are at most
+$q^{p\dim Q_S}$ functionals in counting, and the same dimension
+bound for the parameter space in geometry. Take $x$ small enough
+and require full row rank as well.
+
+For the kernel plane of any such surjection take arbitrary lifts
+of a basis and let $U_1$ be their span over $R$. Then
+\[
+                 QU_1=E,\qquad U/U_1\simeq(R/Q)^p .
+\]
+Indeed the actual relation module projects onto $K$ modulo
+$\m^T$ since the chosen list generates $U$. Its projection to
+the complementary coordinates spans $Q^p$ modulo $\m Q$.
+This is unchanged by lift changes identical modulo $\m$, since
+all relations lie in $Q$ componentwise. Nakayama gives $Q^p$
+itself. Hence $Q$ times each complementary generator belongs to
+$QU_1$, proving both claims.
+
+The choices of $U_1$ per $U$ cost at least
+$wp(b'-p)-o(\Lambda^2)$. Indeed count lists of $b'-p$ elements
+with the good independent residues, at cost
+$(b'-p)\ell(U)-o(\Lambda^2)$, and divide by the lists in $U_1$,
+of cost at most $(b'-p)\ell(U_1)$. Here each kernel plane
+has the same number of surjections and of ordered bases, respectively.
+Conversely $U_1$ determines $E$. Choose $p$ generators modulo
+$U_1/E$ in $B_E$ and divide by the generating lists of $(R/Q)^p$,
+giving cost at most $p(h\Lambda-wb')+o(\Lambda^2)$.
+Counting the pairs gives
+\[
+               B(c)\le B(c-x)+xh-w(2c-x)x .
+\]
+
+For addition let $x>0$ be arbitrary and $p=\lfloor x\Lambda\rfloor$.
+Adjoin to $U$ arbitrary lifts of $p$ elements of $B_E$. The new
+span $U_2$ still satisfies $QU_2=E$. Given $U_2$, recover $E$.
+Inside $U_2/E$, whose length is at most $w(b'+p)$, choose $U/E$.
+The cost of choosing this free rank-$b'$ submodule over $R/Q$
+is at most $wb'p+O(1)$ by counting its generating lists. The
+extra vectors cost at most $pw(b'+p)$. Thus
+\[
+               B(c+x)\ge B(c)+xh-w(2c+x)x .
+\]
+These are the two asserted inequalities. Differentiability at
+$c$ identifies both slopes.
+\end{proof}
+
+\section{The plateau test and the base count}
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+Write $t=\ord Q\ge1$. By Lemma~\ref{lem:tangent} and
+\eqref{eq:two},
+\begin{equation}\label{eq:discrete}
+        -\frac12+\left(\frac92+2w\right)c\le t,\qquad
+                 w\ge\binom{t+2}3 .
+\end{equation}
+At $t=1$ even $w=2$ makes the left side greater than one
+since $c>3/17$. At $t=2$ even $w=5$ makes it greater than
+two. For $t\ge3$ the lower bound on $w$ already makes it
+greater than $t$. This holds at $t=3$ and each increment
+adds at least $2c\binom{t+2}2>1$ to that lower estimate.
+
+To exclude $w=1$ use $z=1/3$ in the tangent inequality.
+Here $B(z)=1/4$. The tangent to $G_1$ at $c$ evaluated at
+$1/3$ exceeds $G_1(1/3)$ by
+\[
+       -\frac{13}4c^2+\frac{13c-1}{6}-\frac19>0 .
+\]
+Indeed the expression is positive at $3/17$ and increasing
+up to $1/5$. Thus $t=2$, $w=4$ and $Q=\m^2$, by containment
+and colength. We get $h_1=-1/2+25c/2=2-5v$. This proves
+\eqref{eq:free} and \eqref{eq:ambient} on the original kernels.
+
+\paragraph{Counting over the base.}
+Use the list argument of \cite{mixed}. Now let $E'=\m^2M=(F/J)^*$
+in the original dual, and set
+\[
+           P=(E':_{\mathcal W}\m^2)/E'=(J/\m^2J)^*,
+           \qquad h=2-5v .
+\]
+The choices of $b$ vectors in $P$ cost $ch\Lambda^2+o(\Lambda^2)$.
+Each original $M$ is recovered as the inverse image of the span
+over $R$ of a generating list of $M/E'$. Its generating lists cost
+$b\ell(M/E')+O(1)=(4c^2+o(1))\Lambda^2$ by Nakayama and the
+uniform lower bound on the proportion of invertible square
+matrices. Hence the original fiber costs at most
+$(ch-4c^2+o(1))\Lambda^2$.
+
+For the reverse comparison use every $J$ in the projection.
+Require the degree-two multiples of the lifts of the $b$ vectors
+to span $E'/\m E'$. This is independent of the lifts and witnessed
+by an original list. The requested rank is at most $6b$.
+Thus a nonzero witnessing minor cuts the cost of the lists
+by at most $6b$ over any finite field by \cite[Lemma 2.2]{pressure},
+and costs no dimension over an algebraically closed field.
+For every such list its lifts generate a module $M'$ with
+$\m^2 M'=E'$ by Nakayama. In particular $M'$ recovers $J$,
+has length $n+O(\Lambda)$ and needs at most $b$ generators.
+Each $M'$ accounts for at most $4b^2$ parameters of lists,
+since $M'/E'$ has length at most $4b$. These new modules are
+eligible for the unrestricted cap bound. Hence the projection
+to $J$ costs at most
+\[
+             \big(B(c)-ch+4c^2+o(1)\big)\Lambda^2
+                      =\big(v(1-v)+o(1)\big)\Lambda^2 .
+\]
+The original total cost and the fiber upper bound force equality
+in both estimates. This proves \eqref{eq:cost}.
+
+Finally $J$ is determined by $\m^2J$ since
+$(\m^2J):\m^2=J$, using $\m^2J\subset I$.
+Both have colength $n+O(\Lambda)$. If either of the asserted
+upper bounds failed by a fixed positive fraction on a leading
+stratum, the upper tail theorem \cite[Theorem 2.1]{blocks}
+at a fixed level strictly between $1-v$ and $1$ would give
+strictly smaller base cost. This is impossible.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cap}\texttt{unrestricted-three.tex}, The full cap profile on a smooth threefold.
+\bibitem{fixed}\texttt{fixed-fields.tex}, the unrestricted quarter bound.
+\bibitem{inc}\texttt{increments.tex}, How the socle controls the size of a Hilbert scheme.
+\bibitem{pressure}\texttt{pressure.tex}, Socle deletion at the arithmetic maximum.
+\bibitem{blocks}\texttt{blocks.tex}, Large socles and large relation spaces.
+\bibitem{delete}\texttt{notes-2026-12-26/astra-subcritical.md}, Deleting and adding a quotient of fixed shape at an ordinary cap optimizer.
+\bibitem{mixed}\texttt{notes-2026-12-26/astra-subcritical-more.md}, The two orientations on every open mixed interval.
+\end{thebibliography}
+\end{document}

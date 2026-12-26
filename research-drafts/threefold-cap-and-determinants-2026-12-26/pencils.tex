@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\ord}{ord}
+\title{Determinant pencils with prescribed Smith types\\
+\large Flatness after dividing out the forced powers}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix two integral matrices over a power series ring in one
+variable with nonzero determinants. Vary the second matrix
+by invertible operations on its rows and columns. Divide
+each mixed determinant coefficient by the power forced by
+the two Smith types. The resulting map to coefficient
+series, with the last series a unit, is faithfully flat at
+every jet level, over every field. It has a section and its
+fibers are complete intersections. The proof separates the
+coefficients by disjoint antidiagonals. It also treats
+products with arbitrarily many prescribed Smith types
+and gives a simultaneous cost for order conditions.
+\end{abstract}
+
+\section{The powers that must be removed}\label{sec:main}
+
+Let $D=k[[t]]$ over any field. For a Smith type $\lambda$ of
+length $b$ write $L_j(\lambda)$ for the sum of its $j$ smallest
+exponents, including zeros, and $L_0(\lambda)=0$.
+Let $A,B_1,\ldots,B_m\in\operatorname{Mat}_b(D)$ have nonzero
+determinant with respective types $\lambda,\mu^1,\ldots,\mu^m$.
+For $m\ge0$ put
+\[
+ W=U_1 B_1 U_2 B_2\cdots U_m B_m U_{m+1},\qquad
+ d_j=L_{b-j}(\lambda)+\sum_{a=1}^m L_j(\mu^a).
+\]
+The matrices $U_a$ vary independently in $\GL_b(D)$.
+Define
+\[
+        f_j=t^{-d_j}[u^j]\det(A+uW) \qquad(1\le j\le b).
+\]
+Expansion by minors shows these are polynomials over $D$
+in the entries of the $U_a$, even on the full matrix spaces.
+In particular their jets modulo $t^N$ depend only on the
+same jets of those entries. Write $D_N=k[t]/t^N$ and
+interpret matrices, units and series over $D_N$ as varieties
+over $k$, by expanding in the power basis.
+
+\begin{theorem}\label{thm:flat}
+For every $N\ge1$ the morphism
+\begin{equation}\label{eq:map}
+  (f_1,\ldots,f_b):\GL_b(D_N)^{m+1}
+                     \longrightarrow D_N^{b-1}\times D_N^\times
+\end{equation}
+is faithfully flat with a section. Every geometric fiber is a
+complete intersection, pure of dimension $((m+1)b^2-b)N$.
+The section takes values in the smooth locus of the morphism.
+\end{theorem}
+
+For any constructible condition on the normalized coefficients
+its inverse image therefore has exactly its codimension.
+For example the cost of requiring
+$\ord_t [u^j]\det(A+uW)\ge c_j$ for $0\le j\le b$ is
+\begin{equation}\label{eq:cost}
+                 \sum_{j=1}^{b-1}\big(\lceil c_j\rceil-d_j\big)_+
+\end{equation}
+for arbitrary real thresholds, provided $c_0\le d_0$ and
+$c_b\le d_b$. Otherwise the locus is empty. These costs
+are geometric codimensions on sufficiently long jets.
+For $m=1$ the cost is the conditional codimension on the
+Smith orbit of $B_1$ for fixed $A$. Indeed passage from
+invertible pairs to the orbit has fibers of constant dimension
+by transitivity. One may take different precisions on the
+normalized coefficients by projecting from a common jet.
+
+\section{Disjoint leading terms}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+Reduce all fixed matrices to diagonal form. Invertible
+changes over $D$ give automorphisms of the domain and
+multiply the coefficients by a fixed unit. List the
+diagonal powers of $A$ in decreasing order
+$\lambda_1\ge\cdots\ge\lambda_b$ and those of each $B_a$
+in increasing order $\mu^a_1\le\cdots\le\mu^a_b$.
+For $I_0,\ldots,I_m$ of size $j$ write $I_{m+1}=I_0$.
+Expansion gives
+\[
+ f_j=\sum_{I_0,\ldots,I_m}
+ t^{\sum_{i\notin I_0}\lambda_i+\sum_{a=1}^m
+                    \sum_{h\in I_a}\mu^a_h-d_j}
+              \prod_{a=1}^{m+1}\det (U_a)_{I_{a-1},I_a}.
+\]
+The exponent is nonnegative and is zero for all $I_a=[j]$,
+including at ties.
+
+Assign to every jet of $(U_a)_{ih}$ the positive weight
+$b^2+1-ih$. Among all minors of size $j$ the unique
+permutation product of largest weight uses initial row and
+column sets $[j]$ and reverses the order. Indeed lowering
+a selected index strictly increases the weight, and an
+increasing pair of assigned column indices can be swapped
+to increase it. These choices are compatible in the entire
+product. Consequently the top weight part of the $\ell$th
+coefficient of $f_j$, $0\le\ell<N$, is up to sign
+\begin{equation}\label{eq:top}
+       [t^\ell]\prod_{a=1}^{m+1}\prod_{i=1}^j
+                         (U_a)_{i,j+1-i}.
+\end{equation}
+The factors are distinct, so the extracted coefficient is
+nonzero in every characteristic. These sets of series are
+disjoint as $j$ varies.
+
+Prescribe the $bN$ scalar outputs. On the full affine space
+of inputs the dimension of their common fiber is at most
+that of the zero locus of the top parts. Indeed filter the
+coordinate ring by the positive weights. The associated
+graded quotient has the same dimension and its defining
+ideal contains these top parts. For a fixed $j$ the equations
+\eqref{eq:top} say that the product vanishes in $D_N$.
+This is a finite union of coordinate spaces given by lower
+bounds on the $(m+1)j$ valuations of total $N$. Each costs
+$N$. Disjointness gives total codimension $bN$, also a lower
+bound on codimension after restricting to invertible tuples.
+
+To give a section take $U_1=\cdots=U_m=1$. Take $U_{m+1}$
+to have first row $(v_1,\ldots,v_b)$, ones on the subdiagonal
+and zeros elsewhere. The only possibly nonzero principal
+minor of size $j>0$ is the initial one, of determinant
+$(-1)^{j-1}v_j$. This follows successively from the unique
+nonzero entry in each selected row below the first. Hence
+\[
+                         f_j=(-1)^{j-1}v_j
+\]
+and $U_{m+1}$ is invertible exactly for $v_b$ a unit.
+These formulas work over $D$ and descend to every jet.
+The differential along the section is surjective. Both
+source and target are smooth, so the section consists
+of smooth points of the map.
+
+The height bound for an ideal generated by $bN$ elements
+now forces equality of codimensions on every component
+of every geometric fiber. The equations give complete
+intersections in a smooth ambient space. The source is
+Cohen--Macaulay and the target regular, so the fiber
+dimension criterion for flatness gives flatness, and the
+section gives surjectivity.
+\end{proof}
+
+Already with $b=2$, $m=1$, $N=1$, $A=\operatorname{diag}(t,1)$
+and $B_1=\operatorname{diag}(1,t)$ one has
+$f_1=(U_1)_{11}(U_2)_{11}$, $f_2=\det(U_1U_2)$.
+The fiber at $(0,1)$ is reducible. A geometric codimension
+here does not specify the exact number of rational points.
+
+\section{A sum over all positions}\label{sec:sum}
+For a type $\rho$ write $|\rho|$ for its total and
+$E(\rho)=\sum_{i\ge1}(\#\{a:\rho_a\ge i\})^2$ for its
+Smith codimension. Indeed over successive residues, after
+splitting all unit entries the rank defect $p$ costs $p^2$,
+and the remaining block after division by $t$ has unrestricted
+higher coefficients. Summing the defects squared proves
+the formula. Counting each column of the partition separately,
+\[
+            \sum_{j=1}^b L_j(\rho)
+                =\frac{E(\rho)+|\rho|}{2}.
+\]
+Giving the endpoints half weight therefore yields
+\[
+    \tfrac12 d_0+\sum_{j=1}^{b-1}d_j+\tfrac12d_b
+         =\tfrac12\Big(E(\lambda)+\sum_a E(\mu^a)\Big).
+\]
+
+\begin{cor}\label{cor:pencil}
+If $\ord_t[u^j]\det(A+uW)\ge h-wj$ is required for all
+$0\le j\le b$, the conditional codimension is at least
+\begin{equation}\label{eq:signed}
+             bh-\frac{b^2 w}{2}
+             -\frac{E(\lambda)+\sum_a E(\mu^a)}2 .
+\end{equation}
+\end{cor}
+\begin{proof}
+In the feasible case both endpoint deficits are nonpositive.
+Drop the positive parts and the rounding in \eqref{eq:cost}
+and include the two half-weighted endpoints.
+\end{proof}
+
+In applications one matrix already has a known Smith type
+along a line, while another varies in a family stable under
+left and right invertible multiplication. The map from that
+family to the second Smith orbit then has equidimensional
+fibers by equivariance. Thus \eqref{eq:signed} charges
+additional codimension inside that family. For an arbitrary
+subfamily one may first take the union of all its translates
+and charge the pencil condition inside that union.
+\end{document}

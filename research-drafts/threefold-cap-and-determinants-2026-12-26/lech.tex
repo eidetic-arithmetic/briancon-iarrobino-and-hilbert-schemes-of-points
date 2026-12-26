@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+
+\title{Colength, multiplicity and order\\
+\large A coordinate shift proof of Li's inequality and a stability bound}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $I$ be an $\mathfrak m$-primary ideal of a Noetherian local
+ring of positive dimension $d$. Put $s=(e(I)/e(R))^{1/d}$.
+We give another proof of Yangcheng Li's sharp normalized
+Lech inequality $\ell(R/I)\ge s(s+1)\cdots(s+d-1)/d!$
+and give an equality criterion using the completed components.
+The argument works also in mixed characteristic.
+For a convex upper set in the orthant with bounded complement
+the same polynomial bounds the number of missing lattice points
+in terms of the volume. The proof chooses a coordinate face of
+large normalized volume, counts that face, and moves the origin
+one unit. Convexity of the volume radius controls the remainder.
+In regular local rings of dimension at least two, we also give
+a lower bound for the excess proportional to
+$s^{d-1}(s/\operatorname{ord} I-1)$, using Li's coordinate
+inequalities with one fixed variable.
+\end{abstract}
+
+\section{Colength and multiplicity}\label{sec:main}
+For $d\ge1$ put
+\[
+                 N_d(x)=\frac1{d!}\prod_{i=0}^{d-1}(x+i)
+                          \qquad(x\ge0).
+\]
+Write $e_R(I)$ for Hilbert--Samuel multiplicity, $e(R)=e_R(\m)$,
+and $\ell$ for length.
+
+Li proved \eqref{eq:local} for all these rings
+\cite[Theorem 1.1]{li}, answering the polynomial question in
+\cite[Question 1.1]{hsv}. See \cite[Theorem 6.2 and Corollary 6.3]{li}
+for a finer description of equality. We give a short proof by
+induction on missing lattice points. The same shift estimate
+works for several coordinates at once, which will be useful
+for imposing determinant conditions on matrices. We return to
+Li's interpolation method in Section~\ref{sec:stability}.
+
+\begin{theorem}\label{thm:local}
+Let $(R,\m)$ be a Noetherian local ring of dimension $d\ge1$
+and $I$ an $\m$-primary ideal. Then
+\begin{equation}\label{eq:local}
+             \ell(R/I)\ \ge\
+            N_d\!\left(\left(\frac{e_R(I)}{e(R)}\right)^{1/d}\right).
+\end{equation}
+Equality holds precisely when there is an integer $l\ge1$
+with the following three properties.
+\begin{enumerate}
+\item $\m^l\subseteq I$.
+\item The embedding dimension of $R/I$ is at most $d$.
+\item On each top-dimensional minimal component of the completion,
+the image of $I$ is integral over the image of $\m^l$. That is,
+use $\widehat R/\mathfrak p$ for every minimal prime
+$\mathfrak p$ with $\dim\widehat R/\mathfrak p=d$.
+\end{enumerate}
+In this case $l=(e_R(I)/e(R))^{1/d}$ and the Hilbert function
+of $R/I$ is that of a regular local ring of dimension $d$
+truncated at $\m^l$. In a regular local ring the equality cases
+are exactly the powers of the maximal ideal.
+\end{theorem}
+
+In particular, since $e(R)\ge1$ and $N_d(x)/x^d$ is nonincreasing
+for $x>0$, we obtain
+\begin{equation}\label{eq:hsv}
+          \prod_{i=0}^{d-1}\big(e_R(I)^{1/d}+i\big)
+                              \le d!\,e(R)\,\ell(R/I).
+\end{equation}
+This is the inequality in \cite[Question 1.1]{hsv}, attributed
+there to Huneke and studied by Ananthnarayan and Validashti.
+For $d>1$ equality in \eqref{eq:hsv} additionally requires
+$e(R)=1$. The leading term gives Lech's inequality \cite{lech}.
+Our proof makes the passage to a regular ring on a monomial
+special fiber, where all multiplicities of the reduced coordinate
+components are one.
+
+\section{A face with large volume}\label{sec:face}
+Write $\mathbb R_+=[0,\infty)$ and $\N=\{0,1,\ldots\}$.
+Let $\Delta\subseteq\mathbb R_+^d$ be closed, convex and
+upward, meaning $\Delta+\mathbb R_+^d=\Delta$, with bounded
+complement in the orthant. Define
+\[
+     \operatorname{covol}\Delta=
+                      |\mathbb R_+^d\setminus\Delta|,\qquad
+     s=(d!\operatorname{covol}\Delta)^{1/d}.
+\]
+For $d\ge2$ and $s>0$ let $\Delta_i$ be the restriction to
+the coordinate face $x_i=0$, and set
+\[
+              p_i=\frac{(d-1)!\operatorname{covol}\Delta_i}
+                                 {s^{d-1}} .
+\]
+
+\begin{lemma}[{\cite[Theorem 4.1 and (4.2)]{li}}]\label{lem:face}
+One has $\prod_i p_i\ge1$ and
+\begin{equation}\label{eq:normal}
+                       \sum_i p_i v_i\ge s\qquad(v\in\Delta).
+\end{equation}
+In particular $\max_i p_i\ge1$. If the maximum is one,
+$\Delta=\{v\ge0:\sum_i v_i\ge s\}$.
+\end{lemma}
+\begin{proof}
+The complement is covered by pyramids from $v$ to the face
+complements. Indeed given a point $x$ in the complement take
+the largest $\theta$ with $\theta v\le x$ coordinatewise.
+Then $0\le\theta<1$ and $(x-\theta v)/(1-\theta)$ lies on a
+coordinate face, outside $\Delta$ by convexity. Summing the
+pyramid volumes gives
+$s^d\le\sum_i v_i s^{d-1}p_i$, proving \eqref{eq:normal}.
+The simplex $\sum_i p_i x_i<s$ in the orthant therefore lies
+in the complement. Comparing volumes gives $\prod_i p_i\ge1$.
+If $\max_i p_i=1$ the product assertion forces all $p_i=1$.
+The simplex in the complement then has
+the same covolume, giving equality of closed upper sets.
+\end{proof}
+
+\begin{lemma}\label{lem:shift}
+For a set $U$ of coordinate indices let $a(t)$ be the volume
+radius of
+\[
+        \Delta(t)=\{x\ge0:x+t\sum_{i\in U} e_i\in\Delta\}
+                                             \qquad(t\ge0).
+\]
+Then $a$ is convex and nonincreasing. At $s>0$,
+\[
+       a'(0+)=-\sum_{i\in U}p_i,\qquad
+              a(1)\ge\left(s-\sum_{i\in U}p_i\right)_+ .
+\]
+In particular, while $a(t)>0$ the sum of the normalized
+face volumes for those same indices is nonincreasing.
+\end{lemma}
+\begin{proof}
+On the standard simplex $\sum_i v_i=1$, $v_i\ge0$, write
+$\rho_v(t)$ for the first radius $u\ge0$ such that
+$uv\in\Delta(t)$. Its epigraph in $(t,u)$ is convex.
+With uniform probability measure on the simplex, radial
+integration gives $a(t)=\|\rho_v(t)\|_{L^d(v)}$ since the
+unit simplex below that face has volume $1/d!$. Convexity
+follows from the triangle inequality, and monotonicity
+from the upper set property. Translating changes the
+covolume by deleting boundary strips of width $t$.
+Their pairwise intersections have volume $O(t^2)$ by
+boundedness. Each strip volume divided by $t$ tends to the
+face covolume by monotone convergence on the complement,
+which is relatively open. Differentiating $a(t)^d$ gives
+the formula. The same argument at any later point gives
+the last assertion by convexity.
+\end{proof}
+
+\section{Counting lattice points}\label{sec:lattice}
+\begin{theorem}\label{thm:lattice}
+For the upper sets above,
+\[
+                 \#(\N^d\setminus\Delta)\ \ge\ N_d(s).
+\]
+Equality holds precisely for $\Delta=\{x\ge0:\sum_i x_i\ge l\}$
+with $l$ a nonnegative integer.
+\end{theorem}
+
+\begin{lemma}\label{lem:polynomial}
+For $m\ge1$, $s>0$ and $p\ge1$ one has
+\begin{equation}\label{eq:poly}
+       N_m(s p^{1/m})+N_{m+1}((s-p)_+)\ge N_{m+1}(s).
+\end{equation}
+The inequality is strict for $p>1$.
+\end{lemma}
+\begin{proof}
+At $p=1$ use
+$N_{m+1}(s)-N_{m+1}(s-1)=N_m(s)$ for $s\ge1$.
+When $s<1$, $N_{m+1}(s)=(s+m)N_m(s)/(m+1)<N_m(s)$.
+It suffices to show that the left side increases strictly
+with $p$. This is immediate past $s$. For $1\le p<s$
+put $z=p^{1/m}$ and $x=sz$. The product formula gives
+\[
+ \frac{x}{m}N'_m(x)-N'_{m+1}(x-1)
+     =\frac{1}{m+1}\left(\frac{x+m}{m}N'_m(x)-N_m(x)\right)>0,
+\]
+since $N_{m+1}(x-1)=(x-1)N_m(x)/(m+1)$ and
+$\sum_{i=0}^{m-1}1/(x+i)>m/(x+m)$.
+For each $0\le i\le m$ one has
+\[
+                x-1+i\ \ge\ z(s-p+i),
+\]
+as $z^{m+1}-1\ge(m+1)(z-1)$. Each term of
+$N'_{m+1}(x-1)$ is a product of $m$ factors divided by
+$(m+1)!$, so $N'_{m+1}(x-1)\ge p N'_{m+1}(s-p)$.
+Consequently the derivative in $p$ of the first term of
+\eqref{eq:poly} exceeds $N'_{m+1}(s-p)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+Induct on dimension and within each dimension on the number
+of missing lattice points. In dimension one the assertion is
+$\lceil s\rceil\ge s$. If the complement is empty then $s=0$
+and conversely. Otherwise it contains zero.
+For $d=m+1\ge2$ choose a coordinate face with largest
+$p_i=p\ge1$ by Lemma~\ref{lem:face}. Missing lattice points
+there contribute at least $N_m(s p^{1/m})$. For the remaining
+points subtract $e_i$. They are exactly the missing points
+for $\Delta(1)$ with $U=\{i\}$ in Lemma~\ref{lem:shift}.
+Their number is strictly smaller than the original total.
+Induction and the shift bound give at least
+$N_{m+1}((s-p)_+)$. Use Lemma~\ref{lem:polynomial}.
+Equality forces $p=1$, hence the ordinary simplex boundary
+by Lemma~\ref{lem:face}. The lattice count in this case is
+$N_d(\lceil s\rceil)$, which concludes the proof.
+\end{proof}
+
+\section{The local ring reduction}\label{sec:ring}
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Let $k=R/\m$. Present $\operatorname{gr}_{\m}R$ as a
+standard graded quotient $S/K$ of a polynomial ring over $k$.
+For $a\ge1$ let $J_a\supseteq K$ be the kernel of the map
+$S\to\operatorname{gr}_{\m}(R/I^a)$. The degree-$i$ part
+of $J_a/K$ is the image of $I^a\cap\m^i$ in
+$\m^i/\m^{i+1}$. Thus $J_1^a\subseteq J_a$.
+Take polynomial initial ideals in a single monomial order
+and write $K_0=\operatorname{in}K$, $B=\operatorname{in}J_1$.
+One has $K_0+B^a\subseteq\operatorname{in}J_a$, giving
+\[
+  \ell(R/I^a)=\dim_k S/J_a\le \dim_k S/(K_0+B^a)
+\]
+with equality at $a=1$, including equality of the graded
+Hilbert functions there. In $T=S/K_0$, localized at the
+homogeneous maximal ideal, we obtain
+\[
+            e(T)=e(R),\qquad e_T(BT)\ge e_R(I).
+\]
+Indeed the Hilbert function of $S/K$ was preserved and the
+second inequality compares the leading coefficients in $a$.
+The passage to the associated graded ring used only the
+residue field.
+
+Every top-dimensional minimal prime of the monomial ring
+$T$ is a coordinate prime. Let $P$ run over their inverse
+images in $S$, with weights $m_P$ given by the lengths of
+the corresponding localizations of $T$. By associativity
+of multiplicity \cite[Chapter 11]{hs},
+\[
+            e(R)=\sum_P m_P,\qquad
+        e_T(BT)=\sum_P m_P e_{S/P}(B(S/P)),
+\]
+using localization at the origin on the right. Choose a
+component with largest last multiplicity, denoted by $E$.
+Then $E\ge e_R(I)/e(R)$. On $S/P$, a polynomial ring in
+$d$ variables, the monomial ideal $B(S/P)$ has a Newton
+polyhedron $\Delta$ with bounded complement and
+$E=d!\operatorname{covol}\Delta$. For clarity, the exponent
+set of its $a$-th power lies in $a\Delta$. Conversely every
+lattice point in $(a+h)\Delta$ belongs to that power when
+$h$ is the number of monomial generators, by rounding down
+the coefficients in the positive combination of generators
+of total weight $a+h$. Counting complements and taking the
+leading term proves the volume formula.
+
+Now
+\[
+ \ell(R/I)=\dim_k S/B\ge\dim_k S/(P+B)
+             \ge\#(\N^d\setminus\Delta)
+             \ge N_d(E^{1/d})
+             \ge N_d\big((e_R(I)/e(R))^{1/d}\big).
+\]
+The penultimate inequality is Theorem~\ref{thm:lattice}.
+Equality throughout forces $E^{1/d}=l$ integral and the
+standard monomials on the component to be exactly those of
+degrees below $l$. The length comparison with $S/B$ is then
+also equality degree by degree. Thus $R/I$ has the asserted
+Hilbert function, giving the embedding dimension bound and
+$\m^l\subseteq I$ by Nakayama.
+
+In this situation $e_R(I)=l^d e(R)=e_R(\m^l)$. Multiplicities
+are unchanged by completion. By associativity and the inclusion
+$\m^l\subseteq I$ this last equality is equivalent to equality
+of the two multiplicities on every top-dimensional minimal
+component of $\widehat R$. Each such quotient is a complete
+local domain, so Rees's multiplicity theorem
+\cite[Theorem 11.3.1]{hs} makes this precisely the integrality
+condition in the statement.
+
+Conversely the three conditions give that multiplicity equality
+and $\ell(R/I)\le N_d(l)$, by bounding the Hilbert function of
+$R/I$ by that of $d$ generators in degrees below $l$.
+The proved bound forces equality. In the regular case
+$\ell(R/\m^l)=N_d(l)$ already, so inclusion and length force
+$I=\m^l$. Conversely each such power gives equality.
+\end{proof}
+
+For example in $R=k[[x_1,\ldots,x_d,y]]/(y^2)$ the ideal
+$(y)+(x_1,\ldots,x_d)^l$ attains \eqref{eq:local} for every
+$l\ge1$. Its radical direction $y$ disappears on the reduced
+component and its colength is $N_d(l)$. This also illustrates
+the role of the multiplicity of the ring in \eqref{eq:local}.
+
+\section{A linear estimate for the loss of order}\label{sec:stability}
+
+\begin{theorem}\label{thm:gap}
+In a regular local ring of dimension $d\ge2$ let
+$s=e_R(I)^{1/d}$ and $l=\operatorname{ord}_{\m}I$ for a proper
+$\m$-primary ideal $I$. Then
+\begin{equation}\label{eq:gap}
+       d!\big(\ell(R/I)-N_d(s)\big)\ \ge\
+              \frac{d}{2(d-1)}\,s^{d-1}\left(\frac{s}{l}-1\right).
+\end{equation}
+Thus, in fixed dimension as $s\to\infty$, excess $o(s^{d-1})$
+forces $l\sim s$. Excess $o(s^{d-2})$ forces $s-l=o(1)$.
+\end{theorem}
+
+Here $l$ is the largest integer with $I\subseteq\m^l$, so
+$1\le l\le s$. In the first conclusion $R/I$ consequently
+has all the free graded pieces below $(1-o(1))s$ and the
+remaining pieces have total length $o(s^d)$.
+
+For a nonempty coordinate set $B\subseteq[d]$ write
+$v_B=|B|!\operatorname{covol}(\Delta\cap\mathbb R_+^B)$
+in its own dimension. We use a weighted extension of the
+product estimate in \cite[Theorem 4.1]{li}.
+
+\begin{lemma}\label{lem:partition}
+Let $s>0$. If $w_B\ge0$ and $\sum_{B\ni i}w_B=1$ for every
+$i$, then
+\[
+                       \prod_B v_B^{w_B}\ge s^d .
+\]
+\end{lemma}
+\begin{proof}
+Use the homogeneous gauge
+$g(x)=\sup\{a>0:x\in a\Delta\}$, with $g(0)=0$.
+It is finite, positive off zero and superadditive by convexity.
+Since $\{g<1\}$ is the complement, layer integration on each
+coordinate subspace gives
+$\int_{\mathbb R_+^B}\exp(-g(x_B))\,dx_B=v_B$,
+where $x_B$ sets the other coordinates to zero.
+Now $x=\sum_B w_B x_B$. Hence
+\[
+ s^d=\int e^{-g(x)}\,dx\le
+      \int\prod_B e^{-w_B g(x_B)}\,dx\le\prod_B v_B^{w_B}.
+\]
+For the last step integrate one coordinate at a time, applying
+H\"older with exponents $1/w_B$ to the factors involving
+that coordinate and omitting zero weights.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+The reduction of Section~\ref{sec:ring} in a regular local
+ring has $K=0$. It preserves order and length, and can only
+increase $s$. As both $N_d(s)$ and the right hand side of
+\eqref{eq:gap} are increasing for $s\ge l$, we work with the
+resulting monomial ideal and use its own radius $s$.
+For its Newton polyhedron one has
+$l=\min_{x\in\Delta}\sum_i x_i$. Thus
+$p=\max_i p_i\ge s/l$ by \eqref{eq:normal}.
+
+Fix a variable $i$. Let $E_j^{(i)}$ denote the average of
+$v_B$ over all $j$-element sets $B$ containing $i$, and
+$L_j^{(i)}$ the corresponding average of the colengths after
+setting the other variables to zero. The $v_B$ are precisely
+the multiplicities of these restrictions, also for ideals
+with holes in their exponent sets. With $c(d,j)$ the unsigned
+Stirling numbers of the first kind,
+\begin{equation}\label{eq:marked}
+                  d!\,\ell(R/I)\ge\sum_{j=1}^d c(d,j) E_j^{(i)}.
+\end{equation}
+Indeed apply Li's coordinate inequality
+\cite[Theorem 3.1]{li} in dimension $h$, keeping $i$ as
+the distinguished variable, and average over the $h$-sets
+containing it. A uniformly chosen $j$-subset containing $i$
+inside such a set is uniform among all $j$-sets containing $i$.
+This gives
+\[
+ E_h^{(i)}\le\sum_{j=1}^h(-1)^{h-j}S(h,j)j!L_j^{(i)}
+\]
+with $S$ the Stirling numbers of the second kind. Multiply by
+$c(d,h)$ and sum in $h$ as in \cite[Corollary 3.2]{li}.
+Stirling inversion gives \eqref{eq:marked}. Averaging also
+over $i$ gives the same inequality with the unrestricted
+averages $E_j$.
+
+Take $i$ minimizing $p_i$. Assign weight of total mass one
+uniformly to the $j$-sets containing $i$, and put additional
+weight $(d-j)/(d-1)$ on $[d]\setminus\{i\}$. This covers
+each coordinate with weight one. Lemma~\ref{lem:partition}
+and arithmetic-geometric mean give
+\[
+ E_j^{(i)}\ge s^j p_i^{-(d-j)/(d-1)},\qquad E_j\ge s^j,
+\]
+the latter by uniform weights on all $j$-sets of total
+mass $d/j$.
+
+If $p_i\le1$, all terms of \eqref{eq:marked} dominate
+the corresponding terms of $d!N_d(s)=\sum_j c(d,j)s^j$.
+For $j=d-1$ we can do better. Discard the smallest
+$p_i$ and average the rest. One is $p$, and among the
+other $d-1$ entries of the original list the geometric mean
+is at least $p^{-1/(d-1)}$ by Lemma~\ref{lem:face}.
+Discarding the minimum can only increase this mean. Thus
+\[
+ \frac{E_{d-1}^{(i)}}{s^{d-1}}\ \ge\
+ \frac{p+(d-2)p^{-1/(d-1)}}{d-1}
+       \ \ge\ 1+\frac{p-1}{(d-1)^2}.
+\]
+The last step uses the tangent at one. For $d=2$ this
+estimate reads $p\ge p$ and suffices regardless of $p_i$.
+If $d\ge3$ and $p_i>1$, use unrestricted averages.
+Then $E_{d-1}/s^{d-1}\ge1+(p-1)/d$, which suffices since
+$d\le(d-1)^2$. Now $c(d,d-1)=\binom d2$ and $p\ge s/l$
+give \eqref{eq:gap}. Finally $s/l-1\ge(s-l)/s$ gives the
+two consequences.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{li} Y.~Li, \emph{A Sharp Normalized Lech Inequality
+in All Dimensions}, December 18, 2026,
+\href{https://hexagonmath.org/pdf/2612.03945v1}{Hexagon 2612.03945v1}.
+\bibitem{hsv} C.~Huneke, I.~Smirnov and J.~Validashti,
+\emph{A generalization of an inequality of Lech relating
+multiplicity and colength},
+\href{https://arxiv.org/abs/1711.06951v2}{arXiv:1711.06951v2}.
+\bibitem{hs} I.~Swanson and C.~Huneke, \emph{Integral Closure
+of Ideals, Rings, and Modules}, London Mathematical Society
+Lecture Note Series 336, Cambridge University Press, 2006.
+\bibitem{lech} C.~Lech, \emph{Note on multiplicities of ideals},
+Ark.\ Mat.\ \textbf{4} (1960), 63--86.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,30 @@
+Fresh replay: 26 December 2026 UTC. Exact original script contents loaded in-memory as Python modules for imports; each primary script executed as __main__. All five exit codes 0. No source edits, LaTeX rebuild, or general proof certification.
+
+checks/unrestricted_three.py:
+mixed interval exclusions and 101 tangent and cost checks
+1020 one-sided derivative checks
+992 strict comparisons per unit of length
+
+checks/newton.py:
+Polynomial certificates for both signs: 120 exact coefficients
+Three-dimensional scalar recurrence: {'unmarked': 12768, 'first alternative sufficient': 38161, 'second alternative needed': 143, 'first mark': 12768, 'other mark': 12768}
+Two-halfspace erosion: 9334 exact comparisons, 842 strict decreases
+
+checks/pencils.py:
+Normalized coefficients by number of diagonal factors: {1: 1252, 2: 560, 3: 560}
+Leading minor weights: {'weighted minor terms': 146040, 'disjoint leading supports': 28}
+Companion recovery by number of diagonal factors: {1: 675, 2: 675, 3: 675}
+Truncated product counts by valuation: 160
+
+checks/components.py:
+Binary ideals by colength: [1, 1, 7, 35, 211, 1043]
+1178 rational depth and profile checks
+762 translated block pairs, 68313 depth comparisons on 22771 ideal pairs
+5098 Gram entries, 18 ordinary or marked trace sums, 294 off-diagonal discrepancies at higher steps
+
+checks/lech.py:
+Scalar induction: {'scalar inequalities': 4800, 'derivative cases': 2909}
+Newton volumes, lattice counts, and erosion: {'single halfspaces': 1440, 'exact equality': 120, 'intersections of two halfspaces': 306}
+Fractional covers, marked Stirling bounds, and stability: {'uniform covers': 7317, 'marked covers': 32589, 'marked Stirling bounds': 7317, 'marked minimum facets': 1731, 'strict facets': 15}
+Coordinate-component multiplicity with generic lengths: 6750 cases
+Nonmonomial parameter ideal (x²+y³,xy): powers 1–3 over F2/F3, e(I)=5; initial multiplicity 6

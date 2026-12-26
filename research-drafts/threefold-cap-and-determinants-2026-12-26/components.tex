@@ -1,0 +1,487 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+
+\title{Many large components of punctual Quot schemes\\
+\large Two semicontinuous lengths and a bottleneck for sampling}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For length $n$ quotients of a rank $e$ bundle on a smooth
+threefold, let $n/e$ tend to infinity. In both the punctual
+and full Quot schemes, the number of irreducible components
+whose dimension is within any fixed positive relative error
+of the maximum tends to infinity. At each fixed depth at
+least two, two normalized lengths on asymptotically maximal
+families trace the boundary of a triangle. Increasing the
+depth puts any fixed list of nonmidpoint types on a single
+edge, where specialization separates them. Over a finite
+field the same lengths give an exponential lower bound on
+mixing time for local moves at a fixed interior socle size.
+The input is the classification of the two orientations
+in three variables. Ranks of translated Hankel blocks
+detect the two lengths directly.
+\end{abstract}
+
+\section{Two lengths at a time}\label{sec:triangle}
+
+Write $R=k[[x,y,z]]$, $\m=(x,y,z)$, $F=R^e$, $A=F/I$,
+$\ell(A)=n$. Put
+\[
+ d=(6n/e)^{1/3},\qquad \Lambda=ed^2/2,\qquad
+ D=\Lambda^2/4,\qquad D_j=\binom{j+2}{2}.
+\]
+We always assume $n/e\to\infty$. For integers $h\ge1$ let
+\begin{equation}\label{eq:pair}
+ S_h(I)=\ell((I:\m^h)/I),\qquad G_h(I)=\ell(I/\m^h I).
+\end{equation}
+Thus $s=S_1$ counts socle dimensions and $g=G_1$
+counts minimal generators of the kernel. The cost of a locus
+is dimension over an algebraically closed field or the
+logarithm to base $q$ of its cardinality over $\F_q$.
+The maximum cost is $D+o(D)$ by \cite{rigid,fixed}.
+
+A limiting profile at the maximum means a limit realized on
+strata of cost $D+o(D)$ where the indicated lengths are fixed
+at each index. For any finite number of depths the number
+of length lists is polynomial in $n$ for $e\le n$, by
+truncating at $n+h$. Thus in counting, a closed set of
+normalized values disjoint from all limiting profiles has
+cost at most $D-\delta\Lambda^2$ for some fixed $\delta>0$
+eventually. Otherwise we could take largest strata and a
+convergent subsequence. The same argument applies in
+geometry. Boundedness of each fixed-depth normalized length
+follows from $S_h\le\ell(R/\m^h)s$ by duality and
+$G_h\le\ell(R/\m^h)g$, with $s,g=O(\Lambda)$ by the
+surface bounds in \cite[Section 1]{interior} and
+\cite[Theorem 1.1]{betti} (also $g\le\beta_1(A)+e$).
+
+\begin{theorem}\label{thm:profile}
+At the maximum the joint profiles are as follows. Take
+$1/4\le c\le1/2$, $t=1/2-c$, $u=2c-1/2$, and put
+\begin{equation}\label{eq:highlow}
+ H_h=h-1+u,\qquad L_h=h-1-u+(1-D_h t)_+
+                                    \qquad(h\ge2).
+\end{equation}
+Then $s/\Lambda,g/\Lambda\to c$ and
+\[
+        (S_h,G_h)/\Lambda\ \longrightarrow\
+                    (H_h,L_h)\quad\text{or}\quad (L_h,H_h).
+\]
+The same order applies at every depth, passing to a
+subsequence to fix the orientation. Both orders occur,
+also with exact socle dimension $b$ for $b/\Lambda\to c$
+in the interior. At either endpoint the two orders agree.
+
+At fixed $h\ge2$ the set of limiting pairs is the entire
+boundary of the triangle with vertices
+\begin{equation}\label{eq:vertices}
+ (a+v,a-v),\quad(a-v,a+v),\quad(a+1/2,a+1/2),\qquad
+ a=h-1,\quad v=1/2-2/D_h .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The possible $c$ follow from \cite[Theorem 1.1]{spectrum}.
+Use the balance and orientation results of
+\cite[Section 1 and Theorem 1.1]{interior}. Write
+$L=I:\m$ and $J=\m L$. They give
+\[
+ g(I)/\Lambda\to c,\qquad \ell(\m L/\m I)=o(\Lambda),
+                    \qquad J:\m=L.
+\]
+For every fixed $j\ge1$,
+\[
+    \ell(\m^j L/\m^j I)\le D_{j-1}\ell(\m L/\m I)=o(\Lambda)
+\]
+by multiplying representatives by all monomials of degree
+$j-1$. The sums for \eqref{eq:pair} therefore read
+\begin{align*}
+ S_h &= s(I)+\sum_{j=1}^{h-1}s(J:\m^j),\\
+ G_h &= g(I)+\sum_{j=1}^{h-1}g(\m^j L)+o(\Lambda).
+\end{align*}
+
+Suppose $c<1/2$. In the first orientation $s(L)/\Lambda\to1-t$
+and $g(I:\m^2)/\Lambda\to1$. All further terms
+$s(I:\m^j)/\Lambda$ with $j\ge2$ tend to one by the
+endpoint theorem \cite[Theorem 1.1]{betti}, using
+$e=o(\Lambda)$. All the kernels reached by a fixed number
+of these operations have colength $n+O_h(\Lambda)$ by the
+surface bounds. Thus the first sum divided by $\Lambda$
+tends to $c+1-t+h-2=H_h$. The second sum uses
+\cite[Theorem 1.1]{interior} in its full range of layers,
+\[
+ \frac{g(\m^jL)}{\Lambda}\ \longrightarrow\
+     1-(1-D_jt)_+ + (1-D_{j+1}t)_+ .
+\]
+It telescopes to $c+h-1-(1-3t)+(1-D_ht)_+=L_h$ after
+including the first term. In the second orientation the
+formula for $s(J:\m^j)$ is the telescoping one. Now
+$g(J)/\Lambda\to1-t$ and $s(\m J)/\Lambda\to1$, so the
+second sum gives $H_h$. The two constructions in
+\cite[Section 5]{interior} realize both possibilities.
+
+For $c=1/2$ the two conclusions
+$g(I:\m)\sim\Lambda$ and $s(\m I)\sim\Lambda$ follow
+from \cite[Theorem 3.1]{blocks} applied to the socle
+and relation strata. The endpoint theorem now gives
+$S_h/\Lambda,G_h/\Lambda\to h-1/2$. Finally
+$t=1/4-u/2$, so the change of slope in $L_h$ is at
+$u=v$. For $0\le u\le v$ the two orders cover the
+edge of constant sum. For $v\le u\le1/2$ they cover
+the other two edges.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5.2cm,y=5.2cm,font=\small]
+\foreach \off/\depthval/\corner/\ya/\yb in
+ {0/2/0.166667/0/0.166667,1.38/4/0.366667/-0.25/-0.333333}{
+ \begin{scope}[shift={(\off,0)}]
+ \draw[->,black!45] (-.44,0)--(.61,0) node[right,black] {$x$};
+ \draw[->,black!45] (0,-.45)--(0,.64) node[above,black] {$y$};
+ \draw[black!40,dashed] (-.4,.4)--(.4,-.4);
+ \draw[teal!70!black,very thick] (0,0)--(\corner,-\corner)--(.5,.5);
+ \draw[blue!70!black,very thick] (0,0)--(-\corner,\corner)--(.5,.5);
+ \fill (0,0) circle(1.3pt) node[below left] {$O$};
+ \fill (.5,.5) circle(1.3pt) node[above] {$c=1/2$};
+ \fill[teal!70!black] (.25,\ya) circle(2pt) node[right=2pt] {$A$};
+ \fill[teal!70!black] (.333333,\yb) circle(2pt) node[right=2pt] {$B$};
+ \node at (.08,-.53) {$h=\depthval$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The two orientations in coordinates
+$x=S_h/\Lambda-(h-1)$ and $y=G_h/\Lambda-(h-1)$.
+The origin has $c=1/4$. Points $A,B$ correspond to
+$c=3/8,5/12$ on the same side. At depth two both
+coordinates increase from $A$ to $B$. At depth four the
+points are incomparable and both minimize the sum.}
+\end{figure}
+
+\section{Specialization and the number of components}\label{sec:geometry}
+
+Let $X$ be a nonempty smooth quasi-projective threefold
+over an algebraically closed field, $p$ a closed point
+and $E$ a rank $e$ vector bundle. Consider either
+$\Quot^n_X(E)_p$ or $\Quot^n_X(E)$. In the latter case
+for each statistic in \eqref{eq:pair} use its maximum
+over the support points, always normalizing by the
+original $\Lambda$. Write $S_1=s$ also with this
+convention.
+
+\begin{theorem}\label{thm:components}
+Choose any fixed finite list of distinct numbers
+$z\in(-1/2,1/2)$. In either scheme, for all sufficiently
+large $n/e$ there are distinct irreducible components
+$Y_z$ with $\dim Y_z\sim D$ such that on general members
+\begin{equation}\label{eq:label}
+ \frac{s}{\Lambda}\to\frac14+\frac{|z|}2,\qquad
+ \frac{(S_h,G_h)}{\Lambda}\longrightarrow(h-1+z,h-1-z)
+\end{equation}
+for each fixed $h\ge2$ with
+$D_h(1/4-|z|/2)\ge1$. In particular, for each fixed
+$\epsilon>0$ the number of components of dimension at
+least $(1-\epsilon)$ times the maximum tends to infinity.
+This holds for the Hilbert schemes by taking $e=1$.
+\end{theorem}
+
+The theorem allows the rank to grow. It makes no
+assertion that these components have equal dimensions
+at finite length.
+
+\begin{lemma}\label{lem:semicont}
+Each $S_h,G_h$ is upper semicontinuous. On an irreducible
+family of dimension $D+o(D)$ the generic lengths obey
+Theorem~\ref{thm:profile} in both settings.
+\end{lemma}
+\begin{proof}
+For fixed punctual support use the truncation modulo
+$\m^{n+h}F$. Every kernel contains $\m^nF$. The first
+length is the kernel dimension of the list of all degree
+$h$ monomials on the universal quotient. The second is
+the dimension of the universal kernel modulo the images
+of that list on the kernel. Both are upper semicontinuous.
+
+For the full scheme consider a support point marked in the
+family. The universal support is finite over the base. In
+an affine open containing a given finite support use a
+finite list of algebra generators and subtract their values
+at the mark. Products of $h$ of these differences on the
+quotient have common kernel of dimension $S_h$ at the
+marked point. Other local summands contribute zero. This
+description works on a neighborhood since avoiding a closed
+set is open for finite support, and quasi-projectivity gives
+such affine opens. For $G_h$ take the universal kernel on the
+$h$th infinitesimal neighborhood defined by the $h$th power
+of the ideal of the marked section. The restriction is
+coherent on a finite scheme over the marked base. Its
+fiber length is the indicated $G_h$, since the universal
+quotient is flat over the original base, so formation of its
+kernel commutes with base change. Thus each marked statistic
+is upper semicontinuous. Project its closed upper level sets
+under the finite map to obtain the assertion for each maximum.
+
+For the generic lengths use the support stratification in
+\cite[Sections 4--5]{rigid}. With support lengths $n_i$,
+the dimension bound is, for any fixed $\epsilon>0$,
+\[
+   3n+(1+\epsilon)D\sum_i(n_i/n)^{4/3}+O_\epsilon(en).
+\]
+Indeed the punctual bound applies uniformly above a fixed
+cutoff for $n_i/e$, and the presentation by matrices and
+a frame costs $O_\epsilon(en_i)$ at smaller ratios.
+As $en=o(D)$ and the sum is at most
+$(\max_i n_i/n)^{1/3}$, one point must have length
+$n-o(n)$. The others together have cost $o(D)$.
+Thus the large local summand must itself meet the
+maximal-cost conditions. A fixed violation would lose
+a positive fraction of $D$ even after allowing the support
+points and the smaller summands. This argument applies on
+strata fixing any finite list of local ranks, via local
+coordinates and a trivialization at the marked point.
+Every other summand contributes $o(\Lambda)$ to each
+fixed-depth statistic by the surface bounds, including
+the $O(e)$ term for a small length. The maxima therefore
+have the same limiting profiles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:components}]
+Fix $h$ so large that $D_h(1/4-|z|/2)\ge1$ throughout
+the list. For each $z$ choose at $p$ a punctual family
+of cost $D+o(D)$ with the indicated limit
+$c=1/4+|z|/2$ and the indicated orientation. At $z=0$
+either description works. Use Theorem~\ref{thm:profile}
+and its constructions, taking a largest irreducible
+locally closed piece with the two lengths fixed.
+Its normalized pair tends to $(h-1+z,h-1-z)$.
+Choose a component of the scheme in question containing
+that piece. Its dimension is asymptotic to $D$ by the
+global upper bound.
+
+By upper semicontinuity the component's generic pair is
+coordinatewise at most that on the chosen piece. But
+at the maximum every limiting sum at this depth is at
+least $2(h-1)$ by Lemma~\ref{lem:semicont}. This is
+exactly the sum available on our piece. Hence both
+limiting coordinates coincide with the prescribed ones.
+Along any subsequence the larger coordinate recovers
+$u=|z|$ in \eqref{eq:highlow} and the order recovers
+the sign when $z\ne0$. This proves \eqref{eq:label}
+at every indicated depth. A single component cannot
+serve two distinct labels infinitely often.
+\end{proof}
+
+\begin{cor}\label{cor:meet}
+If an irreducible family in $Y_z\cap Y_{z'}$, $z\ne z'$, has
+dimension $D+o(D)$, its general socle fraction tends
+to $1/2$. More precisely for each fixed $\epsilon>0$
+the intersection with $s/\Lambda\le1/2-\epsilon$
+has a strict loss in the leading dimension.
+\end{cor}
+\begin{proof}
+Otherwise take a sequence of maximal-cost strata with
+limiting socle fraction below $1/2$. Choose a common
+depth so that all three profiles are on the edge of
+sum $2(h-1)$. The specialized pair must dominate both
+distinct generic pairs on this edge, which requires a
+strictly larger sum. This is impossible.
+\end{proof}
+
+\section{A barrier to small moves over finite fields}\label{sec:mix}
+Return to punctual kernels over $\F_q$. Write
+\[
+       \rho(I,I')=\ell((I+I')/I)=\ell((I+I')/I')
+\]
+at fixed colength. This measures how many dimensions
+of a plane change.
+
+\begin{lemma}\label{lem:move}
+For all $h\ge1$, both lengths in \eqref{eq:pair}
+change by at most $D_h\rho(I,I')$.
+\end{lemma}
+\begin{proof}
+Put $P=I+I'$. The quotient $(P:\m^h)/(I:\m^h)$
+embeds in $(P/I)^{D_h}$ by the list of degree $h$
+monomials. Also $\m^hP/\m^h I$ is an image of
+$(P/I)^{D_h}$. Apply the same arguments to $I'$.
+The two colon spaces have codimensions between zero
+and $D_h\rho$ inside their common larger space. The
+same is true for the two product spaces. Subtract the
+common colength terms to obtain the assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:mix}
+Fix $1/4<c<1/2$ and a sequence of exact socle sizes
+$b/\Lambda\to c$. Let
+\[
+               \eta<\sup_{h\ge2}\frac{H_h-L_h}{D_h},
+                          \qquad\eta\ge0.
+\]
+For every discrete-time Markov chain preserving the
+uniform distribution on these kernels and making only
+moves $\rho\le\eta\Lambda$, the worst-case total
+variation mixing time at tolerance $1/4$ is at least
+$q^{\delta\Lambda^2}$ for some $\delta>0$ eventually,
+allowing infinite mixing time. The constants need no
+reversibility and are uniform over finite fields.
+\end{theorem}
+\begin{proof}
+Choose a fixed $h$ with $H_h-L_h>D_h\eta$ and take
+disjoint small neighborhoods of the two limiting pairs,
+separated in the first coordinate by more than $D_h\eta$.
+The numerator is positive for every such interior $c$,
+since $H_h-L_h$ is $2u$ if $D_ht\ge1$ and
+$(D_h-4)t$ otherwise. By Theorem~\ref{thm:profile},
+each neighborhood has uniform probability
+$q^{-o(\Lambda^2)}$ or larger, whereas the complement
+of their union has probability at most
+$q^{-\delta_0\Lambda^2}$ for some $\delta_0>0$.
+There is no direct transition between the two
+neighborhoods by Lemma~\ref{lem:move}.
+
+Let $B$ be the lighter neighborhood, $\pi$ the stationary
+law and $Z$ the complement of the union. Start in
+stationarity conditioned on $B$. By stationarity of the
+unconditioned process the probability of leaving $B$ in
+the first $k$ steps is at most $k\pi(Z)/\pi(B)$.
+Thus the distance from stationarity at step $k$ is
+at least $1/2-k\pi(Z)/\pi(B)$. Some individual starting
+state does at least as badly. Taking $\delta$ small
+compared with $\delta_0$ proves the assertion.
+\end{proof}
+
+At $c=3/8$, depth two alone gives the two pairs
+$(5/4,1)$ and $(1,5/4)$. In particular every fixed
+$\eta<1/24$ suffices. This does not assert that moves
+above the displayed bound suffice for fast mixing.
+Nor does the argument give a bottleneck for a chain
+allowed to change the socle fraction substantially.
+
+\section{Reading both lengths on a Hankel array}\label{sec:array}
+
+Let $H$ be a punctual $e$ by $b$ array of moment functionals,
+viewed as the rank $n$ map $F\to (R^b)^*$ defined by the
+pairing on products, with kernel $I$. One may work modulo
+$\m^n$ on both sides. Denote by $T^\alpha$ translation on
+the output dual by the monomial $x^\alpha$. In particular
+$T^\alpha H(f)=H(x^\alpha f)$. Write $N_h=\ell(R/\m^h)$.
+The following formulas work in any number of variables,
+with $D_h$ the number of monomials of degree $h$.
+
+\begin{prop}\label{prop:translate}
+Stack the blocks $T^\alpha H$ for $|\alpha|=h$ to form
+$U_h(H)$. Form another block matrix $V_h(H)$ with rows
+indexed by the same monomials. Use one block column
+\[
+              \mathbf e_\alpha T_i H-\mathbf e_\beta T_j H
+            \qquad(\alpha+e_i=\beta+e_j,\ \alpha\ne\beta)
+\]
+for each elementary exchange, where $\mathbf e_\alpha$
+specifies a block row. Then
+\[
+ S_h=n-\operatorname{rank}U_h(H),\qquad
+ G_h=eN_h+(D_h-1)n-\operatorname{rank}V_h(H).
+\]
+In particular for two rank $n$ arrays of the same format,
+$|S_h(H)-S_h(H')|\le\operatorname{rank}(H-H')$ at every depth.
+\end{prop}
+\begin{proof}
+The kernel of the stack is $I:\m^h$. The stack applies a
+fixed linear map to the image of $H$, giving the rank
+inequality also on differences. Next present $\m^h F$
+using its $D_h$ monomial copies of $F$. The elementary
+exchanges generate the relations. Indeed at each total
+monomial the possible degree $h$ divisors are connected
+by moving one unit from an excess coordinate to a deficient
+one. The differences along the edges span all relations
+there. This works degree by degree for series as well.
+Passing modulo the images of $I^{D_h}$ gives a presentation
+of $\m^h F/\m^h I$ by $A^{D_h}$ with relation space of
+dimension $\operatorname{rank}V_h(H)$, since $H$ identifies
+$A$ with its image. Add $eN_h$ and subtract $n$ to obtain
+the second identity.
+\end{proof}
+
+\begin{cor}\label{cor:array}
+In three variables let $b/\Lambda\to c\in(1/4,1/2)$.
+In the punctual rank $n$ array locus the number of
+irreducible components with dimension at least
+$bn+(1-\epsilon)D$ tends to infinity for each fixed
+$\epsilon>0$. On the sublocus $S_1=b$ there are at least
+two components of dimension $bn+D+o(D)$, one for each
+orientation. Their intersection has dimension at most
+$bn+D-\delta\Lambda^2$ for some $\delta>0$ eventually.
+Over finite fields on this exact sublocus, the mixing
+conclusion of Theorem~\ref{thm:mix} holds for every chain
+preserving uniform measure with
+\[
+             \operatorname{rank}(H-H')\le\eta\Lambda,
+                    \qquad 0\le\eta<4c-1 .
+\]
+\end{cor}
+\begin{proof}
+The array space over kernels with $S_1\le b$ is the open
+set of generating $b$-tuples in the $b$ copies of the
+dual quotient bundle by \cite[Section 7]{fixed}. Indeed
+the kernel map is regular on rank charts and evaluation
+at the constant output vectors recovers the tuple.
+All these fibers are nonempty of dimension $bn$. The base
+is open in punctual Quot. Choose any fixed finite list
+as in Theorem~\ref{thm:components} with
+$1/4+|z|/2<c$. The corresponding components meet this
+open base and remain distinct upon lifting. For $S_1=b$
+use the two exact constructions and the same argument
+with the minimum sum inside that locally closed stratum.
+The proof of Corollary~\ref{cor:meet} applies there, since
+the socle fraction stays below the midpoint.
+
+At exact $S_1=b$ the number of tuples per kernel is
+$q^{bn}\prod_{i=1}^b(1-q^{-i})$. Hence the two
+neighborhood probabilities and the exceptional probability
+in Theorem~\ref{thm:mix} are unchanged. Choose $h$ with
+$D_h(1/2-c)\ge1$. The gap in $S_h/\Lambda$ is now
+$2u=4c-1$. Proposition~\ref{prop:translate} prevents a
+direct move. The stationarity argument works on arrays
+without requiring a Markov process on the kernels.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{interior} Local algebras research program,
+\emph{Two steps from the boundary}, \texttt{interior.tex}.
+\bibitem{betti} Local algebras research program,
+\emph{Betti numbers on the two upper tails}, \texttt{betti.tex}.
+\bibitem{blocks} Local algebras research program,
+\emph{Large socles and large relation spaces}, \texttt{blocks.tex}.
+\bibitem{spectrum} Local algebras research program,
+\emph{The socle sizes at the sharp Hilbert exponent},
+\texttt{spectrum.tex}.
+\bibitem{rigid} Local algebras research program,
+\emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\bibitem{fixed} Local algebras research program,
+\emph{The sharp count of finite local algebras},
+\texttt{fixed-fields.tex}.
+\end{thebibliography}
+\end{document}
