@@ -1,0 +1,38 @@
+Fresh finite regression replay, 26 December 2026 (UTC). Exact source bytes loaded as Python modules in memory and all functions in the three original __main__ blocks called in order; both Python processes exited 0. No independent proof audit or full verification beyond these routines is claimed.
+
+Two-arrows and graph-blocks:
+q=2: 55 shift strata and lower bounds checked
+q=2: exact convolution agreed on 149 ordered block lists
+q=2: 3921 split threshold incidences, 1233 strict increases, 951 splits with larger generic kernel
+q=3: 55 shift strata and lower bounds checked
+q=3: exact convolution agreed on 143 ordered block lists
+q=3: 94248 split threshold incidences, 30768 strict increases, 25488 splits with larger generic kernel
+Graph weights decrease with image dimension in 118,980 exact comparisons.
+Affine block bounds hold for 94,249 ordered pairs and three rank cutoffs.
+Sharp example over F_2 has 3 shifted choices and one centered choice.
+Sharp example over F_3 has 4 shifted choices and one centered choice.
+Sharp example over F_5 has 6 shifted choices and one centered choice.
+Sharp example over F_7 has 8 shifted choices and one centered choice.
+Both cubic examples over F_2 give 7 versus one.
+Both cubic examples over F_3 give 13 versus one.
+Both cubic examples over F_5 give 31 versus one.
+Both cubic examples over F_7 give 57 versus one.
+Sharp one-step ratio and its dual over F_2: 7.
+Sharp one-step ratio and its dual over F_3: 13.
+Decomposed 304,993 ordered binary subspace triples, 85,644 with plane blocks.
+Four subspaces have 4 common endomorphisms and only trivial idempotents.
+
+Third-arrow:
+q=2 m=2: 67 planes, 513 flags, 20 classes, l<0/l=0/l>0 flags (276, 201, 36)
+q=2 m=3: 2825 planes, 95706 flags, 50 classes, l<0/l=0/l>0 flags (66286, 25387, 4033)
+q=3 m=2: 212 planes, 2193 flags, 20 classes, l<0/l=0/l>0 flags (1251, 851, 91)
+F4 m=2: T=((2, 0), (0, 2)), S=((0, 2), (1, 1))
+growth histograms by d: {1: {2: 15}, 2: {2: 35}}
+F4 m=3: T=((2, 0, 0), (0, 2, 0), (0, 0, 2)), S=((0, 0, 1), (1, 0, 1), (0, 1, 0))
+growth histograms by d: {1: {2: 63}, 2: {2: 21, 3: 378, 4: 252}, 3: {2: 63, 3: 1332}}
+q=2, h=1: mean 27.4258, probability at most 2.25491e-50, 1216266302273045811335156796709255913183446880222400 refinements per K-flag
+q=3, h=1: mean 20.783, probability at most 8.17162e-80, 254331423764244098331469655394414367996187840836822555509329529309678877366420800 refinements per K-flag
+q=4, h=1: mean 26.6262, probability at most 1.31137e-100, 203041686790973581966445216018328688986214283747108669987649043466147788494995081026568300188865024000 refinements per K-flag
+q=5, h=1: mean 35.7823, probability at most 1.01832e-116, 3513850369192064575746083038511721059053319600820031551130247934022774303231830924890838639740278580575124710797750000 refinements per K-flag
+373864 competitor dimensions checked
+
