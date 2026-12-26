@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\ini}{in}
+\title{One power for both sides of a Hankel pairing\\
+\large Sharp rectangular moments, Hall mass and quotients of bounded type}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $r\ge3$ commuting shifts and $a$ inputs and $b$ outputs, the
+leading cost per unit rank of a matrix of moments is
+$(a^{1/(r-1)}+b^{1/(r-1)})^{r-1}$. This holds both for
+dimension in arbitrary characteristic and for logarithmic counts down to
+the binary field. A single power of one variable can be used on both
+sides when comparing two pairings. The remaining product inequality
+has only $r-1$ variables. We give a reconstruction algorithm, treat
+growing matrix sizes, and determine the corresponding Hall mass and
+Quot asymptotics, including strata with both generator numbers exact.
+\end{abstract}
+
+\section{The cost of a pairing}\label{sec:statements}
+
+Write $R=k[x_1,\ldots,x_{r-1},t]$, $\m=(x_1,\ldots,x_{r-1},t)$,
+$m=r-1$, $r\ge2$. For an $a$ by $b$ array of $k$-linear
+functionals $\nu_{ij}$ on $R$, define
+\[
+ B_\nu(f,g)=\sum_{i,j}\nu_{ij}(f_i g_j),\qquad
+                (f,g)\in R^a\times R^b .
+\]
+Its rank is the matrix rank in monomial bases. For rank $n<\infty$
+the left and right kernels $I,J$ give perfectly paired modules
+$A=R^a/I$ and $A^*=R^b/J$, since $B_\nu$ is balanced over $R$.
+Punctual means that $A$ is supported at the origin. In that case
+$\m^n$ kills both modules, by strict descent of the powers until zero.
+Use $\cH^0_{a,b}(n)$ for the punctual locus. All ranks and matrix
+sizes are positive unless stated otherwise. Put
+\[
+ P_j=P_j(a,b)=(a^{1/j}+b^{1/j})^j,\quad
+ \alpha=1-1/r,\quad L_c=c^{1/r}n^\alpha.
+\]
+Cost means either dimension over an algebraically closed field
+or the logarithm to base $q$ of the number of rational points
+over $\F_q$. In an upper bound put $E=0$ for dimension and
+$E=(L_a+L_b)/\log q$ for counting. Unsubscripted logarithms are natural.
+
+\begin{theorem}[Reconstruction]\label{thm:upper}
+Over any field, two lists of monomial downsets in $\N^r$, of total
+size $n$ on each side, and at most $P_m n$ specified entries
+determine the entire punctual array by linear algebra. In particular
+\[
+                 \operatorname{cost}\cH^0_{a,b}(n)
+                            \le P_m n+O_r(E).
+\]
+The positions of the entries are functions of the two lists alone.
+\end{theorem}
+
+\begin{theorem}[Sharpness]\label{thm:lower}
+Let $r\ge3$, $a\le b$, $N=(n/a)^{1/r}$,
+$s=(b/a)^{1/m}$. For $N$ sufficiently large and
+$1\le s\le c_r N$ with a sufficiently small positive constant $c_r$,
+\[
+              \operatorname{cost}\cH^0_{a,b}(n)
+                     \ge P_m n-O_r(b L_a).
+\]
+This holds even on requiring
+$\dim A/\m A=a$ and $\dim\soc A=b$, where $\soc A=0:_A\m$.
+For $b<a$ transpose the array and interchange the hypotheses and the
+two sizes in the error.
+\end{theorem}
+
+Thus for fixed sizes one has cost $P_m n+O_{r,a,b}(n^\alpha)$.
+For $a=b=1$ this recovers the scalar coefficient of \cite{public}.
+The general upper coefficient in \cite{rectangular} was $P_r$,
+with $P_m$ proved there under a degree cut and rank constraint.
+The new upper bound uses no such condition. The lower construction
+comes from \cite{rectangular,increments}. We include it to track
+both generator numbers and the range of uniformity.
+Section~\ref{sec:mass} subtracts the cost of one or both generating
+lists. Section~\ref{sec:global} allows arbitrary support, and
+Section~\ref{sec:late} gives a consequence for a late part of the socle.
+
+\section{A common factor in two witnesses}\label{sec:common}
+
+Let $S=k[x_1,\ldots,x_m]$. Take
+\[
+ \begin{aligned}
+ I_d&=\{f\in S^a:\ t^d(f+tF)\in I\text{ for some }F\in R^a\},\\
+ J_d&=\{g\in S^b:\ t^d(g+tG)\in J\text{ for some }G\in R^b\}.
+ \end{aligned}
+\]
+Both sequences increase with $d$ by multiplication by $t$.
+The map $f\mapsto t^df$ identifies $S^a/I_d$ with
+$t^d A/t^{d+1} A$. The analogous assertion holds for $J_d$ and $A^*$.
+The two colengths coincide, since an operator and its transpose have
+the same rank. Denote the common value by
+\[
+      h_d=\rk(t^d\mid A)-\rk(t^{d+1}\mid A),\qquad
+                                     \sum_{d\ge0} h_d=n .
+\]
+Use the first nonzero term, comparing total degree in $S$ from
+lowest to highest, then a fixed multiplicative monomial order,
+then position. Write
+\[
+              \ini I_d=\bigoplus_i U_{id}e_i,\qquad
+              \ini J_d=\bigoplus_j V_{jd}e_j
+\]
+for monomial ideals $U_{id},V_{jd}$ in their respective positions.
+Echelon reduction in a finite truncation preserves colength.
+The standard exponents $(\beta,d)$ in each position form a downset
+since the ideals increase with $d$. This gives the two lists.
+
+\begin{lemma}[Positions and recovery]\label{lem:record}
+For each $i,j,d$ record exactly the moments at
+$t^d x^\alpha$ with $x^\alpha\notin U_{id}V_{jd}$.
+This determines the array.
+\end{lemma}
+\begin{proof}
+Compare two arrays with identical
+data and proceed in descending $t$-degree from $n-1$.
+At the current degree $d$, use $f\in I_d$ for the first array
+and $g\in J'_d$ for the second, lifting them as above to
+$\widetilde f=f+tF$ and $\widetilde g=g+tG$ with
+$t^d\widetilde f\in I$ and $t^d\widetilde g\in J'$.
+Then
+\[
+ B_\nu(t^d\widetilde f,\widetilde g)=0
+ =B_{\nu'}(\widetilde f,t^d\widetilde g).
+\]
+The same factor $t^d$ serves both witnesses. Subtracting the two
+expressions cancels all higher powers of $t$ by the induction hypothesis
+and gives
+\[
+ \sum_{i,j}(\nu_{ij}-\nu'_{ij})(t^d f_i g_j)=0 .
+\]
+Order array terms by the same monomial order and then by lexicographic
+position $(i,j)$. If $f,g$ have first terms $x^\beta e_i$
+and $x^\gamma e_j$, the array $(f_i g_j)_{i,j}$ has first
+term $x^{\beta+\gamma}$ in position $(i,j)$. These include every
+term in the component ideals $U_{id}V_{jd}$. Descending induction
+on terms therefore gives equality of all moments at degree $d$.
+
+There is also direct recovery by linear algebra. At a missing entry
+choose a decomposition $x^\alpha=x^\beta x^\gamma$ with factors
+in the two indicated ideals. Seek $\widetilde f=f+tF$ with first term
+of $f$ equal to $x^\beta e_i$. Require
+$B_\nu(t^d\widetilde f,z)=0$ for all $z\in tR^b$ and all
+terms of $S^b$ strictly later than $x^\gamma e_j$.
+These equations use known entries, and a genuine left lift solves them.
+For every solution, moving $t^d$ across the pairing gives zero against
+a true right lift starting at $x^\gamma e_j$. The imposed equations
+kill its remaining terms. The pairing against $x^\gamma e_j$ is
+therefore zero as well, with coefficient one on the unknown. This
+determines the one missing entry. Everything can be truncated by
+$\mathfrak m^n$, and zero entries past the truncation can be omitted.
+
+The number of field operations is polynomial in $a,b,n$ for fixed $r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+For a monomial ideal $U$ write $c(U)=\dim_k S/U$. The radial
+covolume argument of \cite[\S2]{increments} gives
+\[
+ c(UV)^{1/m}\le c(U)^{1/m}+c(V)^{1/m}.
+\]
+Indeed the upward sets obtained by adding the closed orthant to
+the exponent sets have complements of volumes $c(U),c(V)$.
+Their Minkowski sum is the upward set of the product. Its first
+intersection distance along a ray is at most the sum of the
+two distances. Integrate in polar coordinates and use the triangle
+inequality in $L^m$. This includes the unit ideal and $m=1$.
+The triangle inequality on the array positions now gives
+\[
+ \bigg(\sum_{i,j} c(U_{id}V_{jd})\bigg)^{1/m}
+ \le (b h_d)^{1/m}+(a h_d)^{1/m}.
+\]
+Summing the resulting $P_m h_d$ over $d$ proves the upper
+bound. Over an algebraically closed field the two lists are
+constructible rank conditions on finite truncations. There are only
+finitely many lists at fixed $a,b,n$. The projection on each
+stratum is injective, so no list cost occurs in dimension.
+
+For the count, the downset lemma of \cite[\S2]{increments}
+gives $\exp(O_r(L_a+L_b))$ choices.
+To recall the estimate, in a downset of size $u$ use boxes
+$2^{j_i}\le 1+\beta_i<2^{j_i+1}$ with $j_i\ge0$.
+A nonempty box requires $j=\sum j_i\le\log_2 u$.
+If $M,M'$ are the largest two indices with multiplicity, slice
+on these two axes. Monotone paths in the resulting rectangles
+give logarithmic cost $O(2^{j-M}(1+M-M'))$ per box.
+For fixed $j$ the number of indices at fixed $M$ is polynomially
+bounded in $1+M-j/r$, as is $1+M-M'$. Summing geometrically first
+in the excess and then in $j$ gives $O_r(u^\alpha)$. For a list of
+$c$ positions use concavity and
+$\log\binom{n+c}{c}=O_r(c^{1/r}n^\alpha)$ to specify the sizes.
+This proves the asserted uniform error.
+\end{proof}
+
+\section{The two endpoint ranks}\label{sec:lower}
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+We give the details of the compressed construction with a pure
+power extension from \cite[\S5]{increments}. Write
+\[
+ F(d)=\binom{d+r-1}{r},\quad D_j=\binom{j+r-1}{r-1},\qquad
+ B_d=\sum_{j=0}^d\min(aD_j,bD_{d-j}).
+\]
+The terms change sides at most once, so
+\[
+ B_d=\min_{0\le l\le d+1}\{aF(l)+bF(d+1-l)\}.
+\]
+For $d\asymp_r N$ and $s\le c_rN$ one has
+\[
+ B_d=a\Big(\frac{s}{1+s}\Big)^m\frac{d^r}{r!}+O_r(a d^m).
+\]
+Indeed, minimize the leading powers on the real interval at
+$l=s(d+1)/(1+s)$ and then round. The errors are controlled by
+$a d^m$ and $b(1+d/s)^m=O_r(a d^m)$. Comparing at two fixed
+multiples of $N$ shows that the largest $d_0$ with $B_{d_0}\le n$
+satisfies $d_0\asymp_r N$. Here and below we may decrease $c_r$
+after fixing those multiples. The sequence $B_d$ increases strictly.
+
+For at least one of $d=d_0-1,d_0-2$ we have
+\begin{equation}\label{eq:gap}
+ |aD_j-bD_{d-j}|\gg_r a d^{r-2}\quad(0\le j\le d),
+ \qquad p=n-B_d>0,\quad p=O_r(a d^m).
+\end{equation}
+For clarity extend the binomial polynomial $D$ to real arguments.
+The unique real crossing $z$ in $(0,d)$ satisfies
+$z\asymp_r d$ and $d-z\asymp_r d/s$, by comparison with
+$(1+z)^m$ and $(1+d-z)^m$ and the lower bound on $d/s$.
+The derivative of $z$ with respect to $d$ is
+\[
+          \frac{s^m D'_{d-z}}{D'_z+s^mD'_{d-z}} .
+\]
+It is bounded below by a positive constant and separated from
+one by at least a constant times $1/s$ uniformly between the two
+candidates. At one endpoint the distance from $z$ to the integers
+is consequently $\gg_r 1/s$. The derivative in $j$ of the signed
+difference in \eqref{eq:gap} is $\gg_r a s d^{r-2}$ within
+distance one of that crossing. Monotonicity gives the first claim.
+The estimate for $p$ follows from the estimate for $B_d$.
+
+Leave all entries below total degree $d$ free. Above degree $d$
+the only nonzero entry is a one at $t^{d+p}$ in position $(1,1)$.
+In degree $d$ require the block of degrees $j,d-j$ to have maximal
+rank after deleting the pure power in the first position on each
+side. This can be done simultaneously for all $j$.
+Over a finite field take independent uniform degree-$d$ entries.
+When there are fewer rows, each fixed nonzero row combination
+gives a uniform functional on the remaining columns. Indeed outer
+product with a nonzero polynomial vector is injective on those
+columns since $R$ is a domain. Union over the nonzero combinations,
+and transpose when there are fewer columns. The resulting total
+failure probability is at most
+$\sum_{j=0}^d q^{-|aD_j-bD_{d-j}|}<1$ by \eqref{eq:gap}.
+Over an algebraically closed field the same injectivity gives
+positive codimension for the bad incidence after projectivizing
+the combinations. The finitely many good opens intersect.
+
+The rows and columns of pure powers in the first positions through
+degree $d+p$ form an invertible block, with ones on its antidiagonal
+and zeros above total degree $d+p$. Its inverse vanishes below
+total degree $d+p$ by reversing the columns before inversion.
+In the Schur complement a correction between remaining degrees
+$i,j$ requires $(d-i)+(d-j)\ge d+p$, so the complementary blocks at
+$i+j=d$ retain their ranks. All blocks with $i+j>d$ still vanish.
+Combining maximal square minors on the complementary blocks gives
+rank at least $B_d-(d+1)$ in the remainder. The cut formula for
+$B_d$ with one row or column deleted in each degree gives the
+reverse inequality. The whole rank is $B_d+p=n$.
+
+Any left relation has first constant coefficient zero by testing
+against $t^{d+p}$ in output one. Now test against all degree-$d$
+columns except the pure power in output one. No positive-degree
+term contributes, and the reduced block at $j=0$ has full row
+rank. Thus every constant coefficient is zero. The transposed
+argument at $j=d$ applies to the right kernel. The two rank directions
+follow from $a<bD_d$ and $b<aD_d$ for small $c_r$ and large $N$.
+Hence $I\subset\m R^a$ and $J\subset\m R^b$, giving exactly the
+two required generator numbers by duality.
+Finally $P_m=a(1+s)^m=O_r(b)$, so the $abF(d)$ free entries
+give $P_m n-O_r(bL_a)$ as claimed.
+\end{proof}
+
+\section{Two generating lists and Hall mass}\label{sec:mass}
+
+Write $u(A)=\dim A/\m A$, $v(A)=\dim\soc A=u(A^*)$.
+Use the punctual loci of length $n$ with $u\le a$, $v\le b$.
+Write $\cQ^0_{a,b}(n)$ for kernels of quotients of $R^a$
+in this class, and $\cC^0_{a,b}(n)$ for the commuting nilpotent
+$r$-tuples on a specified $n$-space giving such a module.
+Over $\F_q$ let
+\[
+       Z^0_{a,b}(n)=\sum_{\substack{[A]\ \mathrm{in\ this\ class}}}
+                                      \frac1{|\Aut_R A|}.
+\]
+Each symbol can also be restricted by replacing either or both
+inequalities by equalities. Empty loci have cost $-\infty$.
+
+\begin{cor}\label{cor:mass}
+For $r\ge3$, the following quantities are bounded above by the
+indicated main terms plus $O_r(E)$ at every length. In the range of
+Theorem~\ref{thm:lower} they are bounded below by the same main terms
+minus $O_r(bL_a)$, with the same convention on transposing sizes
+in the range and error.
+\[
+\begin{array}{c|c}
+\text{quantity} & \text{main term}\\ \hline
+\operatorname{cost}\cQ^0_{a,b}(n) & (P_m-b)n\\
+\log_q Z^0_{a,b}(n) & (P_m-a-b)n\\
+\operatorname{cost}\cC^0_{a,b}(n) & n^2+(P_m-a-b)n
+\end{array}
+\]
+All conclusions hold with either or both bounds exact.
+If $a\le b$, $n/a\to\infty$ and $b=o(L_a)$, the error is
+$o((P_m-a-b)n)$. If also $b/a\to\infty$, the first two rows
+are both
+\[
+               (m+o(1))\,n a^{1/m} b^{1-1/m}.
+\]
+\end{cor}
+
+\begin{proof}
+Set $\gamma_q(c,z)=\prod_{i=0}^{z-1}(1-q^{i-c})$ for $0\le z\le c$.
+A module of length $n$ with $z$ minimal generators has
+$q^{cn}\gamma_q(c,z)$ generating lists of length $c$ by reduction
+modulo $\m$. The product lies between $\prod_{j\ge1}(1-2^{-j})>0$
+and 1. The two lists, generating $A$ and $A^*$ respectively, give
+the array by evaluation of the second on translates of the first.
+The pairing recovers the quotient and both lists up to unique
+isomorphism. In particular the group acts freely and
+\begin{equation}\label{eq:hall}
+ \#\cH^0_{a,b}(n)=q^{(a+b)n}
+      \sum_{[A]}\frac{\gamma_q(a,u(A))\gamma_q(b,v(A))}{|\Aut_R A|}.
+\end{equation}
+For $\cQ^0$ omit the second list, and for $\cC^0$ use
+$|\GL_n(\F_q)|Z^0_{a,b}(n)$. These formulas restrict to any of the
+given strata. This proves the counting assertions, since the constant
+generation factors cost $O(1/\log q)$ in base-$q$ logarithms.
+
+In geometry the map from arrays to $\cQ^0$ takes the left kernel
+and has fibers the open sets of generating lists in $(A^*)^b$,
+of dimension $bn$. Equivalently, add both lists over $\cC^0$,
+contributing $(a+b)n$ parameters. Mapping to arrays then has fibers
+the choices of a basis of the recovered quotient, of dimension $n^2$.
+All maps use finite matrices and are regular on rank charts.
+The fiber dimension theorem gives the asserted shifts.
+
+For the error estimate use
+\[
+ (P_m-a-b)n=a n\sum_{i=1}^{m-1}\binom mi s^i
+ \ge m a n s^{m-1},\qquad
+ \frac{bL_a}{a n s^{m-1}}=\frac sN=\Big(\frac b{L_a}\Big)^{1/m}.
+\]
+Also $L_a+L_b\le 2 b L_a$. Expanding for $s\to\infty$ finishes
+the proof.
+\end{proof}
+
+The Hall mass in \eqref{eq:hall} has a positive leading logarithm
+for fixed $a,b$ and $r\ge3$. The exponent $-A^2$ in
+\cite[Theorem B]{public} prices modules separated by a generic line
+with generic-line length $A$. Here no separation is imposed.
+For $a=1$ a cyclic quotient is determined up to $R$-isomorphism
+by its annihilator, and its automorphisms are multiplication by
+units. The difference of $n$ between the first two rows agrees
+with this elementary description.
+
+\section{Arbitrary support}\label{sec:global}
+
+\begin{cor}\label{cor:global}
+Fix $r\ge3$ and $a,b$. For arbitrary support the dimension of
+the rank-$n$ moment locus is between $P_m n-O_{r,a,b}(n^\alpha)$
+and $P_m n$. The base-$q$ logarithm of its count is
+\[
+                    P_m n+O_{r,a,b}(n/\log(2n)).
+\]
+The same bounds with the main terms of Corollary~\ref{cor:mass}
+hold for global Quot, Hall mass and commuting tuples, imposing the
+two caps at each geometric support point. For tuples allow arbitrary
+eigenvalues.
+\end{cor}
+
+\begin{proof}
+We first save $r$ in the punctual upper bound at positive length,
+retaining the error $O_{r,a,b}(E)$. Let $D$ be the largest $d$
+with $h_d>0$. The coefficient array on $S$ at $t^D$ has rank $h_D$,
+since its left kernel is $I_D$ by $t^{D+1} A=0$. Encode this array
+separately, leaving the recovery for smaller $d$ unchanged.
+If $h_D\ge2$, Theorem~\ref{thm:upper} in $r-1$ variables saves
+at least $2(P_m-P_{m-1})\ge r$ in the main term, at additional
+counting error $O_{r,a,b}(h_D^{1-1/(r-1)}/\log q)$.
+If $h_D=1$ the array is a nonzero constant rank-one matrix,
+of dimension $a+b-1$ and count $(q^a-1)(q^b-1)/(q-1)$.
+Here $P_m-a-b+1\ge 2^m-1\ge r$.
+
+For the numerical inequalities observe that $\partial_a P_j=
+(1+(b/a)^{1/j})^{j-1}$ increases with real $j\ge1$.
+Logarithmic differentiation reduces this to
+$\log(1+x)>\frac{j-1}{j}\frac{x\log x}{1+x}$ for $x>0$,
+clear separately for $x\le1$ and $x>1$. By symmetry
+$P_m-P_{m-1}$ and $P_m-P_1$ are minimized at $a=b=1$.
+
+An array splits uniquely by support, and ranks add, by applying
+the Chinese remainder projections to its paired modules.
+For dimension the saving of $r$ pays for the position of each
+point. These are ordinary finite-dimensional loci. Indeed the input
+and output translates of degree $<n$ span by successive multiplication.
+Their pairings and those with one extra variable recover the two
+lists, the paired spaces and all shift actions by linear algebra
+on rank charts. Conversely one obtains moments from these matrices.
+
+Over $\F_q$ a closed point of degree $f$ with geometric rank $h$
+contributes $fh$ to the rank. Specify one representative and translate
+a punctual array over $\F_{q^f}$ to it. All conjugates are determined.
+The cost including the point is at most
+$P_m fh+O_{r,a,b}(h^\alpha/\log q)$.
+The possible multisets of pairs $(f,h)$ cost $O(n^{2/3}\log(2n))$,
+by recording multiplicities when $fh\le n^{1/3}$ and listing the
+remaining pairs. At most $O_r(n^{1/2})$ points have
+$q^f<n^{1/(2r)}$, by summing $q^{rf}$ geometrically. Their
+combined error is $O_{r,a,b}(n^{1-1/(2r)})$ by concavity.
+For all others $h^\alpha/\log q=O_r(fh/\log n)$. This proves
+the upper estimate for moments.
+
+The list arguments in Section~\ref{sec:mass} apply independently
+at each support point, by the same projections. The logarithms of
+the local generation factors have absolute value $O_{a,b}(q^{-f})$
+in natural base. Their total is $O_{r,a,b}(n^{1-1/(2r)})$
+by the same split. Thus the remaining upper bounds follow, and
+the punctual families give all lower bounds.
+\end{proof}
+
+\section{A small part of the socle above a cut}\label{sec:late}
+\begin{cor}\label{cor:late}
+Let $r\ge3$ and $D\ge1$. For punctual quotients $A=R^a/I$ of
+length $n$ with $\dim(\soc A\cap\m^D A)\le b$, $b\ge1$, the cost
+beyond that of specifying $I+\m^D R^a$ is at most
+\[
+                      (P_m-b)n+O_r(E).
+\]
+In particular, uniformly over finite fields, as $n/a\to\infty$,
+if $D\le(1+o(1))(r!n/a)^{1/r}$ and $b=o(L_a)$ then
+\[
+       \log_q\#\{I\}\le
+        \frac{a^{2/r}(r!n)^{2-2/r}}{4((r-1)!)^2}+o_r(L_a^2).
+\]
+The case $b=0$ costs nothing beyond the truncation.
+\end{cor}
+
+\begin{proof}
+Inside $A^*$ take $W=(A/\m^D A)^*$. The quotient $A^*/W$ is
+dual to $\m^D A$, so it needs at most $b$ generators. Lift them
+and let $U$ be the submodule generated by the lifts.
+The annihilator of $U$ in $R^a$ specifies $U$ by duality and
+defines a quotient of length at most $n$ and socle dimension at most
+$b$. Apply the first row of Corollary~\ref{cor:mass} and take the
+union over lengths, absorbing $\log_q(n+1)$ in the counting error.
+Since $U+W=A^*$ these data suffice. The argument in dimension
+uses the constructible sum map on Grassmannians on each rank stratum.
+If $b=0$ the tail is zero by nilpotence.
+
+Theorem C of \cite{public} for $(R/\m^D)^a$ bounds the truncated
+logarithmic count by
+\[
+        \frac{a^2}{4}\binom{D+r-2}{r-1}^2+O_r(a D^r).
+\]
+The extra cost is $o(L_a^2)$, since
+$P_m-b=O_r(a+a^{1/m}b^{1-1/m})$ and
+$n a^{1/m} L_a^{1-1/m}=L_a^2$. This proves the result.
+\end{proof}
+
+For $a=1$, Corollary E of \cite{public} required
+$b=o(n^{1-2/r})$ to retain the leading coefficient. Grouping the
+lifts and forgetting their frame here permits $b=o(n^{1-1/r})$.
+The order bound of \cite{increments} already suffices for this last
+little-oh implication. The explicit coefficient for the cost of the
+auxiliary quotient comes from the common-power argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{public} N.~Etz and J.~Gray,
+\emph{The Brian\c con--Iarrobino conjecture, Hall mass of line-separated
+modules, and Hankel moments of Gorenstein Hilbert schemes},
+\href{https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points}{public manuscript}, December 2026.
+\bibitem{rectangular} \emph{Rectangular Hankel rank and simultaneous
+recovery}, companion manuscript, \texttt{matrix-moments.tex}.
+\bibitem{increments} \emph{How the socle controls the size of a Hilbert
+scheme}, companion manuscript, \texttt{increments.tex}.
+\end{thebibliography}
+\end{document}

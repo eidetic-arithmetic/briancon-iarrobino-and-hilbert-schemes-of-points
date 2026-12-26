@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\dist}{dist}
+\title{A positive second term at every length in three variables\\
+\large Counting consecutive layers over small finite fields}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over every finite field the logarithmic count of length-$n$
+punctual quotients of a rank-$e$ free module in three variables
+has a lower bound exceeding the leading dimension term by at
+least $(5/96-o(1))e^2(6n/e)^{2/3}$ as $n/e$ grows. We give the
+rounding formula, the dependence on the fractional part of
+$(6n/e)^{1/3}$, and the exceptions to strict comparison at small
+lengths. A third layer improves the construction at crossings
+of adjacent formulas. The same lower bounds apply to dimension.
+\end{abstract}
+\section{The count and the choice of direction}
+
+Let $R=K[X,Y,T]$ and $\m=(X,Y,T)$. Write $Q_e^0(n)$ for the
+punctual Quot scheme of length $n$ quotients of $R^e$ at the
+origin. Let $C$ denote either its dimension over an algebraically
+closed field or the base-$q$ logarithm of its number of points
+over $\F_q$. Assume $n,e\ge1$. Put
+\[
+ y=(6n/e)^{1/3},\qquad
+ F_x(n)=\frac{exn}{2}+e^2\left(\frac{x^2}{12}-\frac{x^4}{48}\right).
+\]
+\begin{theorem}\label{thm:two}
+Uniformly over all fields in the two settings above,
+\begin{align}
+ C&\ge\max_{x\in\mathbb Z,\ x\ge2}F_x(n)-49/16,\label{eq:all}\\
+ C&\ge\frac{e^2 y^4}{16}
+    +e^2 y^2\left(\frac1{12}-\frac{\dist(y,\mathbb Z)^2}{8}\right)
+    -O(e^2 y)\qquad(n/e\to\infty).\label{eq:osc}
+\end{align}
+The second coefficient in this lower bound ranges from $5/96$ to
+$1/12$. For $n\ge2$ one always has $C>e^2y^4/16$.
+\end{theorem}
+
+The initial term in \eqref{eq:osc} is the leading dimension
+from \cite{rigidity}. For $e=1$ the two-step dimension estimate
+used here is \v{S}ivic's \cite[Corollary~6.5]{sivic}, following
+\cite{gggl}. The optimization in \cite{dossier} gives a positive
+correction for dimension. Over a finite field a bound on the number
+of equations does not guarantee the required number of solutions.
+We show that at the relevant ranks one of the two orders of
+choosing the subspaces always gives a uniform lower bound for
+every fiber, and include arbitrary frame size.
+
+For an integer $x\ge2$ use degrees $k=x-2$ and $k+1$. With
+$R_j$ the degree-$j$ forms, write
+\[
+ D=ex(x-1)/2,\quad D'=ex(x+1)/2,\quad
+ N_x=e(x^3-x)/6,\quad H_x=ex^2/4,\quad\delta=n-N_x .
+\]
+Require the kernel to lie in $\m^k R^e$ and contain $\m^{k+2}R^e$.
+Its two intermediate graded pieces are a $u$-plane $P\subset R_k^e$
+and a codimension-$v$ plane $Q\subset R_{k+1}^e$, with
+$R_1P\subseteq Q$. The quotient length is
+$N_x-u+v$. Every graph $P\to R_{k+1}^e/Q$ gives a distinct kernel,
+and its graded pieces and graph are recovered by projection and
+intersection in the two degrees.
+
+If $D'\ge3u+v$, choose $P$ first and let $Q$ contain its shadow
+$R_1P$ of dimension at most $3u$. If $D\ge u+3v$, choose $Q$
+first and take $P$ inside the joint inverse image of $Q$ under
+$X,Y,T$, which has dimension at least $D-3v$. In either direction
+the Gaussian count $\genfrac{[}{]}{0pt}{}{d}{j}_q\ge q^{j(d-j)}$, with the graph
+factor $q^{uv}$, gives at least $q^f$ kernels, where
+\[
+ f=u(D-u)+v(D'-v-2u)
+   =H_x^2+ex\delta/2-(s-H_x)^2,\qquad s=u+v.
+\]
+On fixed rank strata the same Grassmannian fibers give the
+dimension lower bound over an algebraically closed field. The
+recovery operations are regular on the charts of these strata.
+
+For $|\delta|\le H_x$, take the largest integer $s\le H_x$
+congruent to $\delta$ modulo two, and set $u=(s-\delta)/2$,
+$v=(s+\delta)/2$. The eligible integer $|\delta|$ gives $u,v\ge0$,
+and $u,v\le H_x\le D,D'$. The capacity tests are $2s-\delta\le D'$
+or $2s+\delta\le D$. At least one holds since $4s\le D+D'$.
+The rounding loss is at most $49/16$, as $H_x$ is a multiple
+of $1/4$ and the parity steps have size two.
+
+\section{Optimal phases and the second-order term}
+
+The unrounded exponent and its adjacent crossings are
+\[
+ F_x(n)=exn/2+e^2(x^2/12-x^4/48),\qquad
+ B_x=N_x+H_x-e/8=e(4x^3+6x^2-4x-3)/24 .
+\]
+Since the crossings increase, the maximum over $x\ge2$ is at the
+phase $B_{x-1}\le n\le B_x$, with phase 2 extended down to zero.
+For $x\ge3$ the lower endpoint is $N_x-H_x+e/8$, and for $x=2$
+it is $N_2-H_2=0$. Thus $|\delta|\le H_x$ throughout. The ordinary
+nearest center $N_x$ can have $\delta>H_x$, since its upper boundary
+is $N_x+H_x+ex/4$.
+
+Consequently for every $e,n\ge1$ in either setting,
+\[
+ C\ge\max_{x\ge2}F_x(n)-49/16 .
+\]
+For the best exponent from the two capacity tests, choose the
+integer $s\equiv\delta\bmod 2$ nearest $H_x$ in the interval
+\[
+ |\delta|\le s\le\min\left(2D+\delta,\ 2D'-\delta,\
+                   \frac{\max(D'+\delta,D-\delta)}2\right).
+\]
+Feasibility requires $N_{x-1}\le n\le N_{x+1}$. Thus only the two
+phases bracketing $n$ in the list of $N_x$ can improve the optimum.
+End phases at an exact equality have exponent zero.
+
+With $y=(6n/e)^{1/3}$ one has $y^3=x^3-x+6\delta/e$, and
+\[
+ f-\frac{e^2y^4}{16}
+ =\frac{e^2x^2}{12}-(s-H_x)^2
+ -\frac{e^2(y-x)^2(3y^2+2xy+x^2)}{48}.
+\]
+The boundary in the $y$-coordinate is $(\xi^3-7\xi/4)^{1/3}$
+with $\xi=x+1/2$, within $O(1/x)$ of $\xi$. Therefore the
+chosen phase's squared distance differs from the nearest-integer
+squared distance by $O(1/x)$. Uniformly as $n/e\to\infty$,
+\[
+ C\ge
+ \frac{e^2y^4}{16}+
+ e^2y^2\left(\frac1{12}-\frac{\operatorname{dist}(y,\mathbb Z)^2}{8}\right)
+ -O(e^2y).
+\]
+The uniform second-order coefficient of this lower bound is $5/96$,
+rising to $1/12$ at the centers.
+
+\section{Strict comparison and small lengths}
+
+For $x\ge5$, cubing shows $x-2/3<y<x+1/2$ throughout the phase.
+The last fraction in the subtraction formula is $<e^2x^2/18$.
+When $y\le x$ use $3y^2+2xy+x^2\le6x^2$, and otherwise use
+$y\le (11/10)x$. The advantage before rounding is $>e^2x^2/36$.
+This covers $e=1,x\ge8$ using loss at most $1$ for even $x$ and
+$25/16$ for odd $x$. It covers $e=2,x\ge5$ using loss $9/4$
+and $e\ge3,x\ge5$ using loss $49/16$.
+
+For phases 3 and 4 put $t=n/e$. The advantage divided by $e^2$
+is concave in $t$, so compare endpoints. The pairs
+$(t,F_x/e^2)$ are $(15/8,15/8),(49/8,33/4),(111/8,95/4)$.
+Cubing rational comparisons gives advantage $>1/4$ in phase 3
+and $>1/2$ in phase 4. This covers $e\ge4$ and $e\ge3$,
+respectively. In phase 2, $F_2=en$ and $t\le15/8$, so the
+advantage is $>3en/20$. The rounded exponent there is
+$en-{\bf1}_{n\text{ odd}}$, which covers $en\ge7$.
+
+The remaining ranges lie in $1\le e\le6$, $1\le n\le68$.
+In each such case take $x$ at the maximum and test $x$ and
+its neighbors at least two. For each feasible index take $s$
+as in the capacity interval above and test $(16f)^3>e^2(6n)^4$.
+These finite checks in \texttt{checks/layers.py}
+give five failures of strict comparison with $e^{2/3}(6n)^{4/3}/16$
+after optimizing phases and parity. These are
+$(e,n)=(1,1),(1,3),(1,7),(2,1),(2,5)$.
+The curvilinear chart gives $q^{(e+1)n-2}$ kernels by taking arbitrary
+constant-free $Y,T$ polynomials modulo $X^n$, sending the first
+generator to $1$, and choosing the other $e-1$ images freely.
+The first generator identifies the quotient with $K[X]/X^n$,
+so these parameters are recovered, also on the geometric chart.
+This gives strict comparison in the three cases with $n\ge2$.
+At length one the exact count is $(q^e-1)/(q-1)$. For
+$(1,1)$ it is one. For $(2,1)$ the strict comparison holds
+for $q=2,3,4,5$ and fails for $q\ge7$, by monotonicity of
+$\log_q(q+1)$. Indeed the target lies between $1.08$ and $1.09$,
+and $6^{100}>5^{109}$ while $8^{25}<7^{27}$. For dimension the
+value at length one is $e-1$, so strict comparison holds exactly
+for $e\ge3$. This completes the proof of Theorem~\ref{thm:two}.
+
+\section{Hall mass, labeled matrices and support}
+
+Work now over $\F_q$. Let $Z_e^0(n)$ be the Hall mass of punctual modules of length $n$
+and top dimension at most $e$. For top dimension $a$, the number
+of generating $e$-lists is $q^{en}\prod_{i=0}^{a-1}(1-q^{i-e})$.
+Dividing by the free automorphism action counts the corresponding
+kernels. Hence any lower exponent $f$ above yields
+\[
+ \log_q Z_e^0(n)\ge f-en,\qquad
+ \log_q \#\mathcal T_e(n)\ge f-en+\log_q|\mathrm{GL}_n(q)|.
+\]
+Here $\mathcal T_e(n)$ is the set of labeled commuting nilpotent
+triples in dimension $n$ with top dimension at most $e$, so its
+cardinality is $|\mathrm{GL}_n(q)|Z_e^0(n)$ by orbit counting.
+For $x\ge3$ the construction has top exactly $e$, since there are
+no constant relations. In phase 2 the top is $e-u$. On any of
+these single-top strata the Hall bound can be increased by the
+negative logarithm of the generation product. The number of
+isomorphism classes is at least the Hall mass. Translating to each
+rational support point gives a factor $q^3$ at every positive length
+for kernels, Hall mass, and ordered triples with one rational joint
+eigenvalue.
+
+\section{A third layer at a crossing}
+
+\begin{prop}
+If $x\ge4$, $8\mid e$ and $n=B_{x-1}$, then
+$C\ge\max_{j\ge2} F_j(n)+15e^2/64$. This holds at top dimension
+exactly $e$.
+\end{prop}
+\begin{proof}
+
+Set $D_0=e(x-1)(x-2)/2,\ D_1=ex(x-1)/2,\ D_2=ex(x+1)/2$ with
+$x\ge3$ and use degrees $x-3,x-2,x-1$. Choose graded kernel
+dimensions $p,q_1,D_2-v$ and assume
+\[
+ p\le D_0,\qquad D_2\ge6p+v,\qquad 3p\le q_1\le D_1-3v.
+\]
+Choose the first plane $P$, then the last plane $W$ containing
+$R_2P$, then the middle plane $Q$ containing $R_1P$ in the
+joint inverse image of $W$. This gives homogeneous exponent
+\[
+ p(D_0-p)+v(D_2-6p-v)+(q_1-3p)(D_1-3v-q_1).
+\]
+Indeed $\dim R_2P\le6p$, and the joint inverse image has codimension
+at most $3v$. It contains $R_1P$ by the choice of $W$.
+With fixed complements, prescribe graph maps
+$A:P\to R_{x-2}^e/Q,\ B:P\to R_{x-1}^e/W,\ L:Q\to R_{x-1}^e/W$.
+For each $a\in P$ the constraints are $XA(a)=L(Xa)$ modulo $W$,
+and likewise for $Y,T$. These are at most $3pv$ linear equations.
+Reduction to the fixed complements recovers all three maps from the
+lifted kernel. The resulting lower exponent at $n=N_x-p-q_1+v$ is
+\[
+ G=p(D_0-p)+q_1(D_1-q_1)+v(D_2-v)
+       -2p(D_1-q_1)-2q_1v+pv.
+\]
+For $x\ge4$ and $8\mid e$, take $p=v=e/2,\ q_1=H_x-e/8$.
+The capacity conditions hold and $n=B_{x-1}$, so
+$G=F_x+15e^2/64$. This is an integer gain over the unrounded
+two-layer envelope and has top exactly $e$.
+\end{proof}
+
+The gain from this specific three-layer bound is at most $15e^2/64$
+above the two-layer envelope. Let $c=e/4,\ w=H_x-q_1,\ z=w+p-v$.
+Expansion gives
+\[
+ G-F_x=4cp-pv-z^2,\qquad
+ G-F_{x-1}=4cv-pv-(c-z)^2.
+\]
+A positive minimum requires $0<p,v<4c$. With $z$ fixed, at
+any positive maximum over $[0,4c]^2$ the values must agree, since
+increasing the variable with coefficient $4c$ in the smaller
+expression strictly increases it while it remains smaller. At equality
+$z=c/2+2(p-v)$, and the common value is
+\[
+ 15c^2/4-(p+v-4c)^2/4-15(p-v)^2/4 .
+\]
+Thus this three-layer count improves the $e^2$ scale while leaving
+the $e^2y^2$ coefficient alone. This calculation does not bound the
+actual incidences with smaller shadows or constructions with more layers.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{sivic} K.~\v{S}ivic, \emph{2-step ideals and commuting matrices},
+\href{https://arxiv.org/abs/2609.24491v1}{arXiv:2609.24491v1}, 2026.
+\bibitem{gggl} F.~Giovenzana, L.~Giovenzana, M.~Graffeo and P.~Lella,
+\emph{New components of Hilbert schemes of points and 2-step ideals},
+\href{https://arxiv.org/abs/2507.02789v1}{arXiv:2507.02789v1}, 2025.
+\bibitem{dossier} \emph{A stronger three-variable lower estimate from
+September 2026}, December literature dossier,
+\texttt{literature-and-priority/dossiers/two-step.md}.
+\bibitem{rigidity} \emph{What a large family of finite schemes forces},
+companion manuscript, \texttt{rigidity.tex}.
+\end{thebibliography}
+\end{document}

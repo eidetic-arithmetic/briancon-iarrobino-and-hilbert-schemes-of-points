@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\K}{\mathbb K}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{{\bf1}}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Quot}{Quot}
+\title{What a large family of finite schemes forces\\
+\large Stability and the leading dimension of Quot schemes in growing rank}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every asymptotically largest irreducible
+family of finite schemes has, at its general member,
+almost all its length in one ordinary fat point.
+The assertion concerns containment as schemes.
+We also determine the leading dimension for quotients
+of a vector bundle of rank $e=o(n)$ and length $n$
+on a smooth variety of fixed dimension at least three.
+The result is uniform in the characteristic.
+We use the equality case and the additivity of the
+upper bound before squaring in the Hilbert scheme argument.
+\end{abstract}
+
+\section{Statements}
+
+Work over an algebraically closed field. Let $r\ge3$
+be fixed and put $m=r-1$, $\alpha=m/r$,
+\[
+       L(V)=\frac{(r! V)^\alpha}{m!},\qquad
+       D_e(n)=\tfrac14 e^{2/r} L(n)^2,\qquad
+       k_e(n)=(r! n/e)^{1/r}.
+\]
+Write $\Quot^n(E)$ for the scheme of length $n$
+quotients of a vector bundle $E$ of rank $e$ on
+a nonempty smooth quasi-projective variety of pure
+dimension $r$. The subscript $p$ denotes the locus
+supported at a fixed closed point $p$. The kernel
+of a quotient is denoted by $I\subseteq E$.
+The condition $I\subseteq\m_p^s E$ means the quotient
+itself maps onto $E/\m_p^s E$.
+
+\begin{theorem}\label{quot}
+As $n/e\to\infty$,
+\[
+          \dim\Quot^n(E)_p\ \sim\ \dim\Quot^n(E)\ \sim\ D_e(n).
+\]
+The asymptotic is uniform in the field, the variety
+and the bundle for fixed $r$.
+\end{theorem}
+
+\begin{theorem}\label{stability}
+Fix also the rank $e$. For each $n$ let $Y_n$ be an
+irreducible locally closed family in $\Quot^n(E)$
+of dimension $(1-o(1))D_e(n)$. Then a general member
+admits a point $p$ with
+\[
+           I\subseteq\m_p^{s_n} E,\qquad
+                     s_n=(1-o(1))k_e(n)
+\]
+for integers $s_n$. In particular for the Hilbert
+scheme the general member contains a power of a
+point ideal as a subscheme in the sense that it contains
+$\operatorname{Spec}(\mathcal O_{X,p}/\m_p^{s_n})$,
+of length $(1-o(1))n$.
+\end{theorem}
+
+We use three companion manuscripts. The scalar dimension
+proof is \cite{families}. Its interpolation count
+\cite{branches} applies to direct sums of monomial
+modules. The limiting normal ordering \cite{borel}
+allows varying characteristic. We give the details
+needed for equality and for a variable number of summands.
+
+\section{Equality in the continuous inequality}
+
+Use the hypotheses and notation of \cite[Theorem~2.1]{families}.
+Thus $A\ge B\ge1$ on $D\subset\R_+^m$, $p=\lceil m/2\rceil$,
+$q=m-p$, and
+\[
+          \int_D\left(A\sum_{i\le p}u_i+B\sum_{i>p}u_i\right)
+                    \dd u\le mV .
+\]
+Let $J$ be the infimum of the pair norm in that theorem
+over measurable assignments $0\le\theta\le1$.
+\begin{lemma}\label{equality}
+If $V>0$ and $J=L(V)/\sqrt2$, then $D$ agrees almost
+everywhere with $\{\sum_i u_i\le(r!V)^{1/r}\}$
+and $A=B=1$ almost everywhere there.
+\end{lemma}
+\begin{proof}
+A minimizing assignment exists by weak-star compactness
+and lower semicontinuity on each finite tail interval,
+taking the supremum over the intervals. Normalize its
+pair of tails to a unit vector $(f,g)$. Denote the two
+primitives by $F,G$. As in the bounded case the linear
+minimum is attained pointwise, giving
+\[
+                   J=\int_D\min(F(A),G(B))\,\dd u.
+\]
+Indeed variations on $\{A\le M\}$ change the pair by
+a square-integrable vector and therefore the one-sided
+derivative of squared norm there must be nonnegative.
+Increase $M$ to infinity. This gives the formula by
+pointwise minimization and Tonelli.
+
+The beta integral estimate of \cite[\S2]{families}
+has the following version retaining the suprema
+$f_0,g_0$ of $f,g$. Write $u_f,u_g$ for their $L^2$
+norms. For each $\lambda>0$,
+\[
+ J\le m\lambda V+
+       \frac{\lambda^{-m}}{(m+1)!}
+       \min\{f_0^{p-1}g_0^q u_f^2,\
+                         f_0^p g_0^{q-1} u_g^2\}.
+\]
+To see this first integrate on $\{A\le M\}$ and use
+the proof there with $f,g$ cut off at $M$. The two
+bounds on $\int f(a(s))^p g(b(s))^q\,\dd s$
+use the suprema for all but one factor. Increase $M$
+to infinity. Both $u_f,u_g$ are positive by the
+formula for $J$. Also $f_0\le u_f$, $g_0\le u_g$
+since the tails are constant on $[0,1]$ and decreasing.
+Equality after optimizing in $\lambda$ requires
+$u_f=u_g=1/\sqrt2$, by the last numerical inequality
+of \cite[\S2]{families}. At these norms both entries
+of the minimum must attain $2^{-(m+1)/2}$, forcing
+$f_0=u_f$ and $g_0=u_g$, including $p=q=1$.
+Hence both functions vanish beyond $1$ and equal
+$1/\sqrt2$ up to $1$, almost everywhere.
+Thus $|D|=L(V)$. A set of this volume minimizes
+$\int_D\sum_i u_i$ uniquely up to null sets at the
+indicated simplex, by moving any excess mass back
+below the threshold. Its minimum is $mV$. The
+weighted inequality now forces the simplex and
+$A=B=1$ as asserted.
+\end{proof}
+
+\section{Costs before taking a square}
+
+Here is a convenient precise way to apply the scalar
+argument repeatedly. For a finite order-convex
+monomial set $S$ define $b(S)$ to be the infimum,
+over the grid subdivisions, interpolations and
+assignments of \cite[\S4]{families}, of
+\[
+          \left(\tfrac12\|\ell\|_2^2+
+                         \sum_{d>1} C(a,d)\right)^{1/2}.
+\]
+Here $\ell$ is the \emph{unnormalized} pair, with
+contribution $d\one_{[0,a/d]}$ per curve to its chosen
+component, and the constants are from \cite{branches}.
+For any finite list,
+\begin{equation}\label{sum}
+         \dim\cI\left(\bigoplus_j M(S_j)\right)
+                                  \le \left(\sum_j b(S_j)\right)^2 .
+\end{equation}
+Indeed first choose the subdivisions and weights
+separately. The bound for their union uses the sum
+of the pairs and the sum of the errors, since the
+series in the interpolation can be chosen simultaneously
+and the branch constants can all be taken distinct
+when needed. Apply the triangle inequality, giving
+the error square roots separate orthogonal coordinates,
+and take infima.
+
+Let $O$ be a Borel staircase of size $h$ and let
+$S$ be any band satisfying the two rounding conditions
+$\beta^-\in O$, $\beta^+\notin O$ in the sparse grid
+of \cite[\S3]{families} at length $h$. For $h=0$ take
+the empty band. The scalar argument gives, uniformly,
+\begin{equation}\label{scalar}
+               b(S)\le L(h)/2+o(h^\alpha).
+\end{equation}
+Indeed the construction in \cite[\S\S4--6]{families}
+bounds the displayed cost itself, before using it for
+dimension. Bounded lengths have bounded costs by
+the box estimate. We shall also need the following
+consequence.
+\begin{lemma}\label{rigid}
+If $h\to\infty$ and $b(S)\ge(1-o(1))L(h)/2$, the union
+of the closed unit cubes at $O$ scaled by $h^{-1/r}$
+converges in measure to
+$\{x\ge0:\sum_{i=1}^r x_i\le(r!)^{1/r}\}$.
+In particular $O$ contains every monomial of degree
+below $(1-o(1))(r!h)^{1/r}$.
+\end{lemma}
+\begin{proof}
+Pass to any convergent subsequence of diagonal graphs
+as in \cite{borel}. Write $V\le1$ for the limiting volume,
+$g$ for the height over the first $m$ coordinates,
+and $D,A,B$ as in \cite[\S5]{families}.
+For any assignment of finite norm the proof there
+on compact sets works with that assignment.
+Thus the limsup of $h^{-\alpha} b(S)$ is at most
+$J/\sqrt2\le L(V)/2$. Equality forces $V=1$ and
+the hypotheses of Lemma~\ref{equality}. In particular
+$D$ is the base simplex and all the actual negative
+partial derivatives of $g$ are one almost everywhere
+there. The latter follows by equality in the integral
+of $\sum u_i(-\partial_i g)$ bounding the weighted
+integral. On almost every line parallel to the last
+base axis, monotonicity gives
+$g(u)\ge(r!)^{1/r}-\sum u_i$ inside the base simplex
+by integrating the derivative to its far face.
+This already accounts for volume one, hence the
+limiting body is the claimed simplex up to null sets.
+Local convergence in measure follows from the graph
+convergence, and equality of the total volumes gives
+global convergence in measure. The same applies
+to a further subsequence of any subsequence.
+
+If a lattice monomial a fixed scaled distance below
+the degree threshold were missing, every monomial
+above it coordinatewise would be missing as well.
+This omits a box of scaled volume bounded below
+inside the simplex. The final assertion follows.
+\end{proof}
+
+\section{The proof for a free module}
+
+At a point the truncated local ring of a smooth
+$r$-fold agrees with the corresponding truncated
+polynomial ring. A length $n$ module at that point
+is annihilated by $\m^n$. Hence we may work with
+submodules of $R^e$, $R=\K[z_1,\ldots,z_r]$,
+containing $\m^n R^e$.
+Use the order giving precedence to \emph{lowest}
+total degree, with a monomial tie order on module
+terms. This is used only in the finite truncation.
+In each degree take generic coordinates in the
+variables to obtain a Borel initial submodule.
+To recall the justification, first take the associated
+graded submodule for the maximal-ideal filtration.
+In each of its finitely many degrees the usual generic
+initial space argument applies also with basis positions:
+one may use a term order comparing position first
+within a degree, take the successive projections
+on positions of the corresponding position filtration,
+and take generic initial spaces of these homogeneous
+polynomial subspaces simultaneously. Each is Borel
+fixed. Equivalently, use the ordinary generic initial
+ideal theorem on the ideals generated by these individual
+subspaces in their given degrees. Thus the standard
+terms consist of $e$ Borel staircases $O_j$ in
+their respective positions, of lengths $h_j$ summing
+to $n$. Taking lowest degree first gives exactly
+these initial terms for the original submodule.
+It also ensures that if every position contains all
+standard monomials below degree $s$, then
+$I\subseteq\m^s R^e$.
+
+For clarity, in a position of length $h_j>0$ use
+the sparse grid for that length in \cite[\S3]{families}.
+Record lifts for the nonstandard grid monomials
+in that position, including the pure powers of
+exponent $h_j$. Each lift subtracts the unique
+linear combination of later standard terms representing
+the monomial in the quotient. For $h_j=0$ record the
+lift of the basis vector itself. All these lifts
+together with $\m^n R^e$ span a submodule $J_-\subseteq I$
+over $R$. The same rounding proof as in that paper
+shows that $R^e/J_-$ has length $O_r(\sum_j h_j)$,
+using the image of the grid in each position separately.
+Indeed the leading term of a monomial multiple of a
+lift is the corresponding multiple in its own position
+whenever it survives the truncation, since the order
+is multiplicative and the truncation is by total degree.
+In degree at least $n$ no lift is required.
+Record on $R^e/J_-$ the functionals giving the
+coefficients of the standard grid terms of each
+position, and take the largest submodule $J_+$ on
+which they vanish. Its initial submodule excludes
+those standard grid terms, by echelon reduction.
+Thus under simultaneous weight degeneration the
+subquotient $J_+/J_-$ becomes $\bigoplus_j M(S_j)$
+for bands as in \eqref{scalar}, including the empty
+bands. The weight can incorporate the degree priority
+and the position order on this finite truncation.
+Coordinate scalings of the variables together with
+basis scalings in the free module give the required
+isomorphisms away from zero.
+
+For fixed initial data the cost of all recorded
+parameters, including the allowed coordinate change,
+is at most
+\[
+          O_r\left(1+n\sum_{j=1}^e(\log(2+h_j))^{2r}\right)
+                  =O_r\left(ne(\log(2+n/e))^{2r}\right).
+\]
+For the last estimate use a concave majorant
+$(\log(C_r+x))^{2r}$ with $C_r$ sufficiently large
+and Jensen's inequality. This cost is $o(D_e(n))$
+since $n/e\to\infty$ and $2\alpha>1$.
+The same constructible record stratification and
+upper semicontinuity as in \cite[Lemma~3.1]{families}
+therefore give an upper bound, up to $o(D_e(n))$,
+of
+\[
+    \left(\sum_j b(S_j)\right)^2
+            \le \left(\tfrac12\sum_j L(h_j)
+                               +o(e^{1/r}n^\alpha)\right)^2
+            \le (1+o(1))D_e(n).
+\]
+The first inequality uses the uniform estimate
+\eqref{scalar}, summing the costs at bounded lengths
+as $O(e)=o(e^{1/r}n^\alpha)$, and the last uses
+concavity of the power $\alpha$. All choices of
+initial data are finite for each $n,e$. This proves
+the punctual upper bound.
+
+For the lower bound choose $j$ largest with
+\[
+       e\binom{j+r-1}{r}
+           -\lfloor e\binom{j+r-2}{r-1}/2\rfloor\le n .
+\]
+Thus $j\sim k_e(n)$. Use the subspace construction
+of \cite[\S1]{families} in the sum of the $e$ degree
+$j-1$ layers. Require zero coefficient at the pure
+last-variable power in the first position only.
+Keep the desired number of extra successive pure powers
+in this position to reach length $n$. This is a
+submodule construction because multiplying an allowed
+relation cannot produce one of the retained pure powers.
+The dimension of the Grassmannian is
+$(1+o(1))D_e(n)$, proving the punctual lower bound.
+
+At several support points the punctual upper bounds add,
+with at most $rn$ parameters for the points by the
+fiber dimension bound on each support stratum.
+One may use the support cycle map or parametrize
+by ordered distinct points and the submodules in
+their truncated local bundles, intersecting the kernels.
+For lengths $h\le Ce$ the dimension of each local
+family is $O_{r,C}(eh)$ by presenting the quotient
+on a fixed $h$-space with $r$ multiplication matrices
+and $e$ generating vectors. These parameters map
+to the quotient by evaluation, on the open locus of
+generation in the commuting nilpotent tuples.
+Thus all such lengths together cost $O_{r,C}(en)$,
+negligible for fixed $C$. For larger $h$ use the
+uniform punctual estimate and $\sum h^{2\alpha}\le
+n^{2\alpha}$, then let $C$ increase. This proves
+Theorem~\ref{quot}.
+
+\section{Rigidity of the general member}
+
+First take the punctual case and fixed $e$.
+For near equality we must have $h_j/n\to1/e$
+in every position, by strict concavity in the
+last estimate above and compactness of the simplex
+of $e$ proportions. Then every band must satisfy
+the near equality in Lemma~\ref{rigid}, since there
+are a fixed number and each summand has positive
+limiting relative size. Thus every position of the
+standard monomials contains all degrees below
+$(1-o(1))k_e(n)$. The choice of order gives the
+asserted containment. More precisely for every
+fixed $\epsilon>0$ the locus violating containment
+at $s=\lfloor(1-\epsilon) k_e(n)\rfloor$ has dimension
+bounded away from $D_e(n)$ by a positive fraction
+for all large $n$. Otherwise one could choose strata
+and bands along a violating sequence as in the
+upper bound, contradicting the conclusion just obtained.
+
+For the full scheme, near equality in the sum over
+support points requires some length $h=(1-o(1))n$,
+since $\sum h_i^{2\alpha}\le n(\max h_i)^{2\alpha-1}$.
+All other points and quotient choices there cost
+$o(D_e(n))$. The punctual gap at the largest point
+therefore proves the same conclusion on the general
+member, by constructibility on support strata.
+This proves Theorem~\ref{stability}.
+
+\begin{thebibliography}{9}
+\bibitem{families} \emph{The leading dimension of the
+Hilbert scheme of points}. Companion manuscript,
+\texttt{families.tex}.
+\bibitem{borel} \emph{Limiting normals of Borel-fixed
+staircases}. Companion manuscript, \texttt{borel-limit.tex}.
+\bibitem{branches} \emph{Submodule varieties on two
+families of branches}. Companion manuscript,
+\texttt{branches.tex}.
+\end{thebibliography}
+\end{document}

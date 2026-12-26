@@ -1,0 +1,534 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\ann}{ann}
+\title{Rectangular Hankel rank and simultaneous recovery\\
+\large A sharp bound for compressed presentations and two general
+bounds on the socle strata}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study matrix-valued moment sequences of finite rank in
+at least three commuting variables. For fixed matrix sizes
+we give a lower coefficient at every length over every field
+and a matching upper bound for all presentations with
+asymptotically full rank relative to a degree cut.
+The cut permits distinct weights on every row and column,
+arbitrary polynomial shears on both sides, and perturbations
+of negligible rank. The key inequality pays for both shear
+groups from the strictness of a convexity estimate.
+For arbitrary sequences a paired recovery algorithm gives
+a weaker bound by a different power mean.
+We apply these estimates to finite algebras of restricted
+socle dimension, including growing dimension.
+The sharp general rectangular coefficient remains open here.
+\end{abstract}
+
+\section{Rank and the two coefficients}
+
+Let $r\ge3$ be fixed, let $k$ be a field, and put
+$R=k[x_1,\ldots,x_r]$, $\m=(x_1,\ldots,x_r)$.
+An $a$ by $b$ array of punctual moments is a list of linear
+functionals $\nu_{ij}$ on $R$, each zero on a sufficiently
+high power of $\m$. The rank is that of
+\[
+           B_\nu(f,g)=\sum_{i,j}\nu_{ij}(f_i g_j),
+                   \qquad f\in R^a,\quad g\in R^b .
+\]
+Thus its matrix is the block Hankel array with entries
+$\nu_{ij}(x^{\beta+\gamma})$. Equivalently it is the least
+dimension of a representation
+\[
+          \nu_{ij}(x^\alpha)=v_j(T^\alpha w_i)
+\]
+by commuting nilpotent linear maps $T_1,\ldots,T_r$,
+input vectors $w_i$ and output functionals $v_j$.
+Indeed every such representation factors the displayed pairing,
+and quotienting $R^a$ by its left kernel gives such a realization.
+This also proves that a rank-$n$ array vanishes on $\m^n$,
+since the powers of $\m$ acting on the quotient drop strictly
+until zero.
+
+Use $\mathcal H_{a,b}(n)$ for these arrays of rank $n$.
+A bound on their \emph{cost} will hold both for dimension
+over every algebraically closed field and for the base-$q$
+logarithm of their number over every $k=\F_q$.
+Rank and all the tests below are constructible conditions
+on finite truncations. Define
+\[
+          P_d(a,b)=(a^{1/d}+b^{1/d})^d,\qquad
+          \alpha_r=1-1/r,\qquad F(p)=\binom{p+r-1}{r},
+                  \quad D_p=F(p+1)-F(p).
+\]
+$F(p)$ counts degrees below $p$ and $D_p$ counts degree $p$.
+\begin{theorem}\label{first}
+For fixed $a,b\ge1$, uniformly over the fields,
+\[
+ \begin{aligned}
+      P_{r-1}(a,b)n-O_{r,a,b}(n^{\alpha_r})
+         &\le \operatorname{cost}\mathcal H_{a,b}(n)\\
+         &\le P_r(a,b)n+
+                  O_{r,a,b}(n^{\alpha_r}\log(2n)).
+ \end{aligned}
+\]
+The smaller coefficient is sharp on the class in
+Theorem~\ref{compressed}. For arbitrary sizes $a,b$
+the upper estimate holds with error
+\[
+ O_r\left(
+ P_r(a,b)\min(a,b)^{1/r}n^{\alpha_r}
+        +(a+b)^{1/r}n^{\alpha_r}\log(2n)\right).
+\]
+\end{theorem}
+
+The scalar result of \cite{scalar} gives the smaller coefficient
+on \emph{all} rank-$n$ sequences for $a=b=1$.
+Applied entrywise it also gives an upper coefficient
+$ab\,2^{r-1}$, which can improve the general upper bound
+here at small sizes. Our proposed sharp coefficient for all
+fixed $a,b$ is $P_{r-1}(a,b)$.
+
+\section{Recovery from two different lists}
+
+For the left module give precedence to lowest total degree,
+with a multiplicative monomial tie order and then basis position.
+Use the same rule on the right. Write $d_i(\beta)$ for the
+smallest possible degree of $B_\nu(f,\cdot)$ among vectors $f$
+with first term $x^\beta e_i$ and only later terms thereafter.
+Degree means the largest monomial degree of a nonzero value
+in any position, with $-1$ used for zero.
+Use $e_j(\gamma)$ for the right version.
+Multiplication by a variable decreases each of these numbers
+by at least one unless it is already $-1$.
+
+For $u,v\ge0$ let $c_{uv}$ be the number of left terms with
+$|\beta|=u$ and $d_i(\beta)=v$. Then
+\begin{equation}\label{table}
+       c_{uv}=\#\{(\gamma,j):|\gamma|=v,\ e_j(\gamma)=u\},
+                           \qquad \sum c_{uv}=n.
+\end{equation}
+Indeed the two double tail sums both give the rank of the
+pairing restricted to $\m^u R^a$ and $\m^v R^b$, by echelon
+reduction of the two kernels. Take successive differences.
+
+Fix $0<\theta<1$. On the left retain the downsets
+\[
+         U_i=\{\beta:d_i(\beta)\ge0,\
+                 (1-\theta)|\beta|-\theta d_i(\beta)\le r\}
+\]
+and on the right the downsets
+\[
+         V_j=\{\gamma:e_j(\gamma)\ge0,\
+                 \theta|\gamma|-(1-\theta)e_j(\gamma)\le r\}.
+\]
+Their combined size is at most
+\begin{equation}\label{overlap}
+          n+O_r\big(\min(a,b)^{1/r}n^{\alpha_r}\big).
+\end{equation}
+To see this, the double charges in \eqref{table} have
+$|(1-\theta)u-\theta v|\le r$. On each left divisibility
+chain with nonnegative $d_i$ the signed expression increases
+by at least one per step, and likewise on the right with its
+sign reversed. Thus the double charges are a union of at most
+$2r+1$ antichains in the standard terms. A downset of size $m$
+has antichains of size $O_r(m^{\alpha_r})$ by the projection
+and disjoint segment argument of \cite[\S3]{scalar}, applied
+to the downset generated by the antichain. The standard
+downsets sum to $n$ on each side. Concavity proves
+\eqref{overlap}. Listing maximal elements records all the
+$U_i,V_j$ at cost
+$O_r((a+b)^{1/r}n^{\alpha_r}\log(2n))$,
+if one uses a length for each nonempty list and an indicator
+of the nonempty lists. More precisely one can instead list
+the positions of the at most $n$ nonempty sets per side by
+subsets of the index sets. The logarithmic cost of this part
+is $O_r((a+b)^{1/r}n^{\alpha_r})$ by the binomial bound,
+also when $a+b>n$.
+
+For a common vector $\zeta\in[0,1)^r$, split the index of
+a prospective entry in position $(i,j)$ as
+\[
+              \beta=\lfloor\theta\alpha+\zeta\rfloor,\qquad
+                          \gamma=\alpha-\beta.
+\]
+Both are nonnegative. Record the entry if $\beta\in U_i$
+or $\gamma\in V_j$. Otherwise $d_i(\beta)<|\gamma|$ and
+$e_j(\gamma)<|\beta|$, since the rounding changes total
+degree by at most $r$.
+The comparison of \cite[\S3]{scalar} works also for this
+asymmetric split. For two arrays sharing the data take a left
+witness for the first array and a right witness for the second.
+Both give zero on this pair of arguments, whose product terms
+start with $x^\alpha$ in position $(i,j)$ and otherwise
+come later in the monomial and then lexicographic position order.
+Thus the data determine the array by descending induction.
+For a direct algorithm, solve for the left witness using only
+equations against right terms strictly later than
+$x^\gamma e_j$, all of which use known entries.
+Testing any solution against a true right witness gives the
+missing entry uniquely, as in the scalar case.
+
+Take the coordinates of $\zeta$ independently, each distributed
+as the sum of independent uniform variables on $[0,\theta]$
+and $[0,1-\theta]$. For any fixed $\beta$ the expected number
+of $\alpha$ with this first part is at most $\theta^{-r}$.
+Indeed in one coordinate, condition on the second uniform
+variable. Summing over all integers $h$ and averaging the
+indicator of $\lfloor\theta h+\zeta_1\rfloor=d$ then integrates
+a length-one interval with density $1/\theta$. Restricting to
+$h\ge0$ only decreases the answer.
+For $\gamma$ use that the complementary part is almost surely
+$\lfloor(1-\theta)\alpha+{\bf1}-\zeta\rfloor$, giving the
+bound $(1-\theta)^{-r}$. The two uniform summands ensure
+the correct lattice average on both sides.
+
+Thus some choice, depending only on the recorded downsets,
+costs at most
+\[
+             b\theta^{-r}\sum_i|U_i|+
+                 a(1-\theta)^{-r}\sum_j|V_j| .
+\]
+Only finitely many rounding patterns on the relevant entries
+are needed. Set
+$\theta=b^{1/r}/(a^{1/r}+b^{1/r})$. The two multipliers are
+both $P_r(a,b)$. By \eqref{overlap} this proves the upper
+estimates in Theorem~\ref{first}.
+
+\section{The lower estimate at every length}\label{lower}
+
+Put
+\[
+               B_d=\sum_{j=0}^d\min(a D_j,bD_{d-j}).
+\]
+This is the rank bound for arrays of degree at most $d$,
+since the matrix has zero blocks above the complementary
+degrees. Indeed for any $0\le l\le d+1$ the rows below
+degree $l$ together with the columns below $d+1-l$ cover
+the nonzero terms, and minimizing the sum of their sizes
+gives $B_d$. Thus for fixed $a,b$,
+\begin{equation}\label{bd}
+  B_d=\min_l\{a F(l)+b F(d+1-l)\}
+     =\frac{a b}{P_{r-1}(a,b)}\frac{d^r}{r!}
+                                      +O_{r,a,b}((d+1)^{r-1}).
+\end{equation}
+The last estimate follows by minimizing the leading powers.
+
+\begin{lemma}\label{separate}
+For fixed $a,b$ and large $n$, there is a $d$ with $B_d<n$,
+\[
+      n-B_d=O_{r,a,b}(n^{\alpha_r}),\qquad
+     |a D_j-b D_{d-j}|\gg_{r,a,b} d^{r-2}\quad(0\le j\le d).
+\]
+\end{lemma}
+\begin{proof}
+Use one of the two integers immediately below the largest
+integer $d_0$ with $B_{d_0}\le n$.
+Extend $D_j=\prod_{i=1}^{r-1}(j+i)/(r-1)!$ to real
+$j\ge0$. The crossing $z$ of $aD_z=bD_{d-z}$ has
+$z/d$ tending to a number in $(0,1)$.
+Its derivative in real $d$ is
+$b D'_{d-z}/(aD'_z+bD'_{d-z})$, bounded away from zero
+and one. Thus at one of the two integers the crossing
+stays a positive distance from the integers.
+The derivative in $j$ of the difference is bounded below
+by a constant times $d^{r-2}$ near that crossing.
+Monotonicity gives the stated separation everywhere.
+Equation~\eqref{bd} bounds the loss.
+\end{proof}
+
+Fix this $d$ and set $p=n-B_d>0$. Distinguish $t=x_r$.
+Assign the value one to $t^{d+p}$ in position $(1,1)$ and
+zero to all other moments of degree above $d$.
+Leave all moments of degree below $d$ free.
+We choose the moments in degree $d$ to meet the following
+conditions. In each complementary block of degrees $j,d-j$
+delete the row $t^j$ in input position one and the column
+$t^{d-j}$ in output position one. Require that what remains
+have the largest possible rank
+$\min(a D_j-1,bD_{d-j}-1)$.
+
+These conditions hold simultaneously for some choice over
+every field. For a finite field take independent uniform entries
+of degree $d$. In a block with fewer rows, a given nonzero
+row combination is zero on the indicated columns with probability
+$q^{-(b D_{d-j}-1)}$. Indeed multiplication by its fixed
+nonzero polynomial vector embeds the column space in the
+space of polynomial arrays of degree $d$, because $R$ is a
+domain. Pairing with the uniform entries therefore gives
+a uniform linear functional on the column space.
+Use the transposed argument if there are fewer columns.
+The union bound over combinations and then over degrees
+costs at most
+\[
+                        \sum_{j=0}^d q^{-|a D_j-bD_{d-j}|}<1
+\]
+for large $n$ by Lemma~\ref{separate}.
+Over an infinite field the same full-rank conditions are
+nonempty opens. For example the incidence with a projective
+row combination of zeros has codimension at least the number
+of columns minus the number of rows plus one in the case
+of fewer rows, by the same injectivity.
+
+Eliminate the square block of pure powers in the first input
+and first output positions, of degrees $0,\ldots,d+p$.
+This block has an invertible antidiagonal and zeros above
+total degree $d+p$, with inverse zero below that total degree.
+The mixed correction in remaining degrees $i,j$ therefore
+vanishes unless $(d-i)+(d-j)\ge d+p$.
+In particular nothing changes at or above the complementary
+total degree $d$. Selecting maximal invertible minors in each
+complementary block of the remainder gives rank at least
+$B_d-(d+1)$, and the covering argument gives the same upper
+bound. Adding $d+p+1$ gives rank $n$.
+This is the pure power extension from \cite{scalar} for
+rectangular pairings. The $ab F(d)$ free coefficients give
+the lower bound of Theorem~\ref{first}.
+
+\section{A sharp inequality with two shear groups}
+
+\begin{lemma}\label{shear}
+For integers $r\ge2$ and nonnegative real $p_1,\ldots,p_a$
+and $q_1,\ldots,q_b$ one has
+\begin{align}
+   \sum_{i,j}(p_i+q_j)^r
+        +\sum_{i<i'}|p_i-p_{i'}|^r
+        +\sum_{j<j'}|q_j-q_{j'}|^r
+     \le P_{r-1}(a,b)
+              \left(\sum_i p_i^r+\sum_j q_j^r\right).
+   \label{sheareq}
+\end{align}
+Equality holds when all $p_i=b^{1/(r-1)}$ and all
+$q_j=a^{1/(r-1)}$.
+\end{lemma}
+\begin{proof}
+Set $\lambda=b^{1/(r-1)}$, $\mu=a^{1/(r-1)}$.
+Take independent random variables $X,Y$, uniform respectively
+on the lists $p_i/\lambda,q_j/\mu$ with multiplicities.
+After division by $ab$ the difference between the right side
+and the first sum on the left in \eqref{sheareq} is
+\[
+      \E\big[(\lambda+\mu)^{r-1}(\lambda X^r+\mu Y^r)
+                                      -(\lambda X+\mu Y)^r\big].
+\]
+The within-list sums after the same division are at most
+\begin{equation}\label{cov}
+      \mu^{r-1}\lambda\operatorname{Cov}(X,X^{r-1})
+       +\lambda^{r-1}\mu\operatorname{Cov}(Y,Y^{r-1}).
+\end{equation}
+Indeed $|x-y|^r\le(x-y)(x^{r-1}-y^{r-1})$ on the nonnegative
+axis and we may average over two independent copies.
+
+For $r=2$ the required inequality is
+$\E(X-Y)^2\ge\operatorname{Var}(X)+\operatorname{Var}(Y)$.
+For $r\ge3$ expand in powers of $\lambda,\mu$.
+All the coefficients are nonnegative by weighted
+arithmetic--geometric means. In particular the coefficient
+of $\lambda^{r-1}\mu$ is
+\[
+                 \E\big[Y^r-r X^{r-1}Y+(r-1)X^r\big].
+\]
+After subtracting $\operatorname{Cov}(Y,Y^{r-1})$ it is
+at least
+\[
+              (\E Y)^r-r(\E X^{r-1})(\E Y)+(r-1)\E X^r\ge0
+\]
+by independence, Jensen and the tangent inequality for
+a power. The opposite coefficient gives the other term
+of \eqref{cov}. This proves the bound and the stated equality.
+\end{proof}
+
+
+\begin{theorem}\label{compressed}
+Fix $a,b$. Consider rank-$n$ arrays obtained as follows.
+\begin{enumerate}
+\item Choose nonnegative integers $p_i,q_j$ and an array $\nu$
+whose entries in position $(i,j)$ vanish from degree $p_i+q_j$
+onwards.
+\item Apply polynomial changes of the two generating lists,
+replacing $B_\nu(f,g)$ by $B_\nu(Uf,Vg)$.
+On the diagonal take ones. Off the diagonal permit $U_{ki}$
+of degree strictly below $p_k-p_i$, and $V_{lj}$ of degree
+strictly below $q_l-q_j$. A nonpositive cutoff requires zero.
+Boundedly many scalar basis changes on either side may also
+be made before or after these operations.
+\item Add any array of rank at most $e$.
+\end{enumerate}
+If
+\[
+         \sum_i F(p_i)+\sum_j F(q_j)\le n+e,\qquad 0\le e\le n,
+\]
+their cost is at most
+\[
+            P_{r-1}(a,b)n+O_{r,a,b}(n^{\alpha_r}+e).
+\]
+The coefficient is attained to leading order at every length
+even for $e=O_{r,a,b}(n^{\alpha_r})$ and without any changes
+of generators.
+\end{theorem}
+\begin{proof}
+The degree cut bounds the original rank by
+$\sum_i F(p_i)+\sum_j F(q_j)$, since the corresponding low
+rows and low columns cover all nonzero entries.
+The changes are invertible by triangularity after sorting
+and preserve rank. The cost of the initial array and of
+both changes, apart from boundedly many scalar parameters, is
+\[
+        \sum_{i,j} F(p_i+q_j)
+           +\sum_{i<i'}F(|p_i-p_{i'}|)
+           +\sum_{j<j'}F(|q_j-q_{j'}|).
+\]
+All arguments are $O_{r,a,b}(n^{1/r})$.
+Using $F(t)=t^r/r!+O_r((t+1)^{r-1})$ and
+Lemma~\ref{shear} proves the upper bound for fixed degrees.
+The lists of degrees cost only $O_{r,a,b}(\log(2n))$.
+The perturbation costs $O_{r,a,b}(e)$ by the general estimate,
+summing over ranks if necessary.
+
+For sharpness use Section~\ref{lower}, taking the common row
+cutoff $l$ and common column cutoff $d+1-l$ from the minimum
+in \eqref{bd}. The one extra pure moment is itself an array
+of rank $d+p+1=O_{r,a,b}(n^{\alpha_r})$, since $r\ge3$.
+\end{proof}
+
+\section{Consequences for the socle}
+
+Let $\mathcal S_b(n)$ denote the punctual ideals of colength
+$n$ with socle dimension at most $b$. Here $b\ge1$.
+In the following estimates $R$ has $r$ variables as before.
+
+\begin{theorem}\label{type}
+For fixed $b$ one has
+\begin{align*}
+ \big((1+b^{1/(r-1)})^{r-1}-b\big)n-O_{r,b}(n^{\alpha_r})
+        &\le \operatorname{cost}\mathcal S_b(n)\\
+        &\le \big((1+b^{1/r})^r-b\big)n
+                      +O_{r,b}(n^{\alpha_r}\log(2n)).
+\end{align*}
+If $b\to\infty$ and $b=o(n^{1-1/r})$, uniformly in the fields,
+\[
+  (r-1-o(1))n b^{(r-2)/(r-1)}
+   \ \le\ \operatorname{cost}\mathcal S_b(n)
+      \ \le\ (r+o(1))n b^{1-1/r}.
+\]
+In particular the cost is $o(n^{2-2/r})$ if
+$b=o(n^{(r-2)/(r-1)})$.
+\end{theorem}
+\begin{proof}
+An array with one input and $b$ outputs of rank $n$ gives
+a quotient $A$ by its left kernel. Its $b$ functionals generate
+$A^*$, and every such generating list occurs.
+The least possible length of a generating list is the socle
+dimension by duality and reduction modulo $\m$.
+Generating lists form a nonempty open of dimension $bn$ for
+each quotient in $\mathcal S_b(n)$. Over $\F_q$ they have size
+\[
+                q^{bn}\prod_{j=0}^{s-1}(1-q^{j-b})
+\]
+for socle dimension $s\le b$, by reduction to independent rows.
+The product is bounded below by
+$\prod_{i\ge1}(1-2^{-i})>0$.
+Thus one subtracts $bn$ from moment cost up to an absolute
+additive constant. This proves the fixed-$b$ estimates.
+For the upper bound at growing $b$, the error in
+Theorem~\ref{first} is
+\[
+           O_r\left(b n^{\alpha_r}+
+                          b^{1/r} n^{\alpha_r}\log(2n)\right)
+                         =o(n b^{1-1/r})
+\]
+in the stated range. Expand $(1+b^{1/r})^r-b$.
+These arguments also give the final claim by separating
+bounded and unbounded subsequences.
+
+We check the lower construction uniformly as $b$ grows.
+Write $s=b^{1/(r-1)}$, so $s=o(n^{1/r})$, and put
+$a=1$. For $d\asymp_r n^{1/r}$ one has
+\begin{equation}\label{uniform}
+         B_d=\left(\frac{s}{1+s}\right)^{r-1}\frac{d^r}{r!}
+                                              +O_r(d^{r-1}).
+\end{equation}
+For the lower bound in this formula use $F(x)\ge x^r/r!$
+and minimize the leading powers over real arguments.
+For the upper bound round the optimal $l=s(d+1)/(s+1)$
+to the nearest integer. In particular $d+1-l=O_r(d/s)$
+and $b(d/s)^{r-1}=d^{r-1}$, so rounding and all lower
+terms are within the indicated error.
+The largest $d_0$ with $B_{d_0}\le n$ thus has order
+$n^{1/r}$ uniformly, by using \eqref{uniform} at a small
+and a large constant multiple of this quantity.
+
+The separation at one of $d_0-1,d_0-2$ still holds with
+a constant depending only on $r$. At the real crossing $z$
+we have $z\asymp d$, $d-z\asymp d/s\to\infty$ by the formula
+for $D$. Hence $D'_z\asymp_r d^{r-2}$ and
+$bD'_{d-z}\asymp_r s d^{r-2}$. The derivative of $z$ in $d$
+is bounded below by a positive constant and its difference
+from one in absolute value is $\asymp_r 1/s$ on that interval.
+At one of the two integers the distance of $z$ from the
+integers is therefore $\gg_r 1/s$. The derivative of the
+dimension difference in the degree variable is
+$\gg_r s d^{r-2}$ within distance one of $z$, as required.
+
+Use the same minor construction and pure power extension,
+giving cost at least $bF(d)$ before subtracting $bn$.
+By \eqref{uniform}, $n-B_d=O_r(d^{r-1})$, so the lower
+bound after subtraction becomes
+\[
+                    \big((1+s)^{r-1}-b\big)n-O_r(bd^{r-1}).
+\]
+The leading term is $(r-1+o(1))n s^{r-2}$ and the error is
+smaller by the factor $O_r(s/d)=o(1)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{scalar} Companion manuscript,
+\emph{Half of a Hankel pairing determines the whole},
+\texttt{moments.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,325 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\title{Limiting normals of Borel-fixed staircases\\
+\large A characteristic-independent transfer principle}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Borel-fixed staircase in positive characteristic
+need not be strongly stable. We prove that almost
+every normal of a limiting staircase is nevertheless
+ordered, except on coordinate facets. The exceptional
+facets occur at a countable set of heights determined
+by the scaling of the characteristic. The result
+also applies when the characteristic varies with
+the staircase. The proof uses one digit at a time,
+followed by differentiation in a diagonal graph chart.
+\end{abstract}
+
+\section{The graph and its normals}
+
+Use variables $X_1,\ldots,X_r$ in that order, $r\ge2$.
+Let $O_l\subset\N^r$ be the finite sets of standard
+monomials of Borel-fixed ideals in polynomial rings
+over infinite fields of characteristics $p_l$.
+Here $0\in\N$, and Borel invariance includes the
+substitutions $X_j\mapsto X_j+a X_i$ for $i<j$.
+We may work over algebraic closures. Take positive
+scales $N_l\to\infty$ with $|O_l|/N_l^r$ bounded.
+Define
+\[
+   K_l=\bigcup_{u\in O_l}N_l^{-1}(u+[0,1]^r),\qquad
+   \widetilde K_l= K_l\cup\{w\in\R^r:\min_i w_i\le0\}.
+\]
+These are downsets in the positive orthant and
+in all of $\R^r$, respectively. Let
+$\mathbf e=(1,\ldots,1)$, $H=\mathbf e^\perp$ and
+\[
+     h_l(y)=\max\{t:y+t\mathbf e\in\widetilde K_l\},
+                     \qquad b(y)=-\min_i y_i\quad(y\in H).
+\]
+Then $h_l\ge b$ and
+$|h_l(y)-h_l(y')|\le\|y-y'\|_\infty$ by the downset
+property. Also $h_l(0)\le |K_l|^{1/r}$ by comparison
+with a cube. Pass to a subsequence with $h_l\to h$
+locally uniformly. We write
+\[
+        \Gamma(y)=y+h(y)\mathbf e,\qquad
+        \widetilde K=\{y+t\mathbf e:t\le h(y)\}.
+\]
+By integration in diagonal coordinates and Fatou,
+\begin{equation}\label{vol}
+       |\widetilde K\cap(0,\infty)^r|
+         =\sqrt r\int_H(h-b)\,dy
+                    \le\liminf_l |O_l|/N_l^r .
+\end{equation}
+The function $h$ is Lipschitz, hence differentiable
+almost everywhere. At such a point the outward
+normal normalized to sum one is
+\[
+               \nu(y)=\frac1r\mathbf e-\nabla_H h(y).
+\]
+Indeed this is the gradient of the defining function
+$w\mapsto \langle w,\mathbf e\rangle/r-h(\pi_H w)$,
+nonpositive on $\widetilde K$, where $\pi_H$ is
+orthogonal projection. All normal components are
+nonnegative since $\widetilde K$ is a downset.
+
+\begin{theorem}\label{main}
+There exists a countable $E\subset[0,\infty)$
+such that for almost every $y\in H$ one of the
+following holds:
+\begin{equation}\label{dichotomy}
+        \nu_1(y)\ge\cdots\ge\nu_r(y)\ge0,
+       \qquad\text{or}\qquad
+        \nu(y)=e_j,\quad \Gamma_j(y)\in E
+                           \text{ for some }j,
+\end{equation}
+where $e_j$ is the $j$-th coordinate vector.
+For fixed characteristic zero one can take
+$E=\{0\}$. For fixed positive $p$ one can take
+$E=c\Z[1/p]\cap[0,\infty)$ for a limit
+$c=\lim p^{a_l}/N_l$ in $[1/p,1]$ after further
+subselection. If $p_l\to\infty$, one may take
+$E=c\N$ for a positive $c$ or $E=\{0\}$.
+\end{theorem}
+
+The exception is needed. The ideals
+$(X_1^{p^a},\ldots,X_r^{p^a})$ in characteristic
+$p$ are Borel fixed, and at these scales their
+staircases are cubes.
+
+\section{Transfers without carries}
+
+For $u\in O_l$, $i<j$ and $0\le d\le u_i$, we have
+\begin{equation}\label{digit}
+     u-d e_i+d e_j\in O_l
+       \quad\text{if}\quad
+          \binom{u_j+d}{d}\ne0\ \text{ in the field}.
+\end{equation}
+Otherwise applying $X_j\mapsto X_j+X_i$ to the
+monomial in the ideal on the left gives a nonzero
+coefficient at $u$, a contradiction to membership
+in a monomial ideal. In characteristic $p$,
+a sufficient condition is that adding $d$ to $u_j$
+in base $p$ has no carries. This follows by factoring
+$(1+T)^{u_j+d}$ digit by digit using
+$(1+T)^{p^a}=1+T^{p^a}$.
+
+Take a differentiability point $y$ with
+$w=\Gamma(y)\in(0,\infty)^r$. There are
+$u(l)\in O_l$ with $u(l)/N_l\to w$, by taking
+a cube containing $y+h_l(y)\mathbf e$. Fix $i<j$.
+We will obtain, when $w_j$ avoids the stated
+exceptional set, a sequence of positive
+$\delta\to0$ with
+\begin{equation}\label{transfer}
+                     w+\delta(e_j-e_i)\in\widetilde K .
+\end{equation}
+This implies $\nu_i(y)\ge\nu_j(y)$ by differentiating
+the defining function at $w$. It suffices for
+each fixed $\delta<w_i$ to find $d_l$ satisfying
+\eqref{digit} with $d_l/N_l\to\delta$.
+Indeed limits of points in $\widetilde K_l$ lie
+in $\widetilde K$ by local uniform convergence.
+
+Pass to a further subsequence with characteristic
+zero, constant positive characteristic, or
+$p_l\to\infty$. This does not change $h$.
+In characteristic zero just round $\delta N_l$.
+
+\subsection{Fixed positive characteristic}
+
+Take $p^{a_l}\le N_l<p^{a_l+1}$ and pass to
+a subsequence with $p^{a_l}/N_l\to c\in[1/p,1]$.
+Suppose $w_j/c\notin\Z[1/p]$. Infinitely many
+of its base-$p$ fractional digits are less than
+$p-1$, since an eventually constant tail of
+$p-1$ would give a member of $\Z[1/p]$.
+For any sufficiently late such position $s$
+put $\delta=c p^{-s}<w_i$ and
+$d_l=p^{a_l-s}$ for $l$ large. We have
+\[
+               \frac{u_j(l)}{p^{a_l-s}}\longrightarrow
+                         \frac{w_j}{c}p^s\notin\Z .
+\]
+Hence the floors agree eventually with the floor
+of the limit, which modulo $p$ is precisely the
+selected digit. Adding $d_l$ causes no carry.
+This gives \eqref{transfer} for arbitrarily
+small $\delta$. Each position is kept fixed
+while taking the staircase limit.
+
+\subsection{Growing characteristic}
+
+We can choose powers $Q_l$ of $p_l$, divisible by
+$p_l$, such that after subselection
+\[
+           Q_l/N_l\to c\in(0,\infty],\qquad
+                      Q_l/(p_l N_l)\to0 .
+\]
+Indeed take the largest power at most $N_l$, pass
+to a subsequence with its ratio to $N_l$ convergent,
+and keep that power if the ratio has positive
+limit. In the other case take the next power and
+subselect once more. Put $P_l=Q_l/p_l$.
+
+For finite $c$ suppose $w_j\notin c\N$ and take
+$\delta<w_i$ sufficiently small that $w_j$ and
+$w_j+\delta$ are strictly inside the same interval
+between consecutive multiples of $c$. For infinite
+$c$ any $0<\delta<w_i$ suffices. Set
+$d_l=P_l\lfloor \delta N_l/P_l\rfloor$.
+Then $d_l/N_l\to\delta$ and eventually $d_l<Q_l$.
+Adding $d_l$ to $u_j(l)$ does not change the
+quotient on division by $Q_l$, by the interval
+condition. Since $d_l$ uses just the digit of
+place $P_l$, the addition has no carry. This
+proves \eqref{transfer} again.
+
+\subsection{The exceptional levels}
+
+For each $j$ and each fixed $e\in E$, the
+differential of $\Gamma_j$ vanishes almost
+everywhere on $\{\Gamma_j=e\}$. Indeed a density
+point of that level set at which the differential
+were nonzero would have an open cone of directions
+excluded locally from the set. The differential
+on $H$ is represented by $e_j-\nu(y)$, so
+$\nu(y)=e_j$ almost everywhere there. The
+countable union of all exceptional sets of
+measure zero still has measure zero. In particular
+this handles all coordinates equal to zero.
+At the remaining points the transfer argument
+for all pairs gives the first alternative of
+\eqref{dichotomy}. This proves Theorem~\ref{main}.
+
+\section{Projection and tails}
+
+For use with planar patches we give two consequences.
+First take the height above the first $r-1$
+coordinates:
+\[
+  g(u)=\sup\{s\ge0:(u,s)\in\widetilde K\},
+                                           \quad u\in(0,\infty)^{r-1}.
+\]
+It is finite by \eqref{vol} and the downset property.
+At almost every point of $\{g>0\}$ the derivative
+exists and either
+\begin{equation}\label{slopes}
+            -\partial_1 g\ge\cdots\ge-\partial_{r-1}g\ge1
+                       \qquad\text{or}\qquad \nabla g=0 .
+\end{equation}
+Indeed the Jacobian of projection to these coordinates
+from the diagonal graph parametrized by $H$ is
+$\sqrt r\,\nu_r$. The graph area factor is
+$\sqrt{1+r|\nabla_H h|^2}=\sqrt r\,|\nu|$,
+and orthogonal projection from its tangent plane
+has factor $\nu_r/|\nu|$. By the area formula,
+up to a null set in the base we may assume that
+the graph point at height $g$ is regular,
+satisfies \eqref{dichotomy} and has $\nu_r>0$.
+At such a point the differential of $g$ is
+$-(\nu_1,\ldots,\nu_{r-1})/\nu_r$. To see this
+directly, perturb $u$ by $v$ and the height by
+the proposed differential evaluated on $v$ plus
+or minus $\epsilon|v|$. The defining function
+has opposite signs at these two points for small
+nonzero $v$. Monotonicity traps the height between
+them. Now \eqref{slopes} follows, including the
+horizontal exception $\nu=e_r$.
+
+In particular
+\[
+           \int_{\{g>0\}} \sum_{i<r} u_i(-\partial_i g(u))\,du
+                                      \le (r-1)\int g(u)\,du .
+\]
+For each coordinate this follows on almost every
+line from the one-dimensional inequality
+\[
+         \int_0^\infty s(-f'(s))\,ds\le\int_0^\infty f(s)\,ds
+\]
+for nonnegative decreasing integrable $f$.
+For example use $f(t)\ge\int_t^\infty(-f'(s))\,ds$
+and Tonelli. This inequality allows singular
+parts of the derivative.
+
+\subsection{A uniform estimate on last-coordinate columns}
+
+For a finite staircase $O$ as above let $D$ be the
+set of $a\in\N^{r-1}$ with $(a,0)\in O$, and let
+$d(a)$ be the length of its column in $O$. For
+each $i<r$ one has
+\[
+                    \sum_{a\in D}(a_i+1)\le |O|.
+\]
+Indeed transfer any $0\le s\le a_i$ from
+coordinate $i$ to the last coordinate, starting
+at $(a,0)$. All transfers are legal by
+\eqref{digit}, and the images for this fixed
+$i$ are distinct as $(a,s)$ varies. Also
+$\sum_{a\in D}d(a)=|O|$. Consequently the number
+of columns with any coordinate of $a$ or $d(a)$
+above $MN$ is at most $r|O|/(MN)$.
+
+Within $[0,MN]^{r-1}$ the number with a coordinate
+of $a$ or $d(a)$ below $\eta N$ is at most
+\[
+                   r(\eta N+1)(MN+1)^{r-2}.
+\]
+For the column length, fix all coordinates of $a$
+but the first, and let the largest first coordinate
+in $D$ on this line be $b$. From the point at $b$
+transfer $b-a_1$ units to the last coordinate,
+giving $d(a)\ge b-a_1+1$. This proves the claim
+for lengths and the remaining bounds follow by
+counting lattice points. When $|O|=O(N^r)$ these
+estimates give uniform control on the scale
+$N^{r-1}$, by first taking $M$ large and then
+$\eta$ small.
+\end{document}
+

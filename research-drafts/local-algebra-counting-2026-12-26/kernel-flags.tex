@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\soc}{soc}
+\title{A saving from every semisimple layer of a kernel\\
+\large Two orders of descent for punctual quotients}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite length quotients in $r\ge3$ variables we bound the
+logarithmic count over every finite field and the dimension of the
+corresponding loci. Split the kernel of one multiplication into
+layers annihilated by the maximal ideal. Each layer of size $s$
+subtracts $s^2/2$ from a bound involving just the length of a
+hyperplane section. The estimate also uses the profile of the
+successive sections if known. In particular, when this kernel is
+semisimple up to a negligible error we get a strict saving over
+the quarter coefficient, uniformly in growing frame rank. A kernel
+of at most two layers at the ordinary section size already gives
+the quarter bound, and equality forces a balanced pair.
+\end{abstract}
+
+\section{The obstruction to a large count}\label{sec:result}
+
+Fix $r=m+1\ge3$. Work over $k$ with
+\[
+ S=k[[x_1,\ldots,x_m]],\quad R=S[[t]],\quad
+ \mathfrak n=(x_1,\ldots,x_m),\quad\m=(\mathfrak n,t).
+\]
+For $A=R^e/K$ of length $n$ write
+\[
+ N=(n/e)^{1/r},\quad
+ \Lambda=\frac{(r!)^{m/r}}{m!}e^{1/r} n^{m/r},\quad
+ U=A[t]=\ker(t\mid A),\quad H=\dim U=\dim A/tA .
+\]
+We study $N\to\infty$. Cost means dimension over an algebraically
+closed field or the base-$q$ logarithm of the number of kernels
+$K$ over $k=\F_q$. The comparison scale for both is $\Lambda^2/4$,
+the leading geometric dimension by \cite{rigidity}. In counting,
+$t$ must be a direction over the ground field.
+
+\begin{theorem}[Kernel flags]\label{thm:flags}
+Fix $C>0$ and a positive integer $b$. Suppose $H\le C\Lambda$
+and $U$ admits a flag of submodules
+\[
+ 0=U^0\subseteq U^1\subseteq\cdots\subseteq U^b\subseteq U,\qquad
+ \mathfrak n U^a\subseteq U^{a-1},\qquad
+                 \dim U^a/U^{a-1}=s_a .
+\]
+The final inclusion can be strict. For these data the cost is at most
+\begin{equation}\label{eq:result}
+ \frac12 H^{1-1/m}\Lambda^{1+1/m}
+                  -\frac12\sum_{a=1}^b s_a^2+o_{r,C,b}(\Lambda^2).
+\end{equation}
+The error is uniform in the field. One can take the maximum over
+the allowed numerical data and allow any nonzero linear form $t$
+over the ground field. In particular one may use the entire sequence
+of socle layers of $U$, even with no bound on its length.
+\end{theorem}
+
+For the last assertion, $U^a=0:_U\mathfrak n^a$. Indeed it suffices
+to use any fixed number of the \emph{largest} layers. To do so
+we will allow other steps between them, as specified in the proof.
+The sum of the squares of all remaining layer sizes is then at most
+$H^2/(b+1)$. Taking $b$ arbitrarily large proves the uniform assertion.
+This applies equally to the radical layers taken in reverse order.
+
+\begin{cor}[One or two layers]\label{cor:strict}
+If $H-\dim\soc A=o(\Lambda)$, the cost is at most
+$(c_m+o(1))\Lambda^2$, where
+\[
+ c_m=\frac{m+1}{4m}
+        \left(\frac{m-1}{2m}\right)^{(m-1)/(m+1)}
+       \le \frac{3}{8\sqrt[3]{4}}<\frac14 .
+\]
+If $\dim\mathfrak n^2 U=o(\Lambda)$, the cost is at most
+$(2^{(m-1)/(m+1)}c_m+o(1))\Lambda^2$. This improves to
+$(1/4+o(1))\Lambda^2$ when also $H\sim\Lambda$. With both
+hypotheses, strata of cost $(1/4-o(1))\Lambda^2$ require
+both $\dim\soc A$ and $\dim\mathfrak n U$
+asymptotic to $\Lambda/2$.
+\end{cor}
+
+\section{Two bounds in one fewer variable}\label{sec:lower}
+
+Put $C_m=(m!)^{1-1/m}/(m-1)!$.
+\begin{lemma}\label{lem:surface}
+For $I\subset S^e$ with
+punctual quotient $M$ of length $u$, define
+\[
+ B(u)=C_m e^{1/m}u^{1-1/m},\qquad
+ B_+(u)=B(u)+C'_m\big(e^{2/m}u^{1-2/m}+e\big)
+\]
+with sufficiently large $C'_m$ and the convention $u^0=1$.
+Then
+\[
+      \dim\operatorname{soc}_S M\le B(u),\qquad
+      \mu_S(I):=\dim I/\mathfrak n I\le B_+(u).
+\]
+The estimates apply with any number of variables at least two,
+using that number for $m$.
+\end{lemma}
+\begin{proof}
+Take monomial initial submodules by lowest degree and
+then a multiplicative order. The initial terms of a socle basis in
+echelon form are maximal standard terms, since a standard successor
+would remain leading. Minimal monomial generators of the initial
+submodule lift to generators in the completion by successive
+division, which suffices for $\mu_S$. In one position with a downset
+of size $v$, let $D_j=\binom{j+m-1}{m-1}$,
+$H_j=\binom{j+m}{m}$, $H_{-1}=0$.
+Take a random saturated chain with each level uniform, starting at zero
+and increasing coordinate $i$ from $\alpha$ with probability
+$(1+\alpha_i)/(m+|\alpha|)$. Uniformity follows by induction on
+the level. The events of hitting members of an antichain are disjoint,
+with probabilities $1/D_{|\alpha|}$. For maximal standard terms
+the expected value of $H_j$ at the hitting level (zero if no hit)
+is at most $v$, since every earlier level and the hitting level
+are standard. Explicitly sum $D_d$ times the probability of a hit
+at level at least $d$, dominated by the standard count at level $d$.
+For minimal nonstandard terms use $H_{j-1}$ since only the earlier
+levels are guaranteed standard. Now
+\[
+ D_j\le C_m H_j^{1-1/m},\qquad
+ D_j\le C_m H_{j-1}^{1-1/m}+O_m(1+H_{j-1}^{1-2/m}).
+\]
+The first follows by comparing the geometric means of the first
+$m-1$ and the first $m$ factors $j+1,\ldots,j+m$.
+The second follows by expanding the binomials at large $j$.
+Take expectations and apply concavity, then apply concavity once
+more across positions.
+\end{proof}
+
+\begin{proof}[Deduction of Corollary~\ref{cor:strict}]
+By the lemma in $r$ variables $\dim\soc A\le\Lambda$.
+If $\dim\mathfrak n^2U=o(\Lambda)$, the codimension of
+$0:_U\mathfrak n^2$ is at most $m^2\dim\mathfrak n^2U=o(\Lambda)$
+by the joint multiplication map. Its quotient by $\soc A$ has
+dimension at most $m\dim\soc A$ by the same argument. Thus
+$H=O_r(\Lambda)$ in both cases. Take one or two socle layers as
+appropriate. With $b=1,2$ and $\theta=H/\Lambda$, the bound in
+units of $\Lambda^2$ is
+\[
+       \tfrac12\theta^{1-1/m}-\tfrac1{2b}\theta^2+o(1).
+\]
+Maximizing over $\theta\ge0$ gives the two constants.
+For $b=1$ the maximizing $\theta$ is at most one and the
+displayed function on $[0,1]$ decreases with $m$. For $b=2$
+and $\theta\to1$, equality requires the two layer sizes to
+coincide to leading order. Using also the flag
+$\mathfrak n^2U\subseteq\mathfrak n U\subseteq U$
+with its initial gap gives the assertion about $\mathfrak n U$.
+\end{proof}
+
+\begin{lemma}\label{lem:coarse}
+For $S$-submodules $I,J\subset S^e$ of colengths $u,v$, respectively,
+put $G(u)=e^{2/m}u^{2-2/m}+eu$. The cost of specifying $I$ is
+$O_m(G(u))$, and $\dim\Hom_S(I,S^e/J)=O_m(G(u+v))$.
+\end{lemma}
+\begin{proof}
+Put $b'=\lfloor B(u)\rfloor$. For $u>0$ the first bound follows
+from \cite[Theorem~1.1]{common} with $m$ variables, $e$ inputs and
+$b'$ outputs. Indeed by Lemma~\ref{lem:surface} every dual quotient
+has a generating list of size $b'$. Removing that list saves
+$b'u$ in dimension, or $b'u-O(1)$ in log count by reduction modulo
+$\mathfrak n$ and the full-rank probability. The main term left is
+\[
+ u\left[(e^{1/(m-1)}+(b')^{1/(m-1)})^{m-1}-b'\right]
+               =O_m(G(u)).
+\]
+This includes $m=2$. The two shape errors are
+$O_m((e^{1/m}+(b')^{1/m})u^{1-1/m})$, also absorbed.
+
+For the second bound extend scalars to the algebraic closure.
+Take full inverse images in $S^{2e}$ of graphs of maps from $I$
+to $S^e/J$. They determine the maps and have colength $u+v$.
+This is an algebraic family on a finite truncation since
+$\mathfrak n^{u+v}$ suffices. Apply the first bound with twice
+the rank, as in \cite{cuts}.
+\end{proof}
+
+\section{Inserting steps into the power filtration}\label{sec:insert}
+
+Use a chain of preimages of submodules of $U$,
+\[
+ K=K^0\subseteq K^1\subseteq\cdots\subseteq K^l=(K:t).
+\]
+Mark a subset $E\subseteq\{1,\ldots,l\}$ of steps such that
+$\mathfrak n K^a\subseteq K^{a-1}$ when $a\in E$.
+For now $l$ is bounded. The unmarked steps have no such condition.
+The proof will give \eqref{eq:result} summing squares only over
+marked steps, with $s_a=\dim K^a/K^{a-1}$. This permits both ends
+of any fixed number of selected steps in a longer flag to be
+retained, with one unmarked step per gap.
+
+Define
+\[
+ I_i^a=\{g\in S^e:t^i(g+tG')\in K^a
+                      \text{ for some }G'\in R^e\},\qquad
+ M_i^a=S^e/I_i^a .
+\]
+Omit superscript zero. Then $I_i^l=I_{i+1}$, and for each $i$
+the $I_i^a$ increase with $a$. Write
+\[
+ \ell_i=\dim M_i,\quad
+ q_i=\ell_i-\ell_{i+1},\quad
+ s_{ia}=\dim I_i^a/I_i^{a-1}.
+\]
+The identification $M_i=t^iA/t^{i+1}A$ gives
+$\sum_i\ell_i=n$, $\ell_0=H$,
+$\sum_a s_{ia}=q_i$, $\sum_i s_{ia}=s_a$.
+Specifying all the colengths costs $O_l(n)$ by weak compositions
+with at most $n$ layers. Fixing all the $I_i^a$ costs, by
+Lemma~\ref{lem:coarse},
+\begin{equation}\label{eq:coarse}
+ O_{r,l}\left(e^{2/m}H^{1-2/m}n+en\right)
+                           =O_{r,l,C}(\Lambda^2/N).
+\end{equation}
+
+
+Choose complements $C_i^a$ of $I_i^a$ in $S^e$, agreeing for
+$I_i^l=I_{i+1}$. For $g\in I_i^a$ write the unique lift
+\[
+ L_i^a(g)=t^i g+\sum_{j>i}t^j\rho_{ij}^a(g)\in K^a,\qquad
+                         \rho_{ij}^a(g)\in C_j^a .
+\]
+Reduce the successive coefficients for existence. The first
+nonzero term of a difference gives uniqueness. The maps are
+linear and vanish on $\mathfrak n^n S^e$, and the coefficients
+vanish for $j\ge n$. The lifts determine the chain and
+$tL_i^l(g)=L_{i+1}(g)$. All choices and reductions are on finite
+linear algebra charts, so they apply also to dimension of the
+constructible loci in question.
+
+Reveal the coefficients by increasing shift $h=j-i>0$.
+With all smaller shifts fixed, differences for the current shift
+are maps
+\[
+           f_i^a:I_i^a\longrightarrow M_j^a,\qquad j=i+h .
+\]
+The following necessary conditions use just one shift.
+\begin{lemma}\label{lem:difference}
+The maps are $S$-linear and $f_i^l=f_{i+1}^0$. For $a\ge1$
+they satisfy
+\begin{align}
+ f_i^a|_{I_i^{a-1}}&=\pi f_i^{a-1},\label{eq:forward}\\
+ f_i^{a-1}(xg)&=x f_i^a(g)
+     &&(a\in E,\ g\in I_i^a,\ x=x_1,\ldots,x_m),\label{eq:back}
+\end{align}
+where $\pi:M_j^{a-1}\to M_j^a$ is the quotient. The last
+multiplication goes from $M_j^a$ to $M_j^{a-1}$.
+\end{lemma}
+\begin{proof}
+For linearity reduce $xL_i^a(g)-L_i^a(xg)$ in $K^a$.
+It starts in layer at least $i+1$. Through layer $j-1$ all
+inputs agree for the two lists. Each further reduction used to
+compute the discrepancy at layer $j$ has shift at most $h-1$.
+Hence the difference of the two layer-$j$ coefficients is in
+$I_j^a$. This is the required commutation with $x$. The same
+argument applies to $L_i^{a-1}(g)-L_i^a(g)$ in $K^a$ for the
+inclusion and to $x L_i^a(g)-L_i^{a-1}(xg)$ in $K^{a-1}$ for
+a marked step. Indeed $x I_j^a\subseteq I_j^{a-1}$ makes the
+multiplication well-defined there. The endpoint identity follows
+from the identity of lifts.
+\end{proof}
+
+\begin{prop}[The two charges]\label{prop:charges}
+Put $\beta_i=B_+(\ell_i)$. At a given shift, if $f_{i+1}^0$ is
+fixed, the freedom in the list running back to $f_i^0$ is at most
+\[
+             \beta_i q_j-\sum_{a\in E}s_{ia}s_{ja}.
+\]
+In the opposite order, given $f_i^0$, the freedom up to $f_{i+1}^0$
+is at most
+\[
+             q_i\beta_j-\sum_{a\in E}s_{ia}s_{ja}.
+\]
+\end{prop}
+\begin{proof}
+At a marked step, given $f_i^a$, the difference in $f_i^{a-1}$
+maps into $I_j^a/I_j^{a-1}$ and kills $\mathfrak n I_i^a$
+by \eqref{eq:forward}--\eqref{eq:back}. This costs at most
+\[
+   \dim(I_i^{a-1}/\mathfrak n I_i^a)s_{ja}
+                 =(\mu_S(I_i^a)-s_{ia})s_{ja}.
+\]
+In the other direction, given $f_i^{a-1}$, the difference on
+$I_i^a/I_i^{a-1}$ takes values in
+$(I_j^{a-1}:\mathfrak n)/I_j^a$, of dimension
+$\dim\soc_S M_j^{a-1}-s_{ja}$. Apply Lemma~\ref{lem:surface}.
+At an unmarked step use only \eqref{eq:forward}. In descending
+order take the images of generators of $I_i^{a-1}$ in a space
+of dimension $s_{ja}$. In ascending order filter
+$I_i^a/I_i^{a-1}$ by simple modules. Left exactness bounds its
+space of maps to $M_j^a$ by $s_{ia}\dim\soc_S M_j^a$.
+Summing proves the bounds.
+\end{proof}
+
+
+\section{Paying the smaller charge locally}\label{sec:scalar}
+
+We prove Theorem~\ref{thm:flags}. Work with the linear space of
+Lemma~\ref{lem:difference} for each shift. For either cost, its
+dimension bounds the contribution of this shift by taking differences
+from one fixed list. For $0<\eta<1/4$, consider first all pairs
+$i<j$ with $\ell_j<\eta\Lambda$, in decreasing order of $i$ for
+each fixed $h=j-i$. The starting maps are zero as soon as the
+target is zero. Ignoring the subtraction for now, the total is
+bounded by
+\begin{equation}\label{eq:tail}
+ \sum_i\beta_i\min(\ell_i,\eta\Lambda)
+      =O_{r,C}((\eta^{1-1/m}+1/N)\Lambda^2).
+\end{equation}
+Indeed $\ell_i^{1-1/m}\min(\ell_i,\eta\Lambda)
+\le \ell_i(\eta\Lambda)^{1-1/m}$, and for the error in $\beta_i$
+use $\min(\ell_i,\eta\Lambda)\le\ell_i$ and \eqref{eq:coarse}.
+
+Partition the indices with $\ell_i\ge\eta\Lambda$ by intervals
+of values in geometric progression with ratio $1+\eta$. This gives
+$O_{C,\eta}(1)$ consecutive blocks and $O_{r,\eta}(N)$ indices.
+For fixed shift and fixed ordered pair of blocks, the pairs
+$(i,i+h)$ form an interval, possibly empty. We may drop constraints
+to the exterior and start a run at either end. Pay for one endpoint
+map $f^0$ by Lemma~\ref{lem:coarse} and use
+Proposition~\ref{prop:charges} for every pair in the run.
+For descent start at the index one past the run, and for ascent
+at its first index. The total starting cost is
+$O_{r,C,\eta}(N G(2C\Lambda))=O_{r,C,\eta}(\Lambda^2/N)$.
+
+For a block $D$ put $Q_D=\sum_{i\in D}q_i$ and
+$R_D=\sum_{i\in D}\beta_i$. Between distinct blocks take the
+cheaper direction after summing shifts. Within a single block
+average the two bounds, using each pair of distinct indices
+once in increasing order. The main cost before subtraction is
+therefore at most
+\begin{equation}\label{eq:block}
+                \frac12\sum_{D,F}\min(R_D Q_F,Q_D R_F).
+\end{equation}
+In either direction we subtract the same quantity, also in
+\eqref{eq:tail}. Its sum over all pairs is
+\[
+ \sum_{i<j}\sum_{a\in E}s_{ia}s_{ja}
+   =\tfrac12\sum_{a\in E}s_a^2-O_{r,C}(\Lambda^2/N).
+\]
+Here $s_{ia}\le B(\ell_i)$ at marked steps, so the discarded
+diagonal is bounded by $H B(H)$.
+
+For a block $D=[a,b']$ use the interval
+$(\ell_{b'+1},\ell_a]$ of length $Q_D$. Set $p(u)=R_D/Q_D$
+there for positive lengths, and zero elsewhere on $(0,H]$.
+Zero-length blocks contribute nothing to \eqref{eq:block}.
+The bound there equals
+\[
+        \tfrac12\int_0^H\int_0^H\min(p(u),p(v))\,du\,dv,
+ \qquad
+ \int_0^H u^{1/m} p(u)\,du\le
+   \frac m{m+1}\Lambda^{1+1/m}
+           (1+O_r(\eta)+o_{r,C,\eta}(1)).
+\]
+Indeed use the upper endpoint in each single integral.
+It is at most $(1+\eta)\ell_i$ for all included $i$, and
+$\beta_i=(1+O_{r,\eta}(1/N))B(\ell_i)$ there. Now use
+$C_m e^{1/m} n=\frac m{m+1}\Lambda^{1+1/m}$.
+
+Write $z(v)=|\{u:p(u)>v\}|$. The double integral with its factor
+$1/2$ equals $\tfrac12\int_0^\infty z(v)^2\,dv$. Putting each
+level set as far left as possible gives
+\[
+ \int_0^H u^{1/m}p(u)\,du\ge
+             \frac m{m+1}\int_0^\infty z(v)^{1+1/m}\,dv .
+\]
+Use $z(v)\le H$, add \eqref{eq:coarse} and \eqref{eq:tail}, and
+restore the subtractions. Let $N\to\infty$ then $\eta\to0$.
+This gives \eqref{eq:result}. The argument also gives the
+profile bound \eqref{eq:block} with the same subtractions and
+the stated tail and starting errors, before scalar optimization.
+There are at most $q^r$ choices of a linear form over $\F_q$, and
+the corresponding parameter dimension is at most $r$. This
+completes the proof.
+
+
+\section{What a large family must retain}\label{sec:pressure}
+
+At cost at least $(1/4-o(1))\Lambda^2$ the normalized section
+size $\theta=H/\Lambda$ and any of the allowed layer lists must
+satisfy, on fixed strata with bounded $\theta$,
+\[
+       \sum_a(s_a/\Lambda)^2\le\theta^{1-1/m}-1/2+o(1).
+\]
+In particular there is a positive gap between $H$ and $\dim\soc A$
+in units of $\Lambda$, for every rational direction on the remaining
+locus after excluding a family of strictly smaller leading cost.
+Indeed $H\ge2\Lambda$ already gives this by Lemma~\ref{lem:surface}.
+For $H\le2\Lambda$ use the strict maximum in
+Corollary~\ref{cor:strict} and continuity, then take the union over
+directions. At $\theta\to1$, a fixed positive excess over the
+quarter bound requires a third radical layer carrying a positive
+fraction in aggregate with all subsequent layers.
+
+Here the usual middle Grassmannian is instructive. Put
+$D_j=\binom{j+r-1}{r-1}$ and take
+\[
+              A=R^e/(W+\m^{d+1} R^e),
+     \qquad W\subset (k[x_1,\ldots,x_m,t]_d)^e,
+     \qquad\dim W=\lfloor eD_d/2\rfloor .
+\]
+As $d\to\infty$ its length gives $\Lambda\sim eD_d$.
+For a fixed $t$, the degree-$(d-1)$ kernel has dimension at least
+$eD_{d-1}-\lceil eD_d/2\rceil\sim\Lambda/2$. Generically equality
+holds by maximal projection rank, and over finite fields the excess
+is $o(\Lambda)$ outside a vanishing fraction. Indeed the image of
+$t$ in degree $d$ has codimension $o(\Lambda)$ even before reducing
+modulo $W$. The degree-$d$ kernel has dimension $\sim\Lambda/2$,
+and there are no other layers. The degree-$(d-1)$ socle is
+generically zero. For a nonzero vector in that degree its $r$
+variable multiples are independent. Containing them imposes
+codimension $r\lceil eD_d/2\rceil$ on $W$, exceeding even the
+dimension of the space of such vectors by $\Omega_r(\Lambda)$.
+Over finite fields the probability at a fixed vector is at most
+$q^{-r\lceil eD_d/2\rceil}$ by the product formula, so the same
+conclusion holds outside an exponentially small fraction.
+This gives the balanced two-layer case at the quarter coefficient.
+
+\begin{thebibliography}{9}
+\bibitem{common} \emph{One power for both sides of a Hankel pairing},
+companion manuscript, \texttt{common-power.tex}.
+\bibitem{cuts} \emph{Two ideals and the cost of deleting a thin tail}, companion manuscript,
+\texttt{cuts.tex}.
+\bibitem{rigidity} \emph{What a large family of finite schemes forces},
+companion manuscript, \texttt{rigidity.tex}.
+\end{thebibliography}
+\end{document}

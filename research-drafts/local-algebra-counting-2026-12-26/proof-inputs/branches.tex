@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\K}{\mathbb K}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cB}{\mathcal B}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\title{Submodule varieties on two families of branches\\
+\large A flag count for interpolation with unequal weights}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound dimensions of varieties of invariant subspaces
+on a direct sum of truncated parametrized curves. Each
+curve can be assigned to either of two coordinate planes.
+After specialization the two parts interact through a space
+of homomorphisms between torsion modules over a discrete
+valuation ring. The dimension of this space is paid for by
+recording full stable flags on each side. We give a direct
+triangular count with the resulting flags, and an application
+to monomial modules in arbitrary characteristic.
+\end{abstract}
+
+\section{Two coordinate planes}
+
+Let $\K$ be algebraically closed. For a finite module $M$
+of finite dimension over $\K$, use $\cI(M)$ for the disjoint
+union, over the possible dimensions, of its closed varieties
+of submodules in the respective Grassmannians.
+Each subquotient $N$ satisfies
+$\dim\cI(N)\le\dim\cI(M)$ by imposing the two inclusions.
+Consider a sum of branches over $\K[t,x,y]$ with summands
+\[
+                  M_i=\K[[s_i]]/(s_i^{d_i}),\qquad d_i\ge1 .
+\]
+Partition the indices into $P$ and $Q$. On a branch in
+$P$ the actions are
+\[
+                  t=s_i^{q_i},\quad x=c_i s_i^{a_i},\quad y=0 .
+\]
+On $Q$ exchange $x$ and $y$. Here $q_i,a_i$ are coprime
+positive integers and $c_i\in\K^*$. Within each family
+assume the equations of the branches are distinct,
+so in particular $c_i^{q_i}\ne c_j^{q_j}$ if
+$(a_i,q_i)=(a_j,q_j)$ with $i\ne j$ in the same family.
+Define
+\[
+        l_S(u)=\sum_{i\in S} q_i\,{\bf1}_{[0,a_i/q_i]}(u)
+                  \qquad(S=P,Q).
+\]
+
+\begin{theorem}\label{planes}
+For $M=\bigoplus_i M_i$ we have
+\begin{equation}\label{upper}
+       \dim\cI(M)\le
+          \frac12\int_0^\infty (l_P(u)^2+l_Q(u)^2)\,du
+             +\sum_{i:q_i>1} C(a_i,q_i),
+\end{equation}
+where $C$ depends only on the two arguments.
+The bound is independent of all truncation lengths.
+\end{theorem}
+
+For unit weights the main term is
+$(|P|^2+|Q|^2)/2$. Balanced families thus recover the
+quarter constant of \cite{lines}, up to integer rounding.
+The choice of the planes is important when the weights
+vary. In particular a large number of directions may be
+forced into one plane without a loss if enough other
+directions are available to balance the numbers.
+
+\section{One family with flags}
+
+Work first with $P$, writing $D=\K[[x]]$, $F=\K((x))$,
+$E_i=\K[[s_i]]$ and $E=\bigoplus_{i\in P} E_i$.
+A lattice $L\subseteq E$ will mean a $D$-submodule
+of finite colength stable under $t$. We impose finite
+bounds on the colength and may also require containment
+of a fixed power of $x$ times $E$. All parameter spaces
+are then finite dimensional. For example colength at
+most $b$ implies $x^b E\subseteq L$, and one can use
+the quotient modulo $x^{b+1}E$ to record also $L/xL$.
+We shall consider a full flag in $L/xL$ stable under $t$.
+Write
+\[
+      \Delta_P=\sum_{i<j,\ i,j\in P}\min(a_i q_j,a_j q_i).
+\]
+
+\begin{lemma}\label{flag}
+The variety of such lattices with a full stable flag
+has dimension at most
+\[
+                 \Delta_P+\sum_{i\in P} c(a_i,q_i),
+\]
+where $c$ depends only on its two arguments.
+One can take $c(a,1)=0$ for every $a$.
+\end{lemma}
+
+\begin{proof}
+Order the branches. The filtration by final segments of
+$E$ induces a filtration on $L$ with diagonal lattices
+$L_i\subseteq E_i$, obtained by projection of the part
+in the corresponding final segment. These are free
+over $D$ of ranks $a_i$, so the filtration splits over
+$D$ and induces a filtration modulo $x$. The full flag
+induces flags on $L_i/xL_i$ and a shuffle of their steps.
+All flags on graded pieces are $t$-stable.
+
+The cost of these diagonal choices is bounded. Indeed,
+if the least order in $L_i$ is $b_i$, an element of that
+order times $\K[[s_i^{a_i},s_i^{q_i}]]$ lies in $L_i$.
+Since every integer at least $a_i q_i$ is a nonnegative
+linear combination of $a_i,q_i$ (use residues modulo $a_i$),
+\[
+                 s_i^{b_i+a_iq_i} E_i\subseteq L_i
+                                      \subseteq s_i^{b_i} E_i .
+\]
+Here stability under infinite series follows by finite
+colength. Thus a bound of $(a_i q_i)^2+a_i^2$ suffices
+for the lattice and flag. There are finitely many orders
+under the imposed colength bound. When $q_i=1$, $L_i$
+is necessarily $s_i^{b_i}E_i$ and $t$ acts by a single
+nilpotent block on $L_i/xL_i$, giving a unique stable flag.
+
+Fix these data and the shuffle. We explain the remaining
+count. Use row vectors with block indices in the given order.
+Choose bases of $L_i$ lifting the flags, and take
+$L^0=\bigoplus_i L_i$ with the shuffled flag. In these bases
+$t$ has diagonal blocks $T_i$ and no off-diagonal blocks.
+Every filtered lattice and flag with the specified data
+is the image of $L^0$ and its flag by a block upper unitriangular
+matrix $G$ over $F$. To see this choose lifts in $L$ of
+the successive bases on the graded pieces, adapted modulo
+$x$ to both filtrations. Such lifts follow by ordinary
+basis extension on intersections of the two flags over
+$\K$, with the prescribed graded vectors. One may adjust
+the diagonal entries of each lift to the chosen exact
+basis vectors, since their errors are in $xL_i$ and can
+be removed by subtracting $x$ times lifts from the same
+filtration step.
+
+For $i<j$ let $B_{ij}$ be the $D$-lattice of matrices
+sending $L_i$ into $L_j$ whose reductions respect the
+shuffled flag, in the sense that the component from
+each step lands by that step. These are entrywise
+conditions of membership in $D$ or $xD$.
+Such matrices are closed under composition when the
+indices match. They are also stable under $T_i$ on
+the left and $T_j$ on the right. Changing $G$ by left
+multiplication by a block upper unitriangular matrix
+with these entries does not change the lattice and flag.
+Thus we may reduce every $G_{ij}$ modulo $B_{ij}$ to a
+chosen Laurent polynomial representative, in order
+of increasing $j-i$. Indeed a change at $(i,j)$
+affects only this entry and entries farther above the
+diagonal. The resulting representative is unique by
+looking at the first difference.
+
+The condition that $t$ preserve the lattice and flag
+is that the $(i,j)$ entry of $G\,\operatorname{diag}(T_i)\,G^{-1}$
+belong to $B_{ij}$ for each $i<j$. In the same order
+these are congruences
+\[
+            G_{ij}T_j-T_iG_{ij}+H_{ij}\in B_{ij},
+\]
+where $H_{ij}$ is determined by earlier entries. Put
+$\Phi(Z)=ZT_j-T_i Z$. This operator is invertible over
+$F$ and preserves $B_{ij}$. Its determinant has $x$-order
+\begin{equation}\label{det}
+                       \min(a_i q_j,a_j q_i).
+\end{equation}
+Indeed the characteristic polynomials of $T_i,T_j$
+are $z^{a_l}-c_l^{-q_l} x^{q_l}$ for $l=i,j$.
+This follows from $t^{a_l}=c_l^{-q_l}x^{q_l}$
+on the branch and coprimality, since the first $a_l$
+powers of $t$ have distinct orders modulo $a_l$.
+The determinant up to sign is the product of all
+differences of their roots counted with multiplicity,
+as follows by triangularizing over an algebraic closure.
+For different slopes the order of a difference is the
+smaller of the two root orders. For equal slopes the
+leading constants are distinct across the two polynomials.
+This proves \eqref{det} also for inseparable polynomials.
+
+The space of possibilities for this entry modulo $B_{ij}$
+is therefore either empty or a translate of
+$\Phi^{-1}B_{ij}/B_{ij}$, of dimension \eqref{det}
+by elementary divisors over $D$. This count concerns
+ordinary algebraic dimensions. For clarity, the congruence
+at the first distance bounds all polar parts there,
+and successively each $H_{ij}$ has bounded pole order,
+so applying the fixed inverse of $\Phi$ gives a finite
+bound at every distance. Using these finite Laurent
+representatives all congruences are polynomial equations
+in their coefficients, and sending them to the finite
+lattice and flag data is algebraic on rank strata by
+taking spans in finite quotients. Alternatively one
+may drop containment in $E$ until the end and work inside
+a fixed larger lattice throughout. Successive fiber
+dimension bounds now give $\Delta_P$. Adding the
+diagonal choices proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{springer}
+Suppose a nilpotent operator on a finite space has
+$p_j$ blocks of size at least $j$. The variety of full
+stable flags has dimension $\sum_{j\ge1}\binom{p_j}{2}$.
+\end{lemma}
+\begin{proof}
+Induct on the dimension. For the first line use the
+strata of lines in $\ker T\cap\operatorname{im}T^{j-1}$
+outside $\operatorname{im}T^j$, writing $T$ for the
+operator. Each nonempty stratum has dimension $p_j-1$.
+In the quotient by such a line the list $p$ changes
+only by decreasing $p_j$ by one, as follows from the
+ranks of all powers. The dimension of the remaining
+flag variety therefore decreases by exactly $p_j-1$
+in the induction formula. This gives the assertion on
+each nonempty stratum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{planes}]
+Lift submodules to full lattices in the sum of the
+untruncated branches, containing the truncation kernels.
+Projection to the first family gives a lattice $L$,
+and intersection with the second gives $L'$. They are
+of the type just considered, with $x$ and $y$ exchanged
+for the second. Fix the lists $p_j,p'_j$ of
+Lemma~\ref{springer} for the $t$-actions on $L/xL,L'/yL'$.
+Over the first lattice the space of stable flags has the
+dimension in that lemma. Consequently the dimension of
+the choices of $L$ with these data is at most
+\[
+         \Delta_P+\sum_{i\in P} c(a_i,q_i)
+                                   -\sum_j\binom{p_j}{2},
+\]
+and likewise for $L'$.
+
+After fixing $L,L'$ each gluing is specified by a
+homomorphism from $L$ into the second ambient module
+modulo $L'$. Since $x$ acts as zero there and $y$ as
+zero on $L$, this is a $\K[[t]]$-linear map from $L/xL$
+into a submodule of $y^{-1}L'/L'\simeq L'/yL'$.
+Thus the dimension added is at most $\sum_j p_j p'_j$,
+by summing the smaller length over pairs of cyclic blocks.
+This upper bound simply forgets any further containment
+conditions. All these parameter counts use finite
+Grassmannian strata and linear maps after truncation.
+The net contribution of the last three partition terms
+is at most
+\[
+           \tfrac12\sum_j(p_j+p'_j)
+                                  =\tfrac12\sum_i a_i ,
+\]
+by completing squares. Finally,
+\[
+     \tfrac12\int_0^\infty l_P(u)^2\,du
+                         =\Delta_P+\tfrac12\sum_{i\in P} a_i q_i
+\]
+and likewise for $Q$. Since $q_i\ge1$, this proves
+\eqref{upper} with $C=c$.
+\end{proof}
+
+\section{Sorting the coordinates by one degeneration}
+
+We give a form of the preceding bound useful for monomial
+modules. Let $R=\K[z_1,\ldots,z_r]$ with $r\ge3$.
+For each index $i$ take a vector of positive integral
+weights $w_{ij}$, $1\le j\le r$, and let
+$M_i=\K[[s_i]]/(s_i^{d_i})$. Allow $z_j$ to act by
+multiplication by any series of order at least $w_{ij}$
+on branch $i$. Choices on different branches are independent.
+Let $q_i$ be the smallest of the $r$ weights and write
+$b_i\le h_i$ for the second and third smallest, counting
+multiplicities. We may assign branch $i$ either to family
+$P$ with $a_i=h_i$, or to $Q$ with $a_i=b_i$.
+
+\begin{prop}\label{sorting}
+If the assigned $a_i$ are coprime to their respective
+$q_i$, then for general choices of the series
+$\dim\cI(\bigoplus_i M_i)$ satisfies \eqref{upper}.
+\end{prop}
+\begin{proof}
+The submodule conditions are closed in a product of a
+Grassmannian with the affine parameter space of the series.
+Consequently the generic dimension is bounded above by
+the dimension at a specialization. We explain why the
+weights can first be sorted \emph{independently on every
+branch}, although a linear change of variables must act
+on all branches at once.
+
+At each order $j$ of $s_i$, the joint coefficient vector
+of the $r$ series ranges over a coordinate subspace $U$
+of $\K^r$ of dimension $\#\{l:w_{il}\le j\}$.
+Take one fixed invertible matrix $V$ such that projection
+of $VU$ to its first $\dim U$ coordinates is invertible
+on every one of these subspaces. These are finitely many
+nonempty open conditions. Apply
+\[
+         \operatorname{diag}(1,\epsilon,\ldots,\epsilon^{r-1}) V
+\]
+simultaneously to all coefficient vectors. For
+$\epsilon\ne0$ this is a common change of variables and
+does not change any submodule variety. Each allowed
+coefficient space tends to the coordinate prefix of the
+same dimension. Indeed, after writing $VU$ as a graph
+over this prefix, all entries of the new graph acquire
+strictly positive powers of $\epsilon$. Every point of
+the product of the limiting spaces thus lifts along this
+family. By upper semicontinuity it suffices to exhibit
+one suitable point in the limit.
+
+The first three variables now have lower orders
+$q_i,b_i,h_i$. Use them respectively for $t,y,x$.
+Set all other actions to zero and specialize as in
+Theorem~\ref{planes}, using distinct branch constants
+as required there. This proves the proposition.
+\end{proof}
+
+\section{Counting branches by interpolation}
+
+A finite set $S\subset\mathbb N^r$ is order convex if
+between any two comparable elements of $S$ all intermediate
+elements belong to $S$. The associated module $M(S)$
+has the monomials in $S$ as basis, with multiplication
+by a variable giving zero on leaving the set.
+Equivalently it is the quotient of the monomial ideal
+generated by $S$ by its monomials outside $S$.
+We allow a direct sum of such modules with different
+weight systems.
+
+\begin{prop}\label{interp}
+For each nonempty $S$ in the sum choose a positive
+integral weight vector $w$. Put $d=1+\max_{\alpha\in S}w\cdot\alpha$
+and
+\[
+      m(S,w)=\max_{0\le j<d}
+         \#\{\beta\in S+\mathbb N^r:w\cdot\beta=j\}.
+\]
+Use $m(S,w)$ branches with this weight vector and length
+$d$, independently assigning each to a family in
+Proposition~\ref{sorting}. If the coprimality conditions
+hold, \eqref{upper} bounds the dimension of the variety
+of submodules of the given direct sum.
+\end{prop}
+\begin{proof}
+In the ideal generated by $S$ first kill all monomials
+of weight at least $d$. For general choices of the
+series the resulting module embeds in the sum of
+the indicated branches by evaluation.
+Indeed in each weight $j$ the coefficient of order $j$
+for each monomial of that weight is its evaluation
+on the vector of leading coefficients. Distinct monomials
+are independent as polynomial functions on the infinite
+field, so evaluation at the indicated number of general
+points has full rank, simultaneously for every $j$.
+Now use the least weight of a nonzero element to get
+injectivity. The required $M(S)$ is a quotient of this
+embedded module. Sum the embeddings, and apply the
+subquotient observation and Proposition~\ref{sorting}.
+\end{proof}
+
+A common use of the proposition is after subdividing
+a set $S$ by a grid of intervals in the coordinates.
+Then the direct sum of the modules of the resulting
+pieces is a degeneration of $M(S)$.
+Indeed rescale each monomial by a power of a parameter
+given by the sum of its grid indices, conjugating the
+variable actions so that a transition to a later cell
+vanishes in the limit. Upper semicontinuity therefore
+bounds the original dimension by the one on this direct
+sum. The same argument works for successive subdivisions.
+
+\begin{thebibliography}{9}
+\bibitem{lines} \emph{Dimension of the varieties of ideals
+in a truncated polynomial ring}. Companion manuscript,
+\texttt{directions.tex}.
+\end{thebibliography}
+\end{document}

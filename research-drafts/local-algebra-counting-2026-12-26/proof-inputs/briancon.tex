@@ -1,0 +1,624 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\title{The maximum tangent dimension on Hilbert schemes of points\\
+\large The Brian\c con--Iarrobino conjecture in every dimension and characteristic}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $r\ge3$ and $n=\binom{k+r-1}{r}$, we prove
+that the largest Zariski tangent dimension on
+$\Hilb^n(\A^r)$ in arbitrary characteristic is attained
+exactly at the $k$-th powers of point ideals.
+The argument leaves two variables unsliced.
+On each source slice we impose all restrictions
+from its immediate predecessors. Two-variable
+duality then gives two colon-ideal corrections.
+Aggregating both corrections by the orders of the
+slice ideals turns the problem into a sharp
+inequality on a decreasing sequence. A shadow
+bound forces a single crossing with the simplex,
+and a weighted first variation proves the extremum.
+\end{abstract}
+
+\section{Statement}
+
+Let $\kk$ be an algebraically closed field of arbitrary
+characteristic. For an integer $j\ge1$
+put
+\[
+                 F_j(x)=\binom{x+j-1}{j}
+                          =\frac{x(x+1)\cdots(x+j-1)}{j!}.
+\]
+We use this as a polynomial, in particular for
+real $x\ge0$, and put $F_0=1$. Thus
+$F_{j+1}(x)-F_{j+1}(x-1)=F_j(x)$.
+
+\begin{theorem}\label{main}
+Suppose $r\ge3$, $k\ge1$ are integers and $n=F_r(k)$.
+On $\Hilb^n(\A^r_{\kk})$ the maximum tangent
+dimension is
+\[
+                      F_{r-1}(k)F_{r-1}(k+1).
+\]
+It occurs precisely at the ideals $\m_p^k$ for
+points $p\in\A^r(\kk)$. Moreover every nonempty
+scheme of smaller length has strictly smaller
+tangent dimension per unit length, each tangent
+space taken on the Hilbert scheme of the respective
+length.
+\end{theorem}
+
+This is the conjecture of Brian\c con and
+Iarrobino \cite[\S III]{bi}. The three-dimensional
+case was proved by Mackenzie and Rezaee \cite{mr},
+building on Ramkumar and Sammartano \cite{rs}.
+See also Rezaee and Saberi \cite{rs2} on degrees
+between consecutive tetrahedral numbers. We keep
+the two-variable slice idea, with the other
+$r-2$ exponents now forming a partial order.
+The interaction between different slices is
+essential even in the eventual numerical bound.
+
+For the polynomial ring $R$ in $r$ variables
+and an ideal $I$ of colength $n$, write
+\[
+                         \T(I)=\dim_\kk\Hom_R(I,R/I).
+\]
+This is the tangent dimension by the usual
+first-order description of the Hilbert scheme.
+The value asserted in Theorem~\ref{main} is a lower
+bound at the indicated powers. At the origin
+any linear map from $\m^k/\m^{k+1}$ to
+$\m^{k-1}/\m^k$ gives a homomorphism into
+$R/\m^k$, and the dimensions of these two
+spaces give the product. The upper bound will
+follow from the monomial case by degeneration.
+We give the argument for uniqueness after
+establishing that bound.
+
+\section{Leaving two variables free}
+
+Write $r=m+2$ and
+\[
+        R=S[x_1,\ldots,x_m],\qquad S=\kk[y,z].
+\]
+Use the indicated order $x_1,\ldots,x_m,y,z$
+of the variables. An ideal of monomials is
+strongly stable if any variable in a monomial
+of the ideal may be replaced by an earlier
+variable while staying in the ideal. For now
+assume $I$ strongly stable.
+
+For $\alpha\in\N^m$, with $0\in\N$, put
+\[
+ \begin{aligned}
+       I_\alpha&=\{g\in S:x^\alpha g\in I\},&
+       n_\alpha&=\dim S/I_\alpha,&
+       p_\alpha&=\ord I_\alpha,\\
+       P_\alpha&=\sum_{i:\alpha_i>0} I_{\alpha-e_i},&
+       b_\alpha&=\ord P_\alpha .
+ \end{aligned}
+\]
+Order means least total degree, with order
+$\infty$ for the zero ideal. Thus $P_0=0$,
+$b_0=\infty$ and $p_\alpha=0$ when $I_\alpha=S$.
+Write $D=\{\alpha:p_\alpha>0\}$, a finite downset
+in the componentwise order. For any finite
+downset $C$ write $\partial C$ for the minimal
+elements of its complement. In particular
+$\partial\varnothing=\{0\}$. Put $E=D\cup\partial D$.
+We have $\sum_{\beta\in D} n_\beta=n$.
+
+\begin{lemma}[Predecessor restrictions]\label{restr}
+One has
+\[
+      \T(I)\le
+         \sum_{\alpha\in E,\ \beta\in D}
+                         \dim\Hom_S(I_\alpha/P_\alpha,S/I_\beta).
+\]
+\end{lemma}
+\begin{proof}
+A homomorphism restricts to $S$-linear maps on
+$x^\alpha I_\alpha$. Take them in increasing
+total degree of $\alpha$. When the earlier maps
+vanish, the next map must vanish on
+$x^\alpha P_\alpha$ by $R$-linearity. Since
+$R/I=\bigoplus_{\beta\in D}x^\beta S/I_\beta$
+as an $S$-module, the bound follows by filtering
+by these successive kernels. Outside $E$ we have
+$P_\alpha=I_\alpha=S$, so the restriction there
+is already determined. Equivalently the slices
+in $E$ generate $I$ as an $R$-module.
+\end{proof}
+
+\begin{lemma}[Two corrections]\label{colon}
+For each pair in Lemma~\ref{restr} the summand is at most
+\begin{equation}\label{colbound}
+      n_\alpha+n_\beta
+               - F_2\big((p_\alpha-p_\beta)_+\big)
+               - F_2\big((p_\beta-b_\alpha)_+\big).
+\end{equation}
+The last term is zero if $b_\alpha=\infty$.
+\end{lemma}
+\begin{proof}
+For finite colength ideals $J,K$ in $S$ one has
+\begin{equation}\label{duality}
+       \dim\Hom_S(J,S/K)
+               =\dim S/K+\dim\Hom_S(S/K,S/J).
+\end{equation}
+Indeed put $M=S/J$, $N=S/K$. A free resolution
+of $M$ is the Koszul complex on $S\otimes_\kk M$
+for $y-Y_M,z-Z_M$, where the capitals denote the
+multiplication operators on $M$. Successive
+substitution proves exactness, since each monic
+linear operator is injective on the corresponding
+polynomial module and its cokernel substitutes
+the operator for the variable. After applying
+$\Hom_S(-,N)$ the terms have dimensions in ratio
+$1:2:1$, giving Euler characteristic zero.
+The last cohomology is dual to $\Hom_S(N,M)$
+under the trace pairing on linear maps. Indeed
+the annihilator of the images of the two
+differences $f\mapsto Y_N f-fY_M$ and
+$f\mapsto Z_N f-f Z_M$ consists precisely of the
+intertwiners in reverse. The exact sequence
+$0\to J\to S\to M\to0$ now gives \eqref{duality}.
+
+For $J=I_\alpha$, $K=I_\beta$ the last term
+of \eqref{duality} is
+\[
+                    n_\alpha-\dim S/(I_\alpha:I_\beta).
+\]
+To pass from $I_\alpha$ to $I_\alpha/P_\alpha$
+we must subtract the rank of restriction to
+$P_\alpha$. The image contains all multiplication
+maps restricted to $P_\alpha$, of dimension
+$\dim S/(I_\beta:P_\alpha)$. Finally
+$(J:K)$ lies in $(y,z)^{(\ord J-\ord K)_+}$
+for $K\ne0$, by multiplying by an element of $K$
+of least order. This gives both subtractions in
+\eqref{colbound}.
+\end{proof}
+
+\section{Aggregating the corrections}
+
+Introduce the downsets and numbers
+\[
+       D_t=\{\alpha:p_\alpha\ge t\},\qquad
+       a_t=|D_t|,\quad M_t=|\partial D_t|,\quad
+       U_t=\sum_{s\ge t} a_s
+                                      \quad(t=1,2,\ldots).
+\]
+In particular $D_1=D$. For $\alpha\in E$ the
+condition $b_\alpha\ge t$ means precisely that
+all immediate predecessors belong to $D_t$.
+There are $a_t+M_t$ such indices, since the set
+of them is $D_t\cup\partial D_t\subseteq E$.
+Also
+\[
+           n_0^*:=\sum_\alpha F_2(p_\alpha)
+                        =\sum_{t\ge1}t a_t=\sum_{t\ge1}U_t\le n .
+\]
+Here $\dim S/I_\alpha\ge F_2(p_\alpha)$ because
+all monomials of degree less than $p_\alpha$
+survive.
+
+\begin{prop}\label{aggregate}
+We have
+\begin{equation}\label{agg}
+     \T(I)\le (2a_1+M_1)(n-n_0^*)
+                          +\sum_{t\ge1}(2a_t+M_t)U_t .
+\end{equation}
+\end{prop}
+\begin{proof}
+The first two terms of \eqref{colbound} sum to
+$(2a_1+M_1)n$. For the first correction count
+pairs of integers $p_\beta<t\le s\le p_\alpha$.
+Summing over $\alpha,\beta$ gives
+$\sum_t(a_1-a_t)U_t$. For the second count pairs
+$b_\alpha<t\le s\le p_\beta$. This gives
+$\sum_t(a_1+M_1-a_t-M_t)U_t$.
+Subtracting proves \eqref{agg}.
+\end{proof}
+
+\subsection{A shadow inequality}
+
+\begin{lemma}\label{shadow}
+Suppose $C\subset\N^j$ is a finite downset with
+strongly stable complement, and $|C|=F_j(x)$
+for real $x\ge0$. Then
+\begin{equation}\label{shadowbd}
+                    |\partial C|\le F_j(x+1)-F_j(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+This holds for the empty set and for $j=1$.
+For $j\ge2$ let $C_i\subset\N^{j-1}$ be the
+slice at exponent $i$ of the last variable,
+and put $|C_i|=F_{j-1}(x_i)$. Each slice
+satisfies the induction hypothesis.
+Every immediate predecessor of a member of $C_i$
+lies in $C_{i+1}$ by replacing an earlier variable
+by the last one in a standard monomial. Thus
+$C_i\subseteq C_{i+1}\cup\partial C_{i+1}$.
+Induction gives $x_i\le x_{i+1}+1$. Consequently
+\[
+         |C|\ge \sum_{i=0}^{\lceil x_0\rceil-1}
+                            F_{j-1}(x_0-i)\ \ge\ F_j(x_0),
+\]
+by telescoping and $F_j(x_0-\lceil x_0\rceil)\le0$.
+In particular $x_0\le x$.
+
+Each element of $C_0$ gives a unique minimal
+complement element with positive last exponent,
+by taking the first missing power in that column.
+Dividing such a monomial by the last variable
+gives a member of $C$, and division by any
+other variable present gives a member as well
+by strong stability of the complement.
+The remaining minimal complement elements form
+$\partial C_0$. Hence
+\[
+       |\partial C|=|C_0|+|\partial C_0|
+                   \le F_{j-1}(x_0+1)\le F_j(x+1)-F_j(x).
+\]
+\end{proof}
+
+Each $D_t$ has strongly stable complement.
+Furthermore, if $\alpha\in D_t$ and $\alpha_i>0$,
+then $p_{\alpha-e_i}\ge p_\alpha+1$. Indeed take
+a monomial of least degree in $I_{\alpha-e_i}$
+and replace one of its $y,z$ variables by $x_i$.
+There is such a variable because
+$I_{\alpha-e_i}\subseteq I_\alpha\ne S$.
+Thus $D_t\subseteq D_{t+1}\cup\partial D_{t+1}$.
+
+Writing $a_t=F_m(x_t)$, we conclude that
+\begin{equation}\label{step}
+       x_t\ge x_{t+1}\ge x_t-1,\qquad
+       2a_t+M_t\le f(a_t),\qquad
+       f(F_m(x))=F_m(x)+F_m(x+1)\quad (x\ge0).
+\end{equation}
+The inequality $x_{t+1}\ge x_t-1$ is a consequence
+of Lemma~\ref{shadow}. The number $x_t$ is the
+unique nonnegative solution for $a_t$.
+
+
+
+
+\section{The sharp profile inequality}
+
+Here is the numerical step. We allow real
+profiles with the same step constraint. Recall
+the function $f$ from \eqref{step}.
+
+\begin{theorem}\label{profile}
+Let $m,k\ge1$ be integers and $n=F_{m+2}(k)$.
+Suppose $x_t\ge0$ is eventually zero and
+$0\le x_t-x_{t+1}\le1$ for $t\ge1$.
+Write $a_t=F_m(x_t)$ and $U_t=\sum_{s\ge t}a_s$.
+If $\sum t a_t\le n$, then
+\begin{equation}\label{goal}
+     B(a):= f(a_1)\left(n-\sum_{t\ge1}t a_t\right)
+                     +\sum_{t\ge1}f(a_t)U_t
+               \ \le\ F_{m+1}(k) F_{m+1}(k+1).
+\end{equation}
+Equality holds only for $x_t=(k-t+1)_+$.
+\end{theorem}
+
+We need the signs of a variation at the simplex.
+For indices $-1\le t\le k$ set
+\[
+             y_t=k-t+1,\qquad X_t=F_m(y_t),
+                  \qquad Y_t=F_{m+1}(y_t).
+\]
+Set $X_t=Y_t=0$ for $t>k$. Thus $Y_t=\sum_{s\ge t}X_s$,
+including when $t=0$. Write
+\[
+                g_t=f(X_t)=X_t+X_{t-1}
+                                         \quad(0\le t\le k).
+\]
+The reference profile has
+\[
+       \sum_{t\ge1}t X_t=\sum_{t=1}^k Y_t=n,\qquad
+       B(X)=\sum_{t=1}^k (Y_{t-1}-Y_{t+1})Y_t
+                                                   =Y_0Y_1.
+\]
+For $1\le t\le k$ let
+\[
+     w_t=X_{t-1}-X_t>0,\qquad
+     d_t=\frac{g_{t-1}-g_t}{w_t},\qquad
+     c_t^*=d_tY_t+\sum_{s=1}^t(g_s-g_1).
+\]
+
+\begin{lemma}\label{weights}
+The $c_t^*$ are nonincreasing and
+\begin{equation}\label{weighted}
+                            \sum_{t=1}^k w_t c_t^*>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $d_t=2+(m-1)/(y_t+1)$ by taking the
+ratio of consecutive differences of $F_m$.
+Both $F_{m+1}(y)$ and $F_{m+1}(y)/(y+1)$
+are increasing for $y\ge1$, giving the monotonicity.
+Interchange the summations in the two terms of
+\eqref{weighted}. Their sum is
+\[
+ \begin{aligned}
+    \sum_{s=1}^k X_s(g_0-g_s)
+       &+\sum_{s=1}^k(X_{s-1}-X_k)(g_s-g_1)\\
+    &\ge \sum_{s=1}^k\big(X_s(g_0-g_s)+X_{s-1}(g_s-g_1)\big)\\
+    &=Y_1(g_0-g_1)+X_0^2-X_k^2-g_1(X_0-X_k)\\
+    &=Y_1(X_{-1}-X_1)-(X_0-X_k)(X_1-X_k).
+ \end{aligned}
+\]
+Here $g_s\le g_1$ for $s\ge1$ and
+$w_s g_s=X_{s-1}^2-X_s^2$. Finally
+\[
+      \frac{Y_1(X_{-1}-X_1)}{X_0 X_1}
+                  =\frac{m}{m+1}\left(1+\frac{k+m}{k+1}\right)
+                  \ge1.
+\]
+Since $X_k=1$, the last lower bound on the
+weighted sum is strictly positive.
+\end{proof}
+
+\begin{lemma}\label{calculus}
+The function $f$ is increasing and concave.
+The function $x\mapsto f'(F_m(x))F_{m+1}(x)$
+is increasing for $x>0$.
+\end{lemma}
+\begin{proof}
+$F_m'$ is positive and log concave on
+$[0,\infty)$, being constant for $m=1$ and
+otherwise having only strictly negative roots
+by interlacing. Thus
+\[
+               f'(F_m(x))=1+\frac{F_m'(x+1)}{F_m'(x)}
+\]
+is positive and nonincreasing. Also $F_m$ is
+log concave on $(0,\infty)$, so $F_m/F_m'$
+is increasing there. Now
+$F_{m+1}(x)/F_m'(x)=(x+m)F_m(x)/((m+1)F_m'(x))$
+is increasing. This proves the second assertion
+as $F_m'(x+1)$ is nondecreasing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+If $x_1\ge k$ then $x_t\ge y_t$ for $t\le k$
+by the step constraint, and the weighted total
+forces equality with the reference profile.
+Otherwise put $\delta_t=a_t-X_t$. Because
+$y_t-x_t$ is nonincreasing on $1\le t\le k$,
+there is an $h\in\{1,\ldots,k\}$ such that
+\[
+          \delta_t<0\quad(1\le t\le h),\qquad
+          \delta_t\ge0\quad(t>h).
+\]
+In particular $\sum\delta_t<0$ since
+$\sum t\delta_t\le0$.
+
+Insert and subtract $\sum_t f(a_t)Y_t$ in the
+difference $B(a)-B(X)$. By concavity we get
+\begin{equation}\label{var}
+ \begin{aligned}
+        B(a)-B(X)
+            &\le \sum_{t\ge1} c_t\delta_t,\\
+         c_t&= f'(X_t)Y_t+\sum_{s=1}^t(f(a_s)-f(a_1)).
+ \end{aligned}
+\end{equation}
+Indeed the difference of the tails $U_s-Y_s$
+contributes $\sum_t\delta_t\sum_{s\le t}f(a_s)$,
+and the unused weighted total contributes
+$-f(a_1)\sum t\delta_t$. By Lemma~\ref{calculus}
+the $c_t$ are nonincreasing, with $c_1>0$.
+If $c_h\ge0$, the right side of \eqref{var}
+is bounded by $c_h\sum\delta_t$ and is strictly
+negative, using also the first term when $c_h=0$.
+
+Suppose then that $c_h<0$. We can discard the
+terms with $t>h$ for an upper bound. For
+$1\le t\le h$ we have
+\[
+                            c_t\ge c_t^* .
+\]
+Indeed $f'(X_t)\ge d_t$ by concavity. Further,
+$x_1\le k$ and $x_1-x_s\le s-1$ imply
+$f(a_1)-f(a_s)\le g_1-g_s$ for $s\le h$,
+since $x\mapsto F_m(x)+F_m(x+1)$ is increasing
+and convex.
+
+To finish, the weights
+\[
+          r_t=\frac{X_t-a_t}{w_t}\quad(1\le t\le h),
+                    \qquad r_t=0\quad(h<t\le k)
+\]
+are nonnegative and nonincreasing. In fact, with
+$\Delta_t=y_t-x_t>0$ on the first interval,
+\[
+        r_t=\frac{\int_0^{\Delta_t}F'_m(y_t-z)\,dz}
+                       {\int_0^1 F'_m(y_t+v)\,dv}.
+\]
+This ratio is increasing in the weak sense in
+both $\Delta_t$ and $y_t$. For the second variable
+cross multiply and use that
+$F'_m(y-z)/F'_m(y+v)$ is nondecreasing in
+$y\ge z$ for each $z,v\ge0$, by log concavity.
+Both $\Delta_t$ and $y_t$ are nonincreasing.
+
+The two sequences $r_t,c_t^*$ therefore have
+nonnegative covariance for the probability
+weights proportional to $w_t$. This follows
+also by summing
+$w_t w_s(r_t-r_s)(c_t^*-c_s^*)\ge0$ over pairs.
+Since $r_1>0$, Lemma~\ref{weights} gives
+\[
+          B(a)-B(X)\le-\sum_{t=1}^k w_t r_t c_t^*<0 .
+\]
+This proves the strict inequality away from
+the simplex, including when $\sum t a_t<n$.
+\end{proof}
+
+
+\section{Equality and arbitrary ideals}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a strongly stable ideal, \eqref{agg} and
+\eqref{step} give $\T(I)\le B(a)$. Apply
+Theorem~\ref{profile}. For equality we must have
+\[
+                 |D_t|=F_m((k-t+1)_+)
+                                 \qquad(t=1,2,\ldots).
+\]
+Since $D_{k+1}=\varnothing$ and
+$D_t\subseteq D_{t+1}\cup\partial D_{t+1}$,
+downward induction gives
+$D_t=\{\alpha:|\alpha|\le k-t\}$ for $1\le t\le k$.
+Indeed at each step the displayed upper set of
+possibilities is exactly this simplex and has
+the prescribed size. Hence $p_\alpha=(k-|\alpha|)_+$.
+Moreover $\sum_\alpha F_2(p_\alpha)=n$ so
+$n_\alpha=F_2(p_\alpha)$ for every slice. This
+forces $I_\alpha=(y,z)^{p_\alpha}$ and
+$I=\m_0^k$.
+
+We recall the standard facts on initial ideals
+used for the passage to arbitrary ideals.
+For any term order, the initial ideal of a
+finite colength ideal is a flat degeneration
+with constant colength. One can choose a weight
+realizing the order on a finite Gr\"obner basis
+and use the usual weight family with the standard
+monomials as a free basis of the quotient.
+Thus tangent dimension cannot decrease in
+passing to the initial ideal, by upper
+semicontinuity. For a homogeneous ideal in
+characteristic zero the generic initial ideal is
+Borel fixed by Galligo's theorem and therefore
+strongly stable. Homogeneous degeneration preserves
+the entire graded Hilbert function.
+
+For a monomial ideal the tangent dimension is
+independent of the field. Indeed the assignment of
+an image in the standard monomial basis to each
+minimal generator is constrained by the pairwise
+least-common-multiple syzygies. These generate
+all syzygies, as can be checked in each monomial
+degree by taking differences of the generators
+dividing that monomial, multiplied up to it.
+Each scalar equation from such a syzygy identifies
+two coefficients or sets one to zero. The number
+of free classes is the same over every field.
+
+Now take any monomial initial ideal of a given
+ideal of colength $n$, lift that monomial ideal
+to characteristic zero and pass to a generic
+initial ideal there. This proves the upper bound
+over $\kk$. In case of equality the final strongly
+stable ideal must be $\m_0^k$. The first monomial
+ideal is homogeneous, so must have the same
+graded Hilbert function. This forces that monomial
+ideal itself to be $\m_0^k$.
+
+We next prove the assertion for smaller lengths
+and use it to exclude multiple support points.
+As above it suffices for the inequality to treat
+a strongly stable ideal of colength $0<n'<n$.
+Write $B_{n'}(a)$ for the expression in
+\eqref{goal} with $n'$ in place of $n$.
+Then $B_{n'}(a)\le f(a_1)n'$ since $a_t\le a_1$.
+Hence
+\[
+     \frac{\T(I)}{n'}\le\frac{B_{n'}(a)}{n'}
+                   \le\frac{B_{n'}(a)+(n-n')f(a_1)}n
+                   =\frac{B(a)}n
+                   <\frac{F_{r-1}(k)F_{r-1}(k+1)}n .
+\]
+The last inequality is strict because
+$\sum t a_t\le n'<n$. Tangent dimensions add
+over disjoint supports by localizing
+$\Hom_R(I,R/I)$ at the support points.
+Thus a maximizing ideal of colength $n$ has
+just one support point.
+
+Translate that point to zero. The associated
+graded ideal for the maximal-ideal filtration
+is another flat degeneration. For example one
+can work modulo a sufficiently high power of
+$\m_0$ contained in the ideal, and take the
+limit under degree scaling retaining the
+lowest-degree parts. A basis adapted to the
+filtration gives a basis in the limit with the
+same dimension. The resulting homogeneous ideal
+also attains equality, so its monomial initial
+ideal is $\m_0^k$ and its graded Hilbert function
+forces it to be $\m_0^k$ as well. The original
+ideal has no element of order less than $k$,
+so is contained in $\m_0^k$ and hence equal by
+colength. This proves uniqueness in every
+characteristic and completes the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bi} J.~Brian\c con and A.~Iarrobino.
+Dimension of the punctual Hilbert scheme.
+\emph{J. Algebra} \textbf{55} (1978), 536--544.
+\bibitem{rs} R.~Ramkumar and A.~Sammartano.
+On the tangent space to the Hilbert scheme of points
+in $\mathbb P^3$. \emph{Trans. Amer. Math. Soc.}
+\textbf{375} (2022), 6179--6203.
+\bibitem{mr} O.~Mackenzie and F.~Rezaee.
+A proof of the Brian\c con--Iarrobino conjecture
+in three dimensions.
+\href{https://arxiv.org/abs/2508.21717}{arXiv:2508.21717} (2025).
+\bibitem{rs2} F.~Rezaee and P.~Saberi.
+An obstruction to the maximal singularity of the
+Hilbert scheme of points on threefolds.
+\href{https://arxiv.org/abs/2609.04054}{arXiv:2609.04054} (2026).
+\end{thebibliography}
+\end{document}

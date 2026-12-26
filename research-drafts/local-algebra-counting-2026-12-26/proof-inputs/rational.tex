@@ -1,0 +1,454 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\title{Rational ideals by testing one more direction\\
+\large A rank potential for point counts over fixed finite fields}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r\ge3$ be fixed, $L=\binom{k+r-2}{r-1}$.
+The total number of ideals of the truncated polynomial
+ring $\F_q[z_1,\ldots,z_r]/(z_1,\ldots,z_r)^k$
+is $q^{L^2/4+o(L^2)}$, uniformly in the field.
+We obtain the sharp constant by counting invariant subspaces
+on a union of lines. A test direction detects the dimension
+of the choices for adding a line. This same test bounds the
+price of leaving its generic rank unchanged. Counting one
+Galois orbit at a time needs a degree estimate only for
+incidences linear in both sets of variables, one set
+being much smaller than the other.
+\end{abstract}
+
+\section{The finite count}
+
+Use $\m=(z_1,\ldots,z_r)$ and write
+$A_{r,k}=\F_q[z_1,\ldots,z_r]/\m^k$.
+\begin{theorem}\label{main}
+For fixed $r\ge3$, uniformly over prime powers $q$,
+\[
+  \log_q \#\{\text{ideals of }A_{r,k}\}
+  =\frac{L^2}4+
+     O_r\!\left(L^{5/3}\log(2L)+L^{3/2}\sqrt{k}\right),
+      \qquad L=\binom{k+r-2}{r-1}.
+\]
+The main term is attained by the subspaces of
+$\m^{k-1}/\m^k$ of dimension $\lfloor L/2\rfloor$.
+\end{theorem}
+The lower bound follows by taking the graphs of all linear
+maps from such a coordinate subspace to its standard complement.
+The geometric dimension theorem of \cite{lines}
+has the corresponding exact upper bound $\lfloor L^2/4\rfloor$.
+To handle fixed finite fields we will replace its specialization
+to a parabola by an argument tracking the ranks of polynomial
+matrices before specialization.
+
+\begin{cor}
+Fix $r\ge3$ and let $\epsilon_n>0$ tend to zero with
+$n^{1/r}\epsilon_n\to\infty$. Among the length-$n$ quotients
+of the polynomial ring by ideals containing
+$\m^{\lfloor(1+\epsilon_n)(r!n)^{1/r}\rfloor}$, the base-$q$
+logarithm of the number of distinct kernels is
+\[
+                   (1+o(1))\frac{(r!n)^{2-2/r}}{4((r-1)!)^2}.
+\]
+\end{cor}
+\begin{proof}
+The upper bound follows immediately. For the lower bound set
+$L_i=\binom{i+r-2}{r-1}$, $n_i=\binom{i+r-1}r-\lfloor L_i/2\rfloor$,
+and choose $i$ largest with $n_i\le n$.
+Then $i=(r!n)^{1/r}+O_r(1)$, $n-n_i=O_r(L_i)$.
+Reserve $o(L_i)$ independent directions in degree $i-1$
+for an additional tail, as follows.
+
+Put $T=\lfloor(1+\epsilon_n)(r!n)^{1/r}\rfloor-i$, which
+tends to infinity. Order the monomials in the first $r-1$
+variables of degree at most $i-1$ by nondecreasing degree.
+Keep the first $\lceil(n-n_i)/T\rceil$ of these,
+homogenized by $z_r$, in each degree from $i$ through
+$i+T-1$ in the quotient, stopping once $n-n_i$
+monomials have been kept, filling one layer at a time.
+Kill all others in degrees at least $i$.
+At degree $i-1$ take the ideal piece to be an arbitrary
+$\lfloor L_i/2\rfloor$-dimensional subspace of the span
+of the monomials outside these reserved columns.
+In lower degrees take the ideal piece zero.
+The reserved initial segments are downsets in the
+first $r-1$ variables, so this defines an ideal.
+The number of columns reserved is $o(L_i)$, proving
+the lower bound by the same graph construction.
+\end{proof}
+
+\section{A rank test over the splitting field}
+
+Take $l$ distinct scalars $\alpha_a$ in an algebraic closure
+$K$ of $\F_q$, an integer $d\ge2$ and
+$v(u)=(u,u^d)$, $v_a=v(\alpha_a)$.
+On $E=\bigoplus_{a=1}^l K[[t]]e_a$
+let $x,y$ act on summand $a$ by the two components
+of $t v_a$. We count lattices $U\subseteq E$ stable
+under $x,y$ and containing $t^k E$.
+All operations can equally be done in a finite quotient,
+for instance modulo $t^{k+1}$.
+
+\subsection{Columns}
+
+Order the summands. For the projection to any prefix
+take the induced lattice. Every lattice has a unique
+upper triangular basis
+\[
+     g_a=t^{b_a}e_a+\sum_{c>a}\sum_{j=1}^{b_c}
+                            X_{ac,j} t^{b_c-j}e_c,\qquad
+                    0\le b_a\le k.
+\]
+Indeed, among vectors zero in earlier coordinates the
+possible $a$-th entries form the ideal $(t^{b_a})$.
+Choose a lift of $t^{b_a}$ and reduce successively by
+the later rows. Use $X_{ac}=X_{ac,1}$, with missing
+entries taken to be zero. The basis on any prefix is
+obtained just by truncating the rows.
+As in \cite[\S3]{lines}, for $1\le j\le b_c$ we have
+\[
+       (v_c-v_a)X_{ac,j+1}
+            =\sum_{a<b<c}(v_b-v_a)X_{ab} X_{bc,j}.
+\]
+Indeed subtract $t v_a g_a$ from $(xg_a,yg_a)$ and
+then subtract the terms $(v_b-v_a)X_{ab}g_b$ for
+$b>a$. The remainder has each entry of degree strictly
+below its pivot order and hence vanishes. In particular
+$X$ determines all higher coefficients once the orders
+are fixed. Taking determinants at $j=1$ gives
+\begin{equation}\label{area}
+            \sum_{a<b<c}\det(v_c-v_a,v_b-v_a)X_{ab}X_{bc}=0
+\end{equation}
+for each $a<c$, again automatic when $b_c=0$.
+
+Let $M_s(u)$ be the strictly upper triangular matrix
+on the first $s$ indices with entries
+\[
+              \det(v(u)-v_a,v(u)-v_b)X_{ab}.
+\]
+Write $\rho_s$ for its rank over $K(u)$, $\rho_0=0$.
+The factors preceding $X_{ab}$ are nonzero polynomials
+of degree at most $d$, since no line contains the curve.
+The ranks increase by zero or one in each step.
+\begin{lemma}\label{test}
+Given the first $s$ columns, the $(s+1)$-st column of $X$
+has at most
+\[
+          s-\rk M_s(\alpha_{s+1})
+             =s-\rho_s+\Delta_{s+1}
+\]
+parameters, with $\Delta_{s+1}=\rho_s-\rk M_s(\alpha_{s+1})$.
+If $\rho_{s+1}=\rho_s$, it also has at most $\rho_s$
+parameters. These are bounds by dimensions of linear
+subspaces over $K$.
+\end{lemma}
+\begin{proof}
+The first bound is exactly \eqref{area}, since the new
+column is in the kernel of $M_s(\alpha_{s+1})$ up to
+a common sign. For the second, the new column of $M_{s+1}(u)$
+with its last entry deleted must be in the column space
+of $M_s(u)$ over $K(u)$. Going from the column of $X$ to
+this vector is invertible diagonal scaling over $K(u)$.
+A set of constant vectors linearly independent over $K$
+stays independent over $K(u)$, proving the claim.
+\end{proof}
+
+The potential
+\[
+                     P_s=\rho_s(s-\rho_s)
+\]
+increases by $s-\rho_s$ if the rank increases, and
+by $\rho_s$ otherwise. The lemma bounds the cost of
+one more column by $P_{s+1}-P_s+\Delta_{s+1}$.
+
+\subsection{Total defects}
+For every $X$,
+\begin{equation}\label{defects}
+                 \sum_{a=1}^l\Delta_a=O(l^{3/2}\sqrt d).
+\end{equation}
+Partition the indices into consecutive intervals of length
+$B=\lceil\sqrt{dl}\rceil$ or less, using at most $1+l/B$
+intervals. In an interval starting at index $s+1$,
+\[
+              \Delta_a\le B+\rho_s-\rk M_s(\alpha_a),
+\]
+by monotonicity and the bound on the rank increment.
+Take a nonzero minor of order $\rho_s$ of $M_s(u)$,
+using $1$ for the empty minor. At any $\alpha$ its
+order of vanishing is at least
+$\rho_s-\rk M_s(\alpha)$, by constant row reduction at
+$\alpha$ and multilinearity. Its degree is at most $dl$.
+Since the evaluation points are all distinct, each interval
+costs at most $dl$ in addition to $B$ per index.
+For $d\le l$ this proves \eqref{defects}, and for
+$d>l$ the bound is immediate.
+
+\section{Counting one Frobenius orbit at a time}
+
+Suppose now that the $\alpha_a$ form a union of full
+Frobenius orbits, each of size $e$. Order them in
+consecutive orbit blocks, fixing an arbitrary order
+inside each block. Over $\F_q$ the ambient module is
+\[
+            E^0=\bigoplus_{\text{blocks}}\F_{q^e}[[t]],
+\]
+where $x,y$ on a block act by $t\alpha,t\alpha^d$
+for one representative $\alpha$. Lattices are
+$\F_q[[t]]$-modules. After extension of scalars in
+finite truncations this is precisely the previous
+split situation. In particular the lattice on a
+single block need not be linear over $\F_{q^e}$.
+
+We use a degree estimate only inside a single step.
+\begin{lemma}\label{segre}
+In affine spaces of dimensions $D,b$ over $K$ take
+a locus defined by equations of bidegree at most $(1,1)$
+and any further open condition. Suppose its projection
+to the first factor has dimension at most $H$.
+The number of vectors of $\F_q^D$ in the projection
+is at most
+\[
+                      \binom{D+b}b q^H.
+\]
+\end{lemma}
+\begin{proof}
+In the Segre embedding of $\mathbb P^D\times\mathbb P^b$
+the equations give linear sections. The sum of degrees
+of their irreducible components is at most the degree
+$\binom{D+b}b$ of the Segre variety, by successive
+hyperplane intersections, retaining components contained
+in a hyperplane. The degree formula follows also from
+the product of the two Hilbert polynomials.
+Retain just the components meeting the specified open.
+Projection to the first affine factor is a linear
+projection in the Segre coordinates on this chart.
+It cannot increase degree on taking the image closure.
+Indeed cut the image by complementary general hyperplanes,
+lift them and count components meeting the projection
+domain over the resulting points by the same degree
+bound. Finally an affine variety of dimension $h$ and
+degree $D'$ with irreducible closure contains at most
+$D'q^h$ points with coordinates in $\F_q$. For positive
+dimension slice by the $q$ values of a nonconstant
+coordinate and induct on dimension, summing degrees.
+None of these varieties need be defined over $\F_q$.
+\end{proof}
+
+\begin{prop}\label{count}
+The base-$q$ logarithm of the number of $x,y$-stable
+lattices between $t^k E^0$ and $E^0$ is at most
+\[
+ \frac{l^2}4+
+ O\!\left(l^{3/2}\sqrt d+l e^2+ l e\log(2l)+l\log(2k)\right).
+\]
+\end{prop}
+
+\begin{proof}
+Suppose the projected lattice $U_0$ on the first $s$
+indices has been fixed over $\F_q$, where $s$ is a
+multiple of $e$. In passing to the next block $E_1^0$,
+fix the intersection $U_1$ with that block.
+This costs $O(e^3+\log(2k))$ in base-$q$ logarithm.
+Indeed if the least order in $U_1$ is $a\le k$, then
+\[
+             t^{a+e-1}E_1^0\subseteq U_1
+                    \subseteq t^a E_1^0 .
+\]
+To see the first inclusion multiply one element of
+order $a$ by $t^{e-1-i}x^i$ for $0\le i<e$. After removing
+$t^{a+e-1}$ these form a basis over $\F_q[[t]]$ by
+reduction modulo $t$. The intervening choices are
+bounded by counting all lattices between these two
+over $\F_q[[t]]$ in an arbitrary basis, using the
+triangular form of Section~2 with pivot range $0,\dots,e-1$
+after scaling.
+
+With these data fixed all gluings are given by
+$\F_q[[t]][x,y]$-linear maps
+\[
+                 U_0 \longrightarrow E_1^0/U_1
+\]
+zero on $t^k$ times the old ambient lattice. Indeed
+the map records the last coordinate modulo the intersection,
+and its inverse construction is the lifted graph.
+The space is a vector space over $\F_q$, of some
+dimension $D$. Use a fixed $\F_q$-basis for its coordinates.
+Over $K$ the gluing gives the new crossing block of
+$X$ by an injective linear map. For each old triangular
+basis row take its image in the new quotient, and
+reduce to the unique representative below the pivot
+orders of $U_1$. This is linear reduction, and these
+representatives give exactly the tails of the extended
+rows. Keeping just the first coefficients is injective
+by the recurrence of Section~2 with the diagonal data
+fixed. Thus $D\le se$.
+
+Fix the rank increment pattern of the $e$ new columns,
+at a cost of at most $2^e$ choices. The corresponding
+locus of gluings over $K$ has dimension bounded by
+\begin{equation}\label{step}
+        P_{s+e}-P_s+
+           \sum_{a=s+1}^{s+e}\big(e+\rho_s-\rk M_s(\alpha_a)\big).
+\end{equation}
+Indeed project successively to the columns of $X$
+and use Lemma~\ref{test} with
+$\Delta_a\le e+\rho_s-\rk M_s(\alpha_a)$.
+The new rows in the new columns are fixed by $U_1$.
+All ranks over $K(u)$ are algebraic conditions
+on the coefficients, by taking minors.
+
+To apply Lemma~\ref{segre} with few auxiliary variables,
+we can impose a weaker form of the rank pattern.
+Evaluate $u$ at a single $\tau\in K$ avoiding the finitely
+many roots of the factors preceding the $X_{ab}$ and such
+that all prefix ranks in the pattern are attained for
+every $\F_q$-gluing being counted. Such a $\tau$ exists
+since the finite list of gluings admits only finitely
+many bad values. Impose the pattern just at $\tau$.
+The dimension bound \eqref{step} still holds. In fact,
+when the evaluated rank is unchanged the proof of the
+second bound of Lemma~\ref{test} works at $\tau$.
+When it increases, the first bound there is at most
+$s+e-\rk M_s(\alpha_a)$, which is at most the
+corresponding potential increment plus the allowed
+error if we use the sharper
+\[
+      (a-1)-\rk M_s(\alpha_a)
+       = (a-1)-\rk M_{a-1}(\tau)
+            +\rk M_{a-1}(\tau)-\rk M_s(\alpha_a)
+\]
+and $\rk M_{a-1}(\tau)\le\rho_s+e$.
+Use the chosen old rank $\rho_s$ at $\tau$ throughout.
+
+For these evaluated ranks, project the columns of
+$M_{s+e}(\tau)$ to the quotient by the fixed span of
+the first $s$ columns. Require that the columns giving
+increments be independent in this quotient, an open
+condition. For every other new column write its projection
+as a linear combination of the preceding increment
+columns. This uses at most $e^2$ coefficients in all.
+The equations are of bidegree at most $(1,1)$ in
+the gluing coordinates and the coefficients of the
+linear combinations. Lemma~\ref{segre} now bounds
+the number with the prescribed pattern by $q$ to the
+power \eqref{step} times $\binom{D+e^2}{e^2}$,
+costing just $O(e^2\log(2l))$ extra in the logarithm.
+
+The errors in \eqref{step} along any complete path
+through the choices sum to at most
+$2le+\sum_a\Delta_a$, since the ranks at a fixed
+argument increase by at most one per column.
+The potentials telescope and $P_l\le l^2/4$.
+For precision in summing this path-dependent bound,
+view the choices as a tree branching first by diagonal
+lattice, then by rank pattern, then by gluing.
+The number of leaves is at most the largest product
+of branching numbers along a path, by induction or
+by assigning equal conditional probability to children.
+Every prefix can be continued by direct sum with the
+remaining ambient blocks. Using \eqref{defects}
+and adding the costs over the $l/e$ steps proves the claim.
+\end{proof}
+
+
+\section{Interpolation by short orbits}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume $k$ sufficiently large in terms of $r$. In the
+notation of Proposition~\ref{count} take $d=k$,
+$e=\lceil L^{1/3}\rceil$. Use the directions
+\[
+        (1,u,u^k,u^{k^2},\ldots,u^{k^{r-2}}).
+\]
+The forms of degree $k-1$ evaluated at these directions
+give a space of $L$ polynomials in $u$ of degree less
+than $k^{r-1}=O_r(L)$ by uniqueness of base-$k$ digits.
+
+One can choose distinct full degree-$e$ orbits with
+total cardinality
+\begin{equation}\label{orbits}
+           l=L+O_r\big(L\log(2L)/e+e\big)
+\end{equation}
+so that the restriction of the evaluation map to the
+chosen points is injective on this polynomial space.
+To see this put $b=\lceil\log_q(4 k^{r-1})\rceil<e$.
+While the kernel over $\F_q$ is nonzero, take in it a
+subspace of dimension $f$ equal to the smaller of $e-b$
+and the remaining dimension. Its nonzero polynomials
+together have at most
+$q^f k^{r-1}\le q^e/4$ roots in $\F_{q^e}$.
+At most $e q^{e/2}$ elements have degree less than $e$.
+Choose any degree-$e$ element outside the union of the
+root sets. Its orbit is new and the kernel dimension
+drops by at least $f$. This proves \eqref{orbits} with
+at most $\lceil L/(e-b)\rceil$ orbits. The construction
+is over $\F_q$, taking one evaluation into $\F_{q^e}$
+per orbit.
+
+Substitute $t$ times these directions in the polynomial
+ring, using one representative per orbit and reducing
+modulo $t^k$. This embeds $A_{r,k}$ into $E^0/t^k E^0$
+as a module with coordinate actions by these series.
+Indeed the same evaluations are injective on forms
+of every degree $j<k$ by multiplication by $z_1^{k-1-j}$
+before evaluation. In particular every ideal gives
+a distinct submodule stable under $t,x,y$ with
+$x=z_2$, $y=z_3$ acting as in Proposition~\ref{count}.
+Lifting by the truncation kernel gives lattices counted
+there. Substituting \eqref{orbits} and the chosen
+parameters proves the claimed estimate.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{lines} Companion manuscript,
+\emph{Dimension of the varieties of ideals in a truncated polynomial ring},
+\texttt{directions.tex}.
+\end{thebibliography}
+\end{document}
+

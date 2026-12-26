@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\title{What a generic line sees of a large Quot family\\
+\large A length inequality, its equality case, and sharp free ranks}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The elementary divisors on a generic line give a lower bound on
+each homogeneous layer of a finite length module. Equality in total
+length characterizes direct sums of powers-of-the-maximal-ideal
+quotients. We give sharp bounds in both directions for maps to and
+from truncated free modules. For families of asymptotically maximal
+dimension we prove stability in growing rank. Almost all the length
+is carried by a free subquotient of the expected depth. Free
+quotients of the original module can disappear at arbitrarily
+slowly growing depths. We realize these phenomena at every large
+length over every field.
+\end{abstract}
+
+\section{The two estimates from one line}\label{sec:line}
+
+Let $R=K[[x_1,\ldots,x_r]]$ over any field $K$, $r\ge2$,
+$\m=(x_1,\ldots,x_r)$, $F=R^e$, and $M=F/I$ of finite length.
+Allow a redundant frame. Write $A_j=R/\m^j$ and
+\[
+ N_j=\ell(A_j)=\binom{j+r-1}{r},\quad
+ B_j=\dim_K S_j=\binom{j+r-1}{r-1},\quad S=\gr R=K[x_1,\ldots,x_r].
+\]
+Set $N_j=0$ for $j\le0$ and $B_j=0$ for $j<0$.
+The length lost to the relations below degree $t$ is
+\[
+    \Delta_t=eN_t-\ell(M/\m^tM)
+             =\dim_K (I+\m^tF)/\m^tF .
+\]
+Restrict to the generic line $x_i=T_i z$ over $K'=K(T_1,\ldots,T_r)$
+with independent parameters, and write
+\[
+ M\otimes_R K'[[z]]
+       \simeq \bigoplus_{i=1}^e K'[[z]]/(z^{\lambda_i}),
+ \qquad 0\le\lambda_1\le\cdots\le\lambda_e.
+\]
+This is the line test of \cite{public} up to rescaling $z$ and
+extending scalars. No injectivity assumption is made. Put
+$c_s=\#\{i:\lambda_i<s\}$ and $H_j=\dim_K\m^jM/\m^{j+1}M$.
+
+\begin{theorem}[Line lengths]\label{thm:line}
+For every $j\ge0$ and $t\ge1$,
+\begin{align}
+ H_j&\ge (e-c_{j+1}) B_j,\label{eq:layer}\\
+ \sum_{i=1}^e N_{t-\lambda_i}
+      &\le \Delta_t
+            \le\sum_{i=1}^e (N_t-N_{\min(t,\lambda_i)}).
+                         \label{eq:both}
+\end{align}
+In particular $\ell(M)\ge\sum_i N_{\lambda_i}$.
+Equality in this last bound holds exactly when a change of basis
+of $F$ gives $I=\bigoplus_i\m^{\lambda_i} e_i$.
+\end{theorem}
+
+\begin{proof}[Proof of the inequalities]
+Let $G_j\subset S_j^e$ be the space of degree-$j$ initial forms
+of elements of $I$ of order at least $j$, including zero.
+Let $W_j\subset (K')^e$ be the analogous coefficient space of the
+line relations at $z^j$. Its dimension is $c_{j+1}$ by Smith form.
+Every element of $G_j$ evaluated at $T$ belongs to $W_j$.
+Choose $c_{j+1}$ coordinate positions giving an injective projection
+on $W_j$. The corresponding projection on $G_j$ is injective
+since evaluation of a polynomial at $T$ is injective.
+Thus $\dim G_j\le c_{j+1}B_j$. Subtracting from $eB_j$ gives
+\eqref{eq:layer}, and summing gives the upper bound on $\Delta_t$
+and the lower bound on total length.
+
+For the other direction write generators of $I$ as rows of a
+matrix $C$. Extend scalars and choose coordinates making the generic
+line the last coordinate axis. The row map modulo $\m^t$ has rank
+$\Delta_t$. Filter its source and target by powers of the ideal
+of the first $r-1$ variables. On the graded piece of order $h<t$
+it acts by copies of $C$ restricted to the line modulo $z^{t-h}$,
+one copy per degree-$h$ monomial in those $r-1$ variables.
+The rank of a filtered map dominates the sum of the graded ranks,
+since the images in each graded piece lie in the corresponding
+graded piece of the image. Hence
+\[
+ \Delta_t\ge
+ \sum_{h=0}^{t-1}\binom{h+r-2}{r-2}\sum_i(t-h-\lambda_i)_+
+          =\sum_i N_{t-\lambda_i},
+\]
+counting monomials by their degree in the first $r-1$ variables.
+\end{proof}
+
+\begin{proof}[Proof of the equality case]
+Suppose $\ell(M)=\sum_i N_{\lambda_i}$. Equality holds in every
+layer. The projection on $G_j$ just used is therefore onto
+$S_j^{c_{j+1}}$. In the projected coordinates the other entries of
+$W_j$ are given by a matrix over $K'$. Each of its coefficients
+multiplies all degree-$j$ forms in $T$ into degree-$j$ forms.
+It is constant. Indeed its denominator in lowest terms divides
+every monomial of degree $j$, whose greatest common divisor is one,
+and homogeneity then gives degree zero. Thus
+$W_j=K'\otimes_K V_j$ and $G_j=S_j\otimes_K V_j$ for subspaces
+$V_j\subset K^e$. These form a flag since multiplication preserves
+relations. Choose a constant basis so $V_j$ is spanned by the
+$e_i$ with $\lambda_i\le j$.
+
+We still have to remove the higher terms of the relations. Put
+$l=\lambda_e$. Then $\m^l F\subset I$ by vanishing of the layers
+from $l$ on. For $d=\lambda_i<l$ lift each monomial $p$ of degree
+$d$ to a relation starting with $p e_i$. Reduce the higher terms,
+in order up to degree $l-1$, using the descriptions of $G_j$.
+The degree-$j$ tail has entries only in positions $h$ with
+$\lambda_h>j$.
+
+Suppose the tails have no terms of positive shift less than
+$\delta$, where shift means degree minus $d$. Write $L_{ih}(p)$
+for the entry of shift $\delta$ in position $h$ with
+$\lambda_h>d+\delta$. On the line take $q(T)$ times the lift for
+$p$ minus $p(T)$ times the lift for $q$, another monomial of degree
+$d$. Its coefficient of $z^{d+\delta}$ lies in $W_{d+\delta}$.
+Consequently
+\[
+        q(T)L_{ih}(p)(T)=p(T)L_{ih}(q)(T).
+\]
+Again the common ratio $L_{ih}(p)/p$ is a polynomial, now homogeneous
+of degree $\delta$. Call it $c_{ih}$. Replacing each basis vector by
+$e_i+\sum_h c_{ih}e_h$ simultaneously eliminates these terms.
+The change is the identity modulo $\m$, hence preserves all $G_j$
+and $W_j$. Reducing the new tails again leaves the cleared shifts
+zero. Iteration gives the desired split relations modulo $\m^l F$,
+which suffice since $\m^l F\subset I$. They generate by equality
+of lengths. The converse follows by restriction to the line.
+\end{proof}
+
+\begin{cor}[Mass at minimum length]\label{cor:mass}
+Over $\F_q$ fix the list $\lambda$ and take $n=\sum_iN_{\lambda_i}$.
+Write $g=e-\#\{i:\lambda_i=0\}$ and $m_d=\#\{i:\lambda_i=d\}$.
+The Hall mass of modules with that line type, allowing zero padding,
+is
+\[
+ q^{-\sum_{i,j}(N_{\lambda_j}-N_{\lambda_j-\lambda_i})}
+ \prod_{d>0}\prod_{v=1}^{m_d}(1-q^{-v})^{-1}.
+\]
+The number of kernels with frame size $e$ is this mass times
+$q^{en}\prod_{v=0}^{g-1}(1-q^{v-e})$.
+\end{cor}
+\begin{proof}
+There is one isomorphism class. A map $A_i\to A_j$ has image of
+$1$ in $\m^{(j-i)_+} A_j$. On the top, endomorphisms give all
+block triangular matrices for the positive lengths ordered by size.
+Invertibility is tested on the diagonal blocks by Nakayama. This
+gives the mass. Generating $e$-tuples are counted by full rank on
+the top, and their stabilizers in the automorphism group are trivial.
+\end{proof}
+
+\section{Two free ranks at a finite depth}\label{sec:ranks}
+
+For $s\ge1$ let
+\[
+ i_s=\max\{g:A_s^g\hookrightarrow M/\m^s M\},\qquad
+ p_s=\max\{g:M\twoheadrightarrow A_s^g\}
+\]
+for $R$-linear maps over the ground field. Every surjection as
+shown factors through the truncation and splits there, so $p_s\le i_s$.
+
+\begin{theorem}[Sharp losses]\label{thm:ranks}
+For $1\le s\le t$,
+\begin{equation}\label{eq:ranks}
+ e-i_s\le c_s,\qquad e-p_s\le B_{s-1}c_s,\qquad
+ c_s\le\left\lfloor\frac{\Delta_t}{N_{t-s+1}}\right\rfloor .
+\end{equation}
+In particular, under just $\Delta_t\le D$, the minimum possible
+$i_s$ is $(e-Q)_+$ and the minimum possible $p_s$ is
+$(e-B_{s-1}Q)_+$, where $Q=\lfloor D/N_{t-s+1}\rfloor$ and $D\ge0$.
+\end{theorem}
+
+\begin{proof}
+The last inequality follows from \eqref{eq:both}. Work with the
+row and column images of $C$ over $A_s$. In either image take the
+first nonzero term in order of increasing total degree, then
+coordinate position, then a monomial tie order compatible with
+multiplication. At most $c_s$ positions occur. Indeed, choose one
+witness per occurring position. Its lowest homogeneous part evaluated
+at $T$ has first nonzero coordinate there. These vectors are
+independent by triangularity. Multiplying each line witness of order
+$d$ by $z^{s-1-d}$ gives all of them as coefficients in the last
+layer of the line image modulo $z^s$. That layer of the image
+(intersection with $z^{s-1}$ times the target) has dimension $c_s$
+for rows and columns alike, by Smith form.
+
+The unoccupied row-image positions give the asserted embedding.
+For the column image $J_s\subset A_s^b$, where $b$ is the number
+of rows of $C$, one has
+\[
+                   e-p_s=\dim_K J_s/\m J_s.
+\]
+Indeed $\Hom_R(M,A_s)$ is the kernel of $A_s^e\to J_s$.
+Its residues in $K^e$ are the kernel of the induced surjection
+$K^e\to J_s/\m J_s$. Independent residues lift to a surjection to
+the corresponding number of copies of $A_s$ by Nakayama, and every
+such surjection has independent residues. In each occupied position
+the minimal initial monomials for divisibility form an antichain.
+Padding by powers of $x_1$ to degree $s-1$ injects that antichain
+into the degree-$s-1$ monomials. Lifts generate by elimination
+in the finite truncation. This proves \eqref{eq:ranks}.
+
+For sharpness work modulo $\m^t F$. Impose the relations
+$x_1^{s-1} e_j$ in $\min(Q,e)$ positions. They cost $N_{t-s+1}$
+each in defect. No larger free module than the asserted minimum
+can embed, since multiplication by $x_1^{s-1}$ has image of
+dimension $e-\min(Q,e)$ in the depth-$s$ truncation.
+For the other minimum partition $\min(e,B_{s-1}Q)$ positions
+into at most $Q$ blocks of size at most $B_{s-1}$. In each
+nonempty block $E$ impose just the relation
+\[
+                         \sum_{h\in E} p_h e_h=0
+\]
+for distinct monomials $p_h$ of degree $s-1$ within the block.
+It has the same defect cost, by projecting to one entry. In a
+map to $A_s$ all these positions must have zero residue by linear
+independence of the monomials. The remaining positions give a free
+quotient of the claimed rank.
+\end{proof}
+
+The ranks need not coincide. Even $i_s$ can detect the field.
+Over $\F_2$ in $A_2^2$ with three variables impose
+$x_1e_1,x_2e_2,x_3(e_1+e_2)$. Every nonzero residue direction
+has a linear annihilator, so $i_2=0$. Over a larger field a
+direction different from these three has independent multiples
+by the three variables, and $i_2=1$. The formula through $J_s$
+makes $p_s$ unchanged by extension.
+
+
+\section{Saturation in growing rank}\label{sec:stability}
+
+Now fix $r\ge3$ and allow the rank $e$ to vary with $n$ subject to
+$n/e\to\infty$. Write $\alpha=(r-1)/r$ and set
+\[
+ k=(r!n/e)^{1/r},\quad t=\lfloor k\rfloor,\quad
+ D_e(n)=\tfrac14\left(\frac{e k^{r-1}}{(r-1)!}\right)^2 .
+\]
+For a rank-$e$ vector bundle on a smooth quasi-projective $r$-fold
+over an algebraically closed field, the full and punctual length-$n$
+Quot dimensions are both asymptotic to $D_e(n)$ by \cite{rigidity}.
+A family here means a locally closed subvariety of the Quot scheme.
+
+\begin{theorem}[Growing-rank stability]\label{thm:stable}
+In any sequence of irreducible families of dimension
+$(1-o(1))D_e(n)$, the general member has a support point whose
+local summand $M$ satisfies the following equivalent conditions.
+\begin{enumerate}
+\item $\Delta_t=o(n)$.
+\item $\sum_{j\ge0}|H_j-eB_j{\bf1}_{j<t}|=o(n)$.
+\item The generic line length $\sum_i\lambda_i$ is $(1-o(1))ek$.
+\item For some $s\le t$ with $s/k\to1$ one has $i_s=(1-o(1))e$.
+\end{enumerate}
+The equivalence holds for arbitrary local summands of length at
+most $n$ over any fields. Each condition implies $\ell(M)\sim n$.
+In (4) there is a submodule $P\subset M$ surjecting onto
+$A_s^{i_s}$ with both the colength of $P$ and the kernel length
+$o(n)$. Also $p_s/e\to1$ at any depths $s\le t$ with
+\begin{equation}\label{eq:actual}
+            B_{s-1}\Delta_t=o(eN_{t-s+1}).
+\end{equation}
+In particular such depths can tend to infinity.
+\end{theorem}
+
+\begin{proof}[Proof of the equivalence]
+Since $eN_t\sim n$, (1) forces length $\sim n$. The sum in (2)
+equals $\Delta_t+\ell(\m^t M)$, giving (1)$\Leftrightarrow$(2).
+By Theorem~\ref{thm:line},
+\[
+ \frac1e\sum_i (\lambda_i/k)^r\le 1,\qquad
+ \frac1e\sum_i ((t-\lambda_i)_+/k)^r\le \Delta_t/n .
+\]
+Thus (1) implies (3) by the power mean inequality.
+Conversely (3) and the first inequality imply
+$e^{-1}\sum_i|\lambda_i/k-1|\to0$. Indeed $x^r-1-r(x-1)$
+is nonnegative for $x\ge0$ and dominates a positive multiple
+of $|x-1|$ outside any fixed neighborhood of one. The upper bound
+in \eqref{eq:both}, using
+$N_t-N_{\min(t,\lambda_i)}\le B_{t-1}(t-\lambda_i)_+$,
+now gives (1).
+
+Assuming (1), take $s=t-\lceil\eta k\rceil$ for $\eta\downarrow0$
+with $\Delta_t/n=o(\eta^r)$. Then \eqref{eq:ranks} gives (4).
+Conversely (4) implies $\ell(M/\m^t M)\ge i_s N_s\sim n$.
+Lift generators of the embedded copy in the depth-$s$ truncation
+to generate $P$ in $M$. Reduction maps $P$ onto this copy, so
+the two losses sum to $\ell(M)-i_sN_s=o(n)$. Finally
+\eqref{eq:actual} works by \eqref{eq:ranks}, and it holds at
+every fixed depth under (1).
+\end{proof}
+
+
+\begin{proof}[Proof for large families]
+We specify the uniformity needed from \cite[\S\S3--4]{rigidity}.
+Stratify by support lengths $h_i$. Support positions cost at most
+$rn=o(D_e(n))$. For fixed $C$ the total cost at $h_i\le Ce$ is
+$O_{r,C}(en)=o(D_e(n))$, for example by using $r$ matrices and a
+frame. Above this cutoff use $(1+\epsilon)D_e(h_i)$ with $C$
+sufficiently large depending only on $r,\epsilon$. Since
+$\sum h_i^{2\alpha}\le n(\max h_i)^{2\alpha-1}$, this forces a
+largest support of length $h\sim n$. All others now cost $o(D_e(n))$.
+The largest local family must itself reach the leading bound.
+The argument uses only the dimension bounds for constructible
+strata, so we may mark points and trivialize the bundle locally.
+
+For this punctual family take the initial-data strata of
+\cite[\S4]{rigidity}. They have Borel staircases of sizes $h_j$
+in the $e$ positions with $\sum_jh_j=h$. Put $H=h/e$ and
+$c=(r!)^\alpha/(2(r-1)!)$. The bound before squaring in
+\cite[\S3]{rigidity} gives, on a stratum attaining the dimension,
+\[
+ (1-o(1))ceH^\alpha\le\sum_j b_j
+                 \le c\sum_j h_j^\alpha+o(eH^\alpha)
+                 \le (1+o(1))ceH^\alpha .
+\]
+Here $b_j$ is the band cost in position $j$. Its positive error
+$(b_j-ch_j^\alpha)_+$ sums to $o(eH^\alpha)$ by the uniform scalar
+bound above a fixed threshold and bounded cost below it, then
+letting the threshold grow. The other sign therefore also sums
+to $o(eH^\alpha)$.
+
+For $x_j=h_j/H$ the average of $1+\alpha(x_j-1)-x_j^\alpha$
+tends to zero. This function dominates a positive multiple of
+$|x_j-1|$ off any fixed neighborhood of one, including at infinity.
+Thus all but $o(e)$ positions have $h_j\sim H$ and
+$b_j\sim c h_j^\alpha$, uniformly after a diagonal choice.
+By the scalar rigidity lemma of \cite[\S3]{rigidity} their
+staircases contain all monomials of degree below $(1-o(1))k$.
+Otherwise a sequence of offending positions would contradict that
+lemma. The order used there takes lowest total degree first.
+Counting standard terms below $t$ thus gives
+$\ell(M/\m^tM)\ge(1-o(1))n$.
+
+For each $n,e$ the stratifications just used are finite and the
+length test is constructible by ranks on support strata. If a
+fixed relative violation persisted at general members along a
+subsequence, the same proof applied to a largest stratum in that
+locus would contradict the violation. This proves the assertion.
+\end{proof}
+
+At bounded rank this forces the full truncation at some $s\sim k$,
+since $i_s=e$ implies equality of lengths at depth $s$. The
+next section describes the additional freedom when $e\to\infty$.
+
+
+\section{Which early relations can survive?}\label{sec:realize}
+
+\begin{theorem}[Prescribed relations with one position free]\label{thm:jets}
+Suppose $e\to\infty$ and $n/e\to\infty$. Set $a=e-1$ and impose
+any submodule $L\subset R^a$ as relations in the first $a$
+positions of $F$. A punctual family of length $n$ and dimension
+$(1-o(1))D_e(n)$ with these relations exists if and only if
+\begin{equation}\label{eq:jet}
+     aN_t-\ell(R^a/(L+\m^t R^a))=o(n).
+\end{equation}
+The sufficiency construction, defined over the field of the
+relations, preserves exactly the given jets on the first $a$
+positions up to a depth $j\sim k$. It gives a Grassmannian with
+$q^{(1+o(1))D_e(n)}$ points over every $\F_q$ of definition, with
+uniform error.
+\end{theorem}
+
+\begin{proof}
+Necessity follows by base change and Theorem~\ref{thm:stable},
+since the left side of \eqref{eq:jet} is bounded by $\Delta_t$.
+Write $U_v=\ell(R^a/(L+\m^v R^a))$, $b_v=U_{v+1}-U_v$.
+The fractional layer loss $1-b_v/(aB_v)$ is nondecreasing.
+Indeed take a monomial initial submodule of the initial forms.
+In a uniform position sample a uniform monomial of degree $v+1$
+and delete one variable with probability proportional to its
+exponent. Each possible predecessor has probability
+$(v+r)/((v+1)B_{v+1})=1/B_v$ conditional on the position.
+A predecessor in the monomial submodule forces the successor
+into it.
+
+Choose $\eta\downarrow0$ with $\eta k\to\infty$ and the loss
+in \eqref{eq:jet} equal to $o(\eta n)$. Put $j=t-\lceil\eta k\rceil$.
+Then
+\[
+  1-\frac{b_j}{aB_j}
+          \le\frac{aN_t-U_t}{a(N_t-N_j)}=o(1).
+\]
+Also $C_j=U_j+\lceil b_j/2\rceil\sim n$ and
+$C_j\le aN_{j+1}\le n-\Omega_r(\eta n)$.
+In $R^a/(L+\m^{j+1}R^a)$ the degree-$j$ layer is in the socle.
+Vary a $\lfloor b_j/2\rfloor$-plane of relations in it. The length
+is $C_j$ and reduction modulo $\m^j$ gives exactly the prescribed
+quotient there. In the last position take a fixed curvilinear
+quotient of length $n-C_j$. The varying plane is recovered by
+taking the active kernel modulo $L+\m^{j+1}R^a$. This realizes
+the Grassmannian of dimension $\lfloor b_j^2/4\rfloor\sim D_e(n)$
+as a closed family. Its point count follows from the Gaussian
+binomial formula.
+\end{proof}
+
+\begin{cor}[Two limits of stability]\label{cor:fail}
+Under the hypotheses on $n,e$ in Theorem~\ref{thm:jets}, at every
+sufficiently large length one can realize each of the following
+in families of dimension $(1-o(1))D_e(n)$ over any field, with
+all $e$ generators minimal.
+\begin{enumerate}
+\item Given any $d\to\infty$ with $d=o(k)$, one has $p_d=e$
+and $p_{d+1}=0$ throughout the family.
+\item Given any $s\sim k$, one has $i_s=p_s=0$ throughout the family.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For the first assertion impose the block relations of
+Theorem~\ref{thm:ranks} in degree $d$ on all $a$ positions in
+$\lceil a/B_d\rceil=o(e)$ blocks. Their loss at $t$ equals
+$\lceil a/B_d\rceil N_{t-d}=o(n)$. In the construction require
+also $\eta n\gg N_d$ with ratio tending to infinity. Replace
+the last position by the monomial quotient keeping every monomial
+of degree below $d$, then only powers of $x_r$ to reach length
+$n-C_j$. The entire depth-$d$ truncation is free. All residues
+of maps to $A_{d+1}$ must vanish by the block equations and the
+relation $x_1^d$ in the last position. This also gives vanishing
+at all larger depths by reduction.
+
+For the second assertion take $L=0$ and enlarge $\eta$ if needed,
+still tending to zero, so that $j\le s-2$. Use the curvilinear
+last position in direction $x_r$. Now $x_1^{s-1}$ annihilates the
+whole module and is nonzero in $A_s$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{public} N.~Etz and J.~Gray,
+\emph{The Brian\c con--Iarrobino conjecture, Hall mass of line-separated
+modules, and Hankel moments of Gorenstein Hilbert schemes},
+\href{https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points}{public manuscript}, December 2026.
+\bibitem{rigidity} \emph{What a large family of finite schemes forces},
+companion manuscript, \texttt{rigidity.tex}.
+\end{thebibliography}
+\end{document}

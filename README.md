@@ -68,3 +68,7 @@ pdflatex -interaction=nonstopmode -halt-on-error Briancon-Iarrobino-Conjecture-H
 Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
+
+## Research drafts
+
+- [Local algebra counting and reconstruction (26 December 2026)](research-drafts/local-algebra-counting-2026-12-26/): five exact draft manuscripts on rectangular Hankel recovery, generic line rigidity, layer lower bounds, kernel flags and two-plane sections; fixed-field unrestricted quarter bound remains open. Dated source provenance and finite verification notes.

@@ -1,0 +1,536 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\ordx}{ord_x}
+\title{Cutting a finite module along two planes\\
+\large Rational curves, flags and a bound using successive sections}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider any sequence of extensions of punctual cyclic modules on
+two transverse planes. We bound the logarithmic number of submodules
+by the sum of two squares, one per plane. Each cyclic module contributes
+the square root of its length inside its own square. The proof chooses
+curves over the ground field by controlling the sum of their contacts
+and counts lattices with stable flags. We apply the estimate to
+arbitrary punctual quotients in three variables by cutting along
+a word in two smooth parameters. In particular a short product
+with small image suffices for the quarter bound.
+\end{abstract}
+
+\section{The planar estimate}\label{sec:plane}
+
+Let $R=k[[x,y,t]]$, $k=\F_q$. Write $\mathcal I(M)$ for all
+$R$-submodules of a finite length module, with no length specified.
+Take $s$ cyclic modules $A_i$ of positive lengths $n_i$ at the
+origin. In family $P$ take $A_i=k[[x,t]]/I_i$ with $y=0$, in
+family $Q$ take $A_i=k[[y,t]]/I_i$ with $x=0$. Allow either family
+to be empty. Put
+\[
+       B_P=\sum_{i\in P}\sqrt{n_i},\qquad
+       B_Q=\sum_{i\in Q}\sqrt{n_i},\qquad V=\sum_i n_i .
+\]
+
+\begin{theorem}\label{thm:plane}
+Suppose $M$ has a filtration whose successive factors are the
+$A_i$, or subquotients of them, in any order. Then
+\begin{equation}\label{eq:plane}
+ \log_q\#\mathcal I(M)\le B_P^2+B_Q^2
+                   +O(V\log(2+V)+s(B_P+B_Q)).
+\end{equation}
+All constants are absolute. One can replace the two squares by
+the sum of $e(I_i,I_j)$ over unordered pairs of distinct indices
+in the same family, where $e(I,J)$ is mixed multiplicity.
+\end{theorem}
+
+The bound also applies to subquotients of $M$. For an exact
+sequence $0\to E\to M\to F\to0$, fix the intersection $K$ in
+$E$ and image $U$ in $F$ of a submodule. The remaining choices
+are empty or a torsor for $\Hom_R(U,E/K)$ by the splitting
+description. The split sum attains the latter count for every
+pair. Hence splitting an actual filtration never decreases
+the count. A subquotient can be enlarged to its ambient module
+by taking inverse images of submodules. It suffices to prove
+Theorem~\ref{thm:plane} for $\bigoplus_i A_i$.
+
+\section{Choosing curves over the ground field}\label{sec:curves}
+
+Work in $S=k[[x,t]]$ with a finite-colength proper ideal $I$.
+For another such ideal $J$ use the normalization
+\[
+ e(I^aJ^b)=a^2e(I)+2ab\,e(I,J)+b^2e(J)
+\]
+for Hilbert--Samuel multiplicities. Over an algebraic closure
+the intersection number $\iota(f,g)=\ell(S/(f,g))$ of general
+members of $I,J$ is $e(I,J)$ by Teissier's theorem
+\cite[Theorem~4.5]{trung}. Here a parameter ideal has
+multiplicity equal to colength. We recall an elementary way to
+obtain the following two upper bounds.
+\begin{equation}\label{eq:mixed}
+ e(I,J)\le\sqrt{e(I)e(J)},\qquad e(I)\le2\ell(S/I).
+\end{equation}
+For colength $c$, $\sqrt{c(IJ)}\le\sqrt{c(I)}+\sqrt{c(J)}$.
+Indeed after taking initial ideals the product of the initials
+is contained in the initial of the product. For monomials the
+complements of the upper regions have areas the colengths.
+On each ray the distance to the product region is at most the
+sum of the two distances. Integrate in polar coordinates and use
+the $L^2$ triangle inequality as in \cite{common}. Apply this to
+powers, divide by the power and pass to the limit to get
+$\sqrt{e(IJ)}\le\sqrt{e(I)}+\sqrt{e(J)}$. Iterating the colength
+inequality before passing to the limit gives $e(I)\le2c(I)$.
+Together with the polynomial identity these prove \eqref{eq:mixed}.
+
+
+\begin{lemma}[Simultaneous contacts]\label{lem:contact}
+Within one family of $s'$ indices, put $d_i=\ell(S/(I_i,x))$,
+$u_i=\ord I_i$. There exist $f_i\in I_i$ over $k$ with
+$f_i(0,t)$ of order $d_i$, pairwise without common geometric
+components, satisfying
+\[
+     \sum_{i<j}\iota(f_i,f_j)
+         \le \sum_{i<j}e(I_i,I_j)+O(s'\sum_i u_i).
+\]
+\end{lemma}
+\begin{proof}
+Use normalized additive Haar measure on each $I_i$, independently,
+conditioning on the coefficient of $t^{d_i}$ in $f_i(0,t)$ being
+nonzero. This event has probability $1-1/q$.
+For a geometric branch let $v$ be the order on the normalization
+(with value infinity on its defining ideal). Write
+$b=\min(v(x),v(t))$ and $a=v(I_i)$. Choose a generator $g$ of
+$I_i$ defined over $k$ with $v(g)=a$ and a coordinate $z$ with
+$v(z)=b$. For $h\ge1$ the $k$-subspace given by $v(f)\ge a+h$
+has codimension at least $\lceil h/b\rceil$ in $I_i$. Indeed
+$g,z g,z^2g,\ldots$ up to that many terms have distinct smaller
+orders. Hence
+\[
+ \mathbb E[v(f_i)-a]\le
+          (1-1/q)^{-1}\sum_{h\ge1}q^{-\lceil h/b\rceil}\le2b.
+\]
+The same proof with total order gives $\mathbb E\ord(f_i)\le u_i+2$.
+
+For any fixed geometric curve $G$, sum this estimate over branches
+with multiplicity. The sum of the $b$'s is $\ord G$ and the sum
+of their orders of $I_i$ equals $\iota(I_i,G)$, the intersection
+against a general geometric member, by simultaneous avoidance of
+finitely many proper linear subspaces. We obtain
+\[
+                 \mathbb E\iota(f_i,G)
+                      \le \iota(I_i,G)+2\ord G .
+\]
+Here the branch formula follows by additivity on products and
+normalizing each reduced branch. The finite-length discrepancy
+between the branch ring and its normalization has equal kernel and
+cokernel lengths for multiplication by any given element.
+
+Choose a fixed general geometric $G_i\in I_i$ with
+$\ord G_i=u_i$ and $\iota(I_j,G_i)=e(I_i,I_j)$.
+Condition first on $f_j$, then use
+$\iota(I_i,f_j)\le\iota(G_i,f_j)$ and the same estimate again.
+This gives
+\[
+       \mathbb E\iota(f_i,f_j)
+              \le e(I_i,I_j)+2u_i+2u_j+4 .
+\]
+Finite expectation excludes shared components almost surely.
+Choose one realization with total at most its expectation.
+\end{proof}
+
+In particular $u_i\le\sqrt{2n_i}$ by counting the monomials of
+degree below $u_i$. The lemma is valid also for repeated ideals.
+It asks for no single rational member to attain all generic minima.
+
+\section{Lattices and flags}\label{sec:flags}
+
+For a nilpotent map on a space of dimension $d$, write $p_j$ for
+the number of Jordan blocks of length at least $j$. The number of
+full stable flags lies between
+\[
+             q^{b(p)}\quad\text{and}\quad 2^d d!\,q^{b(p)},
+       \qquad b(p)=\sum_{j\ge1}\binom{p_j}{2}.
+\]
+Indeed classify the first line by lying in the kernel intersected
+with the $(j-1)$st image but outside the $j$th image. Each nonempty
+stratum has between $q^{p_j-1}$ and $2q^{p_j-1}$ lines. Quotienting
+reduces only $p_j$ by one, as seen on the ranks of powers. Induct
+as in \cite[\S2]{branches}. We use also that the dimension of the
+commuting algebra is $\sum_j p_j^2$, by summing the smaller length
+over all pairs of blocks.
+
+
+Use the curves of Lemma~\ref{lem:contact}. In family $P$ put
+$D=k[[x]]$, $F=k((x))$ and $E_i=S/(f_i)$. Each $E_i$ is free
+of rank $d_i$ over $D$ by Weierstrass preparation. A submodule
+of the sum of the $A_i$ lifts to a full lattice $L$ of the
+$E_i$ containing the sum of $I_i/(f_i)$. Count such $L$ together
+with a full $t$-stable flag on $L/xL$. Its $t$-action is nilpotent
+because $L$ has finite colength and $t$ acts nilpotently modulo
+$x$ on each ambient summand.
+
+Filter by final segments of the ordered summands. The diagonal
+lattices $L_i$ have the form $J_i/(f_i)$ with $I_i\subseteq J_i$.
+The induced filtration is split over $D$, since each successive
+quotient is free. Modulo $x$ the flag induces full stable flags
+on the diagonal pieces and a shuffle of their steps.
+
+\begin{lemma}\label{lem:diag}
+The diagonal lattices, their flags and the shuffle together
+cost $O(V\log(2+V))$ in base-$q$ logarithm.
+\end{lemma}
+\begin{proof}
+For each $i$ the choice of $J_i$ costs $O(n_i)$ by
+\cite[Theorem~1.1]{common} in two variables, removing the output
+list as in \cite[Lemma~2.2]{flags}. Put $W=S/J_i$ and $T=W[x]$.
+Reduction modulo $x$ exhibits $J_i/xJ_i$ as an extension of a
+free rank-one $k[[t]]$-module by $T$, hence a split sum. Thus
+\[
+ \dim\End_{k[[t]]}T\le\dim\Hom_S(J_i,W)=2\ell(W).
+\]
+The injection uses $J_i\to T$ and $T\subset W$. For the equality
+apply the two-variable Euler identity of \cite{briancon}, or the
+Koszul resolution for the two commuting operators on $W$.
+It gives $\dim\Hom_S(J_i,W)=\ell(W)+\dim\End_S W=2\ell(W)$.
+Reducing $0\to L_i\to E_i\to W\to0$ modulo $x$ exhibits $L_i/xL_i$
+as an extension of a cyclic $k[[t]]$-module by $T$. Its endomorphism
+dimension is at most $2n_i+3d_i$, by left exactness in both
+arguments and the cyclic block formula. Use the upper flag bound
+and $d_i\le n_i$. Finally the shuffle has at most $V!$ choices.
+\end{proof}
+
+\begin{lemma}\label{lem:off}
+For fixed diagonal data and shuffle, the cost of the lattice
+and flag is at most $\sum_{i<j,\ i,j\in P}\iota(f_i,f_j)$.
+\end{lemma}
+\begin{proof}
+We give the triangular argument of \cite[\S2]{branches} for these
+curves. Use row vectors. Fix bases of the $L_i$ adapted to their
+flags modulo $x$, with $t$-matrices $T_i$. Relative to the diagonal
+bases over $F$, the lattice with flag is given by the rows of a
+block upper unitriangular $G$. Indeed choose lifts through the
+final-segment filtration adapted to both flags modulo $x$. Such
+a basis is obtained by lifting a basis on each piece at its first
+step of the given flag. The diagonal coordinates can be corrected
+to the fixed ones by subtracting $x$ times lifts in the same
+final segment.
+
+Let $B_{ij}$ be the $D$-lattice of integral blocks from $i$ to $j$
+whose reductions respect the shuffle. Each entry belongs to $D$
+or $xD$ according as its target step precedes or follows its source
+step. These conditions are closed under composition for matching
+indices. The lattices are stable under the two diagonal actions.
+Left multiplication by block unitriangular matrices with these
+off-diagonal entries preserves the data. Reduce $G_{ij}$ modulo
+$B_{ij}$ in order of increasing $j-i$, since such a change otherwise
+affects only later entries.
+
+The condition on the $(i,j)$ block of
+$G\operatorname{diag}(T_i)G^{-1}$ is
+\[
+             \Phi(G_{ij})+H_{ij}\in B_{ij},\qquad
+             \Phi(Z)=ZT_j-T_i Z ,
+\]
+where $H_{ij}$ depends only on earlier entries. The determinant
+of $\Phi$ is, up to sign, the resultant of the distinguished
+polynomials of $f_i$ and $f_j$ in $t$. Indeed the characteristic
+polynomial on $L_i\otimes_D F=E_i\otimes_D F$ is the distinguished
+polynomial itself, and triangularizing over an algebraic closure
+gives the pairs of root differences with multiplicities.
+The determinant is nonzero and has $x$-order $\iota(f_i,f_j)$,
+since the same resultant is the determinant of multiplication
+by the second polynomial on $E_i$. These arguments allow repeated
+components within a single curve. By Smith form the number of
+choices for the reduced block is at most
+$|\Phi^{-1}B_{ij}/B_{ij}|=q^{\iota(f_i,f_j)}$.
+Multiplying proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+Lift a submodule of the two families together. Take its projection
+$L$ to $P$ and intersection $L'$ with $Q$. Fix the lists $p,p'$
+of block counts on $L/xL,L'/yL'$ for $t$, at cost $O(V)$ by
+counting compositions. The two lemmas and the lower flag bound
+give the sum of the contacts inside the two families, plus
+$O(V\log(2+V))$, minus $b(p)+b(p')$.
+Each gluing is determined by a map from $L$ to the second ambient
+module modulo $L'$. It kills $xL$ and lands in the kernel of $y$,
+a submodule of $y^{-1}L'/L'\simeq L'/yL'$ over $k[[t]]$. Thus
+gluing adds at most $\sum_j p_jp'_j$. Completing squares,
+\[
+          \sum_j p_jp'_j-b(p)-b(p')
+            \le \tfrac12\sum_j(p_j+p'_j)\le V/2 .
+\]
+Apply Lemma~\ref{lem:contact} and \eqref{eq:mixed}. This proves
+both assertions.
+\end{proof}
+
+\section{A word in two parameters}\label{sec:word}
+
+Let $A=R^e/K$ have length $n$, let $d=(6n/e)^{1/3}$, and put
+\[
+             \Lambda=ed^2/2,\qquad D=\Lambda^2/4
+                         =\tfrac38 edn .
+\]
+Assume $n/e\to\infty$. A word $w=w_1\ldots w_l$ has letters in
+$\{x,y\}$. Write $f_j=w_1\cdots w_j$, $f_0=1$, and
+\[
+       h_j=\ell(f_{j-1} A/f_j A),\qquad
+       C_z(w,A)=\sum_{j:w_j=z}\sqrt{h_j}\quad(z=x,y).
+\]
+One may take $x,y$ to be any two members of a formal coordinate
+system over $k$.
+
+\begin{theorem}[Successive sections]\label{thm:word}
+Suppose the quotients under consideration each admit such a word
+and parameters with $l=O(d)$ and $\ell(f_l A)=o(n)$ uniformly.
+Their logarithmic count is at most
+\begin{equation}\label{eq:word}
+    \sup_A\ e\big(C_x(w,A)^2+C_y(w,A)^2\big)+o(D),
+\end{equation}
+where one may choose the word and coordinates separately for
+each quotient. The error is uniform in the field.
+In particular the quarter bound $D+o(D)$ holds whenever
+\[
+           \ell(x^a y^b A)=o(n),\qquad
+                     \max(a,b)\le(3/8+o(1))d .
+\]
+Either exponent can be zero.
+\end{theorem}
+
+\begin{lemma}[Forgetting a small image]\label{lem:small}
+In any fixed ambient dimension $r\ge3$, define
+$D_{r,e}(n)=e^{2/r}(r!n)^{2-2/r}/(4((r-1)!)^2)$.
+For a fixed element $f$ and $e=o(n)$ the fibers of
+$K\mapsto K+fR^e$ on length-$n$ quotients with
+$\ell(fA)=o(n)$ have logarithmic count $o(D_{r,e}(n))$.
+\end{lemma}
+\begin{proof}
+Put $J=K+fR^e$, $L=(K:f)$ and $v=\ell(fA)$. Then
+$R^e/L\simeq fA$ via multiplication. Specifying $L$ costs
+$O_r(e^{2/r}v^{2-2/r}+ev)$ by \cite[Lemma~2.2]{flags}, applied
+in $r$ variables. Given $J,L$ the projection $J\to fA$ modulo
+$K$ determines $K$. Its cost is bounded by
+$\dim\Hom_R(J,R^e/L)$. For any fixed positive integer $p$ take
+graphs into $p$ copies of the target, lifting to $R^{(p+1)e}$.
+They form an algebraic family of colength $n-v+pv$, of dimension
+$p\dim\Hom_R(J,R^e/L)$, as in \cite{cuts}. Over the algebraic
+closure the Quot bound of \cite{rigidity} gives
+\[
+ \limsup\frac{\dim\Hom_R(J,R^e/L)}{D_{r,e}(n)}
+                    \le(p+1)^{2/r}/p .
+\]
+Send $p$ to infinity. The length $v$ can be specified at
+negligible cost, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:word}]
+Working in the chosen coordinates costs only $3en$ to undo, even
+when the parameters are nonlinear and depend on the quotient.
+In the new presentation specify the three original multiplication
+operators by their values on the $e$ frame vectors. These determine
+the operators since they commute with the new variables, and thus
+recover the original kernel. The word costs $O(d)$, so these
+costs together are $o(D)$. By Lemma~\ref{lem:small} replace $A$
+by $A/f_l A$. The sections are unchanged since $f_l A\subset f_j A$.
+
+We recall precisely the sparse input. The successive records of
+\cite[\S3]{sparse} at a scale $T\to\infty$, $T=o(d)$, have cost
+$o(D)$ and give for each record a common quotient $B$ of $R^e$
+surjecting onto all remaining candidates, with $\ell(B)\le n+o(n)$.
+Indeed in that argument the residual interval has width $O(T\Lambda)$
+and the record cost is
+$O(D T^{-1+\theta}+ne(n/e)^{\theta/3})$ for fixed $0<\theta<1$,
+apart from $O(n+e)$ for the shapes. Take the quotient by the
+lower endpoint. This applies at the new length $n-o(n)$.
+Replace $B$ also by $B/f_l B$.
+
+Filter $B$ by the products $f_j$. Each factor of length $h'_j$
+is killed by $w_j$ and generated by at most $e$ elements over
+the corresponding plane. Filter again by these generators to get
+cyclic factors. They contribute at most $\sqrt{e h'_j}$ inside
+their square by Cauchy--Schwarz. Moreover
+\[
+ h'_j\ge h_j,\quad \sum_j(h'_j-h_j)=o(n),\qquad
+ \sum_j\sqrt e\,(\sqrt{h'_j}-\sqrt{h_j})
+             \le\sqrt{el\sum_j(h'_j-h_j)}=o(\Lambda).
+\]
+Here we use the epimorphism on every section. There are $O(ed)$
+factors and $B_P+B_Q=O(\Lambda)$, so the error of
+Theorem~\ref{thm:plane} is $o(D)$. Counting all submodules of
+$B$ bounds the remaining choices and proves \eqref{eq:word}.
+Finally, for a word with $a,b$ occurrences, Cauchy--Schwarz gives
+$C_x^2+C_y^2\le\max(a,b)n$, proving the last assertion.
+\end{proof}
+
+
+\section{Higher dimension and the cost of ignoring high powers}
+\label{sec:more}
+
+We now allow $r\ge3$ variables. Work in
+$R=k[[x,y,t,z_4,\ldots,z_r]]$ and put
+$d=(r!n/e)^{1/r}$. Then
+\[
+ D_{r,e}(n)=\frac{e^2d^{2r-2}}{4((r-1)!)^2}
+           =\frac{r}{4(r-1)!}\,en d^{r-2}.
+\]
+The following version uses only lengths. An empty product equals one.
+
+\begin{cor}\label{cor:many}
+Suppose $a,b,d_4,\ldots,d_r$ are nonnegative integers $O_r(d)$
+and the image on $A$ of the ideal
+\[
+                   (x^a y^b,z_4^{d_4},\ldots,z_r^{d_r})
+\]
+has length $o(n)$. Suppose also
+\[
+           \max(a,b)\prod_{i=4}^r d_i
+                 \le \left(\frac{r}{4(r-1)!}+o(1)\right)d^{r-2}.
+\]
+Then the logarithmic count is at most $D_{r,e}(n)+o(D_{r,e}(n))$.
+The parameters and exponents can again vary with the quotient.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{lem:small} successively to the bounded list of
+powers and the product, since the intermediate lengths are all
+$n-o(n)$. The sparse records in dimension $r$ give a common
+ambient module of length $n+o(n)$ as before. Impose the same
+annihilations on it. Filter successively by the powers of each
+$z_i$ in each factor, then by a word for $x^a y^b$. The resulting
+factors have all $z_i$ acting by zero and one of $x,y$ acting by
+zero. Each has at most $e$ generators, since powers of a single
+element applied to a generating list generate its image.
+Splitting into cyclic factors gives at most $ea\prod d_i$ and
+$eb\prod d_i$ factors in the respective families. Use
+Theorem~\ref{thm:plane} and Cauchy--Schwarz. The error there is
+$o(D_{r,e}(n))$ since $s=O_r(ed^{r-2})$ and
+$B_P+B_Q\le\sqrt{sV}$. The changes of coordinates cost at most
+$ren$, which is negligible.
+\end{proof}
+
+\begin{prop}[Uniform cut at a large multiple of the depth]\label{prop:cap}
+For every $T\ge1$ the logarithmic cost after specifying
+$A/\m^{\lceil Td\rceil}A$ as a framed quotient is at most
+\[
+        O_r\left(D_{r,e}(n)
+              \big(T^{-(r-2)/(r-1)}+1/d\big)\right)
+\]
+for $d$ large, without any assumption on the length discarded.
+\end{prop}
+\begin{proof}
+Put $h=\lceil Td\rceil$. Initial terms of an echelon basis
+of $\soc A\cap\m^h A$ are maximal standard monomials of degrees
+$j\ge h$. In each position use the uniform chain of
+\cite[Lemma~2.1]{flags}. A hit at $j$ has probability
+$1/\binom{j+r-1}{r-1}$ and accounts in expectation for
+$\binom{j+r}{r}/\binom{j+r-1}{r-1}=(j+r)/r$ standard terms.
+The sum of these contributions is at most the length. Thus
+\[
+               \dim(\soc A\cap\m^h A)\le rn/(h+r).
+\]
+Apply the lift bound of \cite[\S6]{common} with this socle
+budget $b$ rounded down. For $b>0$ its main term is
+$O_r(n(e+e^{1/(r-1)} b^{1-1/(r-1)}))$. The shape errors are
+$O_r(n+en)$, and at $b=0$ there is no loss. Substitution gives
+the assertion.
+\end{proof}
+
+For example in three variables one can apply \eqref{eq:word} to
+the sections of the large truncation and add the error in
+Proposition~\ref{prop:cap}. At fixed $T$ its length might be
+small. If it is $o(n)$ then the direct bound in
+\cite[Lemma~2.2]{flags} suffices. Otherwise work on subsequences
+where the length is comparable to $n$, so all the word estimates
+are uniform. In particular the word can always be stopped at
+$\lceil Td\rceil$. This explains the distinction between the
+cost of the last layers and their total length.
+
+
+\section{Finding a short section over a small field}\label{sec:short}
+
+A rational linear form can fail to give a short section. Random
+higher terms give a uniform substitute. Retain the $r$-variable
+notation and put $\Lambda=e^{1/r}(r!n)^{1-1/r}/(r-1)!$.
+
+\begin{prop}\label{prop:random}
+Let $u$ be uniform in the maximal ideal, conditional on nonzero
+linear part. For every quotient $A$ as above,
+\[
+        \mathbb E\,\ell(A/uA)\le
+         \left(1+\frac{1}{(1-q^{-r})(q-1)}\right)(r-1)!\,\Lambda.
+\]
+In particular, in any family of such quotients at least half
+admit one \emph{common} smooth parameter with section length
+at most $6(r-1)!\Lambda$.
+\end{prop}
+\begin{proof}
+By right exactness of restriction filter by the frame and sum over
+cyclic factors. Concavity then gives the specified rank dependence.
+For a cyclic quotient of length $v>0$ with ideal $I$, over a
+geometric field take $r-1$ general members of $I$ forming a
+complete intersection curve $Z$. Its multiplicity is
+$e(I^{[r-1]},\m^{[1]})$ by intersecting with a general linear
+form and applying \cite[Theorem~4.5]{trung}. This is at most
+$e(I)^{1-1/r}\le(r!v)^{1-1/r}$. Indeed the same radial argument
+as for \eqref{eq:mixed} uses $r$th roots and $L^r$, giving
+$e(I^a\m^b)^{1/r}\le a e(I)^{1/r}+b$ and $e(I)\le r!v$.
+Compare coefficients to first order in $b/a$ at zero.
+
+On a geometric branch of multiplicity $c$, some coordinate has
+valuation $c$. Its first $\lceil h/c\rceil$ positive powers give
+independent conditions for $u$ to have order at least $c+h$.
+As in Lemma~\ref{lem:contact} the expected order is at most
+$c(1+1/((1-q^{-r})(q-1)))$. Sum with cycle multiplicities.
+Here $Z$ is Cohen--Macaulay of dimension one, so the length
+of its quotient by a parameter is the corresponding intersection
+number. Equivalently apply additivity of the difference of
+cokernel and kernel lengths for multiplication by $u$ to a
+prime filtration and then normalize the branches. The length
+of the required section is at most this length. Only the
+$n$-jet of $u$ matters for $A$. Markov's inequality and averaging
+give the last assertion.
+\end{proof}
+
+This permits the bounded-section hypothesis in
+\cite[Theorem~1.1]{flags} after a common change on a positive
+fraction of any family. It gives no automatic concentration
+of the kernel in a small number of semisimple layers.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{trung} N.~V. Trung and J.~K. Verma,
+\emph{Hilbert functions of multigraded algebras, mixed multiplicities
+of ideals and their applications},
+\href{https://arxiv.org/pdf/0802.2329\#page=11}{arXiv:0802.2329},
+Theorem~4.5.
+\bibitem{branches} \emph{Submodule varieties on two families of branches},
+\texttt{branches.tex}.
+\bibitem{briancon} \emph{The maximum tangent dimension on Hilbert
+schemes of points}, \texttt{briancon.tex}.
+\bibitem{common} \emph{One power for both sides of a Hankel pairing},
+\texttt{common-power.tex}.
+\bibitem{cuts} \emph{Two ideals and the cost of deleting a thin tail},
+\texttt{cuts.tex}.
+\bibitem{flags} \emph{A saving from every semisimple layer of a kernel},
+\texttt{kernel-flags.tex}.
+\bibitem{rigidity} \emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\bibitem{sparse} \emph{Successive compression of finite quotients},
+\texttt{sparse.tex}.
+\end{thebibliography}
+\end{document}

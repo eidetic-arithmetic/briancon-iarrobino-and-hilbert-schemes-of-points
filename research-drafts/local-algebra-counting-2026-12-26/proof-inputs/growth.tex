@@ -1,0 +1,610 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\title{Positive tangent degrees on Hilbert schemes of points\\
+\large Dimension, point counts and recovering local multiplication at fixed embedding dimension}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+\begin{abstract}
+For fixed $r\ge3$ set $C_r=r^2/(r!)^{2/r}$.
+In any characteristic we bound the dimension of
+$\Hilb^n(\A^r)$ by
+$\frac12 C_r n^{2-2/r}+O_r(n^{2-3/r})$.
+We prove the same bound for the base-$q$ logarithm
+of the number of $\F_q$-points, uniformly in $q$.
+The argument estimates only the nonnegative degrees
+in homogeneous tangent spaces. A two-variable Euler
+character pairs source and target contributions.
+The discrepancy is bounded by a shadow of lower
+order, and a negative term records the squared
+gradient of the Hilbert function. We also recover
+local multiplication over finite fields at the
+information bound up to constant factors for every
+fixed number of generators at least three.
+\end{abstract}
+
+\section{Results}
+
+Fix $r\ge3$, write $R=\kk[X_1,\ldots,X_r]$,
+and set
+\[
+       C_r=\frac{r^2}{(r!)^{2/r}},\qquad
+       p=2-\frac2r,\qquad p'=2-\frac3r .
+\]
+Use $\mathcal H_{r,n}=\Hilb^n(\A^r_\kk)$ and let
+$\mathcal H^0_{r,n}$ denote the punctual locus at
+the origin.
+
+\begin{theorem}\label{global}
+Let $a_{r,n}$ be any of the following quantities.
+\begin{itemize}
+\item The dimension of $\mathcal H_{r,n}$ or
+$\mathcal H^0_{r,n}$ over any field.
+\item For $\kk=\F_q$, the logarithm to base $q$ of
+the number of $\kk$-points of either scheme.
+\end{itemize}
+Uniformly in the field,
+\[
+               \frac14 C_r n^p-O_r(n^{p'})
+                         \le a_{r,n}
+                         \le \frac12 C_r n^p+O_r(n^{p'}).
+\]
+\end{theorem}
+
+The coefficient for the upper estimate is half
+the leading coefficient for the maximal tangent
+dimension in \cite{bi}. In three variables the
+new upper coefficient is $9/(2\cdot6^{2/3})$,
+approximately $1.363$. For earlier tangent-based
+bounds on the scheme dimension in this case see
+\cite[Corollary 4.4]{rs}. We use the standard
+Grassmannian construction for the lower estimate,
+adding a prescribed tail to handle every length.
+
+Here is the more precise bound that gives the
+upper estimates. For a homogeneous ideal $I$ of
+colength $n$ write
+\[
+       h_j=\dim_\kk(R/I)_j,\qquad
+       \T_{\ge0}(I)=\sum_{l\ge0}\dim_\kk\Hom_R(I,R/I)_l,
+\]
+where $l$ means the output degree minus the input
+degree. Put $h_j=0$ for $j<0$. Write
+$F_j(x)=\binom{x+j-1}{j}$, $F_0=1$, and take the
+least positive integer $k$ with $n\le F_r(k)$.
+
+\begin{theorem}\label{positive}
+For every homogeneous ideal of colength $n$,
+\begin{equation}\label{main}
+ \begin{aligned}
+   \T_{\ge0}(I)+\frac12\sum_{j\in\Z}(h_j-h_{j-1})^2
+       \ \le\ &\frac12 F_{r-1}(k)F_{r-1}(k+1)\\
+          &+n F_{r-3}(k+1)+F_{r-2}(k)F_{r-1}(k).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+The penalty in \eqref{main} can be as large as the
+leading term itself, as happens for powers of the
+maximal ideal. This is one reason why the largest
+tangent dimension need not describe the largest
+families. Section~\ref{recovery} gives the inverse
+application.
+
+\section{Slice bounds with a grading}
+
+We may assume $I$ strongly stable in characteristic
+zero. Indeed a homogeneous monomial initial
+degeneration retains $h$ and can only increase
+each tangent dimension in degrees $l\ge0$.
+The latter follows by semicontinuity of kernels
+of the linear compatibility equations between
+the graded pieces, using only source degrees
+below $n$ as the higher targets are zero.
+For monomial ideals these dimensions are independent
+of the field by the pairwise monomial syzygies,
+which in each degree give only equalities between
+coefficients or vanishing. Thus we can pass to
+characteristic zero and take a homogeneous generic
+initial ideal there, as in \cite{bi}.
+
+\subsection{The scalar information we need}
+
+Write $r=m+2$ and
+$R=S[x_1,\ldots,x_m]$, $S=\kk[y,z]$.
+Order the variables as $x_1,\ldots,x_m,y,z$.
+For $\alpha\in\N^m$ with $0\in\N$ put
+\[
+     I_\alpha=\{g\in S:x^\alpha g\in I\},\qquad
+     P_\alpha=\sum_{i:\alpha_i>0} I_{\alpha-e_i},
+            \qquad p_\alpha=\ord I_\alpha .
+\]
+Let $D=\{\alpha:p_\alpha>0\}$, $\partial D$ the
+minimal elements of its complement, and $E=D\cup\partial D$.
+Use
+\[
+      a_t=\#\{\alpha:p_\alpha\ge t\},\quad
+      U_t=\sum_{s\ge t}a_s,\quad
+      n_*=\sum_{t\ge1}t a_t=\sum_\alpha F_2(p_\alpha)\le n .
+\]
+The shadow and profile inequalities of \cite[\S\S3--4]{bi}
+give
+\begin{equation}\label{shadow}
+        |D|\le F_m(k),\qquad |\partial D|\le F_{m-1}(k+1),
+                          \qquad U_1\le F_{m+1}(k)
+\end{equation}
+and
+\begin{equation}\label{scalar}
+            |D|(n-n_*)+\sum_{t\ge1}a_tU_t
+                      \le\tfrac12 F_{m+1}(k)F_{m+1}(k+1).
+\end{equation}
+Indeed $F_m^{-1}(a_t)$ decreases by at most one
+at a step. The reference counts $F_m((k-t+1)_+)$
+and the $a_t$ therefore cross at most once, with
+the latter smaller first unless identical.
+The weighted total $n_*\le F_r(k)$ bounds $a_1$
+and the unweighted sum $U_1$ by their reference
+values. The boundary bound follows from the
+shadow inequality. For \eqref{scalar} take half
+the profile bound in \cite[Theorem 4.1]{bi}
+with total $F_r(k)$, using
+$f(a)\ge2a$ and $a_1=|D|$.
+
+\subsection{Equivariant Euler identity}
+
+Write $\ch M$ for the Laurent polynomial of
+dimensions in the graded pieces of $M$, and
+$\overline P(t)=P(t^{-1})$. Write $P\preceq Q$
+for coefficientwise inequality. For finite
+colength homogeneous ideals $J,K$ of $S$ put
+\[
+        A_J=\ch S/J,\qquad C_{JK}=\ch S/(J:K).
+\]
+The Euler identity in two variables gives
+\begin{equation}\label{euler}
+   \ch\Hom_S(J,S/K)
+      =A_K+t^{-2}\overline{(A_J-C_{JK})}
+                -(1-t^{-1})^2\overline{A_J} A_K .
+\end{equation}
+In fact the Koszul resolution on $S\otimes_\kk S/J$
+for the two differences of coordinate actions
+has Euler character $(1-t^{-1})^2\overline{A_J}A_K$
+after application of $\Hom_S(-,S/K)$. The last
+cohomology is the dual of $\Hom_S(S/K,S/J)$
+shifted down by two, by the trace pairing on
+intertwiners. Its character is
+$t^{-2}\overline{(A_J-C_{JK})}$. The exact
+sequence for $J\to S\to S/J$ gives \eqref{euler}.
+This is the graded form of the calculation in
+\cite[Lemma 2.2]{bi}.
+
+Use the following Laurent polynomials:
+\[
+ \begin{aligned}
+     H&=\ch R/I=\sum_{\beta\in D} t^{|\beta|} A_{I_\beta},
+       &L&=\sum_{\alpha\in D}t^{|\alpha|},
+       &M&=\sum_{\alpha\in\partial D}t^{|\alpha|},\\
+     C&=\sum_{\alpha,\beta\in D}
+                         t^{|\alpha|-|\beta|} C_{I_\alpha I_\beta},
+       &P&=\overline L H .
+ \end{aligned}
+\]
+Notice $0\preceq C\preceq P$, since
+$C_{I_\alpha I_\beta}\preceq A_{I_\alpha}$.
+We claim
+\begin{equation}\label{master}
+ \begin{aligned}
+     \ch\Hom_R(I,R/I)\preceq\
+         P+t^{-2}\overline P+\overline M H
+             -(1-t^{-1})^2\overline H H
+                             -t^{-2}\overline C-t^{-1} C .
+ \end{aligned}
+\end{equation}
+
+To see this, filter the maps by successive restrictions
+to $x^\alpha I_\alpha$ in increasing total degree of
+$\alpha$. The new freedom when earlier restrictions
+are fixed is bounded by
+\[
+      \sum_{\beta\in D} t^{|\beta|-|\alpha|}
+                  \ch\Hom_S(I_\alpha/P_\alpha,S/I_\beta).
+\]
+Indeed the difference of two such maps must vanish
+on $x^\alpha P_\alpha$. Only $\alpha\in E$ can
+contribute, as in \cite[Lemma 2.1]{bi}.
+Dropping the predecessor conditions and summing
+\eqref{euler} already gives \eqref{master} except
+for its last term. We recover that term as follows.
+
+For each $\alpha\in D$ the index
+$\gamma=\alpha+e_m$ belongs to $E$. If outside
+$D$, every immediate predecessor lies in $D$ by
+replacing an earlier variable in the standard
+monomial $x^\alpha$ by $x_m$. At this distinct
+index $\gamma$ we must subtract at least the
+image of multiplication maps restricted to
+$P_\gamma$, which contains $I_\alpha$. Hence
+the subtraction is at least
+\[
+             \sum_{\beta\in D}
+                     t^{|\beta|-|\alpha|-1} C_{I_\beta I_\alpha}.
+\]
+Indeed restriction to $I_\alpha$ alone has that
+character after the degree shift. Summing over
+$\alpha$ proves \eqref{master}.
+
+\subsection{Summing half the grading}
+
+Write $\pp(P)=\sum_{i\ge0}[t^i]P$ and $P_i=[t^i]P$.
+We have
+\[
+ \begin{aligned}
+    \pp(P+t^{-2}\overline P)&=P(1)-P_{-1},\\
+    \pp(t^{-2}\overline C+t^{-1}C)&=C(1)-C_{-1}-C_0,\\
+    \pp((1-t^{-1})^2\overline H H)
+          &=(\overline H H)_0-(\overline H H)_1
+                      =\tfrac12\sum_j(h_j-h_{j-1})^2.
+ \end{aligned}
+\]
+Since $C_{-1}\le P_{-1}$ and $C_0\le P_0$,
+\eqref{master} bounds the left side of \eqref{main}
+by
+\begin{equation}\label{half}
+                      |D| n-C(1)+|\partial D|n+P_0.
+\end{equation}
+By order of ideals,
+\[
+       C(1)\ge\sum_{\alpha,\beta\in D}
+                     F_2((p_\alpha-p_\beta)_+)
+                 =\sum_{t\ge1} (|D|-a_t)U_t.
+\]
+The equality counts $p_\beta<t\le s\le p_\alpha$.
+Consequently the first two terms of \eqref{half}
+are bounded by \eqref{scalar}. At each fixed degree,
+$S/I_\alpha$ has dimension at most $p_\alpha$,
+since it kills a monomial of degree $p_\alpha$.
+Thus $h_j\le\sum_\alpha p_\alpha=U_1$ for every $j$,
+and $P_0\le |D|U_1$. Applying \eqref{shadow} to
+the two remaining terms proves Theorem~\ref{positive}.
+
+
+\section{Families and counting}
+
+\subsection{Dimension of a punctual stratum}
+
+Every ideal of colength $n$ supported at the origin
+contains $\m^n$, where $\m=(X_1,\ldots,X_r)$.
+Work in the Grassmannian for $R/\m^n$ and fix
+the dimensions $h_j$ of the associated graded
+quotient in the maximal-ideal filtration. This is
+a locally closed condition given by intersection
+dimensions with the powers of $\m$. Each irreducible
+component of this stratum contains a homogeneous
+ideal. Indeed it is stable under degree scaling
+by the connected group $\mathbb G_m$, and the
+limit retaining lowest-degree terms is homogeneous
+and still belongs to the stratum. This last
+assertion follows by taking an adapted basis
+and passing to its initial terms.
+
+At a homogeneous ideal $J$ the tangent to this
+stratum lies in the nonnegative part of
+$\Hom_R(J,R/J)$. To see this, a first-order
+motion of a subspace with fixed intersection
+dimension with a flag member $F$ sends
+$J\cap F$ to $(F+J)/J$. This follows by lifting
+a basis of the intersection in the constant-rank
+chart. Apply this with $F$ each power of $\m$.
+The ideal condition imposes $R$-linearity.
+Consequently Theorem~\ref{positive} bounds the
+dimension of every stratum. Its right side is
+\begin{equation}\label{asym}
+                   B_r(n)=\tfrac12 C_r n^p+O_r(n^{p'}),
+\end{equation}
+since $k=(r!n)^{1/r}+O_r(1)$. We use $B_r(n)$
+for the explicit right side of \eqref{main}.
+
+\subsection{Counting over finite fields without estimating degrees}
+
+We show by a direct triangular argument that
+\[
+              \#\mathcal H^0_{r,n}(\F_q)\le 2^{rn} q^{B_r(n)} .
+\]
+Fix a positive integral weight on the variables
+which separates monomials up to degree $n$ and
+compares total degree first in that range. Such
+a weight is obtained by adding to each of a list
+of suitable powers of $n+1$ the same sufficiently
+large integer. Take lowest-weight monomials in
+$R/\m^n$ to obtain a monomial initial ideal $J$
+in $R$ with $\m^n\subseteq J$. Its standard
+monomials form a basis in the actual quotient.
+For each minimal monomial generator $g$ of $J$
+write the unique relation
+\[
+         g-\sum_b c_{gb} b\ \in I,\qquad
+                b\notin J,\quad \wt b>\wt g .
+\]
+A degree $n$ generator has empty sum.
+These relations determine the actual ideal since
+reducing a multiple of a generator strictly
+increases weight until a standard term or
+$\m^n$ is reached.
+
+Give $c_{gb}$ the positive weight $\wt b-\wt g$.
+For each monomial syzygy $u g=v g'$ between
+minimal generators, reduce the difference of
+the two expressions for the common monomial,
+always using a fixed rule when several reductions
+are possible. Terms in $\m^n$ may be set to zero.
+Each resulting coefficient at a standard monomial
+$b'$ must vanish and is weighted homogeneous
+of weight $\wt b'-\wt(ug)$. Its linear part is
+the condition from that syzygy on the generator
+images modulo $J$. Indeed after one substitution,
+any further substitution introduces another
+coefficient.
+
+Thus, given all lower weights, the possible
+lists of coefficients at weight $s$ satisfy
+linear equations whose common homogeneous kernel
+has dimension at most
+$\dim\Hom_R(J,R/J)_{s,\wt}$ in weight-shift
+grading. The pairwise least-common-multiple
+syzygies suffice since they generate in every
+monomial degree. Summing the kernel dimensions
+over $s>0$ gives at most $\T_{\ge0}(J)$ because
+the graded maps preserve the multidegree
+decomposition into shifts and every positive
+weight shift occurring between these generators
+and the quotient has nonnegative total-degree
+shift. It follows that at most $q^{B_r(n)}$ ideals
+give this $J$.
+
+Finally a downset of $n$ standard monomials is
+encoded by a rooted tree with $r$ child slots
+per vertex. Use a fixed rule for choosing a
+predecessor of each nonconstant monomial and
+list occupied slots in traversal order. This
+gives at most $2^{rn}$ possible $J$, proving
+the bound.
+
+\subsection{Passing to several points}
+
+Over an algebraic closure, a partition $n=\sum n_i$
+allows at most $rn$ parameters for support and
+at most $\sum B_r(n_i)$ for the punctual factors,
+by taking unions after translation. Both exponents
+$p,p'$ are at least one, so \eqref{asym} gives
+the same upper estimate. For finite fields use
+closed points of degrees $e_i$ and local geometric
+lengths $n_i$, with $\sum e_i n_i=n$. Each support
+has at most $q^{r e_i}$ choices. The local factor
+at one chosen geometric point over it is defined
+over $\F_{q^{e_i}}$ because the point stabilizer
+fixes the factor. This one factor determines all
+its conjugates. Ordered lists of $(e_i,n_i)$ have
+at most $2^{O(n)}$ choices by first composing $n$
+into the parts $e_i n_i$ and choosing a divisor
+of each part. Using
+$\sum e_i n_i^\gamma\le n^\gamma$ for
+$\gamma\ge1$ proves the upper estimate of
+Theorem~\ref{global}.
+
+\subsection{A lower estimate for every length}
+
+Let $j$ be the integer with
+$F_r(j+1)\le n<F_r(j+2)$ and set
+$L=\dim R_j=F_{r-1}(j+1)$. We may take $j\ge1$.
+Keep all degrees below $j$ in the quotient.
+In degree $j$ take the ideal piece to be any
+subspace of dimension $a=\lfloor L/2\rfloor$
+of the hyperplane of forms with zero coefficient
+at $X_r^j$. In as many subsequent degrees as
+needed retain just the pure power of $X_r$ in
+the quotient, and kill everything above them.
+This is an ideal, and the length can be made
+exactly $n$ since $F_r(j)+L=F_r(j+1)\le n$.
+We obtain a Grassmannian of dimension
+$a(L-1-a)$, containing an affine cell of that
+dimension over any field. Since
+$L^2=C_r n^p+O_r(n^{p'})$, this proves the lower
+bound of Theorem~\ref{global}.
+
+
+\section{Recovering local multiplication at fixed rank of the presentation}
+\label{recovery}
+
+Use the experiments of \cite{amp}. Recall briefly
+that the hidden object is a commutative local
+$\F_q$-algebra $A$ of dimension $n$, residue field
+$\F_q$, generated by $r$ marked elements of its
+maximal ideal. One may adjoin square-zero variables
+with prescribed polynomial annihilators and form
+tensor products, fiber products over the residue
+field and fixed algebras. For an experiment $E$
+the only reading is
+\[
+            \log\left(1+\frac{\sum_{i\ge1}\dim\m_E^i}
+                                    {\dim E}\right)
+\]
+with arbitrary error at most one. The Loewy length
+is the least $j$ with $\m_E^j=0$. The following
+result addresses a different parameter range from
+the sharp bound with many generators in \cite{amp}.
+
+\begin{theorem}\label{reading}
+Fix $r\ge3$. With Loewy length polynomial in $nq$,
+the optimal worst-case number of readings to recover
+the full marked algebra is of order
+\[
+                         \frac{n^{2-2/r}\log q}{\log(2+\log(nq))}
+\]
+as $n\to\infty$. For the lower bound the implied
+constant may depend on the fixed polynomial range
+bound. The upper bound uses polynomial inference
+work and formula size in $n,q$ for fixed $r$.
+\end{theorem}
+
+\begin{proof}
+The lower bound follows from Theorem~\ref{global}
+on the punctual locus. Its rational points give
+distinct marked algebras. The adversary can round
+to the nearest integer, leaving only $O(\log(nq))$
+possible readings per step.
+
+For the upper bound use the following operations
+from \cite[\S\S2--4]{amp}. The dimension of
+$A/I$ can be compared to a threshold with one
+reading for an ideal given by a list of marked
+polynomials. Thus in $O_r(n)$ readings we can
+choose bases $B_j$ of $\m_A^j/\m_A^{j+1}$ in
+marked monomials by trying deletions in generating
+lists. In fact start with $B_0=\{1\}$, multiply
+the preceding basis by each generator and keep
+a minimal ideal generating list of $\m_A^j$,
+whose colength is known from earlier layers.
+Further, given any list of marked polynomials
+known to be in $\m_A^j$, we can read arbitrary
+specified coordinates of their classes in $B_j$.
+For $l$ simultaneous coordinates the number of
+readings is
+\[
+                  O\left(1+\frac{l\log q}{\log(2+\log(nq))}\right)
+\]
+by grouping their bits as in \cite[Lemma 3.1]{amp}.
+Indeed to test one coordinate against $c$ one
+kills the next layer ideal and all the other
+basis members, and uses the residual polynomial
+minus $c$ times the selected monomial in an
+annihilator slot.
+
+Let $I$ be the unknown kernel and $J$ its homogeneous
+initial ideal for the maximal-ideal filtration.
+We first reconstruct $J$. Two uniform bounds are
+\begin{equation}\label{mu}
+       \max_j |B_j|\le F_{r-1}(k),\qquad
+       \dim J/\m J\le F_{r-1}(k+1).
+\end{equation}
+For the first use \eqref{shadow} and the argument
+following \eqref{half} after homogeneous degeneration.
+For the second, the number of minimal homogeneous
+generators cannot decrease under homogeneous
+initial degeneration, since generators of the
+initial ideal lift to generators. For a monomial
+ideal this number is independent of characteristic.
+We can therefore use the strongly stable case and
+the shadow bound of \cite[Lemma 3.2]{bi} on the
+whole downset of $n$ monomials.
+
+Suppose $J$ has been recovered below degree $j$.
+Compute a basis in degree $j$ modulo the products
+of earlier relations, starting with the known
+independent list $B_j$. For each additional vector
+read its expansion on $B_j$. The resulting
+relations form a basis of $(J/\m J)_j$ modulo
+the earlier products. There is no need to process
+degrees above $n$, since $\m^n\subseteq J$.
+By \eqref{mu}, the total number of coordinates to
+read is $O_r(n^p)$, in at most $n$ stages.
+
+Finally lift the recovered homogeneous ideal.
+For its minimal homogeneous generators $g$ the
+unknown relations have unique form
+\[
+               g-\sum_{l\ge1} c_{g,l}\in I,\qquad
+               c_{g,l}\in\operatorname{span} B_{\deg g+l}.
+\]
+At shift $l$, after determining earlier shifts,
+the unknown coefficients satisfy a known affine
+linear system with common kernel
+$\Hom_R(J,R/J)_l$. To see this take all
+homogeneous syzygies $\sum u_g g=0$ in degrees
+$d$ with $d+l<n$, using a vector-space basis
+at each degree. Starting with
+$\sum u_g\sum_{s\ge1}c_{g,s}$, eliminate successively
+the pieces in $J$ below degree $d+l$ using the
+known homogeneous generators and their lifts to
+the required lower shifts. At a degree $d+s$,
+$s>0$, such substitution requires only lift
+shifts $\le l-s$ to compute the result through
+degree $d+l$. All standard remainders below that
+degree vanish by consistency. In degree $d+l$
+the only unknown contribution is
+$\sum u_g c_{g,l}$ modulo $J$, giving precisely
+the asserted equations. Larger degrees impose
+no further homogeneous constraint at that shift.
+
+Read a set of free coordinates in this linear
+system, one simultaneous batch per shift. These
+are accessible layer coordinates of
+$g-\sum_{s<l} c_{g,s}$ in the actual quotient.
+The total number is at most
+$\T_{\ge0}(J)=O_r(n^p)$ by Theorem~\ref{positive}.
+The lifted relations recover the full kernel by
+successive degree reduction modulo $\m^n$, hence
+all multiplication. Each stage uses only linear
+algebra in degrees $\le n$ and the cited
+experiments. For fixed $r$ those polynomial spaces
+have polynomial dimension. The $O_r(n)$ cost
+of staging is absorbed since $p>1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bi} Companion manuscript, \href{briancon.pdf}
+{\emph{The maximum tangent dimension on Hilbert schemes of points}}.
+\bibitem{amp} Companion manuscript, \href{amplification.pdf}
+{\emph{Recovering multiplication from one noisy order statistic}}.
+\bibitem{rs} R.~Ramkumar and A.~Sammartano.
+On the tangent space to the Hilbert scheme of points
+in $\mathbb P^3$. \emph{Trans. Amer. Math. Soc.}
+\textbf{375} (2022), 6179--6203.
+\end{thebibliography}
+\end{document}
+

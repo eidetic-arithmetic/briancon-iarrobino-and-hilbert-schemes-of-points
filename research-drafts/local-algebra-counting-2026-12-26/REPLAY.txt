@@ -1,0 +1,39 @@
+Fresh finite arithmetic replay, 2026-12-26 UTC, exact source snapshot 5d4b23dea4b188169d942820a78c306b69c1e422.
+
+Four supplied standard-library scripts executed verbatim, exit status 0 each. These tests are not verification of general written theorems.
+
+$ python3 -B checks/common_power.py
+F2, n=1, 2x3: 21 arrays, 1 labeled triples, Hall mass 1, strata {(1, 1): 21}
+F2, n=2, 1x2: 84 arrays, 21 labeled triples, Hall mass 7/2, strata {(1, 1): 84}
+F2, n=2, 2x3: 2394 arrays, 22 labeled triples, Hall mass 11/3, strata {(1, 1): 2352, (2, 2): 42}
+F2, n=3, 1x1: 112 arrays, 1176 labeled triples, Hall mass 7, strata {(1, 1): 112}
+F2, n=3, 1x2: 1512 arrays, 1470 labeled triples, Hall mass 35/4, strata {(1, 1): 1344, (1, 2): 168}
+F2, n=3, 2x1: 1512 arrays, 1470 labeled triples, Hall mass 35/4, strata {(1, 1): 1344, (2, 1): 168}
+F3, n=2, 1x2: 936 arrays, 104 labeled triples, Hall mass 13/6, strata {(1, 1): 936}
+F2, n=6, 2x3: exact top and socle fixture with t^2 nonzero
+F2, 2x3: all 128 lower-degree assignments at two pure-power extensions
+Recovery coverage: {'different nonempty downset lists': 337, 'doubled exponent would vanish': 832, 'higher t term used in recovery': 5520, 'positive-layer nonzero recovery': 834}
+
+
+$ python3 -B checks/free_ranks.py
+1200 exact sharp construction checks
+768 exhaustive binary single-relation checks
+944 inhomogeneous split checks and two field tests
+1030 mixed-degree random binary checks
+
+
+$ python3 -B checks/layers.py
+232646 exact phase checks. Small failures before the curvilinear repair: [(1, 1), (1, 3), (1, 7), (2, 1), (2, 5)]
+35 exact finite-field counts of two-layer strata.
+Three-layer gain identities and 1680 binary graph lifts verified.
+
+
+$ python3 -B checks/kernel_flags.py
+length 1: 1 ideals, {'full': 1}, 1 profiles
+length 2: 7 ideals, {'full': 7, 'partial': 3}, 7 profiles
+length 3: 35 ideals, {'full': 35, 'partial': 33}, 29 profiles
+length 4: 211 ideals, {'full': 211, 'partial': 234}, 105 profiles
+length 5: 1043 ideals, {'full': 1043, 'partial': 1592}, 351 profiles
+length 6: 6419 ideals, {'full': 6419, 'partial': 10526}, 1163 profiles
+Coverage: {'marked down attaining bound': 3754, 'marked down branching': 5140, 'marked up attaining bound': 1108, 'marked up branching': 1117, 'nonzero difference': 37580, 'nonzero shift >= 2': 22432, 'unmarked down branching': 1252, 'unmarked up branching': 336, 'varying shift fibers': 5909}
+

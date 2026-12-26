@@ -1,0 +1,395 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\DeclareMathOperator{\Quot}{Quot}
+\title{Successive compression of finite quotients\\
+\large The sharp logarithmic count over every growing sequence of finite fields}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix an ambient dimension $r\ge3$. We determine the
+leading asymptotic of the logarithm to base $q$ of
+the number of length-$n$ quotients of a free module
+of rank $e$ over $\F_q[z_1,\ldots,z_r]$, with
+$n/e$ and $q$ both tending to infinity. There is
+no relation required between the rates of growth.
+The coefficient agrees with geometric dimension.
+The argument retains a sparse set of relations and
+dual functionals at successively finer scales.
+Each new record lives on the previous residual
+module. This confines any loss from estimating
+degrees to a space of controlled size.
+\end{abstract}
+
+\section{The count}
+
+Put $R=\F_q[z_1,\ldots,z_r]$, $\m=(z_1,\ldots,z_r)$
+and fix $r\ge3$. Let $C_{r,e}(n,q)$ denote the number
+of submodules of $R^e$ with quotient of dimension $n$
+over $\F_q$. Equivalently count the rational points of
+the corresponding Quot scheme of affine space.
+A superscript $0$ restricts to support at the origin.
+Write
+\[
+     m=r-1,\quad \alpha=m/r,\qquad
+     L=e^{1/r}n^\alpha,\qquad
+     D_{r,e}(n)=\frac{(r!)^{2\alpha}}{4(m!)^2}L^2 .
+\]
+In particular $e=1$ gives the Hilbert scheme.
+\begin{theorem}\label{result}
+As $n/e\to\infty$ and $q\to\infty$,
+\[
+       \log_q C^0_{r,e}(n,q)\ \sim\
+       \log_q C_{r,e}(n,q)\ \sim\ D_{r,e}(n).
+\]
+\end{theorem}
+The theorem allows arbitrarily slow field growth.
+The result for a fixed field with the additional
+truncation condition described in \cite{rational}
+uses a different argument. The unrestricted fixed
+field upper bound with the sharp constant remains open
+here.
+
+The input on geometric dimensions is \cite{families}
+for $e=1$ and \cite{rigidity} for $e$ allowed to grow.
+We give an explicit comparison valid also for fixed
+fields. Denote the geometric dimension of the punctual
+Quot scheme by $d^0_{r,e}(n,q)$.
+\begin{theorem}\label{comparison}
+For $n\ge e\ge1$, $0<\theta<1$ and any $T\ge1$,
+\begin{align*}
+ \log_q C^0_{r,e}(n,q)
+   \le d^0_{r,e}(n,q)
+       + O_{r,\theta}\bigg(
+             L^2\Big(T^{-(m-1-\theta)}+
+                         \frac{T^2}{\log q}\Big)
+                  +ne(n/e)^{\theta/r}\bigg).
+\end{align*}
+In particular one may take
+$T=(\log(2q))^{1/(r-\theta)}$.
+\end{theorem}
+No generic choice of coordinates over the ground
+field is needed for Theorem~\ref{comparison}.
+
+\section{Sparse grids for an arbitrary staircase}
+
+Let $O\subset\N^r$ be a finite downset for coordinatewise
+order, with $u=|O|\ge1$, $N=u^{1/r}$. We include zero
+in $\N$. All points are in the lattice box $[0,u)^r$.
+Choose two sets $F_-\subset[0,u)^r\setminus O$ and
+$F_+\subset O$. Declare covered the points above
+$F_-$ or below $F_+$, including equality.
+\begin{lemma}\label{grid}
+For each $1\le h\le N$ one can choose the two sets
+with at most $O_{r,\theta}(N^m/h^{m-\theta})$
+points in all and at most $O_{r,\theta}(hN^m)$
+points uncovered.
+\end{lemma}
+\begin{proof}
+Partition the box by
+\[
+         X_i\le 1+\gamma_i<2X_i,\qquad X_i=2^{j_i}N,
+                                      \qquad j_i\in\Z .
+\]
+The integer side lengths $D_i$ of a nonempty box
+are at most $3X_i$, since $X_i>1/2$.
+Set $c=\sum j_i$ and $a=\min j_i$.
+When $c>0$ the box misses $O$, as every $\gamma\in O$
+has $\prod(1+\gamma_i)\le u$.
+Use its least point as an outside record.
+The total number of boxes, $O_r((\log(2+u))^r)$,
+is absorbed by the stated record bound since
+$N^m/h^{m-\theta}\ge N^\theta$.
+
+For the other boxes use the relative mesh
+\[
+             \tau=\frac hN\, 2^{-c/2+\theta a/(2m)} .
+\]
+If $\tau\ge1$ leave this box uncovered.
+Otherwise grid the $i$-th integer interval starting
+at its first point, with increment
+$\max(1,\lfloor\tau D_i\rfloor)$, appending its final
+point if necessary. This gives $O(\min(D_i,\tau^{-1}))$
+points on the axis. Take the minimal outside tuples
+and maximal inside tuples on the product grid for
+$F_-$ and $F_+$ respectively.
+Each set is an antichain. Deleting one coordinate
+other than an index with $j_i=a$ is injective on it.
+Thus the count is bounded, up to a dimensional constant,
+by
+\[
+       \tau^{-m}\min(1,\tau N2^a)
+            \le \frac{N^m}{h^{m-\theta}}\,
+               2^{(m-\theta)c/2+
+                    [\theta-\theta(m-\theta)/(2m)]a}.
+\]
+The count is summable since $a,c\le0$, the two
+coefficients are positive, and there are polynomially
+many tuples at each $a,c$.
+
+A point is uncovered only if its rounding down is inside
+$O$ and its rounding up is outside. Every rounded
+coordinate is within $\tau D_i$ of the given one,
+including the exact case where $\tau D_i<1$.
+The number of such points in this box is
+$O_r(\tau\prod D_i)$. Indeed, for a point in $O$
+whose upward rounding leaves $O$, its translation
+by the vector $(\lfloor\tau D_i\rfloor)_i$ also leaves
+$O$. The number lost under this translation is at most
+$\sum_i\lfloor\tau D_i\rfloor\prod_{j\ne i}D_j$,
+by counting the loss in each coordinate on lines,
+allowing translated boxes. Use the opposite translation
+for a point outside $O$ whose downward rounding is in
+$O$, extending $O$ as a downset outside the positive
+orthant for this purpose. The same asymptotic bound
+holds for $\tau\ge1$ by the entire volume.
+Hence the total uncovered count is at most a constant
+times
+\[
+       \sum_{c\le0} \tau N^r 2^c
+           \ll_{r,\theta} hN^m,
+\]
+where the sum is over boxes, with exponent
+$c/2+\theta a/(2m)$ after factoring out $hN^m$.
+This proves the lemma.
+\end{proof}
+
+\section{Successive records}
+
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+Every punctual submodule $I$ of colength $n$ contains
+$\m^n R^e$. Use echelon form modulo this common
+submodule, with a monomial order giving priority to
+lowest total degree, followed by position and a fixed
+monomial tie order. This order is multiplicative in the
+finite truncation. In each basis position $i$ the
+standard terms form a downset $O_i$, of size $u_i$,
+where $\sum u_i=n$. Writing $N_i=u_i^{1/r}$, we have
+\[
+                \sum_i N_i^m\le L,\qquad
+                \sum_i N_i^\theta\le e(n/e)^{\theta/r}
+\]
+by concavity. The downsets can be fixed at a cost of
+$O_r(n+e)$ in the logarithm. Indeed first specify the
+composition, with zeros allowed. A nonempty downset of
+size $u$ is determined by a rooted tree with $r$ child
+slots per vertex, choosing for each nonzero vector a
+fixed immediate predecessor. Its occupied slots in
+traversal order use $ru$ bits.
+
+\subsection*{The records at one scale}
+
+We retain submodules $J_-\subseteq I\subseteq J_+$ common
+to all candidates after each step, starting with
+$J_-=\m^nR^e$, $J_+=R^e$.
+For a specified nonstandard term $g$ record
+$g-\operatorname{NF}_I(g)$, where the normal form
+uses the $n$ standard terms. Add this relation to
+the generators of $J_-$. For a specified standard term
+$b$, record the linear functional on $R^e$ giving the
+coefficient of $b$ in the normal form. Cut $J_+$ down
+by requiring vanishing under this functional after
+all multiplications by $R$. This construction is the
+sparse record method of \cite[\S3]{families}.
+
+If the previous residual dimension is
+$w=\dim J_+/J_-$, then each new record costs at most
+$w$ in base-$q$ logarithm. For a relation, any two
+choices differ by a linear combination of standard
+terms lying in $J_+$. Those terms are independent
+modulo $J_-$, giving at most $q^w$ choices.
+For a functional, its values on the standard terms
+are fixed, it kills $J_-$, and the standard terms
+together with $J_+$ span $R^e$ since $I\subseteq J_+$.
+Thus the same bound follows by restriction.
+At the initial stage one may instead use $n$
+for each relation, regardless of $w$.
+
+A recorded nonstandard term and all its multiples
+belong to the initial submodule of $J_-$.
+A recorded standard term does not belong to the
+initial submodule of $J_+$, because any vector with
+that leading term has nonzero coefficient there
+in normal form. This also excludes its divisors
+in its position. Consequently $w$ is at most the
+number of terms remaining uncovered, by the difference
+of the standard counts of $J_-$ and $J_+$.
+
+\subsection*{The hierarchy}
+
+First record the nonstandard pure powers of exponent
+$u_i$ in each nonempty position, using the basis
+vector for an empty position. This confines position
+$i$ to its box $[0,u_i)^r$. Also for each nonempty
+position record the outside points of Lemma~\ref{grid}
+at $h=N_i$.
+This stage uses $O_{r,\theta}(e(n/e)^{\theta/r})$
+relations, so its cost is $O_{r,\theta}(ne(n/e)^{\theta/r})$.
+It leaves $w=O_{r,\theta}(n)$, since in position $i$
+there are at most $u_i+O_{r,\theta}(N_i^{m+1})$
+terms outside the region covered by these relations.
+For this last observation, the inside records can
+only cover points of $O_i$.
+
+Now use the dyadic scales $h=2^jT$ from the largest
+one $\le\max_i N_i$ down to $T$, with no steps if
+$T>\max_i N_i$. At each scale use both sets
+of Lemma~\ref{grid} in the positions with $N_i\ge h$.
+The new number of records is $O_{r,\theta}(L/h^{m-\theta})$.
+After the step the residual dimension is $O_{r,\theta}(hL)$
+by the lemma, since for the untouched smaller positions
+the initial bound $O_{r,\theta}(N_i^{m+1})$ also
+suffices. Before the step the same bound holds with
+an enlarged constant, using the previous scale $2h$
+or, at the first step, $n\le(\max_i N_i)L$.
+Thus the total extra cost is
+\[
+                O_{r,\theta}\left(
+                        \sum_h L^2 h^{1+\theta-m}\right)
+                   = O_{r,\theta}(L^2 T^{1+\theta-m}).
+\]
+At the end $w=O_{r,\theta}(TL)$, including when
+there were no steps.
+
+\subsection*{The last choices}
+
+For each fixed record, the desired submodules are
+among the submodules of $J_+/J_-$ of a prescribed
+dimension. Every such submodule lifts to a punctual
+kernel of colength $n$. Over an algebraic closure
+this inclusion is a closed embedding into the
+punctual Quot scheme on reduced structures, by the
+ordinary incidence description in the Grassmannian
+of the fixed truncation modulo $\m^n$.
+Consequently the variety has dimension at most
+$d^0_{r,e}(n,q)$.
+
+At most $2^w$ standard affine charts of a Grassmannian
+suffice. In each, stability under the $r$ matrices
+is given by equations of degree at most two, by
+multiplying the echelon basis by each matrix and
+eliminating the pivot coordinates. There are
+$O_r(w^2)$ equations, so the sum of degrees of the
+irreducible components is at most $2^{O_r(w^2)}$ by
+successive affine B\'ezout inequalities. An affine
+component of dimension $d$ and degree $D$ has at most
+$D q^d$ points with coordinates in $\F_q$, by slicing
+on a nonconstant coordinate and inducting on dimension.
+This applies to components over the algebraic closure.
+Thus we incur at most $O_{r,\theta}(T^2 L^2/\log q)$
+beyond the geometric dimension. Combining the bounds
+proves the comparison.
+\end{proof}
+
+\section{The leading term}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+Take for instance $\theta=1/2$ and the indicated choice
+of $T$ in Theorem~\ref{comparison}. The comparison
+error is $o(L^2)$ under precisely the two growth
+hypotheses. The uniform geometric dimension asymptotic
+of \cite{rigidity} proves the desired punctual upper bound.
+
+For the full count use closed support points of degrees
+$f_i$ with local geometric lengths $v_i$,
+so $\sum f_i v_i=n$. Each point costs at most $r f_i$
+in the logarithm. A local quotient over one chosen
+geometric point is defined over $\F_{q^{f_i}}$
+and determines all conjugate quotients. Translating
+gives the corresponding punctual count, as also in
+\cite[\S3]{growth}. Lists of lengths and degrees cost
+$O(n)$ by composing $n$ into the products and then
+specifying divisors. For fixed $C$ and $v_i\le Ce$
+the punctual logarithm in its own base is
+$O_{r,C}(ev_i)$ by recording $r$ multiplication
+matrices on a $v_i$-dimensional space and $e$ generators.
+All these small local lengths thus cost $O_{r,C}(en)$.
+For $C$ sufficiently large and $q$ sufficiently
+large, the remaining terms are bounded by
+\[
+     (1+\epsilon)\sum_i f_i D_{r,e}(v_i)
+                \le (1+\epsilon)D_{r,e}(n)
+\]
+for any prescribed $\epsilon>0$, by $2\alpha>1$.
+These estimates prove the full upper bound.
+
+For the lower bound choose $k$ largest with
+\[
+        u=e\binom{k+r-1}r-\lfloor H/2\rfloor\le n,
+               \qquad H=e\binom{k+r-2}{r-1}.
+\]
+Then $k\sim(r!n/e)^{1/r}$.
+In the degree $k-1$ space choose a subspace of
+dimension $\lfloor H/2\rfloor$ in the hyperplane
+whose pure last-variable coefficient in the first
+position vanishes. Take the kernel to be zero
+in lower degrees, and in higher degrees kill every
+term except the next $n-u$ consecutive powers in
+that same position and variable. This is a submodule
+for large $k$. The indicated subspaces include all
+graphs in a coordinate chart, yielding a lower bound
+of $H^2/4+O(H)$ in base-$q$ logarithm. This gives
+the required leading term already at the origin.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{families} Companion manuscript,
+\emph{The leading dimension of the Hilbert scheme of points},
+\texttt{families.tex}.
+\bibitem{rigidity} Companion manuscript,
+\emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\bibitem{growth} Companion manuscript,
+\emph{Positive tangent degrees on Hilbert schemes of points},
+\texttt{growth.tex}.
+\bibitem{rational} Companion manuscript,
+\emph{Rational ideals by testing one more direction},
+\texttt{rational.tex}.
+\end{thebibliography}
+\end{document}
+

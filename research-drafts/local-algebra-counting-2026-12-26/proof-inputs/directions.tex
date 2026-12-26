@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\K}{\mathbb K}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\rk}{rank}
+\title{Dimension of the varieties of ideals in a truncated polynomial ring\\
+\large Interpolation along lines and a square-zero obstruction}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In at least three variables, the largest dimension of a
+variety of ideals containing the $k$-th power of a fixed
+point ideal is exactly $\lfloor L^2/4\rfloor$, where $L$
+is the dimension of the space of forms of degree $k-1$.
+This holds in all characteristics, with all colengths
+allowed. Evaluation embeds the truncated ring as a module
+in a sum of jets along $L$ lines. On triangular charts,
+the conditions of invariance under two further coordinates
+force quadratic equations with coefficients given by
+oriented areas. Specializing the directions to a parabola
+turns these into the equations of a strictly triangular
+square-zero matrix.
+\end{abstract}
+\section{Statement}
+
+Let $\K$ be algebraically closed of arbitrary characteristic,
+$R=\K[t,x_1,\dots,x_{r-1}]$, $\m=(t,x_1,\dots,x_{r-1})$
+and $r\ge3$. Write $\mathcal I(M)$ for the finite disjoint
+union of the varieties of submodules of each dimension
+in a finite-dimensional $R$-module $M$. In a Grassmannian
+this is the closed condition of stability under each
+of the displayed variables. Only dimensions are at issue,
+so one may use reduced structures throughout.
+\begin{theorem}\label{main}
+For $k\ge1$ and $L=\binom{k+r-2}{r-1}$ we have
+\[
+                \dim\mathcal I(R/\m^k)=\left\lfloor L^2/4\right\rfloor.
+\]
+In particular every locus in $\Hilb^n(\A^r)$ defined by
+$\m^k\subseteq I$ has dimension at most this number for every
+$n$. The maximum is attained already for subspaces of
+$\m^{k-1}/\m^k$ of dimension $\lfloor L/2\rfloor$.
+\end{theorem}
+
+The distinction between a bound on the nilpotence index
+and a bound on the length matters. Ideals of a single length
+can have very different nilpotence indices. For the dimension
+of the full Hilbert scheme the theorem controls directly the
+regime where that index is at most $(1+o(1))(r!n)^{1/r}$
+at a fixed support point. In that regime it gives the constant
+realized by taking half of a final homogeneous layer as above.
+The ambient tangent dimension can be much larger, as in
+\cite{bi}. The obstruction used here is quadratic.
+
+\section{A variety of triangular matrices}
+
+We first record an elementary dimension bound. If $N$ is
+a strictly upper triangular $l\times l$ matrix with $N^2=0$
+and rank $a$, then $a\le l/2$.
+\begin{lemma}\label{square}
+The locus of these matrices at fixed $a$ has dimension at most
+$a(l-a)$.
+\end{lemma}
+\begin{proof}
+Induct on $l$ from $l=0$. After removing the last row and
+column we have a square-zero matrix $B$ of rank $b=a$ or $a-1$.
+The first $l-1$ entries of the last column form a vector in
+$\ker B$. For $b=a$ they must belong to $\operatorname{im} B$,
+so the dimension bound is $a(l-1-a)+a=a(l-a)$.
+For $b=a-1$ the bound is
+$(a-1)(l-a)+(l-a)=a(l-a)$.
+\end{proof}
+
+For $l$ points $v_a$ of the affine plane, consider
+the variety $Q_v$ of strictly upper triangular matrices
+$X=(X_{ab})$ satisfying
+\begin{equation}\label{area}
+      \sum_{a<b<c}
+      \det(v_c-v_a,v_b-v_a)\,X_{ab}X_{bc}=0
+                         \quad\text{for each fixed }a<c ,
+\end{equation}
+where only $b$ is summed.
+\begin{lemma}\label{generic}
+For general $v$ one has $\dim Q_v\le\lfloor l^2/4\rfloor$.
+\end{lemma}
+\begin{proof}
+Choose distinct $u_a$ and put $v_a=(u_a,u_a^2)$.
+The determinant is
+$(u_c-u_a)(u_b-u_a)(u_b-u_c)$.
+Thus, after rescaling $N_{ab}=(u_b-u_a)X_{ab}$, the
+equations become $N^2=0$, also in characteristic two.
+Apply Lemma~\ref{square}. The equations are homogeneous
+in $X$, so the projectivized family is proper over the
+parameter space. Upper semicontinuity of its fiber dimensions,
+allowing the empty projective fiber, gives the assertion.
+\end{proof}
+
+\section{A module supported along lines}
+
+Take $l$ general vectors $\lambda_a\in\K^{r-1}$ and positive
+integers $d_a$. Use the module
+\[
+    M=\bigoplus_{a=1}^l (\K[t]/t^{d_a}) e_a,\qquad
+                         x_i e_a=\lambda_{a,i} t e_a .
+\]
+Only the first two coordinates $v_a$ of the directions
+$\lambda_a$ will be used.
+\begin{theorem}\label{lines}
+One has $\dim\mathcal I(M)\le \lfloor l^2/4\rfloor$,
+uniformly in the lengths of the summands.
+\end{theorem}
+\begin{proof}
+Fix a submodule $U$ and let $M_{\ge a}$ be the sum of
+the summands from $a$ onwards. The projection of
+$U\cap M_{\ge a}$ to summand $a$ is generated by
+$t^{b_a}e_a$ for $0\le b_a\le d_a$.
+These integers give a finite locally closed stratification.
+For every $a$ with $b_a<d_a$, there is a unique element
+\[
+       g_a=t^{b_a}e_a+\sum_{c>a}\sum_{j=1}^{b_c}
+                            X_{ac,j}\,t^{b_c-j}e_c
+                  \quad\text{in }U\cap M_{\ge a}.
+\]
+Indeed one can remove all terms of degree at least $b_c$
+successively by multiples of the generators in columns
+$c>a$, in increasing order. A nonzero difference of two
+such elements would violate the defining condition in
+its first nonzero column. These elements generate $U$ over
+$\K[t]$ by the same reduction. The coordinates are regular
+on the stratum by ordinary echelon reduction, with pivot
+positions the powers from $b_a$ up to $d_a-1$ in summand $a$.
+Set all $X_{ac,j}$ not covered by the display to zero,
+and put $X_{ac}=X_{ac,1}$.
+
+In the following calculation one may retain just
+$x_1,x_2$, writing the pair of resulting equations as one
+vector equation. In $(x_i-\lambda_{a,i}t)g_a$ the degree
+in each column $c>a$ is at most $b_c$. Subtract the
+generators $g_b$, $b>a$, with coefficients
+$(\lambda_{b,i}-\lambda_{a,i})X_{ab}$ whenever $b_b<d_b$.
+This kills exactly the terms at degree $b_b$ and
+introduces only terms below the pivot degrees.
+The remainder belongs to $U$, hence vanishes. For
+$1\le j\le b_c$ this gives
+\begin{equation}\label{rec}
+ (v_c-v_a) X_{ac,j+1}
+       =\sum_{a<b<c}(v_b-v_a) X_{ab}X_{bc,j}.
+\end{equation}
+The convention for missing entries takes care of $b_b=d_b$
+and of absent generators. In particular the equations
+at $j=1$, by taking determinants against $v_c-v_a$,
+give \eqref{area}. If $b_c=0$ the same quadratic equation
+holds trivially because all entries into $c$ are zero.
+Since the $v_a$ are distinct, \eqref{rec} determines all
+higher coefficients from $X$ by induction on $j$.
+Thus the map of each stratum to $Q_v$ given by $X$ has
+fibers of dimension zero. Lemma~\ref{generic} proves the bound.
+\end{proof}
+
+\section{Interpolation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $l=L$ and $d_a=k$ for all $a$. Use the homomorphism
+\[
+       R/\m^k\longrightarrow M,\qquad
+              f\longmapsto \sum_{a=1}^L f(t,t\lambda_a)e_a .
+\]
+This is $R$-linear by the action defining $M$.
+For general directions it is injective. Indeed the homogeneous
+terms of degree $j$ give $t^j$ times the evaluations of a
+polynomial in $r-1$ variables of degree at most $j$.
+Evaluations at all points span the dual of the space of
+polynomials of degree at most $k-1$, of dimension $L$,
+so $L$ general evaluations give a basis. This open condition
+is simultaneous with the open condition of Lemma~\ref{generic}
+on the first two coordinates. In particular the interpolation
+points need not themselves lie on the parabola used in that lemma.
+
+The submodules of this fixed image form a closed subvariety
+of $\mathcal I(M)$, giving the upper bound by
+Theorem~\ref{lines}. Every subspace of the last homogeneous
+layer is an ideal. The indicated Grassmannian has dimension
+$\lfloor L^2/4\rfloor$, as required.
+\end{proof}
+
+More generally any subquotient of the module in
+Theorem~\ref{lines} satisfies the same upper bound,
+since its submodule variety is specified by two incidence
+conditions in that of $M$.
+For any fixed $r\ge3$ let $k\to\infty$ and
+$n_k=\binom{k+r-1}{r}-\lfloor L/2\rfloor$.
+Then $L\sim (r!n_k)^{1-1/r}/(r-1)!$ and on the locus
+of ideals of length $n_k$ containing $\m^k$ we get
+\[
+         \dim=\left(\frac{(r!)^{2-2/r}}{4((r-1)!)^2}
+                              +o(1)\right)n_k^{2-2/r}.
+\]
+In particular the common leading constant for the lower
+bound and the bounded-index upper bound comes from an
+obstruction to integrating first-order parameters.
+Counting the possible entries of a strictly triangular
+matrix alone would allow twice as many.
+
+\begin{thebibliography}{9}
+\bibitem{bi} \emph{The maximum tangent dimension on Hilbert
+schemes of points}. Companion manuscript, \texttt{briancon.tex}.
+\end{thebibliography}
+\end{document}

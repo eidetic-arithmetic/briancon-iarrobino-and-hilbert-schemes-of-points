@@ -1,0 +1,365 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\DeclareMathOperator{\Quot}{Quot}
+\title{Two ideals and the cost of deleting a thin tail\\
+\large Bilinear tangent bounds and arithmetic truncation}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the dimension of maps from a finite colength ideal to
+a second finite quotient by the product of their natural surface
+scales, with a lower order error. The coefficient is sharp.
+For comparable lengths, simultaneous near equality forces both
+schemes to contain nearly full ordinary fat points.
+The proof compares a rectangular family of graphs with
+a positionwise bound for Quot schemes.
+We use this estimate to bound the logarithmic cost of removing
+part of a finite algebra by principal cuts. In particular the
+sharp arithmetic upper bound for power truncations still holds
+when the power is merely required to have negligible image.
+This allows arbitrarily slow decay of the relative tail length.
+\end{abstract}
+
+\section{A bilinear estimate}
+
+Let $R=k[[x_1,\ldots,x_r]]$, $\m=(x_1,\ldots,x_r)$, over any
+field $k$, with fixed $r\ge3$. Set
+\[
+         \alpha=1-1/r,\qquad L(n)=\frac{(r!n)^\alpha}{(r-1)!},
+              \qquad P(n)=L(n)^2/4 .
+\]
+For ideals $I,J$ of finite colength set
+\[
+      u=\dim_k R/I,\qquad v=\dim_k R/J,\qquad
+                 H(I,J)=\dim_k\Hom_R(I,R/J).
+\]
+For $I=J$ this is the dimension of the tangent space to the
+Hilbert scheme of points in affine space at the indicated quotient.
+The exact bound at tetrahedral and higher simplex lengths is
+given in \cite{tangent}.
+
+\begin{theorem}\label{bilinear}
+Uniformly in the field and the two ideals, as $u+v\to\infty$,
+\begin{equation}\label{sharp}
+         H(I,J)\le L(u)L(v)+o_r\big((u+v)^{2\alpha}\big).
+\end{equation}
+The leading coefficient is sharp, including for every positive
+fixed limiting ratio $u/v$. If the ratio stays bounded above
+and away from zero and $H(I,J)\ge(1-o(1))L(u)L(v)$, then
+\[
+      I\subseteq\m^{s},\quad J\subseteq\m^{t},\qquad
+      s=(1-o(1))(r!u)^{1/r},\quad t=(1-o(1))(r!v)^{1/r}
+\]
+for some integers $s,t$.
+\end{theorem}
+
+\begin{proof}
+We may extend the field to an algebraic closure since maps are
+computed by linear equations in a finite truncation.
+For fixed positive integers $a,b$ consider the graphs of
+\[
+                   I^{{}\oplus a}\longrightarrow (R/J)^b.
+\]
+Take the full preimages of these graphs in $R^{a+b}$.
+They form a family of dimension $abH(I,J)$ and colength
+$au+bv$. Indeed the kernels determine the maps by projection,
+and modulo a sufficiently high power of $\m$ the description is
+an ordinary linear graph chart. The power $\m^{u+v}$ suffices
+because $\m^u\subseteq I$, $\m^v\subseteq J$.
+
+We explain the position order in the geometric bound used for
+this family. As in \cite[\S\S3--4]{rigidity} take initial terms
+on a finite truncation. Compare basis positions \emph{before}
+degrees, the $a$ source positions first, and within each position
+give precedence to lowest degree with a fixed monomial tie order.
+The leading monomial submodule of every graph preimage in this
+order consists of $a$ copies of the leading ideal of $I$ and
+$b$ copies for $J$. Indeed projection onto the source gives
+$I^{\oplus a}$ and intersection with the target gives $J^{\oplus b}$.
+A generic change in the variables, the same throughout this
+family, makes both leading ideals Borel fixed, by first taking
+the lowest homogeneous parts and then their generic initial
+ideals.
+
+Here is the application of the positionwise bound of
+\cite[\S3]{rigidity}. For each position of length $h$, use
+the sparse grid on its standard monomials in that paper.
+Its nonstandard records are monomials minus their normal forms,
+and its standard records are dual functionals taking the coefficient
+of the marked standard monomial. These cost
+\[
+        O_{r,a,b}((u+v)(\log(2+u+v))^{2r})
+                       =o((u+v)^{2\alpha})
+\]
+parameters in total. The proof is unchanged for the indicated
+position order. In particular whenever a monomial multiple
+of a recorded leading term survives the truncation, it is still
+the leading term of that multiple of the record. The same
+statement for later terms proves the exclusion by the dual
+records. The whole order is realized on the finite truncation
+by weights of variables and basis vectors, using sufficiently
+large position offsets. Thus after the records are fixed,
+simultaneous degeneration leaves a direct sum of monomial bands,
+one per position. More explicitly the module generated by the
+recorded relations is inside every remaining kernel, and each
+kernel is inside the common annihilator of the recorded
+functionals and their translates. The choices are submodules
+of that subquotient. The initial subquotient is the direct sum
+of bands with the two grid rounding properties of
+\cite[\S3]{rigidity}, and bounds the original submodule dimension
+by properness of the Grassmannians.
+
+By the sum bound and the scalar bound in that section, this
+last dimension is at most the square of the sum of the costs
+of the individual bands. Each cost for length $h$ is at most
+$L(h)/2+o(h^\alpha)$ for $h\to\infty$ and uniformly bounded
+at bounded lengths. Consequently
+\begin{equation}\label{rectangle}
+     ab H(I,J)\le \frac{(aL(u)+bL(v))^2}{4}
+                          +o_{r,a,b}((u+v)^{2\alpha}).
+\end{equation}
+Allowing $a,b$ to vary \emph{after} taking limits proves
+\eqref{sharp}. Indeed along any subsequence with $u/(u+v)$
+convergent, divide by $(u+v)^{2\alpha}$, then take the infimum
+over positive rational ratios $a/b$. This gives the product
+of the two normalized surface scales, also when one is zero.
+
+If a containment in the theorem fails along a comparable-length
+subsequence, the corresponding staircase misses a monomial a
+fixed relative distance below its simplex degree. This follows
+by the lowest-degree priority within the position. The rigidity
+lemma of \cite[\S3]{rigidity} then improves the cost for every
+band in that position by a fixed relative amount along a further
+subsequence. This improvement is independent of $a,b$, since
+it holds for all admissible bands on that staircase.
+Applying the same optimization with the improved coefficient
+contradicts the hypothesized near equality.
+
+For sharpness take $I=\m^s$, $J=\m^t$. Every linear map
+from $\m^s/\m^{s+1}$ to $\m^{t-1}/\m^t$ gives a module map,
+and the product of their dimensions is asymptotic to
+$L(u)L(v)$ as $s,t\to\infty$. Their ratio of colengths can
+approach any prescribed positive number.
+\end{proof}
+
+\begin{lemma}\label{coarse}
+For $1\le v\le n$, $0\le u\le n$, one also has the uniform bound
+\[
+                        H(I,J)\ll_r n v^{2\alpha-1}.
+\]
+\end{lemma}
+\begin{proof}
+Take $a=1$, $b=\lceil n/v\rceil$ copies in the graph construction
+and use the full Quot bound of \cite[Theorem~1.1]{rigidity}.
+If $v$ exceeds a sufficiently large constant depending only on $r$,
+then $(u+bv)/(1+b)\ge v/2$ is large enough to give
+\[
+                 b H(I,J)\ll_r (1+b)^{2/r} n^{2\alpha}.
+\]
+Since $b\asymp n/v$, this is the desired estimate. At bounded
+$v$ one may use $O_r(n)$ generators of $I$ by taking lifts
+of monomial generators of the leading ideal. Every generator
+of a proper monomial ideal is an immediate successor of a
+standard monomial. The unit ideal is immediate as well.
+\end{proof}
+
+\section{Principal cuts}
+
+Take $k=\F_q$ and use logarithms to base $q$ for all counting
+costs. Write $C(n)$ for the number of ideals of colength $n$
+in $R$, with $C(0)=1$. We use only $C(n)\le q^{O_r(n^{2\alpha})}$,
+for instance by \cite{growth}. The following describes what it costs
+to forget a specified list of elements of a quotient.
+
+\begin{prop}\label{forget}
+Fix $m\ge1$ elements $f_1,\ldots,f_m$ of $R$ and consider
+all ideals $I$ of colength $n$ with
+\[
+                   \dim_k(I+(f_1,\ldots,f_m))/I\le e
+                         \qquad (0\le e\le n).
+\]
+The logarithm of the size of any fiber of
+$I\mapsto I+(f_1,\ldots,f_m)$ is at most
+\begin{align}
+     &O_r\big(n m^{2/r}e^{1-2/r}+m\log(2+n)\big),\label{coarsecut}\\
+     &L(n)L(e)m^{1/r}+O_r(e^{2\alpha})+o_{r,m}(n^{2\alpha})
+                    \qquad\text{for fixed }m.\label{finecut}
+\end{align}
+\end{prop}
+\begin{proof}
+At one step call the old ideal $B$, write $f$ for the next
+element, and put
+\[
+                  J=B+(f),\qquad K=(B:f).
+\]
+Multiplication by $f$ identifies $R/K$ with $J/B$.
+Given $J,K$, the recovery of $B$ costs at most $H(J,K)$,
+by recording the map
+\[
+             J\to R/K,\qquad j\longmapsto a\bmod K
+                       \quad\text{if }j\equiv af\bmod B .
+\]
+This is well defined, is linear over $R$, and has kernel $B$.
+It is allowed to discard all further restrictions on this map.
+In particular if the step loses no length the recovery is free.
+
+Reverse the list of steps, and specify the losses $v_i$ of
+length at cost $O(m\log(2+n))$. They sum to at most $e$.
+The choices of colon ideals have total cost
+$O_r(\sum v_i^{2\alpha})=O_r(e^{2\alpha})$.
+For the maps, Lemma~\ref{coarse} bounds the total by
+\[
+       O_r\big(n\sum_i v_i^{1-2/r}\big)
+            =O_r(nm^{2/r}e^{1-2/r})
+\]
+by concavity. This absorbs the colon cost.
+For fixed $m$ instead use Theorem~\ref{bilinear} and the
+concavity of $L$ to get \eqref{finecut}. Uniformity of the
+little-oh estimate for colengths at most $n$ follows by
+splitting off bounded lengths first.
+\end{proof}
+
+\section{Truncation in length}
+
+The next consequence allows a very large nilpotence index
+in the original quotient. No relation between the rate of
+convergence in the two hypotheses below is required.
+
+\begin{theorem}\label{truncate}
+Let $r\ge3$ be fixed and let $D_n$ be nonnegative integers,
+$D_n\le(1+o(1))(r! n)^{1/r}$.
+If $\epsilon_n\to0$ with $\epsilon_n\ge0$, then the number of
+colength-$n$ ideals satisfying
+\[
+                 \dim_k\m^{D_n}(R/I)\le\epsilon_n n
+\]
+is at most $q^{P(n)+o_r(n^{2\alpha})}$, uniformly in the field.
+\end{theorem}
+
+\begin{proof}
+Fix $\delta>0$ and put $h=\lceil\delta n^{1/r}\rceil$.
+Choose as the cut elements all monomials with exponents multiples
+of $h$ of total degree $h\lceil D_n/h\rceil$. There are
+$O_{r,\delta}(1)$ such monomials. Each has degree at least
+$D_n$, and together they generate an ideal containing
+$\m^{D_n+rh}$: round exponents down to multiples of $h$ and
+then reduce the sum of the multiples to $\lceil D_n/h\rceil$.
+Thus Proposition~\ref{forget} adds only $o_{r,\delta}(n^{2\alpha})$
+to the cost of counting ideals containing $\m^{D_n+rh}$.
+The quotient by this power is separated under the generic line
+test, so \cite{directional}, or directly \cite{rational}, gives
+the bound
+\[
+          \frac14\binom{D_n+rh+r-2}{r-1}^{\!2}
+                       +o_{r,\delta}(n^{2\alpha}).
+\]
+Its leading term divided by $P(n)$ has upper limit at most
+$(1+r\delta/(r!)^{1/r})^{2r-2}$. Let $\delta$ tend to zero.
+\end{proof}
+
+For example the theorem applies to every collection of colength-$n$
+ideals contained in $\m^{s_n}$ with
+$s_n=(1-o(1))(r!n)^{1/r}$. Indeed the length of the quotient
+below degree $s_n$ is $\binom{s_n+r-1}{r}=n-o(n)$.
+Thus the geometric condition forced in the stability theorem
+of \cite{rigidity} also implies the sharp arithmetic upper
+bound for the entire locus with that condition.
+The coefficient cannot be reduced in general. The last-layer
+Grassmannian construction in \cite{growth} has this containment
+and achieves the logarithmic lower bound $P(n)-o(n^{2\alpha})$.
+
+\begin{cor}\label{weighted}
+Fix $1\le b\le c$, $(b,c)\ne(1,1)$ and $r=3$.
+Let $J_D$ be generated by the monomials of weight at least
+$D$ with weights $(1,b,c)$. For $D_n\le(1+o(1))(6bc n)^{1/3}$
+and $\epsilon_n\to0$ as above, there is $\eta_{b,c}>0$ such
+that the colength-$n$ ideals satisfying
+\[
+                    \dim_k J_{D_n}(R/I)\le\epsilon_n n
+\]
+number at most $q^{(1-\eta_{b,c})P(n)}$ for all sufficiently
+large $n$, uniformly in the field.
+\end{cor}
+
+\begin{proof}
+Use the same grid, retaining all monomials with coordinates
+multiples of $h=\lceil\delta n^{1/3}\rceil$ whose weights
+are in $[D_n,D_n+ch]$. Every monomial of weight at least
+$D_n+(1+b+c)h$ is divisible by one of these, by rounding
+down and then decreasing one multiple at a time until the
+last value still at least $D_n$. For fixed $\delta$ the list
+is bounded in terms of $\delta,b,c$, with total loss at most
+$\epsilon_n n$. Apply Proposition~\ref{forget} and the strict
+saving for weighted truncations in \cite{adaptive}. Since the
+ratio of the enlarged threshold to $(6bc n)^{1/3}$ has upper
+limit at most $1+(1+b+c)\delta/(6bc)^{1/3}$, taking $\delta$
+small enough preserves a strict saving.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{tangent} Companion manuscript,
+\emph{The maximum tangent dimension on Hilbert schemes of points},
+\texttt{briancon.tex}.
+\bibitem{rigidity} Companion manuscript,
+\emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\bibitem{growth} Companion manuscript,
+\emph{Positive tangent degrees on Hilbert schemes of points},
+\texttt{growth.tex}.
+\bibitem{directional} Companion manuscript,
+\emph{The mass of modules separated by one generic line},
+\texttt{directional.tex}.
+\bibitem{rational} Companion manuscript,
+\emph{Rational ideals by testing one more direction},
+\texttt{rational.tex}.
+\bibitem{adaptive} Companion manuscript,
+\emph{Choosing the next curve after the previous projections},
+\texttt{adaptive.tex}.
+\end{thebibliography}
+\end{document}

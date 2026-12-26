@@ -1,0 +1,495 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\DeclareMathOperator{\Tor}{Tor}
+\title{Choosing the next curve after the previous projections\\
+\large Arithmetic bounds for ideals under anisotropic truncation}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count ideals over finite fields using successive projections onto
+orbits of parametrized curves. At each stage a polynomial in two
+parameters controls the specialization of a length over a discrete
+valuation ring. The polynomial depends on the preceding choices.
+Selecting the next orbit after those choices permits a direct rank
+argument even over the smallest fields. Together with a companion
+bound for two exceptional weights this gives a strict saving over
+the ordinary simplex constant for every fixed unequal weight triple
+in three variables whose smallest weight is one.
+\end{abstract}
+
+\section{Statement}
+
+Take $k=\F_q$ and fixed positive integers $b\le c$.
+Let $M_D$ be the quotient of $k[t,X,Y]$ by all monomials of
+weight at least $D$ for weights $(1,b,c)$, and put
+\[
+ n=\dim_k M_D,\qquad
+ L=\#\{(j,h)\in\N^2:bj+ch<D\},
+\]
+where $\N$ includes zero. The integer $L$ is the dimension of
+the highest weighted layer. Write $N_D$ for the number of all ideals
+of $M_D$, with no colength fixed.
+
+\begin{theorem}\label{main}
+Uniformly in the finite field,
+\begin{equation}\label{mainbound}
+  \log_q N_D\le C_{b,c} L^2
+             +O_{b,c}\big(D^{7/2}\sqrt{\log(2D)}\big),
+\end{equation}
+where
+\[
+  C_{b,c}=
+  \begin{cases}
+      1/4 & (b,c)=(1,1),\\
+      5/8 & (b,c)=(2,2),\\
+      \min\{b/2,(b+c)/6\}&\text{otherwise}.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{cor}\label{all}
+For every fixed $(b,c)\ne(1,1)$ the logarithmic count has
+\[
+           \limsup_{D\to\infty}\sup_q
+                   \frac{\log_q N_D}{(6n)^{4/3}/16}<1 .
+\]
+For $(1,1)$ the limit is one, uniformly in $q$.
+\end{cor}
+
+\begin{proof}
+We have $n=D^3/(6bc)+O_{b,c}(D^2)$ and
+$L=D^2/(2bc)+O_{b,c}(D)$ by summation.
+Thus it suffices to get a coefficient strictly less than
+$(bc)^{2/3}/4$ in \eqref{mainbound}. When $c^2>8b$ the bound
+$b/2$ suffices. For $b\ge3$ and $b\le c\le2b$ use
+$(b+c)/6$, since $(b+c)c^{-2/3}$ decreases up to $2b$
+and $b/3<b^{4/3}/4$. For $b\ge3$, $c>2b$ already gives
+$c^2>8b$. For $(2,2)$ we have $5/8<4^{2/3}/4$,
+and the remaining pairs $(1,2)$, $(2,3)$ and $(2,4)$ are covered by
+\cite{sections}. In detail its coefficient is
+$1/(4\kappa)$ with $\kappa=1/(2b)+1/(2c^2)$ for
+$(2,3)$ and $(2,4)$, and $\kappa=63/100$ for $(1,2)$,
+so $\kappa>(bc)^{-2/3}$ in all three cases.
+For equal unit weights the lower bound counts subspaces of
+dimension $\lfloor L/2\rfloor$ in the final layer, with logarithmic
+count at least $\lfloor L^2/4\rfloor$.
+\end{proof}
+
+\section{A test on a lattice}
+
+Work temporarily over any field $K$, putting $\cO=K[[t]]$.
+On the free module $\cO^s$ let $X,Y$ act diagonally by
+\[
+             (\lambda_a t^b,\ \mu_a t^c),\qquad 1\le a\le s ,
+\]
+with all $\lambda_a$ distinct. A lattice $U$ will be an
+$\cO$-submodule of finite colength stable under $X,Y$.
+For a pair $\nu=(\lambda,\mu)$ let
+\[
+       H_\nu(U)= U/\big((X-\lambda t^b)U+(Y-\mu t^c)U\big),
+       \qquad h_\nu(U)=\dim H_\nu(U).
+\]
+We allow scalar extension in the notation.
+If $\lambda$ is distinct from the preceding first coordinates then
+\[
+                          0\le h_\nu(U)\le b s
+\]
+by the determinant of $X-\lambda t^b$ on $U$.
+Write $h(U)$ for the value at algebraically independent parameters.
+
+There is a nonzero polynomial $p_U$ in the two parameters
+of degree at most $s$ such that $h_\nu(U)=h(U)$ whenever
+$p_U(\nu)\ne0$. Indeed choose a basis of $U$ over $\cO$.
+The length of the cokernel is the smallest order of a maximal
+minor of the matrix of the two maps side by side, by elementary
+divisors. A coefficient at that order in a minor attaining the
+generic order supplies the required polynomial. Use $1$ for $s=0$.
+
+\subsection*{One more summand}
+
+Add a summand with pair $\nu_*=(\lambda_*,\mu_*)$, again using
+a new first coordinate. Suppose $U'$ projects to $U$ and
+its intersection with the new summand is $t^m\cO$.
+The remaining data are a map
+\[
+       f: U\longrightarrow\cO/t^m,\qquad
+       U'=\{(w,u):w\in U,\ u\bmod t^m=f(w)\}.
+\]
+The map commutes with $t,X,Y$, with the new actions on the right.
+All such maps cost at most $h_{\nu_*}(U)$ parameters, since they
+factor through $H_{\nu_*}(U)$ and a map from a finite length
+$\cO$-module to $\cO/t^m$ costs at most its length.
+For another test $\nu=(\lambda,\mu)$ let
+\[
+                h=h_\nu(U),\qquad e=h_\nu(U')-h.
+\]
+Taking the test quotient is right exact, so $0\le e\le b$
+if $\lambda$ avoids all first coordinates. We assume that
+$\nu$ also lies on none of the lines through $\nu_*$ and an
+earlier pair.
+
+\begin{lemma}\label{column}
+The maps $f$ with increment $e$ lie in a linear subspace
+of dimension at most
+\[
+            \min\{h_{\nu_*}(U),\ (b+c)s-h-e s\}.
+\]
+The assertion permits arbitrary ground field extensions for
+the test and the dimension.
+\end{lemma}
+\begin{proof}
+Shift $X,Y$ by the new diagonal actions, so that $\nu_*$ becomes
+zero. Put $\alpha=\lambda-\lambda_*$,
+$\beta=\mu-\mu_*$ in terms of the original coordinates.
+Using the shifted operators set
+\[
+                B=\beta t^{c-b}X-\alpha Y,\qquad
+                A=X-\alpha t^b .
+\]
+The two test relations are equivalently $B,A$ since $\alpha\ne0$.
+On the old module $B$ has determinant of order $cs$ by
+the noncollinearity condition. Put
+\[
+               H=U/BU,\qquad P=\ker(A:H\to H).
+\]
+Then $\dim H=cs$ and $\dim P=h$ by equality of kernel and
+cokernel dimensions. Also $f$ factors through $H$ since
+$B$ acts by zero on the new coordinate.
+
+The image of $t^m\cO$ in $H_\nu(U')$ has length exactly $e$.
+Thus the intersection of $AU'+BU'$ with this last lattice
+is $t^{m+e}\cO$. If $w$ represents a member of $P$, write
+$Aw=Bu$ in $U$. Lift both $w,u$ to $U'$ and apply $A,B$
+respectively. Their difference is supported on the last
+coordinate with value $-\alpha t^b\widetilde{f(w)}$.
+Consequently
+\[
+                         f(t^{b-e}P)=0 .
+\]
+This linear condition gives a bound by $\dim H/t^{b-e}P$.
+Since $H$ is generated by $s$ elements over the discrete
+valuation ring, the kernel of $t^{b-e}$ on $P$ has dimension
+at most $(b-e)s$. This proves the lemma.
+\end{proof}
+
+\section{The cost of an orbit}
+
+Return to $k=\F_q$. A block of size $m$ will consist of a
+Frobenius orbit of pairs with first coordinate of degree $m$
+over $k$. Its module over $k$ is $\F_{q^m}[[t]]$, with $X,Y$
+acting by the two indicated multipliers for one representative.
+After splitting the coefficient field this gives the $m$
+summands used above. Lattices over $k$ need only be modules
+over $k[[t]]$, stable under $X,Y$.
+
+Fix a preceding lattice $U$ in the old blocks of total size $s$.
+All lattices from now on contain $t^D$ times their ambient
+module. Suppose the new orbit has all first coordinates distinct
+from the old ones, and that
+\begin{equation}\label{good}
+               h_{\nu_*}(U)=h(U)
+                  \qquad\text{for every new pair }\nu_*.
+\end{equation}
+Order the new coordinates arbitrarily after splitting.
+For each projected lattice through $j$ of these coordinates,
+record the generic test length $h_j$, with $h_0=h(U)$.
+Set $e_j=h_j-h_{j-1}$ and
+\[
+      C_j=\min\big\{h_{j-1},
+              (b+c)(s+j-1)-h_{j-1}-e_j(s+j-1)\big\}.
+\]
+
+\begin{prop}\label{orbit}
+At fixed $U$, orbit and $h_0,\ldots,h_m$, the base-$q$
+logarithm of the number of lattices through the new block
+projecting to $U$ is at most
+\[
+        \sum_{j=1}^m C_j+
+            O_{b,c}\big(Dm^2+m^3\log(2+D+s+m)\big).
+\]
+\end{prop}
+\begin{proof}
+Record the intersection $W$ with the whole new block.
+There are at most $q^{Dm^2}$ choices since a lattice has a
+basis of $m$ elements over $k[[t]]$, and their residues modulo
+$t^D$ suffice. Fix such a $W$. The remaining data form a
+linear space of maps from $U$ into the block modulo $W$,
+commuting with the operators as above. Write $D'$ for the
+dimension of this space over $k$. We have $D'\le sDm$ by
+using generators of $U$. The additional containment of $t^D$
+times the ambient module is linear and can be imposed as well.
+
+\subsection*{The dimension bound}
+
+Pass to a split field and fix once and for all a test pair
+$\nu$ algebraically independent over the algebraic closure of $k$.
+Work over an algebraic closure of this further field. Use the
+stratum of maps giving the prescribed $h_j$ at this \emph{fixed}
+test. It contains the required rational maps. We estimate its
+dimension by successively projecting the maps to the first
+$j$ new coordinates modulo the projection $W_j$ of $W$ there.
+The resulting lattice $U_j$ projects onto $U_{j-1}$.
+Its intersection with the last coordinate of this prefix
+is fixed by $W_j$, since a vector supported there is zero on
+all old coordinates.
+
+In the fiber of the preceding projection the column map of
+Lemma~\ref{column} is an injective affine change to graph data.
+Indeed for fixed projected data on the preceding coordinates
+one can lift every old generator to the preceding lattice,
+then the new coordinate modulo its intersection determines the
+extended map. Equivalently, differences of the projected maps
+with the same predecessor take values in the last coordinate
+modulo that intersection, and they give the differences of the
+column maps by precomposition with the surjection to $U$.
+All these descriptions can be used on finite quotients for
+the graph data.
+
+For the new pair $\nu_j$ one has
+\[
+       h_{\nu_j}(U_{j-1})
+                \le h_0+b(j-1)\le h_{j-1}+bm
+\]
+by \eqref{good} and right exactness applied one column at a time.
+Only distinct first coordinates are needed for this inequality.
+The fixed test $\nu$ meets all the noncollinearity conditions.
+Thus Lemma~\ref{column} bounds the fiber dimension by $C_j+bm$.
+These arguments only use the actual lengths at the fixed test,
+even for the enlarged stratum over the algebraic closure.
+The dimension of the stratum is at most $\sum_j C_j+bm^2$.
+
+\subsection*{Recording the length conditions}
+
+We justify converting this bound to a count without charging
+a degree factor for the entire ambient space of maps.
+For each $j$ the short exact sequence
+\[
+                0\to W_j\to U_j\to U\to0
+\]
+gives a connecting map
+\begin{equation}\label{connecting}
+               \partial_j:\Tor_1^{\cO[X,Y]}(\cO_\nu,U)
+                                  \longrightarrow H_\nu(W_j)
+\end{equation}
+where $\cO_\nu$ has the specified scalar actions.
+The dimensions of source and target are finite, and the target
+has dimension at most $bj$. In fact the two monic test relations
+give a Koszul resolution of $\cO_\nu$, and after passing to the
+fraction field of $\cO$ the first test difference is invertible
+on all the old summands. Thus the source is finitely generated
+torsion. The desired rank of $\partial_j$ is
+$h_0+\dim H_\nu(W_j)-h_j$.
+
+The matrix of \eqref{connecting} is linear in the original
+graph coordinates. One can see this by lifting a Koszul cycle
+from $U$ to $U_j$, using any fixed linear representatives of
+the new residues in the block. Its boundary on the new
+coordinates lies in $W_j$, and taking its class modulo the
+test relations gives the indicated linear rule. Only finitely
+many cycles representing a basis are needed.
+Impose that the image of \eqref{connecting} lie in a space
+of the prescribed rank, using affine Grassmannian charts
+for this target subspace. Membership in the chart graph gives
+bilinear equations in the graph map and chart coordinates,
+up to constant and linear terms. Equality of the rank is an
+additional open condition. In total this takes $O_b(m^3)$
+auxiliary coordinates and $2^{O_b(m^2)}$ charts. The projection
+on each chart lies in the stratum already bounded.
+
+Recall the affine Segre estimate of \cite[Lemma~3.1]{rational}.
+A projection of dimension at most $H$ to $D'$ coordinates,
+given by incidence equations of bidegree at most $(1,1)$ with
+$p$ additional coordinates and open conditions, has at most
+\[
+                          \binom{D'+p}{p}q^H
+\]
+points in $k^{D'}$, even when the defining coefficients lie
+over the algebraic closure of an extension. Indeed the equations
+cut the projective Segre embedding by hyperplanes, so the
+sum of the component degrees is bounded by its degree, the
+displayed binomial coefficient. Passing to the indicated open
+and projecting on the affine chart cannot increase this sum.
+An affine component of dimension $h$ and degree $a$ contributes
+at most $a q^h$ by slicing on nonconstant coordinates and
+induction. Applying this estimate gives the asserted error.
+\end{proof}
+
+\section{Adaptive interpolation}
+
+Set
+\[
+       m=\left\lceil\sqrt{D\log(2D)}\right\rceil,\qquad
+       j_0=m-\left\lceil 5\log_2(2D)\right\rceil .
+\]
+It suffices to consider $D$ large enough that $j_0>0$.
+We choose $\lceil L/j_0\rceil$ successive orbits of size $m$
+at each history. Thus the total number of columns is
+\begin{equation}\label{width}
+            l=m\lceil L/j_0\rceil
+                 =L+O_{b,c}(D^{3/2}\sqrt{\log(2D)}).
+\end{equation}
+
+For an unknown ideal $J\subseteq M_D$, the data at a stage are
+the image of $J$ under evaluation
+\[
+         t\mapsto t,\qquad X\mapsto\lambda t^b,\qquad
+             Y\mapsto\mu t^c
+\]
+on the chosen orbits, in the sum of their modules modulo $t^D$.
+Lift the image to a lattice by taking its full preimage.
+These are exactly successive projections of the eventual image.
+In particular the lattice already recorded does not depend
+on any later pair. This fact allows us to use \eqref{good}
+with no uniformity requirement on the polynomial $p_U$.
+
+\begin{lemma}\label{choose}
+At every history a new orbit can be chosen satisfying
+\eqref{good} and the distinctness conditions, and decreasing
+by at least $j_0$ the dimension of the kernel of evaluation on
+\[
+           \mathcal P=\operatorname{span}_k
+                  \{u^j v^h: bj+ch<D\},
+\]
+or killing that kernel if its dimension is smaller.
+\end{lemma}
+\begin{proof}
+Choose any subspace of the current kernel of dimension $j_0$
+or the dimension of the full kernel if smaller.
+Take a uniform independent pair in $\F_{q^m}^2$.
+For each nonzero polynomial in this subspace the probability
+of vanishing is at most $D/q^m$ by the elementary polynomial
+zero bound. A union bound gives at most $D q^{j_0-m}$
+for failure of injectivity on the subspace.
+
+The probability that the first coordinate has degree below
+$m$ or agrees with a previous coordinate is at most
+$m q^{-m/2}+l q^{-m}$ by counting proper subfields and old
+entries. The probability that any member of the orbit is a zero
+of $p_U$ is at most $ml/q^m$ by its degree bound and uniformity
+of each conjugate. These three error bounds sum to less than
+one for large $D$, uniformly in $q$.
+\end{proof}
+
+Choose once at each history a particular orbit with these
+properties. At the end the evaluation map on $M_D$ is injective.
+Indeed the coefficient in each weighted degree below $D$ is an
+evaluation of a polynomial from $\mathcal P$, and its monomials
+are distinct in that degree since the exponent of $t$ is then
+determined by the other two exponents. Consequently the recorded
+history determines $J$. There is no counting factor for the
+choice of the orbit because the same choice works for every
+completion of a history.
+
+\section{Summing the column costs}
+
+Fix the numerical sequence of increments $e_a$ for all columns,
+at a logarithmic cost $O_b(l)$ since each increment is an integer
+between zero and $b$. Let
+\[
+       H_0=0,\qquad H_a=\sum_{i=1}^a e_i .
+\]
+The use of a generic test at each stage agrees with this
+recursion on the actual histories. Proposition~\ref{orbit}
+and the adaptive construction bound the logarithmic count by
+the largest sum of the column costs
+\begin{equation}\label{sum}
+       \sum_{a=1}^l
+         \min\{H_{a-1},\ (b+c-e_a)(a-1)-H_{a-1}\}
+\end{equation}
+plus
+\[
+ O_{b,c}\big(lDm+lm^2\log(2D)\big)
+                =O_{b,c}\big(D^{7/2}\sqrt{\log(2D)}\big).
+\]
+In multiplying branching bounds one may keep only prefixes
+that extend to a complete history.
+
+For completeness the first entry in the minimum alone gives
+$b l^2/2$. For a second bound interpolate linearly the values
+$h(a/l)=H_a/l$ on $[0,1]$, so $0\le h(s)\le bs$.
+Dividing \eqref{sum} by $l^2$ gives, up to $O_{b,c}(1/l)$,
+\[
+ \int_0^1
+         \min\{h,\ (b+c)s-h-sh'\}\,\dd s .
+\]
+This follows by comparing each summand with the integral on
+its interval, where $h'$ is constant. Use the convex combination
+of the two entries with weights $s$ and $1-s$. The integrand
+is bounded by
+\[
+              (b+c)s(1-s)-\frac{\dd}{\dd s}\big(s(1-s)h\big),
+\]
+giving $(b+c)/6$.
+
+When $b=c=1$, the derivative $h'$ is zero or one. The
+integrand is then bounded by the derivative of $h(s-h)$,
+giving $1/4$. When $b=c=2$, put $w=h/2$. The derivative
+$w'$ takes values $0,1/2,1$ and $0\le w\le s$.
+The integrand is
+\[
+             2\big[w-(sw'-2(s-w))_+\big].
+\]
+By the scalar integral inequality in \cite[\S5]{weighted}
+its integral is at most $2\cdot5/16$. This uses only the
+piecewise linear path estimate there, with no assumption on
+leading coefficient ideals. Combining the estimates with
+\eqref{width} proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{rational} Companion manuscript,
+\emph{Rational ideals by testing one more direction},
+\texttt{rational.tex}.
+\bibitem{sections} Companion manuscript,
+\emph{Counting ideals under weighted degree cutoffs},
+\texttt{cross-sections.tex}.
+\bibitem{weighted} Companion manuscript,
+\emph{Counting through an arbitrary plane complete intersection},
+\texttt{weighted.tex}.
+\end{thebibliography}
+\end{document}

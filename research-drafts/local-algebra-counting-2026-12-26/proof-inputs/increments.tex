@@ -1,0 +1,583 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\ann}{ann}
+\title{How the socle controls the size of a Hilbert scheme\\
+\large Sharp order across the transition, in all characteristics and at fixed field}
+\author{Jason Gray's mathematical research programme\\\small Research manuscript}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $r\ge3$ and consider punctual $n$-point schemes in affine
+$r$-space with socle dimension at most $b$. The dimension of
+this locus, and the logarithm to base $q$ of its count over
+$\F_q$, both have order
+\[
+                    n\min(b^{1-1/(r-1)},n^{1-2/r}).
+\]
+The constants are independent of the characteristic and the field.
+In particular a socle of order $n^{1-1/r}$ is necessary to carry
+a fixed positive fraction of the dimension or logarithmic count
+of the full Hilbert scheme. We also treat free modules in growing
+rank and give explicit upper and lower coefficients below this
+transition. We encode successive dual observations of a finite
+module by the extra length which each observation detects.
+The cost at each step is bounded by a product of two initial
+submodules. A different use of such products gives a sharp
+estimate for generic recovery by a specified number of observations,
+uniformly over all quotients.
+\end{abstract}
+
+\section{Results}
+
+Let $R=k[x_1,\ldots,x_r]$ and $\m=(x_1,\ldots,x_r)$.
+For a finite-length module supported at the origin put
+$\soc A=\{a\in A:\m a=0\}$. Write
+\[
+     m=r-1,\qquad \alpha=1-1/r,\qquad L_a=a^{1/r}n^\alpha .
+\]
+A cost assertion is both an assertion on dimension over every
+algebraically closed field $k$ and an assertion on logarithm
+to base $q$ of the point count over every $k=\F_q$.
+We use the punctual loci throughout. Let $\mathcal Q_{a,b}(n)$
+denote the locus of kernels of length-$n$ quotients of $R^a$
+of socle dimension at most $b$.
+For $a=1$ this is a locus of the Hilbert scheme.
+
+\begin{theorem}\label{main}
+Fix $r\ge3$. As $n\to\infty$, uniformly for $b\ge1$,
+\[
+       \operatorname{cost}\mathcal Q_{1,b}(n)
+             \asymp_r n\min\{b^{1-1/m},n^{1-2/r}\}.
+\]
+More generally as $n/a\to\infty$, uniformly for $b\ge a\ge1$,
+\[
+       \operatorname{cost}\mathcal Q_{a,b}(n)
+             \asymp_r n a^{1/m}\min\{b,L_a\}^{1-1/m}.
+\]
+If $b/a\to\infty$ and $b=o(L_a)$, the ratio of the last
+cost to $n a^{1/m} b^{1-1/m}$ lies between
+\[
+                 m-o(1)\qquad\text{and}\qquad
+                      \frac{m^2}{m-1}+o(1).
+\]
+\end{theorem}
+
+Thus the entire range $b=o(L_a)$ makes a negligible contribution
+on the $L_a^2$ scale. Indeed
+$n a^{1/m} L_a^{1-1/m}=L_a^2$. The geometric leading constant
+without the socle constraint is determined in
+\cite{families,rigidity}. The order statement here
+leaves a multiplicative constant unresolved.
+
+For fixed $a,b$ the estimates in \cite{rectangular} give
+further constants, and the precise leading coefficient for
+$a=b=1$ is given in \cite{scalar}. The main new information
+here is uniformity across all intermediate sizes. In the
+proof we also give an upper bound with a length profile
+recording the successive gains. It leads to a different
+interpretation of the logarithmic count by the recovery
+of a quotient from a short list of functionals.
+
+\section{Two facts on monomials}
+
+Use lowest total degree first, any multiplicative monomial
+tie order and then basis position, taking the first nonzero
+term as initial term. All finite-colength submodules here
+contain a power of $\m$ times the ambient module.
+Their initial submodules have the same colength, by echelon
+reduction modulo a sufficiently high power. Multiplication
+by a monomial preserves initial terms in the untruncated
+ring.
+
+\begin{lemma}\label{sum}
+Let $U\subset R^a$ be a monomial submodule of colength $h$,
+and $V$ a monomial ideal of colength $d$. Then
+\[
+              \ell(R^a/VU)\le
+                   \big(h^{1/r}+(a d)^{1/r}\big)^r ,
+\]
+where $\ell$ is dimension over $k$.
+The same bound holds for arbitrary punctual $U,V$ of
+the corresponding colengths.
+\end{lemma}
+\begin{proof}
+For a monomial ideal, add the closed positive orthant to its
+set of exponents. Its complement in that orthant has volume
+equal to the colength. The upper regions for two monomial
+ideals add by Minkowski sum to that for their product.
+On each ray the distance to the product region is at most
+the sum of the two distances. Thus the $r$th root of the
+volume is subadditive, by radial integration and Minkowski's
+inequality in $L^r$ on the positive part of the sphere.
+This is the usual covolume argument and needs no convexity
+of the regions. Apply it separately to each position of $U$
+and use the $\ell^r$ triangle inequality on the positions.
+For arbitrary $U,V$ the initial submodule of their product
+contains the product of their initial submodules.
+\end{proof}
+
+\begin{lemma}\label{shapes}
+For fixed $r\ge2$, the number of monomial submodules
+in $R^a$ of colength at most $n$ is at most
+$\exp(O_r(a^{1/r}n^\alpha))$.
+\end{lemma}
+\begin{proof}
+In one position consider a downset of size at most $n$
+in $\N^r$, with $0\in\N$. Partition the orthant of exponents
+$\gamma$ into boxes $D_i\le1+\gamma_i<2D_i$ with
+$D_i=2^{j_i}$, $j_i\ge0$. A nonempty intersection requires
+$\prod_i D_i\le n$, by taking divisors of any of its points.
+Put $j=\sum_i j_i$, $M=\max_i j_i$. Within a box use slices
+on the two longest axes, of lengths $A\ge B$.
+There are at most $\binom{A+B}{B}$ downward closed portions
+per such slice, by their monotone boundary paths.
+Thus the logarithmic cost per box is
+\[
+         O_r\left(2^{j-M}(1+\log(A/B))\right)
+           = O_r\left(2^{\alpha j} 2^{-(M-j/r)}
+                                      (1+M-j/r)\right).
+\]
+Indeed the spread of the indices is at most $r(M-j/r)$.
+For fixed $j$ there are at most polynomially many tuples
+per unit interval of $M-j/r$, with a polynomial in that
+distance depending only on $r$. Sum first in the spread
+and then geometrically in $j\le\log_2 n$.
+
+For $a$ positions first specify the sizes by weak
+composition at cost $\log\binom{a+n}{a}=O_r(a^{1/r}n^\alpha)$.
+For this estimate apply $\binom{a+n}{a}\le(e(a+n)/a)^a$
+when $a\le n$, and its counterpart with $a,n$ exchanged
+otherwise. Concavity sums the one-position bounds.
+\end{proof}
+
+\section{Measuring a new observation}
+
+Fix a submodule $I\subseteq R^a$ of finite colength,
+and a linear functional $\lambda$ on $R^a$ vanishing
+on some $\m^s R^a$. Its kernel under all continuations is
+\[
+           \ann_R(\lambda)=
+           \{u\in R^a:\lambda(fu)=0\text{ for all }f\in R\}.
+\]
+Use the two new kernels
+\[
+  J=I\cap\ann_R(\lambda),\qquad
+  K=\{g\in R:g I\subseteq J\}.
+\]
+If $d=\ell(I/J)$ then $K$ has colength $d$ in $R$.
+Indeed $\lambda(gu)$ on $I\times R$ has the two kernels
+$J,K$. Write $h=\ell(R^a/J)$.
+
+\begin{prop}[One more observation]\label{probe}
+For fixed $I$ and fixed monomial submodules
+$U=\operatorname{in}J$, $V=\operatorname{in}K$, a functional
+$\lambda$ as above is determined by its entries outside
+the monomial submodule $VU$. Thus at most
+\[
+                         (h^{1/r}+(a d)^{1/r})^r
+\]
+entries suffice. This includes $d=0$.
+\end{prop}
+\begin{proof}
+Compare two such functionals $\lambda,\lambda'$,
+and distinguish their kernels by primes. For
+$f\in J$, $g\in K'$ one has
+\[
+                         \lambda(gf)=\lambda'(gf)=0.
+\]
+The equality on the right uses $f\in I$ and the
+\emph{second} kernel $K'$. Thus the difference
+vanishes on $K'J$. The initial submodule of this product
+contains $VU$, so the terms outside $VU$ span the quotient.
+Agreement there proves equality. Apply Lemma~\ref{sum}.
+\end{proof}
+
+The two monomial submodules alone need to be prescribed.
+No equations of the actual $J,K$ are used to specify the
+values on the selected positions. The common submodule
+$I$ of earlier kernels is what makes the cross test possible.
+
+For a list $\lambda_1,\ldots,\lambda_b$ put
+\[
+ I_0=R^a,\qquad I_i=I_{i-1}\cap\ann_R(\lambda_i),
+ \qquad h_i=\ell(R^a/I_i),\qquad d_i=h_i-h_{i-1}.
+\]
+Call $h_b=n$ the rank. This is the rank of the rectangular
+Hankel pairing in \cite{rectangular}. In particular every
+$\lambda_i$ factors through $R^a/\m^n R^a$.
+For fixed $n,a,b$ let $\mathcal H_{a,b}(n)$ be the
+space of such lists of rank $n$.
+\begin{cor}\label{profile}
+The cost of lists with a given profile $h_1,\ldots,h_b$
+is at most
+\[
+         \sum_{i=1}^b\big(h_i^{1/r}+(a d_i)^{1/r}\big)^r
+                       +O_r(b L_a).
+\]
+The error is unnecessary in dimension, and in both cases
+one may maximize over profiles at the stated precision.
+\end{cor}
+\begin{proof}
+At each step specify the two monomial submodules by
+Lemma~\ref{shapes} and then the selected entries by
+Proposition~\ref{probe}. For dimension all the tests are
+constructible on finite truncations, so on each stratum
+one simply uses the injective projection. The possible
+profiles cost at most $\log\binom{n+b}{b}=O_r(bL_a)$
+by the binomial bound.
+\end{proof}
+
+\section{The upper estimate}
+
+Over a fixed quotient $A=R^a/I_b$ of length $n$,
+the lists giving precisely that kernel are exactly the
+generating lists for $A^*$ as an $R$-module.
+This follows by taking the annihilator of the span of
+all translates in $A$. By reduction modulo $\m$ the
+least number of generators is $\dim\soc A$.
+When this is $s\le b$, the generating lists form a
+nonempty open of dimension $bn$, and over $\F_q$ their
+number is
+\[
+                      q^{bn}\prod_{j=0}^{s-1}(1-q^{j-b}).
+\]
+The product is bounded below by
+$\prod_{i\ge1}(1-2^{-i})>0$. Thus in either setting
+the cost of $\mathcal Q_{a,b}(n)$ is that of
+$\mathcal H_{a,b}(n)$ minus $bn$, up to $O(1)$.
+In the geometric case use the projection to the kernel,
+which is algebraic on constant-rank strata.
+
+Put $t_i=d_i/n$, so $\sum t_i=1$.
+By the expansion in Corollary~\ref{profile} and the identity
+$\sum h_i=bn-\sum(i-1)d_i$, the upper estimate for
+the cost of $\mathcal Q_{a,b}(n)$ divided by $n$ is
+\begin{multline}\label{obj}
+   \sum_{i=1}^b \big(r a^{1/r}t_i^{1/r}-(i-1)t_i\big)
+         +\sum_{j=2}^r\binom rj a^{j/r} b^{1-j/r}\\
+                            {}+ O_r(b L_a/n)
+\end{multline}
+maximized over profiles.
+Indeed $\sum_i t_i^{j/r}\le b^{1-j/r}$ by concavity,
+and $h_i\le n$ throughout. At $i\ge2$ maximize each
+summand of the first sum separately by differentiation to get
+\[
+            r a^{1/r}t^{1/r}-(i-1)t
+                       \le m a^{1/m}(i-1)^{-1/m}.
+\]
+The first summand is at most $r a^{1/r}$. Summing by
+integral comparison gives at most
+\[
+                  \frac{m^2}{m-1}a^{1/m}b^{1-1/m}
+                                    +r a^{1/r}.
+\]
+When $b/a\to\infty$ the second sum of \eqref{obj}
+is of strictly smaller order than the leading term,
+since $2/r>1/m$. The last error has relative size
+$O_r((b/L_a)^{1/m})$. This proves the claimed
+upper coefficient, and the order bound for
+$a\le b\le C L_a$ for any fixed $C$.
+
+For the rest note that every possible socle dimension is
+$O_r(L_a)$. Indeed in the standard monomial basis
+the first terms of an echelon basis of the socle are
+maximal standard terms. Otherwise multiplication by a
+suitable variable would leave a standard leading term.
+A downset of size $u$ in $\N^r$ has $O_r(u^\alpha)$
+maximal terms. To see this take $s=\lceil u^{1/r}\rceil$
+for $u>0$. The maximal terms with all coordinates below
+$s$ inject into $r-1$ coordinates and for every other
+maximal term take the final $s$ points of a coordinate
+segment in a long direction. For each fixed such
+direction the segments are disjoint. Sum over positions
+by concavity. This proves the general upper bound by
+replacing $b$ by a sufficiently large constant times
+$L_a$ rounded upwards.
+
+\section{The lower estimate}
+
+We give the uniform form of the construction of
+\cite[Sections 3 and 5]{rectangular}, since both sizes
+may grow here. Set $N=(n/a)^{1/r}$ and
+$s=(b/a)^{1/m}$. First suppose
+\[
+                        1\le s\le c_r N
+\]
+for a small positive constant $c_r$ to be fixed.
+Write $F(d)=\binom{d+r-1}r$ and $D_d=F(d+1)-F(d)$.
+For the largest possible rank bound from a degree cut put
+\[
+ B_d=\sum_{j=0}^d\min(a D_j,bD_{d-j})
+      =\min_{0\le l\le d+1}\{a F(l)+b F(d+1-l)\}.
+\]
+For $d$ between fixed positive multiples of $N$ and with
+$d/s$ bounded below by one,
+\[
+               B_d=
+                 a\left(\frac{s}{1+s}\right)^m\frac{d^r}{r!}
+                          +O_r(a d^m).
+\]
+Use the leading powers for the lower bound and round
+$s(d+1)/(1+s)$ for the upper bound. In particular
+$b(d/s)^m=a d^m$. Since $B_d$ is strictly increasing,
+its largest index $d_0$ with $B_{d_0}\le n$ satisfies
+$d_0\asymp_r N$. This follows by applying the estimate
+at two fixed multiples of $N$ and taking $c_r$ small
+enough.
+
+For some $d\in\{d_0-1,d_0-2\}$ we have
+\[
+    |aD_j-bD_{d-j}|\gg_r a d^{r-2}\quad (0\le j\le d),
+              \qquad 0<n-B_d=O_r(a d^m).
+\]
+Indeed extend $D_j$ as a polynomial to nonnegative reals.
+The crossing $z$ satisfying $D_z=s^m D_{d-z}$ has
+$z\asymp_r d$ and $d-z\asymp_r d/s$ for all real
+$d$ on the interval in question, using $d/s$ sufficiently
+large. Its derivative in $d$ is
+\[
+           \frac{s^m D'_{d-z}}{D'_z+s^m D'_{d-z}},
+\]
+bounded below by a positive constant and below one by
+at least a constant times $1/s$.
+At one endpoint the distance of $z$ to the integers
+is therefore $\gg_r 1/s$. The derivative in $j$ of
+$a D_j-b D_{d-j}$ within distance one of the crossing
+is $\gg_r as d^{r-2}$. This gives the first claim by
+monotonicity. The estimate for $B_d$ gives the second.
+
+Consider the $a$ by $b$ array of scalar moments of
+our list. Take all entries in degrees below $d$ freely.
+Set $p=n-B_d$, distinguish $t=x_r$, and above degree
+$d$ put one at $t^{d+p}$ in position $(1,1)$ and
+zero everywhere else. In degree $d$ choose entries so
+that the rectangular block with row degree $j$ and
+column degree $d-j$ has full possible rank after
+deleting the row of $t^j$ in input one and the column
+of $t^{d-j}$ in output one, simultaneously for all $j$.
+Indeed in a block with strictly fewer remaining rows,
+multiplication by a fixed nonzero row combination injects
+the column space into degree-$d$ arrays, since $R$ is
+a domain. Thus for independent uniform moments the
+probability that it gives zero on all remaining columns
+is $q^{-(bD_{d-j}-1)}$. Union over combinations and
+use the transposed test where there are fewer columns.
+The sum of failure probabilities is at most
+\[
+             \sum_{j=0}^d q^{-|a D_j-bD_{d-j}|}<1
+\]
+for large $N$, since $r\ge3$. Over an algebraically
+closed field each test likewise holds on a nonempty
+open, by the same injectivity and dimension counting
+over the corresponding projective space of combinations.
+
+Eliminate the square block of those pure powers in the
+first input and output, from degree zero through $d+p$.
+It has invertible antidiagonal and vanishes at larger
+total degrees. Its inverse therefore vanishes at smaller
+total degrees, as seen by reversing the columns before
+inversion. The correction at remaining degrees $i,j$
+vanishes unless $(d-i)+(d-j)\ge d+p$. Thus every
+complementary block of total degree $d$ retains the
+specified rank. The remaining rank is $B_d-d-1$,
+by taking the union of full square minors on these
+blocks for a lower bound, and using the cut in the
+formula for $B_d$ with one row or column removed in
+each degree for the upper bound. Adding $d+p+1$ gives $n$.
+
+Consequently the cost of the kernel locus is at least
+\[
+      abF(d)-bn
+        = a\big((1+s)^m-s^m\big)n-O_r(ab d^m)
+        \ \ge\ m a n s^{m-1}-O_r(ab d^m).
+\]
+The relative error in the last bound is $O_r(s/N)$,
+so by choosing $c_r$ small enough this proves the
+uniform lower bound in the indicated range and the
+claimed coefficient for $b=o(L_a)$. For larger $b$
+apply monotonicity in $b$ and the estimate at
+$\lfloor c_r^m L_a\rfloor$. This proves
+Theorem~\ref{main}.
+
+
+\section{How much of any fixed quotient can be seen?}
+
+Let $A$ now be an \emph{arbitrary} fixed length-$n$ punctual
+quotient of $R^a$. Sample $k_0$ linear functionals on $A$.
+The available tests on an element $v$ are their values on
+all $fv$ for $f\in R$. Thus two elements are indistinguishable
+if their difference belongs to the submodule
+\[
+       Z=\{v\in A:\lambda_j(Rv)=0 \text{ for every }j\}.
+\]
+The possible full lists of test values form the image
+of $A/Z$ in the product of the functional spaces on $R$.
+Equivalently, a proposed list $(\mu_j)$ is realized exactly
+when
+$\sum_j\mu_j(f_j)=0$ for all relations
+$\sum_j f_j\lambda_j=0$ in $A^*$.
+Indeed a list passing these tests defines a linear functional
+on the span of all translates, which extends to $A^*$.
+This also describes why separately realizable coordinates
+can fail joint realization.
+
+\begin{theorem}\label{generic}
+With $k_0\ge2$ put
+\[
+               \Psi=n\left[1-
+                  \big(1+(a/(k_0-1))^{1/m}\big)^{-m}\right].
+\]
+For generic functionals over an infinite field one has
+$\dim Z\le\Psi$. For independent uniform functionals over
+$\F_q$ one has
+\[
+            \log_q \E q^{\dim Z}
+                         \le \Psi+O_r(L_a).
+\]
+In particular the probability of exceeding the right
+side by $t$ is at most $q^{-t}$.
+For $k_0/a\to\infty$ and $k_0=o(L_a)$ the worst possible
+undetected dimension even using optimally chosen functionals
+is
+\[
+                       (m+o(1)) n(a/k_0)^{1/m}
+\]
+uniformly over fields.
+\end{theorem}
+
+\begin{proof}
+Write $A=R^a/I$. For a possible element $v$ put
+$d=\ell(Rv)$, let $J_v$ be the inverse image of $Rv$
+in $R^a$ and let $K_v=\ann_R v$. Prescribe
+$J=\operatorname{in}J_v$ and $K=\operatorname{in}K_v$.
+They have colengths $n-d$ and $d$, respectively.
+Use standard representatives modulo $I$. For two
+elements $v,v'$ with these data and any $f\in K_v$,
+\[
+                         f(v-v')\in J_{v'}.
+\]
+Thus the initial term of any nonzero difference belongs
+to $B=(J:K)$. Here $B$ is the monomial submodule of terms
+whose product with every term of $K$ lies in $J$.
+It contains $\operatorname{in} I$. Therefore projection
+to its standard-for-$I$ positions is injective on the
+specified stratum. Put $u=\ell(R^a/B)$.
+The stratum costs at most $n-u$.
+Since $KB\subseteq J$, Lemma~\ref{sum} yields
+\[
+                 (n-d)^{1/r}\le u^{1/r}+(ad)^{1/r}.
+\]
+By H\"older's inequality this gives
+\[
+      n-d\le \big(1+(a/(k_0-1))^{1/m}\big)^m
+                                      (u+(k_0-1)d).
+\]
+Consequently $n-u-k_0d\le\Psi$.
+
+For fixed $v$ its annihilation by the sampled
+functionals requires $k_0d$ independent scalar tests.
+Over an infinite field, work over its algebraic closure.
+Stratifying the incidence of such $v$ and tuples of
+functionals as above gives dimension at most $k_0 n+\Psi$,
+so the generic fiber has dimension at most $\Psi$.
+The generic rank is attained on a nonempty open over
+the original field and hence by a tuple there.
+In the finite field calculation sum $q^{-k_0d}$ over
+the possible $v$, using Lemma~\ref{shapes} for the
+number of strata. This gives the displayed expectation
+bound and Markov's inequality gives the tail.
+
+For sharpness take $D$ maximal with $aF(D)\le n$ and
+enlarge the monomial quotient $R^a/\m^D R^a$ to length
+$n$ by retaining further consecutive pure powers of one
+variable in position one. On the larger quotient consider
+$Z$ inside the submodule $\m^{D-p} A$, $0\le p\le D$.
+To avoid any effect of the extra powers first discard
+the monomials in the pure direction of the extended
+position, losing at most $D$ terms of degrees below $D$.
+The span of the remaining terms from degree $D-p$
+through $D-1$ is killed by $\m^p$, hence
+\[
+       \dim Z \ge a(F(D)-F(D-p))-D-k_0F(p).
+\]
+Take $p$ nearest $D/(1+(k_0/a)^{1/m})$. With
+$N=(n/a)^{1/r}$ we have $D\asymp_r N$ and
+$(k_0/a)^{1/m}=o(N)$ in the stated regime.
+Rounding and replacing the binomials by their
+leading powers cost $O_r(aD^m)=O_r(L_a)$, as in
+the preceding section. Thus
+\[
+       \dim Z \ge
+           n\left[1-(1+(a/k_0)^{1/m})^{-m}\right]
+                                  -O_r(L_a).
+\]
+This holds for every choice, and $L_a=o(n(a/k_0)^{1/m})$.
+Expansion gives the result.
+\end{proof}
+
+The transition to no loss at all depends on the exact
+socle dimension. Even a single nonzero submodule meets the
+socle, so restricting the probes there gives precisely the
+injectivity test for exact recovery.
+
+\begin{thebibliography}{9}
+\bibitem{rectangular} Companion manuscript,
+\emph{Rectangular Hankel rank and simultaneous recovery},
+\texttt{matrix-moments.tex}.
+\bibitem{scalar} Companion manuscript,
+\emph{Half of a Hankel pairing determines the whole},
+\texttt{moments.tex}.
+\bibitem{families} Companion manuscript,
+\emph{The leading dimension of the Hilbert scheme of points},
+\texttt{families.tex}.
+\bibitem{rigidity} Companion manuscript,
+\emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\end{thebibliography}
+\end{document}

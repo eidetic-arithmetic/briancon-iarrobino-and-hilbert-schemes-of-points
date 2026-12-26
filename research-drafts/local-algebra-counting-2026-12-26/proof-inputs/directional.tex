@@ -1,0 +1,539 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\dir}{\mathcal D}
+\title{The mass of modules separated by one generic line\\
+\large Two directions in a three-variable local ring}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a finite module over the local ring of affine three-space.
+On restriction to a single generic line it can lose much of its length
+even if no vector defined over the original field vanishes.
+We bound the Hall mass of such modules over every finite field.
+If their length is $n$ and their generic restriction has length $a$,
+the mass is at most $q^{-a^2+O(n)}$. The coefficient one is sharp.
+Two directions detect enough independent relations at each extension
+by a socle. One of these directions can be fixed over the finite field.
+For every separated module in at least three variables, the logarithm
+of the submodule count equals one quarter of the square of the
+socle dimension up to a term linear in the length.
+\end{abstract}
+
+\section{The theorem}
+
+Let $k=\F_q$,
+\[
+ R=k[[x,y,z]],\qquad \m=(x,y,z),\qquad F=k(T,S),
+\]
+where $T,S$ are indeterminates. We use finite length $R$-modules
+and write $|U|=\dim_k U$. Put
+\[
+     \dir(U)=U\otimes_R F[[v]],\quad
+     (x,y,z)\longmapsto(v,Tv,Sv),\qquad
+     A(U)=\dim_F\dir(U).
+\]
+Call $U$ \emph{separated} if $U\to\dir(U)$ is injective as a map
+of $k$-vector spaces. This condition always refers to the displayed
+line test. It does not require $A(U)=|U|$.
+For example $R/\m^d$ is separated by homogeneous expansion and
+has $A=d$, whereas its length is $\binom{d+2}3$.
+
+\begin{theorem}\label{mass}
+For all $n,a\ge0$,
+\[
+     \sum_{\substack{[U]\ {\rm separated}\\ |U|=n,\ A(U)=a}}
+                 \frac{1}{\#\Aut_R U}
+                 \ \le\ q^{-a^2+O(n)}
+\]
+with absolute implied constant. The summation is over isomorphism
+classes. At $n=a$, the module $k^a$ already has weight at least
+$q^{-a^2}$.
+\end{theorem}
+
+Equivalently the number of commuting nilpotent triples on a fixed
+$n$-space with these properties is at most $q^{n^2-a^2+O(n)}$,
+by the orbit formula. We use \emph{mass} for the displayed sum.
+A bound of this sign is useful when counting submodules. Suppose
+each such module $U$ has at most $q^{aL}$ maps to a prescribed target.
+Counting injections and dividing by the automorphism group then
+brings in $aL-a^2\le L^2/4$. We give the precise consequence below.
+
+\subsection*{Preliminaries on the line test}
+
+Submodules of separated modules are separated, by composing the
+natural maps to the restricted modules. The property also persists
+over every extension of $k$, using a fresh independent pair $T,S$.
+Indeed the original injection remains injective after scalar extension,
+and the extended target embeds in the new restricted module
+by localization from the tensor product with $k(T,S)$ to the
+corresponding rational function field. One may work modulo a common
+power of $\m$ and $(v)$ throughout.
+
+Write $U[f]$ for the kernel of $f$ and $\soc U=U[\m]$.
+For any separated $U$, and any nonzero linear form $l$, over any
+coefficient extension,
+\begin{equation}\label{socle}
+                         U[l]=\soc U .
+\end{equation}
+In fact $l$ evaluates to a nonzero scalar times $v$, so a
+vector it kills maps into $\dir(U)[v]$ and is annihilated by
+$\m$ by injectivity. In particular $V=U/\soc U$ is separated,
+since it is isomorphic to $xU$.
+
+We keep a second line $p$ fixed over $k$ for the entire proof,
+say $x=y=0$. Put
+\[
+             E(U)=\dim_k U/(x,y)U,\qquad E(U)\ge A(U)
+\]
+by the rank bound from generic to special. For a separated $U$,
+\begin{equation}\label{monotone}
+     \dim_k\soc U-E(U)
+            =\rk(y:U/xU\to U/xU).
+\end{equation}
+Thus the difference on the left is nondecreasing when passing
+from a quotient to a module, provided both are separated.
+
+\section{Relations along two directions}
+
+For separated $V$ take a minimal presentation $V=P/I$ with
+$P=R^\mu$ and $I\subseteq\m P$. In particular
+$\mu=\dim_k V/\m V$. Write
+\[
+                C=I/\m I,\qquad g=\dim_k\soc V .
+\]
+For a line $d$ through the origin, over any field extension,
+project $P$ and the image of $I$ to the power series ring on
+that line. Write $I_d$ for this image in the free module there,
+and $Q_d=I_d/v I_d$ using a line parameter $v$.
+It has dimension $\mu$, since $I_d$ contains a power of $v$
+times that free module. Denote the natural surjection and kernel by
+\[
+                    \pi_d:C\to Q_d,\qquad R_d=\ker\pi_d,
+\]
+extending the scalars of $C$ when needed.
+Let $\eta$ be the generic line, with coordinates $(1,T,S)$.
+
+\begin{lemma}\label{twolines}
+Suppose $K\subseteq C$ is a $k$-subspace such that
+for every nonzero linear form $l$ over every extension, $K$
+after extension meets the image of
+\[
+                  \soc V\longrightarrow C,\qquad
+                      w\longmapsto l\widetilde w\bmod\m I
+\]
+only in zero. Here $\widetilde w$ is any lift to $P$.
+Then
+\[
+       \dim_F(K_F\cap R_{p,F}\cap R_\eta)
+                  \le \dim_k C-\mu-E(V)-A(V).
+\]
+\end{lemma}
+
+\begin{proof}
+Work over $F$ and choose $l$ cutting out the plane spanned by
+$p,\eta$. Inside the plane take independent linear forms $f,h$
+cutting out the two lines respectively. Put $B=R/(l)$ over the
+extended field and $W=V/lV$. In particular $\dim W=g$ by
+\eqref{socle}. Denote by $\widetilde C$ the minimal relation
+space of $W$ over $B$, using the image of $P$ for its cover.
+There is an exact sequence
+\[
+          0\longrightarrow\soc V
+              \xrightarrow{\,l\,} C
+              \longrightarrow\widetilde C\longrightarrow0 .
+\]
+In fact the kernel on $C$ consists of the classes of
+$I\cap lP$, the image of $V[l]$. For injectivity, if
+$l\widetilde w\in\m I$, restrict to a fresh generic line over
+the extended field. There $l$ becomes a unit times the parameter
+and cancellation puts the restriction of $\widetilde w$ in the
+image of $I$. Separation gives $w=0$.
+
+The kernels $R_p,R_\eta$ both contain this $g$-dimensional space.
+We calculate their sum in $\widetilde C$. The Koszul description
+of $\operatorname{Tor}_1^B(W,F)$ identifies
+\[
+       \widetilde C=
+            \{(a,b)\in W^2:f a+h b=0\}/
+                        \{(h w,-f w):w\in W\}.
+\]
+The class of $(a,b)$ corresponds to
+$f\widetilde a+h\widetilde b$ in the relation space.
+The image of $R_p$ consists exactly of classes represented by
+$(a,0)$ with $fa=0$, since its relation class can be represented
+by a relation divisible by $f$. Indeed a relation reducing on the
+line to an element of the line parameter times the relation module
+can be corrected by such a multiple of a lifted relation.
+Similarly the image of $R_\eta$ has representatives $(0,b)$.
+It follows by sending $(a,b)$ to $fa=-hb$ that
+\begin{align*}
+  \dim C/(R_p+R_\eta)
+      &=\dim (fW\cap hW)/fhW\\
+      &=g+\mu-E(V)-A(V)-\dim fhW .
+\end{align*}
+Here $W/(f,h)W$ has dimension $\mu$ and the two line quotients
+have dimensions $E(V),A(V)$. Since each kernel has codimension
+$\mu$, we get
+\[
+       \dim(R_p\cap R_\eta)-g
+              \le \dim C-\mu-E(V)-A(V).
+\]
+The hypothesis on $K$ allows us to subtract the full $g$.
+\end{proof}
+
+\section{Counting a socle extension}
+
+Fix the separated $V$ above and let $U$ range over separated
+modules with $U/\soc U$ isomorphic to $V$. Put
+\[
+       b=\dim\soc U,\quad t=A(U)-A(V),\quad s=E(U)-E(V).
+\]
+Both $t$ and $s$ lie in $[0,b]$ by right exactness of restriction.
+Write $e$ for the dimension of the image of $\soc U$ in $U/\m U$.
+
+\begin{lemma}\label{step}
+With $b,t,s,e$ prescribed, the ratio of the mass of the possible
+$U$ to $1/\#\Aut_R V$ is at most
+\begin{equation}\label{bound}
+    q^{O(b)-b t-(A(V)+E(U)-b)_+\,s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $e=0$, so that $\soc U\subseteq\m U$. The case
+$b=0$ is immediate and we take $b>0$. Specifying an isomorphism
+$U/\soc U\simeq V$ and lifting the standard generators of $P$
+gives a surjection $P\to U$ by Nakayama. Its kernel $J$
+satisfies
+\[
+             \m I\subseteq J\subseteq I,\qquad
+             K=J/\m I\subseteq C,\qquad
+             I/J=\soc U .
+\]
+Thus $K$ has codimension $b$. It satisfies the hypothesis of
+Lemma~\ref{twolines} since $l\widetilde w\in J$ implies that the
+image of $\widetilde w$ belongs to $U[l]=\soc U$, forcing $w=0$.
+This works over every extension.
+
+Put
+\[
+ h=\dim_F\pi_\eta(K_F),\qquad
+ h'=\dim_F\pi_\eta\big((K\cap R_p)_F\big).
+\]
+Restriction to each line gives
+\[
+ t=\mu-h,\quad s=\mu-\dim_k\pi_p(K),\quad
+ \dim K\cap R_p=\dim C-b-\mu+s.
+\]
+Indeed $J_d$ contains $v I_d$ and $I_d/J_d$ measures the
+length increase along the line. By Lemma~\ref{twolines},
+\begin{equation}\label{gain}
+          h'\ge A(V)+E(V)+s-b=A(V)+E(U)-b .
+\end{equation}
+The essential advantage of separation is the equality
+\begin{equation}\label{saturation}
+          K=\{c\in C:\pi_\eta(c)\in\pi_\eta(K_F)\}.
+\end{equation}
+For if a lift in $I$ satisfies the right side, it vanishes on
+restriction of $P/J$ to the generic line, hence vanishes in $P/J$.
+
+We can now count. Choose $h'$ vectors of $K\cap R_p$ whose
+images under $\pi_\eta$ are independent over $F$ and extend
+by $h-h'$ vectors of $K$ to a basis of $\pi_\eta(K_F)$ in the
+image. By \eqref{saturation} the ordered list specifies $K$.
+The ambient list count is at most
+\[
+                 q^{h'\dim R_p+(h-h')\dim C}.
+\]
+Each possible $K$ admits at least a fixed positive constant times
+\[
+                 q^{h'\dim(K\cap R_p)+(h-h')\dim K}
+\]
+such lists. Indeed when $j$ more independent images are needed,
+the failed choices have codimension at least $j$ over $k$ in
+the indicated source. Its image modulo the current span generates
+a space of dimension $j$ over $F$. Thus the density for each
+of the two parts of the list is at least
+$\prod_{j\ge1}(1-2^{-j})$.
+The number of subspaces for given $h'$ is therefore
+\[
+                       O(1)\,q^{h b-h's}.
+\]
+We may sum over $h'$ at a cost of at most $b+1$.
+In fact $h'\le h\le\mu\le g\le b$, by $\dim V/xV=g$
+and the embedding $V\simeq xU\subseteq U$.
+
+The number of $K$ for each isomorphism class $U$ is exactly
+\[
+                  \frac{\#\Aut_R V}{\#\Aut_R U}\,q^{\mu b}.
+\]
+Indeed there are $\#\Aut_R V$ choices for the quotient
+identification and $q^{\mu b}$ choices for the lifts, and
+two choices have the same kernel precisely when related by a
+unique automorphism of $U$. The quotient identification is
+recovered from the lifts and the fixed map to $V$.
+This proves \eqref{bound} for each given $h'$
+by \eqref{gain} and $t=\mu-h$.
+
+\subsection*{Split summands}
+
+In general $U=U_0\oplus k^e$ where $\soc U_0\subseteq\m U_0$.
+Indeed choose the indicated summand in $\soc U$ and split by
+projection on the top. Write $b_0=b-e$, $t_0=t-e$ and $s_0=s-e$.
+Then $U_0/\soc U_0\simeq V$, and the number of its generators
+is $\mu$. The automorphism group of $U$ has size
+\[
+              \#\Aut_R U_0\cdot\#\mathrm{GL}_e(k)
+                                  \cdot q^{e(\mu+b_0)}.
+\]
+The two off-diagonal spaces have the dimensions in this
+exponent. On the top the block from $k^e$ into $U_0$ is zero,
+so invertibility is tested on the diagonal blocks by Nakayama.
+Consequently the additional negative exponent is
+$e^2+e(\mu+b_0)$ up to a constant. Since
+\[
+ b_0t_0+h's_0+e^2+e(\mu+b_0)
+                 =bt+h's+e(\mu-t_0-h')\ge bt+h's ,
+\]
+where $h'\le h=\mu-t_0$ is for $U_0$,
+and $E(U_0)-b_0=E(U)-b$, the same bound follows.
+\end{proof}
+
+\section{The fixed line pays for itself}
+
+\begin{proof}[Proof of Theorem~\ref{mass}]
+Build $U$ by the successive steps of Lemma~\ref{step}, starting
+at zero. In the other direction this chain is unique, by repeatedly
+dividing by the entire socle. All its terms are separated.
+Write $A_i,E_i$ for the respective lengths after step $i$,
+with $A_0=E_0=0$, and $b_i,t_i,s_i,e_i$ for its step data.
+The positive $b_i$ sum to $n$, and the other three integers are
+between zero and $b_i$. Thus the number of possible profiles
+is at most exponential in $n$ with an absolute base. At fixed
+profile we may multiply the step bounds on ratios of masses
+by summing over the previous isomorphism classes at each step.
+
+Put $\epsilon_i=E_i-A_i\ge0$ and
+\[
+            B_i=\min(b_i,A_{i-1}+E_i).
+\]
+By \eqref{monotone},
+$B_i-E_i=\min(b_i-E_i,A_{i-1})$ is nondecreasing.
+The saving in the exponent at step $i$, apart from $O(b_i)$,
+is at least
+\begin{align*}
+ b_i t_i+(A_{i-1}+E_i-b_i)_+\,s_i
+   &\ge B_i(t_i-s_i)+(A_{i-1}+E_i)s_i\\
+   &= E_i^2-E_{i-1}^2-B_i(\epsilon_i-\epsilon_{i-1})
+                                          -\epsilon_{i-1}s_i .
+\end{align*}
+If there are $m$ steps, summing gives at least
+\[
+ E_m^2-B_m\epsilon_m+
+      \sum_{i<m}\epsilon_i\big[B_{i+1}-B_i-(E_{i+1}-E_i)\big]
+        \ge E_m^2-(A_m+E_m)\epsilon_m=A_m^2.
+\]
+The zero module also satisfies the result. This proves the theorem.
+\end{proof}
+
+The fixed line can have much larger length than the generic
+one on individual modules. Its advantage in the proof is that
+the first part of the list in \eqref{saturation} can be selected
+in a subspace defined over $k$. The rank of a single operator
+on the plane quotient in \eqref{monotone} controls the cumulative
+effect of this choice.
+
+
+\section{How many lines does a module need?}
+
+Here and below one may use $r\ge3$ variables,
+$R_r=k[[x_1,\ldots,x_r]]$, with generic restriction given by
+\[
+                x_1=v,\qquad x_i=T_i v\quad (2\le i\le r)
+\]
+over $k(T_2,\ldots,T_r)$. We still use separation to mean
+injectivity on $k$-vectors. A truncated line module over an
+extension field $\Omega$ means $\Omega[[v]]/(v^d)$ with $d\ge1$
+and $(x_1,\ldots,x_r)=(v,\alpha_2v,\ldots,\alpha_r v)$.
+Call the line generic over $k$ if the $\alpha_i$ are algebraically
+independent over $k$. This condition is on each individual line.
+
+\begin{prop}\label{realize}
+For a finite length $R_r$-module $M$ the following are equivalent.
+\begin{enumerate}
+\item $M$ is separated.
+\item After a coefficient extension it embeds in a direct sum of
+truncated line modules on lines generic over $k$.
+\item Over $k$ it embeds in a finite sum of copies of
+$R_r/\m^d$ for some $d$.
+\end{enumerate}
+In the second condition the least number of summands is precisely
+$L=\dim_k\soc M$. They can be chosen on jointly independent lines.
+\end{prop}
+
+\begin{proof}
+Each map in the second condition factors on $M$ through the
+generic restriction. The third condition implies separation
+since $R_r/\m^d$ is separated by homogeneous expansion.
+Conversely, assume separation.
+Over the generic line the restricted module is a sum of cyclic
+modules over a discrete valuation ring. Given a nonzero vector
+in the socle, projection to some cyclic summand detects it.
+Select one such projection and extend the scalars to the field of
+this line. Then repeat on the remaining kernel in the extended
+socle, using a fresh independent direction over the current field.
+This is possible since separation is preserved under extensions
+as before. Each map reduces the kernel dimension there by one,
+because its target has one-dimensional socle. After $L$ steps the
+combined map is injective, since any nonzero submodule intersects
+the socle. The same dimension argument forces at least $L$ lines.
+
+For the third condition write the images of a $k$-basis
+of $M$ in the generic cyclic summands as polynomials in $v$
+below the respective truncation orders. Clear a common
+denominator in the $T_i$ and multiply by a common power
+$v^N$, increasing each truncation order by $N$. Take $N$
+large enough that every monomial $T^\alpha v^j$ in these
+expressions now satisfies $|\alpha|\le j$. Such monomials
+come from distinct ordinary monomials of degree $j$ in $R_r$.
+This lifts the map to a sum of ordinary power truncations
+over $k$. It is linear over $R_r$ and injective by restricting
+back to the generic line. Finally a smaller truncation embeds
+in a larger one by multiplication by the corresponding power
+of $x_1$.
+\end{proof}
+
+\section{Counting submodules}
+
+\begin{theorem}\label{application}
+Let $M$ be a separated $R_r$-module of length $n$, $r\ge3$,
+and $L=\dim_k\soc M$. Then
+\[
+       L^2/4-O(1)\ \le\
+             \log_q\#\{U\subseteq M:\ U\text{ an }R_r
+                      \text{-submodule}\}
+                        \le L^2/4+O(n).
+\]
+The implied constants are absolute. The upper bound holds for
+every subquotient, with $n,L$ still those of $M$.
+\end{theorem}
+
+\begin{proof}
+The lower bound counts subspaces in the socle. For the upper
+bound retain just $x_1,x_2,x_3$, which only expands the set
+being counted. By Proposition~\ref{realize}, after an extension
+$M$ embeds in $L$ truncated line modules. These lines remain
+individually generic when retaining just these three coordinates.
+In particular as a module for the three variables $M$ and all
+its submodules are separated.
+
+The dimension of the space of maps from any such $U$ into
+one indicated summand after extension is at most $A(U)$
+by elementary divisors over $F[[v]]$, for the three-variable
+restriction. The space of module homomorphisms commutes with
+scalar extension since it is defined by linear equations. Hence
+\[
+                       \dim_k\Hom_R(U,M)\le L A(U)
+\]
+with $R$ again the three-variable ring.
+The number of submodules in a given isomorphism class is at
+most $q^{L A(U)}/\#\Aut_R U$. Theorem~\ref{mass} bounds the
+sum at $A(U)=a$ and fixed length by $q^{aL-a^2+O(n)}$.
+There are at most $(n+1)^2$ choices for the two integers,
+and $aL-a^2\le L^2/4$. The final assertion follows by taking
+inverse images.
+\end{proof}
+
+This includes arbitrary submodules of
+$\bigoplus_j R_r/\m^{d_j}$, using their own lengths and socles.
+In particular if $M=(R_r/\m^d)^b$ it gives the coefficient
+one quarter for the logarithmic count of all submodules with
+$L=b\binom{d+r-2}{r-1}$. For $b=1$ compare the interpolation
+argument in the companion manuscript \texttt{rational.tex}.
+A change of the ambient module can reduce the leading bound
+arbitrarily. For example a single submodule generated by a
+homogeneous nonzero polynomial of degree $c<d$ inside
+$R_r/\m^d$ has socle dimension $\binom{d-c+r-2}{r-1}$.
+
+\begin{cor}\label{defect}
+For an arbitrary finite length $M$ let $N$ be the kernel of
+the generic restriction map on $M$ and $P=M/N$. Put
+$L=\dim_k\soc P$ and $b=|N|$. Then
+\[
+       \log_q\#\{U\subseteq M:\ U\text{ an }R_r
+                      \text{-submodule}\}
+                 \le (L+b)^2/4+O(|M|).
+\]
+\end{cor}
+
+\begin{proof}
+The generic restriction of $N$ maps to zero in that of $M$,
+so by right exactness $P$ is separated. Record the image $W$
+of $U$ in $P$ and its intersection $V$ with $N$.
+Count $W$ as in Theorem~\ref{application}, using the three-variable
+line length $a=A(W)$ and fixing also $|W|$. The choices cost at
+most $aL-a^2+O(|M|)$ in the logarithm. For $V$ of dimension
+$c$ the Grassmannian costs at most $c(b-c)+O(1)$.
+For fixed $W,V$ the choices, if any, differ from a fixed one
+by a map from $W$ to $N/V$, by viewing $U/V$ as a section
+over $W$. They cost at most $a(b-c)$ since $W$ needs at most
+$a$ generators already over the three-variable ring, by
+reduction of $\dir(W)$ modulo $v$.
+If $a\le L$ the sum of the main terms is at most
+$(a+c)(L+b-a-c)$. To check $a\le L$, take two independent
+linear forms cutting out a generic line. The quotient by the
+first alone has dimension $\dim_k\soc W\le L$ by
+\eqref{socle} on the three-variable module and the embedding
+of $P$ in $L$ lines. Thus the bound follows, absorbing the cost
+of the three integers in the error.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,535 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\Gor}{Gor}
+\title{Half of a Hankel pairing determines the whole\\
+\large Sharp counts of finite rank moments and dimensions of
+Gorenstein Hilbert schemes}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $r$ commuting shifts we determine the leading dimension
+and the leading logarithmic count of all moment sequences of
+finite Hankel rank $n$. For sequences supported at one prescribed
+point the coefficient of $n$ is $2^{r-1}$. For arbitrary support
+it is $\max(r+1,2^{r-1})$. The corresponding coefficients for
+Gorenstein loci on Hilbert schemes of points are smaller by one.
+The arithmetic estimates are uniform over all finite fields,
+and the dimension bounds hold in all characteristics.
+Our upper bound compares the witnesses to two triangular
+reductions of a symmetric pairing. It gives an explicit
+recovering set of moments and an exact dimension bound at
+every length. A compressed pairing with a one-variable extension
+gives the lower estimate at every length, including over
+the field with two elements.
+\end{abstract}
+
+\section{Results}
+
+Fix $r\ge1$ and put $R=k[x_1,\ldots,x_r]$ over a field $k$.
+Let $\nu=(\nu_\alpha:\alpha\in\N^r)$, identified with the
+linear functional on $R$ having these values on the monomials.
+Its Hankel rank is the rank of
+\[
+                     (\nu_{\alpha+\beta})_{\alpha,\beta\in\N^r}.
+\]
+Use the action $(f\nu)(g)=\nu(fg)$. The rank is the dimension
+of $R\nu$, equivalently the colength of $I=\ann\nu$.
+When this is finite the support means that of $R/I$.
+Punctual will mean supported at the origin.
+Write $H_r^0(n,q),H_r(n,q)$ for the numbers of rank-$n$
+sequences over $\F_q$, respectively punctual and unrestricted.
+Let $G_r^0(n,q),G_r(n,q)$ be the corresponding counts of
+ideals of colength $n$ with Gorenstein quotient.
+
+Put
+\[
+     c_r=2^{r-1},\qquad C_r=\max(r+1,c_r),\qquad
+             \alpha_r=1-1/r .
+\]
+\begin{theorem}\label{count}
+As $n\to\infty$, uniformly in the prime power $q$,
+\begin{align*}
+  \log_q H_r^0(n,q)&=c_r n+O_r(n^{\alpha_r}\log(2n)),\\
+  \log_q G_r^0(n,q)&=(c_r-1)n+O_r(n^{\alpha_r}\log(2n)),\\
+  \log_q H_r(n,q)&=C_r n+O_r(n/\log(2n)),\\
+  \log_q G_r(n,q)&=(C_r-1)n+O_r(n/\log(2n)).
+\end{align*}
+\end{theorem}
+
+Over an algebraically closed field let $\Gor^0_r(n)$
+and $\Gor_r(n)$ denote the punctual and unrestricted Gorenstein
+loci in $\Hilb^n(\A^r)$.
+\begin{theorem}\label{dimension}
+Over every algebraically closed field,
+\[
+  (c_r-1)n-O_r(n^{\alpha_r})\le\dim\Gor^0_r(n)\le(c_r-1)n,
+  \qquad
+  (C_r-1)n-O_r(n^{\alpha_r})\le\dim\Gor_r(n)\le(C_r-1)n .
+\]
+The upper bounds hold for every $n\ge1$. The corresponding
+dimensions of the moment loci are obtained by adding $n$.
+For $r\le3$ the unrestricted dimensions attain their upper
+bounds at every $n$.
+\end{theorem}
+
+The distinction between the two coefficients is significant.
+Already for $r=4$ a single punctual family gives a coefficient
+$7$ on the Gorenstein locus, whereas the reduced locus has
+coefficient $4$. The count and dimension in unrestricted
+support are governed by the larger of these two mechanisms
+in every dimension.
+
+The relation with Gorenstein schemes is classical inverse
+system duality. We recall the argument in Section~\ref{quotient}.
+We use functionals directly to include all characteristics.
+In particular there is no division by factorials.
+
+\section{A symmetric table of ranks}
+
+Let $\nu$ be punctual of rank $n\ge1$. Then $I$ contains
+$\m^n$, where $\m=(x_1,\ldots,x_r)$, since the powers of
+the maximal ideal in $A=R/I$ drop strictly until zero.
+Define the degree of a nonzero punctual functional to be the
+largest degree of a monomial with nonzero value, and set the
+degree of zero equal to $-1$.
+
+Order the monomials by increasing degree with a fixed
+multiplicative tie order. For each exponent $\beta$ put
+\[
+     d(\beta)=
+      \min\{\deg(f\nu): f=x^\beta+
+                           \text{a linear combination of later terms}\}.
+\]
+All the computations can be made modulo $\m^n$. In particular
+$d(\beta)=-1$ for $|\beta|\ge n$. Multiplication of a witness
+by $x_i$ shows that
+\begin{equation}\label{decrease}
+        d(\beta+e_i)\le\max(-1,d(\beta)-1).
+\end{equation}
+The exponents with $d(\beta)\ge0$ are the standard monomials
+for the lowest-term order on $I$, so there are $n$ of them.
+
+\begin{lemma}\label{symmetric}
+The nonnegative array
+\[
+                     b_{ij}=\#\{\beta:|\beta|=i,\ d(\beta)=j\},
+                               \qquad i,j\ge0,
+\]
+is symmetric. If $D=\deg\nu$, then $b_{i,D-i}>0$
+for all $0\le i\le D$.
+\end{lemma}
+\begin{proof}
+Let $r_{ij}$ be the rank of the bilinear form
+$(f,g)\mapsto\nu(fg)$ on $\m^i\times\m^j$.
+Its first kernel consists of those $f\in\m^i$ with
+$\deg(f\nu)<j$. Echelon reduction on the finite truncation
+gives
+\[
+                  r_{ij}=\#\{\beta:|\beta|\ge i,\ d(\beta)\ge j\}.
+\]
+Indeed the leading indices in this kernel are precisely the
+complement of the counted set within the indicated degrees.
+Taking the two successive differences of the symmetric array
+$r_{ij}$ proves the first assertion. For $i+j=D$ all entries
+of the pairing above total degree $D$ are zero, but some
+product of monomials of degrees $i,j$ has nonzero value.
+Hence $r_{ij}=b_{ij}>0$.
+\end{proof}
+
+This array expresses simultaneous information about the orders
+of inputs and the degrees of the remaining observations.
+Its symmetry is closely related to the symmetric decomposition
+of the Hilbert function of a local Gorenstein algebra.
+The comparison below uses the positions of its entries in
+an echelon basis.
+
+\section{Recovery by paired witnesses}
+
+For $a=0,1,\ldots,r$ define the downsets
+\[
+                 T_a=\{\beta:d(\beta)\ge|\beta|+a\}.
+\]
+They have size at most $n$, and are downsets by \eqref{decrease}.
+Write any $\alpha$ uniquely as $2\beta+\epsilon$ with
+$\epsilon\in\{0,1\}^r$. Retain the moments at
+\begin{equation}\label{recover}
+             \mathcal E=\{2\beta+\epsilon:\beta\in T_{|\epsilon|}\}.
+\end{equation}
+
+\begin{prop}\label{encode}
+The sets $T_a$ and the entries of $\nu$ on $\mathcal E$
+determine $\nu$ uniquely. For $r\ge3$,
+\[
+                         |\mathcal E|\le c_r n-r.
+\]
+For every $r$ one has both $|\mathcal E|\le c_r n$
+and $|\mathcal E|+r\le C_r n$.
+\end{prop}
+\begin{proof}
+Compare $\nu,\nu'$ with the same recorded data, in descending
+order of monomials, starting with zero values in degrees at
+least $n$. Suppose $\alpha=2\beta+\epsilon$ is unrecorded.
+Take witnesses $f,g$ for the minima at $\beta$ for
+$\nu,\nu'$ respectively. They may be different. Then
+\[
+       \deg(f\nu)<|\beta|+|\epsilon|,\qquad
+       \deg(g\nu')<|\beta|+|\epsilon|.
+\]
+As $f,g$ both have order $|\beta|$, the two values of
+$x^\epsilon fg$ vanish under their respective functionals:
+\[
+                 \nu(x^\epsilon fg)=\nu'(x^\epsilon fg)=0.
+\]
+This polynomial has initial term $x^\alpha$ with coefficient
+one. Agreement at all later terms gives agreement at $\alpha$.
+
+Let $b=\sum_i b_{ii}$. By Lemma~\ref{symmetric} the number
+of indices with $d(\beta)>|\beta|$ is $(n-b)/2$.
+Each costs at most $2^r$ entries and a diagonal index costs
+only one. Hence
+\[
+                    |\mathcal E|\le c_r n-(c_r-1)b.
+\]
+For $r\ge3$, an even top degree gives $b\ge1$ and
+$c_r-1\ge r$. For odd top degree some $\beta$ has
+$d(\beta)=|\beta|+1$. This index costs only $1+r$,
+saving $2^r-1-r\ge r$ from the displayed bound.
+For $r=2$ the bound $|\mathcal E|\le2n$ suffices once
+$n\ge2$. For $n=1$ the only index is diagonal.
+For $r=1$, $n+1\le2n$ suffices.
+\end{proof}
+
+The comparison also gives an algorithm for reconstruction.
+At a missing entry solve for a polynomial
+$f=x^\beta+\text{later terms}$ by imposing
+$\nu(fx^\gamma)=0$ for all monomials $x^\gamma$ strictly
+later than $x^{\beta+\epsilon}$. These linear equations
+involve only known moments. They are consistent by the existence
+of a true witness. For any solution $f$, let $g$ be a true
+witness for the same functional. The equality
+$\nu(x^\epsilon fg)=0$ follows from $g$, while every term
+of $x^\epsilon(g-x^\beta)$ is strictly later than
+$x^{\beta+\epsilon}$ and is killed by $f\nu$.
+Consequently $\nu(fx^{\beta+\epsilon})=0$, giving the
+required missing entry. This only requires linear algebra
+on polynomial-size truncations for fixed $r$.
+
+
+\subsection*{The cost of the sets}
+
+For fixed $r$ the number of downsets of size at most $n$
+in $\N^r$ is at most
+\[
+                        \exp\big(O_r(n^{\alpha_r}\log(2n))\big).
+\]
+Indeed put $s=\lceil n^{1/r}\rceil$. The maximal elements with
+every coordinate below $s$ form an antichain with at most
+$s^{r-1}$ elements, by projection omitting one coordinate.
+For a maximal element with coordinate $i$ at least $s$,
+the downset contains the entire length-$s$ segment backwards
+in that coordinate. For fixed $i$ these segments are disjoint,
+again by incomparability. This bounds the number of maximal
+elements by $s^{r-1}+rn/s$. Each has coordinates below $n$.
+Listing them proves the estimate.
+
+This proves the punctual moment upper bound in
+Theorem~\ref{count}. It also proves the dimension upper bound
+for punctual moments in Theorem~\ref{dimension}.
+Indeed the tests defining $d(\beta)$ are rank tests on finite
+matrices, so the strata of fixed $T_a$ are constructible.
+On each such stratum projection to \eqref{recover} is injective.
+
+\section{Exact lengths over every field}
+
+Write $D_j=\binom{j+r-1}{r-1}$ for the number of monomials of
+degree $j$. The maximum possible rank of a functional of degree
+at most $d$ is at most
+\[
+                     B_d=\sum_{j=0}^d\min(D_j,D_{d-j}).
+\]
+In fact the matrix has zero blocks above total degree $d$.
+The rows or columns below degree $d/2$ contribute at most twice
+their number to the rank, with at most the middle block size
+to add when $d$ is even.
+
+\begin{lemma}\label{lower}
+If $B_d\le n<B_{d+1}$, there is over every field an affine
+family of punctual rank-$n$ functionals of dimension
+$\sum_{j<d}D_j$.
+\end{lemma}
+\begin{proof}
+Distinguish $t=x_r$ and call a monomial mixed if it involves
+one of the other variables. Set
+\[
+                     p=n-B_d,\qquad h=\lfloor d/2\rfloor .
+\]
+For $p>0$ give $t^{d+p}$ value one, give all other pure powers of
+degree at least $d$ value zero, and set all mixed moments
+of degree above $d$ to zero. For $p=0$ set all entries above
+degree $d$ to zero. We will fix degree $d$ once, leaving
+every entry of degree below $d$ free.
+
+For $p>0$ use the mixed monomials of degree $h$ and for
+$p=0$ use all monomials of that degree. Choose the remaining
+entries in degree $d$ so that on this list $u,v$ the matrix
+\[
+                           \nu(t^{d-2h}uv)
+\]
+is invertible, using the empty matrix convention.
+This is possible even over $\F_2$. Its determinant as a
+formal polynomial has a squarefree term consisting of
+the product of the diagonal entries, with coefficient one.
+Indeed if a permutation $\sigma$ of their exponents gives
+the same multiset of sums as the diagonal, then
+\[
+          \sum_\beta\|\beta+\sigma(\beta)\|^2
+                                =4\sum_\beta\|\beta\|^2 .
+\]
+Equality implies $\sigma(\beta)=\beta$ for each exponent.
+Taking the alternating sum of evaluations on the Boolean
+cube of the diagonal variables, with other variables zero,
+extracts that coefficient since the total degree is the
+number of diagonal variables. Thus some evaluation works.
+Consequently the pairing in complementary degrees $j,d-j$
+on the corresponding monomials has full row rank for every $j\le h$:
+multiply the degree-$j$ argument by $t^{h-j}$ to inject
+into the degree-$h$ argument and use the complementary
+power on the other side.
+
+For $p=0$ this already gives rank $B_d$ by taking a square
+invertible minor in every complementary block. Their union
+gives a block antitriangular minor.
+
+Now suppose $p>0$. Consider the full Hankel matrix up to degree $d+p$.
+The pure powers give an invertible block of size $d+p+1$
+by its antidiagonal. Eliminate it by a Schur complement.
+Its inverse has zero entries for indices $a+b<d+p$,
+as seen by reversing columns before triangular inversion.
+For mixed arguments of degrees $i,j$ the correction can
+therefore be nonzero only if
+\[
+                     (d-i)+(d-j)\ge d+p .
+\]
+Thus the mixed blocks with $i+j=d$ retain their full ranks.
+
+After elimination the mixed matrix has rank
+$\sum_{j=0}^d\min(D_j-1,D_{d-j}-1)=B_d-(d+1)$.
+Indeed for any such block matrix with zero entries above
+the complementary degrees and maximal ranks there, take
+a square invertible minor of each complementary block and
+combine them into a block antitriangular minor.
+The upper bound is the row and column argument used above.
+Adding $d+p+1$ now gives exactly $n$.
+\end{proof}
+
+Since
+\[
+          B_d=\frac{d^r}{2^{r-1}r!}+O_r((d+1)^{r-1}),\qquad
+          \sum_{j<d} D_j=\frac{d^r}{r!}+O_r((d+1)^{r-1}),
+\]
+the lemma gives the matching punctual estimates. In particular
+neither a finite-field genericity assumption nor passage to a
+subsequence of lengths is necessary.
+
+
+\section{Several supports and the Gorenstein quotient}
+\label{quotient}
+
+For a finite quotient $A$ the functionals with annihilator
+exactly the defining ideal are the $\nu\in A^*$ inducing
+a perfect pairing on $A$ by multiplication. Such a functional
+exists if and only if $A$ is Gorenstein. Indeed, in each
+local factor every nonzero ideal meets the socle and the
+socle is a vector space over the residue field. If its
+dimension over that field exceeds one, the pairing is
+degenerate by testing just on the socle. In dimension one
+a functional nonzero on the socle has no nonzero ideal in
+its kernel. Taking the product gives the assertion.
+Once a perfect functional is chosen, every other such
+functional is obtained uniquely by multiplying it by a unit
+of $A$.
+
+Over an algebraically closed field the perfect functionals
+form an open in the rank-$n$ dual tautological bundle on
+the Gorenstein locus, nonempty in each fiber.
+Their moments are regular functions. Finitely many suffice
+to give an injective morphism: the values up to degree
+$2n$ recover the kernel among polynomials of degree at
+most $n$ by testing against all polynomials of degree
+below $n$. Indeed monomials of degree below $n$ span $A$
+by successive multiplication, and relations in degrees
+at most $n$ generate its defining ideal by reduction.
+This proves the dimension shift by $n$ and describes the
+finite-dimensional realization of the moment loci used here.
+
+Over that field any rank-$n$ functional separates uniquely
+into functionals at the distinct support points, up to
+permutation. Translation takes each to a punctual functional.
+By Proposition~\ref{encode}, at local length $h$ the dimension
+including the position of the support point is at most $C_r h$.
+Summing gives the global dimension upper bound. For the
+lower bound use Lemma~\ref{lower} or take $n$ distinct points
+with arbitrary nonzero scalar weights, whichever dimension is
+larger. This proves Theorem~\ref{dimension}.
+
+Over $k=\F_q$ a closed point of degree $f$ has $f$ geometric
+conjugates. A local functional there is specified by a
+punctual functional over $\F_{q^f}$ at one chosen geometric
+representative after translation. The others are its
+conjugates. Conversely taking their sum descends to $k$.
+If the geometric local rank is $h$, the contributed rank is
+$fh$ by the direct product decomposition after scalar extension.
+
+A support type is a list of pairs $(f,h)$ with multiplicities,
+such that $\sum fh=n$. There are at most
+$\exp(O(n^{2/3}\log(2n)))$ such types: for $fh\le n^{1/3}$
+list the multiplicities of at most $n^{2/3}$ pairs, and for
+larger products list at most $n^{2/3}$ entries.
+For a fixed type there are at most $q^{rf}$ choices for each
+point before imposing distinctness. By Proposition~\ref{encode}
+the moments at it, for fixed downsets, therefore cost at most
+$C_r fh$ including the point, in the base-$q$ logarithm.
+
+Here and in counting units it helps to separate points with
+$q^f<n^{1/(2r)}$. Across a valid support there are
+$O_r(n^{1/2})$ such points, by summing $q^{rf}$ geometrically.
+The total downset cost for these points is at most
+\[
+     O_r\big(n^{1-1/(2r)}\log(2n)\big)
+\]
+by the downset estimate and concavity applied to the local
+lengths. At every remaining point the cost is at most
+\[
+              O_r\left(\frac{h^{\alpha_r}\log(2h)}{\log q}\right)
+                          =O_r\left(\frac{fh}{\log n}\right),
+\]
+since $h^{-1/r}\log(2h)$ is bounded. This gives the claimed
+global upper bound for moments.
+For the lower bound we may again use punctual functionals.
+Alternatively there are at least $q^{rn}/(2n)$ closed points
+of degree $n$ for all large $n$, by excluding tuples lying in
+proper subfields. For each, any nonzero functional on the
+residue field has rank $n$, giving the other coefficient $r+1$.
+
+Finally the number of units for a quotient with this support
+type is
+\[
+                         q^n\prod_{(f,h)}(1-q^{-f}).
+\]
+For a punctual quotient the logarithm differs from $n$ by
+$O(1)$. In general the small points cost $O_r(n^{1/2})$
+and the other points cost $O_r(n^{1-1/(2r)})$ by the same
+separation. This proves Theorem~\ref{count}.
+
+\section{Extension to bounded socle dimension}
+
+The same encoding has a direct consequence for quotients
+outside the Gorenstein locus. Let $A=R/I$ be punctual and
+let its socle dimension be $s$. The least number of
+functionals with common annihilator $I$ is exactly $s$:
+they must generate $A^*$ as a module, and
+$(A^*/\m A^*)^*$ is the socle. Thus the logarithmic number
+of such ideals of length $n$ over $\F_q$ is $O_r(sn)$.
+In particular, at $r\ge3$ a socle dimension $o(n^{1-2/r})$
+has negligible cost on the scale $n^{2-2/r}$ of the general
+Hilbert scheme.
+
+There is a more precise statement when only the late part
+of the socle is small. We use the sharp arithmetic estimate
+for a power truncation in \cite{directional}.
+\begin{cor}\label{late}
+Fix $r\ge3$. The logarithmic number of punctual colength-$n$
+ideals with
+\[
+                     \dim_k(\soc A\cap\m^D A)\le s
+\]
+is at most
+\[
+              \frac14\binom{D+r-2}{r-1}^{\!2}
+                                      +O_r(D^r+sn)
+                               \qquad (D\ge1).
+\]
+In particular the coefficient $1/4$ in units of
+$((r!n)^{1-1/r}/(r-1)!)^2$ remains an upper bound for
+$D\le(1+o(1))(r!n)^{1/r}$ and $s=o(n^{1-2/r})$.
+There is no bound on the length of the tail beyond the
+ambient length $n$.
+\end{cor}
+\begin{proof}
+Inside $A^*$ take $W=(A/\m^D A)^*$.
+The minimal number of generators of $A^*/W$ is the socle
+dimension of $\m^D A$, at most $s$. Choose that many lifts
+in $A^*$ and pad with zeros. Each is a moment sequence of
+rank at most $n$ and hence costs $O_r(n)$ by
+Theorem~\ref{count}. Their translates together with $W$
+recover $A^*$ and therefore $I$.
+The remaining choice is the ideal defining $A/\m^D A$.
+The power truncation $R/\m^D$ is separated by its generic
+line and has socle dimension $\binom{D+r-2}{r-1}$, so
+\cite{directional} gives the first term and the stated
+$O_r(D^r)$ error.
+\end{proof}
+
+Thus one may allow positive relative tail length in this
+corollary. For comparison \cite{cuts} permits unrestricted
+late socle dimension when the relative tail length tends
+to zero.
+
+\begin{thebibliography}{9}
+\bibitem{directional} Companion manuscript,
+\emph{The mass of modules separated by one generic line},
+\texttt{directional.tex}.
+\bibitem{cuts} Companion manuscript,
+\emph{Two ideals and the cost of deleting a thin tail},
+\texttt{cuts.tex}.
+\end{thebibliography}
+\end{document}
+

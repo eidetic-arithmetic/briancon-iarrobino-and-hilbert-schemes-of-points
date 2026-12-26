@@ -1,0 +1,719 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\K}{\mathbb K}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{{\bf1}}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\vol}{vol}
+\title{The leading dimension of the Hilbert scheme of points\\
+\large From staircases to an optimal assignment of curves}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $r\ge3$ we obtain the leading asymptotic
+dimension of the Hilbert scheme of $n$ points in affine
+$r$-space. Its leading term is one quarter of
+$(r!n)^{2-2/r}/((r-1)!)^2$, already attained at one
+support point. The proof retains a sparse set of equations
+and dual functionals of an ideal. The remaining choices
+degenerate to submodules of a thin region near the
+boundary of a monomial staircase. We interpolate that
+region on weighted curves and choose between two
+coordinate planes for each curve. A dual integral
+inequality makes the cost sharp for arbitrary limiting
+shapes. The companion papers on branches and on limits
+of Borel staircases supply the algebraic count and the
+normal ordering used here.
+\end{abstract}
+
+\section{Statement}
+
+Let $\K$ be an algebraically closed field, $r\ge3$ fixed,
+$m=r-1$, $R=\K[z_1,\ldots,z_r]$ and
+$\m=(z_1,\ldots,z_r)$. Use the punctual locus at the
+origin for the subscript $0$. We consider dimensions
+of algebraic varieties, equivalently dimensions after
+passing to the reduction.
+\begin{theorem}\label{main}
+As $n\to\infty$,
+\[
+       \dim\Hilb^n_0(\A^r)
+          \ \sim\ \dim\Hilb^n(\A^r)
+          \ \sim\ \frac{(r!n)^{2-2/r}}{4((r-1)!)^2}.
+\]
+\end{theorem}
+
+For the lower bound set $L_k=\binom{k+r-2}{r-1}$
+and $n_k=\binom{k+r-1}{r}-\lfloor L_k/2\rfloor$.
+Take $k$ largest with $n_k\le n$, so
+$k\sim(r!n)^{1/r}$. Choose a subspace of dimension
+$\lfloor L_k/2\rfloor$ in the degree $k-1$ forms
+vanishing on the last coordinate line. Adjoin to it all
+monomials of degree at least $k$ except the pure powers
+of $z_r$ of degrees $k$ through $k+n-n_k-1$.
+This is an ideal of length $n$ and support at the origin,
+for large $n$. The subspace varies in a Grassmannian of
+dimension $L_k^2/4+O(L_k)$ and is recovered by degree
+restriction. This proves the lower bound.
+
+The upper bound is a question about the dimension
+of entire families. At the analogous lengths the
+largest tangent dimensions have a leading term four
+times as large \cite{tangent}. Even the bound using
+only nonnegative tangent weights \cite{growth} has
+twice the constant in Theorem~\ref{main}. With a fixed
+power truncation, interpolation along lines gives a
+sharp estimate \cite{lines}. The essential additional
+issue in Theorem~\ref{main} is that length need not
+control the truncation exponent at the scale $n^{1/r}$.
+We give the continuous inequality first. It will allow
+one dimension count for all the differently sloped
+parts of a boundary.
+
+\section{A continuous assignment inequality}
+
+Write
+\[
+                  L(V)=\frac{((m+1)!\,V)^{m/(m+1)}}{m!}.
+\]
+Work on a measurable set $D\subset\R_+^m$, with
+$\R_+=[0,\infty)$, using Lebesgue measure.
+Let $A\ge B\ge1$ be measurable, finite almost everywhere,
+and suppose that for $p=\lceil m/2\rceil$, $q=m-p$,
+\begin{equation}\label{volume}
+       \int_D \left(A(u)\sum_{i=1}^p u_i+
+                   B(u)\sum_{i=p+1}^m u_i\right)\dd u
+                                                  \le mV<\infty.
+\end{equation}
+In particular $D$ has finite measure, since the integrand
+dominates the sum of the coordinates.
+For $0\le\theta(u)\le1$ define
+\begin{equation}\label{tail}
+     l_1(t)=\int_D \theta(u)\one_{t\le A(u)}\,\dd u,\qquad
+     l_2(t)=\int_D (1-\theta(u))\one_{t\le B(u)}\,\dd u
+                                           \qquad (t\ge0).
+\end{equation}
+
+\begin{theorem}\label{assign}
+There is a measurable $\theta$ with
+\[
+            \int_0^\infty (l_1(t)^2+l_2(t)^2)\,\dd t
+                                             \le L(V)^2/2 .
+\]
+Equality in the minimum is attained for the simplex
+$\sum_i u_i\le ((m+1)!V)^{1/(m+1)}$ with $A=B=1$.
+\end{theorem}
+
+\begin{proof}
+First suppose $A,B\le M$ for finite $M$. The pairs in
+\eqref{tail} form a weakly compact convex subset of the
+Hilbert space of pairs of square-integrable functions on
+$[0,M]$. Indeed $0\le\theta\le1$ is weak-star compact
+and the map is continuous into the weak topology, by
+integration. At the point closest to zero, if nonzero,
+normalize the pair to a unit vector $(f,g)$. Each of
+$f,g$ is nonnegative, nonincreasing and constant on
+$[0,1]$. Extend them by zero beyond $M$. By taking the
+directional derivative of squared norm, the minimum
+norm is the minimum scalar product against this unit
+vector. Thus it equals
+\[
+            \int_D \min(F(A),G(B))\,\dd u,\qquad
+       F(t)=\int_0^t f(v)\,\dd v,\quad G(t)=\int_0^t g(v)\,\dd v .
+\]
+Indeed the optimal choice for a linear objective can
+be made separately at each point. We bound this last
+integral for any such pair. If either function is zero
+the bound is immediate.
+
+Write $s_0=\min(F(M),G(M))$ and let $a(s),b(s)$ be
+the first inverses of $F,G$ for $0\le s\le s_0$.
+They are increasing convex functions through zero.
+For $s=\min(F(A),G(B))$ we have $A\ge a(s),B\ge b(s)$.
+For every $\lambda>0$, \eqref{volume} therefore bounds
+the last integral by
+\begin{equation}\label{dual}
+     \lambda m V+
+     \int_{\R_+^m}\sup_{0\le s\le s_0}
+       \left(s-\lambda\left[a(s)\sum_{i\le p}u_i+
+                             b(s)\sum_{i>p}u_i\right]\right)\dd u .
+\end{equation}
+The supremum is nonnegative, so we could enlarge the domain.
+
+Set $w=\sum u_i$, $v=\sum_{i\le p}u_i/w$. Radial integration
+uses $w^{m-1}\dd w/(m-1)!$ and the probability density
+$v^{p-1}(1-v)^{q-1}/\mathrm B(p,q)$ on $0<v<1$,
+as follows by taking the two group sums separately.
+Let $H_v$ invert $v a+(1-v)b$ and extend it as a constant
+after it reaches $s_0$. Since $H_v$ is concave,
+\[
+   \sup_{s}\big(s-\lambda w[v a(s)+(1-v)b(s)]\big)
+                 =\int_0^\infty(H'_v(t)-\lambda w)_+\,\dd t .
+\]
+This follows by integrating the nonincreasing derivative
+up to its crossing of $\lambda w$. Integration in $w$
+shows that the second term in \eqref{dual} equals
+\[
+          \frac{\lambda^{-m}}{(m+1)!}
+                    \mathbb E_v\int_0^\infty H'_v(t)^{m+1}\,\dd t .
+\]
+Changing variables back to $s$, the inner integrand
+with respect to $\dd s$ becomes
+$(v a'(s)+(1-v)b'(s))^{-m}$. All these substitutions
+can first be made on compact subintervals below $s_0$,
+where the original primitives have slopes bounded away
+from zero up to their inverse endpoints, and then extended
+by nonnegative convergence.
+For $\alpha,\beta>0$ the beta density above gives
+\[
+      \mathbb E_v(v\alpha+(1-v)\beta)^{-m}=\alpha^{-p}\beta^{-q},
+\]
+by substituting $v\alpha/(v\alpha+(1-v)\beta)$.
+The expected integral is consequently
+\[
+             \int_0^{s_0} f(a(s))^p g(b(s))^q\,\dd s .
+\]
+Write $u_f=\|f\|_2$, $u_g=\|g\|_2$.
+Since both functions are constant on $[0,1]$ and
+nonincreasing, they are bounded by $u_f,u_g$.
+Also $\int f(a(s))\,\dd s\le u_f^2$ on the interval in
+question, and likewise for $g$. Hence our integral is at most
+\[
+       \min\{u_f^{p+1}u_g^q,\ u_f^p u_g^{q+1}\}
+                                  \le 2^{-(m+1)/2}.
+\]
+For odd $m$ use $p=q+1$ and the second term. For even
+$m$ use $u_fu_g\le1/2$ and $\min(u_f,u_g)\le1/\sqrt2$.
+Optimizing \eqref{dual} in $\lambda$ now gives $L(V)/\sqrt2$,
+as claimed. The case $V=0$ is immediate.
+
+For unbounded $A,B$ apply the result after truncating both
+at integers $M$. Take a weak-star converging subsequence
+of the assignments (the predual $L^1(D)$ is separable).
+On every fixed finite $t$ interval, the limiting assignment
+satisfies the same bound by weak lower semicontinuity.
+Increase the interval to infinity. In the simplex example
+the two tails are constant on $[0,1]$ and have sum $L(V)$,
+and the equal division attains the bound.
+\end{proof}
+
+\section{Remembering a sparse part of an ideal}
+
+Use $N=n^{1/r}$. We prove the upper bound for the punctual
+locus along any sequence with $n\to\infty$.
+The characteristic may also vary. We use a graded
+monomial order and can require the initial ideal to be
+Borel fixed in the order $z_1,\dots,z_r$. Indeed take the
+homogeneous ideal of highest degree parts first, then
+generic coordinates and the generic initial ideal theorem.
+The leading monomials are the same as for the original
+ideal in the new coordinates because the order is graded.
+Allowing the coordinate changes costs at most $r^2$ parameters.
+There are finitely many possible initial staircases
+of colength $n$. Work on a stratum of fixed staircase
+$O\subset\N^r$ of standard monomials, with $\N$ including zero.
+
+We use the monomial module $M(S)$ attached to a finite
+order-convex set $S$ as in \cite[\S4]{branches}, with
+multiplication by variables giving zero upon leaving $S$.
+Write $\cI$ for the variety of all submodules, allowing
+all possible dimensions.
+
+\begin{lemma}\label{sandwich}
+Up to an additive $O_r(n(\log(2+n))^{2r})$ in the dimension
+bound, it suffices to bound $\dim\cI(M(S))$ for an
+order-convex $S$ in the box $[0,n)^r$ with the following
+properties.
+\begin{enumerate}
+\item For every $\alpha\in S$ the product
+$\prod_i(1+\alpha_i)$ is at most $C_r n$.
+\item On every compact box in the open positive orthant,
+the distance from $N^{-1}S$ to the boundary of the union
+of the scaled closed unit cubes of $O$ tends uniformly
+to zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use an integer grid from $0$ to $n$ in each coordinate.
+Starting at $a=0$, increment by
+$\max(1,\lfloor (1+a)/\log(2+n)\rfloor)$, stopping at $n$.
+Each grid has $O((\log(2+n))^2)$ elements. Denote
+the componentwise roundings down and up by
+$\alpha^-,\alpha^+$. Each rounded coordinate plus one
+is within a constant factor of the original plus one.
+On the scale $N$ in a fixed compact box the scaled
+rounding errors tend to zero.
+
+For every grid tuple outside $O$ record the polynomial
+given by subtracting from its monomial the normal form
+modulo $I$ in the $n$ standard monomials. These polynomials,
+together with the pure powers $z_i^n$, generate an ideal
+$J_-\subseteq I$ (the powers vanish at length $n$ with
+support at the origin). Its initial ideal contains all
+grid monomials outside $O$. Thus every standard monomial
+$\alpha$ for $J_-$ has $\alpha^-\in O$. The colength
+of $J_-$ is $O_r(n)$, since $\alpha$ belongs to a
+fixed dilation of the union of unit cubes of $O$.
+Explicitly $\lfloor\alpha/C\rfloor\le\alpha^-$ for
+a fixed integer $C$, so there are at most $C^r n$ choices.
+The same rounding and the downset property give
+$\prod_i(1+\alpha_i)\le C^r n$.
+
+For each grid tuple $\beta$ inside $O$ record also the
+linear functional on $R/J_-$ which reads the coefficient
+of $\beta$ in normal form modulo $I$. Let $J_+$ be the
+largest ideal annihilated by all these functionals, that
+is, require vanishing after multiplication by every
+element of $R/J_-$. It contains $I$. No recorded
+$\beta$ is in the initial ideal of $J_+$, since a
+polynomial with leading term $\beta$ has nonzero
+$\beta$ coefficient in its normal form (lower terms
+reduce only to lower terms). Thus
+\[
+       S=\{\text{standard monomials of }J_-\}
+             \setminus\{\text{standard monomials of }J_+\}
+\]
+has $\alpha^-\in O$ and $\alpha^+\notin O$ for all
+$\alpha\in S$. This proves both asserted properties.
+
+The number of recorded scalars is
+$O_r(n(\log(2+n))^{2r})$. These records are algebraic
+on finite strata. For instance one can work throughout
+modulo $(z_1^n,\ldots,z_r^n)$, stratify by pivot sets
+and compute spans, quotients and normal forms by matrix
+operations. With the data fixed the remaining ideal is
+specified by a submodule of $J_+/J_-$. Simultaneously
+degenerate the two ideals to their monomial initial
+ideals, using one weight realizing the order on the
+finite box. This gives a family of subquotients of constant
+dimension, with the original module up to coordinate
+scalings off zero and $M(S)$ at zero. By closedness
+of the submodule conditions in the relative Grassmannians
+and properness, the special fiber bounds the original
+dimension from above. The fiber dimension bound for the
+record map proves the lemma.
+\end{proof}
+
+\section{The price of a set of monomials}
+
+We restate what we need from \cite{branches}.
+Subdivide $S$ by coordinate grids, allowing further
+subdivisions in any of the resulting cells.
+For each nonempty piece $S'$ choose positive integral
+weights $w=(w_1,\ldots,w_r)$. Put
+\begin{equation}\label{number}
+    b(S',w)=\max_{j\le\max_{\alpha\in S'} w\cdot\alpha}
+                   \#\{\beta\in S'+\N^r:w\cdot\beta=j\}.
+\end{equation}
+Use this many copies of the weight vector. For each copy
+let $d$ be its smallest entry. Assign the copy either to
+family 1 with $a$ the third smallest entry or to family 2
+with $a$ the second smallest entry, counting multiplicities.
+Require $\gcd(a,d)=1$. The normalized pair of functions
+associated to all these assignments is the sum $l=(l_1,l_2)$
+of contributions
+\[
+            \frac{d}{N^m}\one_{[0,a/d]}(t)
+                       \quad\text{in the chosen component.}
+\]
+We use the Hilbert norm of the pair. Then
+\begin{equation}\label{cost}
+       N^{-2m}\dim\cI(M(S))\le \tfrac12\|l\|_2^2
+                       +N^{-2m}\sum_{d>1} C(a,d).
+\end{equation}
+Indeed grid subdivision degenerates to the direct sum
+of the pieces. Interpolation uses \eqref{number} truncated
+curves per piece. Simultaneously degenerating the spaces
+of allowed coefficients sorts the weights on each curve,
+and the count on two families of branches gives
+\eqref{cost}. The constants are independent of the lengths.
+We only use $d>1$ for bounded weights fixed before
+letting $N$ grow, with $O(N^m)$ copies, so the error
+will tend to zero.
+
+\subsection{A bound for arbitrary boxes}
+
+Here and below implied constants marked by $r$ are
+independent of the aspect ratios. For a box of side
+lengths in lattice points $D_1,\ldots,D_r$, write
+$D_{(1)}\le\cdots\le D_{(r)}$ for their rearrangement.
+There are assignments with $d=1$ whose contribution
+to $\|l\|_2$ is at most
+\begin{equation}\label{box}
+              C_r N^{-m}\frac{\prod_i D_i}
+                           {\sqrt{D_{(r)}D_{(r-1)}}}.
+\end{equation}
+Use $w_i=\lceil D_{(r)}/D_i\rceil$. The weight range
+of the box is at most $2rD_{(r)}$, so any successor in
+\eqref{number} extends the box by at most $2rD_i$
+in coordinate $i$. At fixed weight all but one coordinate
+determine the last, which we take along the longest side.
+Thus the number of copies is at most
+$C_r\prod_i D_i/D_{(r)}$. Use the second smallest
+weight, at most $2D_{(r)}/D_{(r-1)}$, to get \eqref{box}.
+
+We may therefore restrict to a fixed compact box in
+$(0,\infty)^r$, at arbitrarily small cost in the norm.
+For details partition by
+$2^{j_i} N\le 1+\alpha_i<2^{j_i+1}N$, $j_i\in\mathbb Z$.
+On a nonempty box $D_i$ may be taken comparable to
+$2^{j_i}N$, since $2^{j_i}N>1/2$. By
+Lemma~\ref{sandwich}, $\sum j_i\le C_r$. Up to a constant
+the bound \eqref{box} becomes
+\[
+      2^{\sum j_i-(j_{(r)}+j_{(r-1)})/2}.
+\]
+The sum over all these indices converges. In fact, with
+$\bar j$ their mean, the average of the two largest
+exceeds $\bar j$ by at least
+$c_r(j_{(r)}-j_{(1)})$ for some $c_r>0$ when $r\ge3$.
+This follows by compactness after normalizing minimum
+and maximum to $0,1$. Thus there is exponential decay
+in both the negative sum and the spread, with polynomially
+many tuples at each sum and spread. Taking the triangle
+inequality in the norm, all boxes outside any sufficiently
+large finite collection have arbitrarily small total
+contribution. Equivalently, retain the central product
+of intervals $2^{-J}N\le 1+\alpha_i<2^J N$ as one box
+and subdivide its exterior dyadically. This subdivision
+can be made by first cutting at the two endpoints in each
+coordinate and then refining the exterior cells.
+
+\section{The limiting boundary}
+
+Take a subsequence with the locally uniform convergence
+of the diagonal graphs in \cite[\S1]{borel}.
+Explicitly, add the complement of the open positive
+orthant to the union of scaled cubes of $O$. Write
+the upper boundary of this downset as
+\[
+        y+h_N(y){\bf e},\qquad {\bf e}=(1,\ldots,1),
+                 \quad y\in H={\bf e}^{\perp}.
+\]
+The functions are uniformly Lipschitz by monotonicity
+and bounded at zero by the volume. Let $h_N\to h$ locally
+uniformly and $\Gamma(y)=y+h(y){\bf e}$. Let $K$ denote
+the limiting downset in the open orthant. Its volume
+$V$ is at most one by Fatou. In the central box retained
+above all points of $N^{-1}S$ are at distance $o(1)$
+from this graph by Lemma~\ref{sandwich}.
+
+At regular points write $\nu$ for the outward normal
+normalized to have sum one. Its entries are nonnegative.
+By \cite[Theorem~1.1]{borel}, at almost every graph
+point with all entries positive we have
+\[
+                      \nu_1\ge\cdots\ge\nu_m\ge\nu_r>0 .
+\]
+This includes arbitrary varying characteristic.
+Indeed the Borel transfers in positive characteristic
+can be made along a sequence of scales without base
+digit carries, except at countably many coordinate
+levels. At almost every point of such a level set
+the normal is a coordinate vector. We will treat
+\emph{all} normals with a zero entry separately.
+
+Write $g(u)$ for the upper height of $K$ in the last
+coordinate over $u\in(0,\infty)^m$, using zero if the
+fiber is empty. Where $\nu_r>0$ at a regular point
+in the open orthant, it is the graph point at height
+$g(u)$, and $g$ has differential
+$-(\nu_1,\ldots,\nu_m)/\nu_r$ there. Indeed motion up
+and down the last coordinate changes sides locally by
+the nonzero derivative of the defining function, hence
+also globally along the fiber by monotonicity.
+The same argument with small horizontal perturbations
+gives the differential \cite[\S3]{borel}.
+
+On the base projection $D$ of the regular positive-normal
+part with the displayed ordering put
+\[
+           A(u)=\nu_{m-1}/\nu_r,\qquad B(u)=\nu_m/\nu_r .
+\]
+All statements here can be made on Borel sets up to
+null sets, using the height to select the graph point.
+Since $p=\lceil m/2\rceil\le m-1$, the integrand on
+the left of \eqref{volume} is at most
+$\sum_i u_i(-\partial_i g)$. Its integral is at most
+$mV$ by integration on lines, since for decreasing
+nonnegative integrable $f$ one has
+$\int s(-f'(s))\,\dd s\le\int f(s)\,\dd s$.
+This allows for singular parts of the derivative.
+Apply Theorem~\ref{assign} and fix a resulting assignment
+$\theta$ on $D$. Our goal on the central box is to use
+weights whose pair of functions costs at most the norm
+of \eqref{tail}, up to arbitrarily small errors.
+
+\section{From local planes to the integral bound}\label{patch}
+
+In this section all coordinates of monomials are scaled
+by $N$ unless lattice indices are specified. Fix a compact
+part of the diagonal chart whose interior covers the graph
+in the central box with a positive margin. We can restrict
+to the open orthant with a positive margin as the box
+stays away from the coordinate planes.
+The measure used on this chart is $m$-dimensional Lebesgue
+measure in $H$, comparable with graph area since $\Gamma$
+and its inverse on the graph are Lipschitz.
+
+Choose two disjoint compact sets $K_+,K_0$ of graph points
+in this chart, covering it up to measure $\epsilon$.
+On $K_+$ the normals are positive and ordered,
+and on $K_0$ they have a zero component. We can require
+continuous normals on each compact set and uniform
+differentiability there. More explicitly for either set
+and any $\eta>0$, for all sufficiently small $\delta>0$
+we have
+\begin{equation}\label{flat}
+           |\nu(P)\cdot(Q-P)|\le\eta\delta
+\end{equation}
+for $P$ in that set and $Q$ any graph point at distance
+at most $C_r\delta$ from $P$, for a fixed sufficiently
+large dimensional constant. These choices follow from
+Rademacher's theorem, Lusin's theorem and Egorov's theorem
+applied to the remainder ratios of the diagonal graph,
+and inner regularity. We may also require $\theta$
+continuous on the compact base projection $U$ of $K_+$.
+Indeed on this set $\nu_r$ is bounded below, so the
+projection has Jacobian bounded below in the chart
+\cite[\S3]{borel}. It is one-to-one here. Thus removal
+of a small exceptional set in the base costs arbitrarily
+little chart measure. Allow the original $\epsilon$
+budget for all these removals. Below, constants depending
+on the chosen compacts are allowed in errors taken to
+zero \emph{before} $\epsilon$ is decreased.
+
+Use a coordinate grid of mesh $\delta$ in the central
+box, intersecting with its sides as necessary.
+A cell is of type $+$ or $0$ if it is within distance
+$\delta$ of $K_+$ or $K_0$, respectively. For small
+$\delta$ the two types are disjoint. For either type
+choose a tag $P$ in the indicated compact set at
+distance at most $2\delta$ from the cell. All points
+of $N^{-1}S$ in the cell satisfy \eqref{flat} with
+$2\eta$ in place of $\eta$ when $N$ is large, since
+we take the limit in $N$ for a fixed mesh.
+
+For clarity, the total number of occupied cells is
+$O_J(\delta^{-m})$ and the number outside the two
+types is $O_r(\epsilon\delta^{-m})$, using the chart
+with its fixed margin. To see this, assign to each
+occupied cell a graph point within $o(1)$ of the cell
+and take a chart ball of radius $c_r\delta$ about
+its parameter. For cells outside the two types these
+balls lie outside both selected compact sets when
+$c_r$ is small enough. Overlap is bounded by a dimensional
+constant, since each such ball maps to within
+$O_r(\delta)$ of the associated full grid cube. Thus
+the two assertions follow by summing volumes.
+By \eqref{box} all cells outside the two types together
+cost $O_r(\epsilon)$ in norm, using the enclosing full
+cubes.
+
+\subsection{A vanishing normal component}
+
+For a type $0$ cell take
+$w_i=1+\lfloor\nu_i(P)/\eta\rfloor$.
+The minimum is one and $W=\max_i w_i$ is comparable
+to $1/\eta$ for small $\eta$. By flatness the weight
+range on the lattice piece is $O_r(\delta N)$.
+Every successor counted by \eqref{number} is therefore
+in a box of sides $O_r(\delta N)$.
+At any fixed weight solve for the coordinate of weight
+$W$. The other coordinates obey one congruence modulo
+$W$ with a coefficient one. Hence the number of copies
+is at most
+\[
+                  C_r(\delta N)^m/W+O_{r,\eta,\delta}(N^{m-1}).
+\]
+Even with normalized tail length $W$ their total norm
+in this cell is $O_r(\sqrt\eta\,\delta^m)+o_N(1)$.
+The sum is $O_J(\sqrt\eta)+o_N(1)$.
+No ordering hypothesis on this part of the graph is needed.
+
+\subsection{Positive normals}
+
+For a type $+$ cell write the tag as $P=(u_P,g(u_P))$
+and put $\lambda_i(P)=\nu_i(P)/\nu_r(P)$ for $1\le i\le m$.
+These slopes lie in a fixed bounded interval $[1,M]$.
+Approximate them, preserving their weak order, by
+$w_i/d$ with error at most $\eta$, using a fixed
+sufficiently large prime $d$ and integers $w_i>d$
+not divisible by $d$. For example round upwards
+to the next such integer, at cost at most $2/d$.
+Put $w_r=d$. Thus either assignment in \eqref{cost}
+is allowed. By \eqref{flat} the range of the weights
+on the lattice piece is at most $C d\eta\delta N$,
+so successors in \eqref{number} are at distance at
+most $C\eta\delta$ from the cell, and remain within
+the same order of error of the plane
+\[
+          z_r=L_P(u)=g(u_P)-\sum_{i=1}^m\lambda_i(P)(u_i-u_{P,i}) .
+\]
+Here and for the rest of this subsection $C$ can depend
+on the compact sets but is independent of $\eta,\delta,N$.
+
+For the grid cell $I\times J'$ with $I$ the base cube
+and $J'$ the height interval, put
+\[
+     E_{\rm cell}=
+       \{u:\operatorname{dist}_\infty(u,I)\le C\eta\delta,\
+               \operatorname{dist}(L_P(u),J')\le C\eta\delta\}.
+\]
+Enlarge $C$ by a fixed factor if needed. At each weight
+the first $m$ lattice coordinates of a successor lie in
+$N E_{\rm cell}$ and satisfy a single congruence modulo
+$d$ of index $d$. They determine the remaining coordinate.
+Consequently
+\begin{equation}\label{local}
+        \frac{d\,b(S',w)}{N^m}\le |E_{\rm cell}|+o_N(1).
+\end{equation}
+Indeed each full cube of side $d$ in the integer lattice
+has $d^{m-1}$ solutions in every residue class of the
+linear form. The boundary error is $O(N^{m-1})$ for
+each fixed polytope and $d$. The estimate is uniform
+in the residue. Split the copies in proportions
+$\theta(u_P)$ and $1-\theta(u_P)$ up to integer rounding,
+which costs $o_N(1)$ in the norm for fixed mesh.
+
+We detail why summing \eqref{local} charges each
+projected area only once, up to a vanishing error.
+First, $g$ on $U$ is Lipschitz. The inverse from $U$
+to $K_+$ is uniformly continuous by compactness.
+For nearby points of $K_+$ the uniform remainder estimate
+and the lower bound on $\nu_r$ imply
+$|g(u)-g(v)|\le C|u-v|$ by absorbing the small error
+times the distance of the graph points. For separated
+points enlarge the constant by compactness.
+
+Every $E_{\rm cell}$ is contained in the $C\delta$
+neighborhood of $U$. Their overlap is bounded by $C$.
+Indeed if $u$ belongs to several of them, the base
+coordinates of their tags are within $O(\delta)$ of
+one another. The tag heights are then within $C\delta$,
+so only boundedly many grid cells are possible.
+The total integral of their indicators off $U$ thus
+tends to zero with $\delta$ by compactness.
+For $u\in U\cap E_{\rm cell}$ one has
+$|g(u)-L_P(u)|\le C\eta\delta$, by uniform
+differentiability on $K_+$ for distances up to
+$C\delta$ (with fixed $C$, by decreasing the mesh).
+In particular if the graph point $(u,g(u))$ is farther
+than $C\eta\delta$ from every grid hyperplane,
+there is at most one such cell. Choose the grid offset
+in $[0,\delta)^r$ so that the set of $u\in U$ within
+this exceptional range in at least one coordinate of
+the graph point has measure at most $C\eta |U|$.
+This follows by averaging the offset, including in
+the last coordinate. Intersecting a full grid cell
+with the central box only shortens the intervals and
+does not split any cell into two retained cells.
+All preceding bounds were uniform in the offset before
+the lattice limit, which is taken after fixing the grid.
+
+For $u\in U$ let $W(u)$ be the pair of functions
+\[
+              \big(\theta(u)\one_{[0,A(u)]},
+                       (1-\theta(u))\one_{[0,B(u)]}\big).
+\]
+It is continuous in the Hilbert norm on $U$, since
+the norm distance between two interval indicators is
+the square root of the difference of their lengths
+in absolute value. The corresponding pair for the tag
+using the rounded slopes differs from $W(u)$ by
+$O(\sqrt\eta)+o_\delta(1)$ whenever $u\in U\cap E_{\rm cell}$,
+by uniform continuity. These pairs have uniformly bounded
+norms. By \eqref{local} and nonnegativity, the norm
+of the total type $+$ contribution is bounded above
+by that of the sum of the rounded tag pairs weighted
+by $|E_{\rm cell}|$, plus $o_N(1)$.
+Using the overlap estimates and integrating the norm
+errors, this is at most
+\[
+          \left\|\int_U W(u)\,\dd u\right\|_2
+                   +O(\sqrt\eta)+o_\delta(1)+o_N(1).
+\]
+Here missing parts of $U$ may simply be added in the
+upper bound because all components are nonnegative.
+The integral over $U$ is in turn dominated by the
+full pair \eqref{tail} on $D$.
+
+\subsection{Order of limits}
+
+Fix a target accuracy. First take $J$ large to discard
+the dyadic exterior in the norm bound. Choose
+$\epsilon$ small for the unselected part of the
+compact chart and fix the two compact sets.
+Take $\eta$ small depending on them and $J$, then
+a sufficiently small mesh $\delta$ and an offset
+as above. Finally take $N$ large. There are finitely
+many central cells at this stage. The sum of the
+$C(a,d)$ terms in \eqref{cost} is $O(N^m)$ by
+\eqref{local}, with the auxiliary parameters fixed.
+All other cells use $d=1$. Thus \eqref{cost} and
+Theorem~\ref{assign} give
+\begin{equation}\label{result}
+      \limsup N^{-2m}\dim\cI(M(S))
+                     \le \tfrac14 L(V)^2\le \tfrac14 L(1)^2 .
+\end{equation}
+
+\section{Conclusion}
+
+The parameter cost in Lemma~\ref{sandwich} is
+$o(N^{2m})$ since $r<2(r-1)$. For any putative sequence
+violating the punctual bound we can select a highest
+dimensional stratum at each length, then a corresponding
+monomial band giving its upper bound and a subsequence
+with convergent diagonal graphs. The estimate
+\eqref{result} gives a contradiction. This proves the
+punctual upper bound, uniformly in the characteristic.
+
+For the full Hilbert scheme, stratify by the partition
+of $n$ into local lengths $n_i$. A stratum is covered
+by taking pairwise distinct support points and translating
+the punctual schemes of lengths $n_i$ to them. This adds
+at most $rn$ parameters. For any $\epsilon>0$ the total
+contribution of local lengths below the threshold for
+the punctual asymptotic is $O_\epsilon(n)$, uniformly
+in the characteristic, by a fixed Grassmannian embedding
+at each bounded length. The remaining contribution is at most
+\[
+        \left(\tfrac14 L(1)^2+\epsilon\right)
+                  \sum_i n_i^{2-2/r}
+          \le \left(\tfrac14 L(1)^2+\epsilon\right)n^{2-2/r}.
+\]
+This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{borel} \emph{Limiting normals of Borel-fixed
+staircases}. Companion manuscript, \texttt{borel-limit.tex}.
+\bibitem{branches} \emph{Submodule varieties on two
+families of branches}. Companion manuscript,
+\texttt{branches.tex}.
+\bibitem{lines} \emph{Dimension of the varieties of
+ideals in a truncated polynomial ring}. Companion
+manuscript, \texttt{directions.tex}.
+\bibitem{growth} \emph{Positive tangent degrees on
+Hilbert schemes of points}. Companion manuscript, \texttt{growth.tex}.
+\bibitem{tangent} \emph{The maximum tangent dimension
+on Hilbert schemes of points}. Companion manuscript,
+\texttt{briancon.tex}.
+\end{thebibliography}
+\end{document}
