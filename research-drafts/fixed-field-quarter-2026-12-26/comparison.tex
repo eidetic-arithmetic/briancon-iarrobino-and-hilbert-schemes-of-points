@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\title{Counting submodules by geometric dimension\\
+\large Entropy of random columns and uniform approximation of matrix ranks}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an $N$-dimensional module over a unital algebra of bounded
+dimension, the logarithm of the number of submodules over any
+finite field is at most the largest geometric dimension of a
+submodule variety, plus $o(N^2)$. Both the algebra and its action
+may vary. We prove a more general comparison for the systems
+$Y f_i X=0$ with a bounded list of fixed maps $f_i$.
+We compare the entropy of random columns in a subspace to dimensions
+of loci defined by rank tests. Removing a block of columns produces
+a minimization over subspaces. We approximate its value uniformly
+by another bounded list of maps, using matrix substitutions of size
+depending only on the desired accuracy. The argument allows
+noncommutative algebras and fields of arbitrary characteristic.
+\end{abstract}
+
+\section{Statement}\label{sec:statement}
+Let $k=\F_q$, $K=\overline k$, $W=k^N$, and let
+$\cA\subseteq\End_k(W)$ be a unital subalgebra. Write
+$\cI(W)$ for the set of $\cA$-submodules, of all dimensions.
+Use
+\[
+ d(W)=\max_{0\le a\le N}\dim\{U\in\Gr(a,W_K):\cA_K U\subseteq U\}
+\]
+for the largest dimension over $K$, taking the dimension of
+the empty set to be $-\infty$.
+
+\begin{theorem}\label{thm:main}
+For each fixed $p$, uniformly over all finite fields and all
+such actions with $\dim_k\cA\le p$,
+\[
+                      \log_q\#\cI(W)\le d(W)+o_p(N^2)
+                      \qquad(N\to\infty).
+\]
+\end{theorem}
+
+This includes modules over the truncated power series ring
+in any fixed number of variables with a fixed power of its maximal
+ideal acting by zero. The dimension bound is on the \emph{image}
+algebra. No bound on the dimensions of the indecomposable summands
+is assumed. The assertion uses the largest geometric dimension,
+allowing it to occur at a different submodule dimension from one
+carrying the largest count.
+
+\begin{theorem}[Bilinear systems]\label{thm:bilinear}
+Let $f_i:W\to V$ for $1\le i\le p$ be any linear maps and take
+$a,b,\dim V\le C N$. Define $\mathcal Z$ by
+\[
+             Y f_i X=0\quad(1\le i\le p),\qquad
+           X:k^a\to W,\quad Y:V\to k^b.
+\]
+Then $\log_q\#\mathcal Z(k)\le\dim\mathcal Z_K+o_{p,C}(N^2)$,
+uniformly in all the data.
+\end{theorem}
+
+It suffices to work over each fixed finite field. Indeed, in
+the standard affine charts for a Grassmannian, stability under
+$p$ fixed matrices amounts to $O_p(N^2)$ equations of degree at
+most two in the graph entries. The same degree and order of
+magnitude apply directly to Theorem~\ref{thm:bilinear}.
+The sum of degrees of the components in a chart is at most
+$2^{O_{p,C}(N^2)}$ by successive B\'ezout bounds. A component
+of degree $D$ and dimension $a'$ has at most $Dq^{a'}$ rational
+points by induction slicing on a nonconstant coordinate, valid
+also for geometric components. There are at most $2^N$ charts
+in all. Thus both statements follow for $q\to\infty$ as in
+\cite[\S3]{sparse}. It now suffices to exclude a counterexample
+sequence over a single fixed field.
+
+The proof for fixed $k$ uses two facts. Random columns from an
+unknown subspace nearly fill the images of certain combinations
+of any fixed list of maps. This controls the number of choices
+for the \emph{next} block of columns. On the geometric side the
+same combinations let us insert an entire block in a linear space
+over each prefix. To iterate, we must express the best dimension
+estimate from such insertion by a list whose size is bounded
+independently of $N$. We start with this linear algebra step.
+
+\section{Uniform matrix substitutions}\label{sec:blow}
+In this section the field is algebraically closed. For a space of
+linear maps $\cM:E\to G$ write $\cM X$ for the span of all
+$M X$ with $M\in\cM$. Put
+\[
+ d(\cM)=\min_{X\le E}\big(\dim E-\dim X+\dim \cM X\big).
+\]
+Let $r_c(\cM)$ be the greatest rank of a $c$ by $c$ block
+matrix with blocks in $\cM$. This is also the generic rank.
+
+\begin{theorem}[Uniform approximation]\label{thm:blow}
+For $0<\epsilon<1$ there is an integer $c=c(\epsilon)$
+such that whenever $\dim E,\dim G\le n$,
+\[
+                  d(\cM)-\epsilon n\le r_c(\cM)/c\le d(\cM).
+\]
+The size $c$ is independent of the number of maps, their
+dimensions and the characteristic.
+\end{theorem}
+
+The subspace formula is the usual one for noncommutative rank.
+Compare the augmenting paths in \cite[\S1.1]{iqs}, and the
+exact attainment bounds of \cite[Theorem 1.1 and Corollary 3.12]{iwamasa}
+in terms of coefficient ranks or the noncommutative rank.
+These ranks may grow in our application. Here we need an
+approximate formula with $c$ depending only on $\epsilon$.
+
+\begin{lemma}[Products of maps]\label{lem:products}
+Let $V_0,\ldots,V_l$ have dimensions at most $n$, with
+linear subspaces $\cS_i\le\Hom(V_{i-1},V_i)$. Suppose every product
+$S_l\cdots S_1$ with $S_i\in\cS_i$ has rank at most $\rho$.
+For $0<\eta\le1$ there are subspaces $U_i\le V_i$ with
+$U_l=0$ and
+\begin{equation}\label{eq:leaks}
+ \dim(V_0/U_0)+\sum_{i=1}^l\dim\big((\cS_i U_{i-1}+U_i)/U_i\big)
+              \le l\eta n+(1+\eta^{-1})^l \rho.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, for a single space $\cS$ of maps with maximal rank $\rho$,
+choose $S\in\cS$ of that rank. Then
+$\cS\ker S\subseteq\im S$. Indeed, in bases in which $S$
+has an identity block and zeros elsewhere, the minors of
+order $\rho+1$ of $S+zS'$ vanish identically. Their linear terms
+give the lower right block of $S'$ equal to zero. Thus for $l=1$
+take $U_0=\ker S$, losing at most $2\rho$ in all.
+
+For $l>1$ maximize
+$\eta\dim X-\dim\cS_l X$ over $X\le V_{l-1}$, and put
+$U_{l-1}=X$. Then $\dim\cS_l X\le\eta n$. On passing to
+$V_{l-1}/X$ and $V_l/\cS_l X$, the induced space
+$\overline{\cS}_l$ satisfies
+$\dim\overline{\cS}_l Y\ge\eta\dim Y$ for every $Y$,
+by testing the inverse image of $Y$. On $Y$ a member of
+maximal restricted rank $b$ thus satisfies
+$\eta(\dim Y-b)\le b$, by the preceding kernel argument.
+
+Apply this to the projected image $Y$ of each product through
+step $l-1$. Then $b\le\rho$ since the projected last map can
+be lifted. Thus every such product with target $V_{l-1}/X$
+has rank at most $(1+\eta^{-1})\rho$. Apply induction through
+step $l-1$ with this target. Its last term in the sum is exactly
+$\dim((\cS_{l-1}U_{l-2}+X)/X)$. Adding $\dim\cS_l X$
+proves \eqref{eq:leaks}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blow}]
+For the space $\cM^{[a]}$ of $a$ by $a$ block matrices from
+$\cM$, we have $d(\cM^{[a]})=a d(\cM)$. Indeed if $X\le E^a$
+has coordinate projections spanning $Y\le E$, then $X\subseteq Y^a$
+and $\cM^{[a]}X=(\cM Y)^a$ by using individual blocks.
+Replacing $X$ by $Y^a$ can only improve the minimum.
+The rank of any member is at most $d$, by restriction to each
+candidate subspace in the minimum. This gives the upper bound.
+
+We prove a uniform rank gain when $A\in\cM$ has rank
+$r_0<d(\cM)-\epsilon n$. Let $J:G\to E$ be the inverse from
+$\im A$ to a chosen complement of $\ker A$, extended by zero
+on a complement of $\im A$. Write $\pi:G\to G/\im A$.
+Choose $l\ge3$ with $(l-2)^{-1}\le\epsilon/4$. Apply
+Lemma~\ref{lem:products} to the spaces in
+\[
+ \ker A\xrightarrow{\cM|_{\ker A}}
+ G\xrightarrow{\langle 1,\cM J\rangle}
+ G\longrightarrow\cdots\xrightarrow{\langle 1,\cM J\rangle}
+ G\xrightarrow{\langle\pi\rangle} G/\im A ,
+\]
+with $l-2$ middle maps and $\rho$ the largest product rank.
+Let $E_0$ be the left side of \eqref{eq:leaks}. Choose
+$2\le i\le l-1$ with
+$\dim U_i-\dim U_{i-1}\le n/(l-2)$ by summing the increments.
+Since all middle spaces contain the identity, we have
+\[
+ \dim\pi U_{i-1}\le E_0,\qquad
+ \dim(\cM U_0+\cM J U_{i-1})\le\dim U_i+E_0.
+\]
+For the first inequality propagate $U_{i-1}$ forward by identities
+to the last projection, paying at most the successive terms
+of \eqref{eq:leaks} in added dimensions. For the second propagate
+$\cM U_0$ to step $i$ the same way, using that the $i$-th
+term bounds the excess of $U_{i-1}+\cM J U_{i-1}$ together.
+
+The sum $X=U_0+J U_{i-1}$ is direct. As $\pi$ is injective
+on $\ker J$, the dimension of $X$ is at least
+$\dim\ker A+\dim U_{i-1}-2E_0$.
+Consequently
+\[
+          d(\cM)\le r_0+3E_0+n/(l-2).
+\]
+This forces $E_0\ge\epsilon n/4$. Take $\eta=\epsilon/(8l)$.
+By \eqref{eq:leaks} we get
+$\rho\ge(\epsilon/8)(1+\eta^{-1})^{-l}n$.
+
+Expand a product witnessing $\rho$, choosing either the identity
+or $M J$ at each intermediate step. By rank subadditivity
+one word
+\[
+           \pi M_a J M_{a-1} J\cdots J M_1|_{\ker A},
+          \qquad 1\le a\le l-1,\quad M_j\in\cM,
+\]
+has rank at least $2^{-l}\rho$. Use a lower bidiagonal matrix
+with $l$ diagonal blocks $A$ and first $a$ subdiagonal blocks
+$M_1,\ldots,M_a$, the others zero. Its rank is at least
+$lr_0+2^{-l}\rho$. Indeed restrict the inputs in each block
+to the chosen complement of $\ker A$, adjoining $\ker A$ in
+the first block. Project the outputs to $\im A$ in each block
+along $\ker J$, also retaining the cokernel at block $a+1$.
+Eliminating the invertible triangular part gives the displayed
+word up to sign as the remaining map. This proves a gain of
+at least $\gamma n$ in normalized rank, for some
+$\gamma=\gamma(\epsilon)>0$.
+
+Starting with size one, repeat on the whole block space, multiplying
+the size by $l$ each time. At size $a$ use the argument with
+$n$ replaced by $an$ and $d(\cM)$ by $a d(\cM)$. Until the
+target is met the normalized rank increases by at least
+$\gamma n$ each time. It is bounded by $n$, and never falls
+on passing to a multiple by block replication. Hence the
+fixed size $c=l^{\lceil 1/\gamma\rceil+1}$ works.
+\end{proof}
+
+\section{Replacing a minimum by a rank test}\label{sec:replace}
+Again $k=\F_q$ is fixed and $K=\overline k$. A \emph{test}
+$F=(f_1,\ldots,f_p)$ is a list of maps $W\to V$ over $k$.
+We use $F(Z)$ for the linear span of their images on all the
+columns of a tuple $Z$, or on a subspace. For $D\le k^p$
+write $F_D$ for a list given by a basis of $D$ acting by
+coefficient combinations on $F$. Tests below have bounded $p$
+and $\dim V/N$. These bounds may increase by an arbitrary fixed
+function in a single step.
+
+\begin{lemma}\label{lem:grid}
+For a nonzero polynomial of total degree $b$ over $K$, the mean
+of its orders of vanishing on a product grid $S^u$ is at most
+$b/|S|$, for any nonempty finite $S\subset K$.
+\end{lemma}
+\begin{proof}
+Induct on the number of variables, using the root count with
+multiplicities in one variable. Write $a$ for the degree in
+the last variable. At a grid point in the other variables,
+take a term of least degree $v$ in the translated leading
+coefficient. Its coefficient in the translated whole polynomial
+is a degree-$a$ polynomial in the last variable. The order at
+any completion of the point is at most $v$ plus the root
+multiplicity there. The two means are at most
+$(b-a)/|S|$ and $a/|S|$ respectively.
+\end{proof}
+
+\begin{lemma}[A test for every prefix]\label{lem:replace}
+Fix positive rationals $\delta,\lambda$ and $\epsilon>0$.
+For a test $B=(b_1,\ldots,b_d)$ define for any geometric
+tuple $Z$ of vectors in $W_K$
+\[
+     C(Z)=\min_{L\le W_K}
+         \{\lambda\dim(B(Z)+B(L))-\delta\dim L\}.
+\]
+There are a test $F'$ over $k$, a rational $\lambda'>0$ and
+a constant $\gamma$ such that \emph{for every geometric $Z$}
+\begin{equation}\label{eq:replace}
+       \gamma+\lambda'\dim F'(Z)\le C(Z)
+              \le\gamma+\lambda'\dim F'(Z)+\epsilon N .
+\end{equation}
+The test size and the numerator and denominator of $\lambda'$
+are bounded in terms of the previous bounds, $k,\delta,\lambda$
+and $\epsilon$. There is no dependence in these bounds on $N$.
+\end{lemma}
+\begin{proof}
+Write $\delta=A/M$, $\lambda=B_0/M$ with positive integers.
+For a fixed $Z$, reduce the $b_i$ modulo $B(Z)$ and use the space
+of all $B_0$ by $A$ block matrices with blocks in the span of
+the reduced maps. Its subspace minimum in Section~\ref{sec:blow}
+is
+\[
+ \min_L\{A(N-\dim L)+B_0\dim((B(L)+B(Z))/B(Z))\}.
+\]
+Indeed for any input subspace of $W_K^A$ take $L$ to be the
+span of its coordinate projections. Replacing that subspace
+by $L^A$ preserves the span of its images by the individual
+block argument.
+
+For tuples $X=(X_i)_{i=1}^d$ of $B_0 c$ by $Ac$ scalar matrices
+put
+\[
+    T_X=\sum_i X_i\otimes b_i:W_K^{Ac}\to V_K^{B_0 c},\qquad
+    R_X(Z)=\dim(\im T_X+B(Z)^{B_0 c}).
+\]
+Here the maps in $T_X$ are the originals. Subtracting
+$B_0 c\dim B(Z)$ from $R_X(Z)$ gives the rank after reduction.
+By Theorem~\ref{thm:blow} there is a bounded $c$ such that
+\[
+  C(Z)-\epsilon N/2\le -\delta N+\frac{\max_X R_X(Z)}{Mc}
+                                                    \le C(Z).
+\]
+Use that the larger of the two unamplified dimensions is
+$O(N)$ with fixed constant. The same $c$ works for all $Z$.
+
+Take the mean over the set $\Omega$ of all $X$ with entries
+in a sufficiently large fixed finite extension $k_m/k$ of
+degree $m$. For each $Z$ take a nonzero maximal minor of
+the concatenation computing $R_X(Z)$, as a polynomial in
+the entries of $X$. Its degree is at most $B_0 c\dim V$.
+The drop below the maximal rank at a specialization is at
+most the order of this minor there, by constant row operations
+on its square submatrix. Lemma~\ref{lem:grid} shows that the
+mean after division by $Mc$ falls short by at most another
+$\epsilon N/2$. This bound is uniform over geometric $Z$.
+We need the same \emph{average} for all prefixes. No single
+choice of $X$ has been required to achieve every maximum.
+
+For each $X\in\Omega$, the difference $R_X(Z)-\rk T_X$
+is a test rank over $k_m$. Use the maps $b_i$ in each separate
+coordinate of $V^{B_0 c}$, followed by the quotient by $\im T_X$.
+Regard this target over $k$, and as maps on $W$ take each
+of these maps multiplied by each element of a $k$-basis of $k_m$.
+After extending to $K$, the target splits over the $m$ embeddings
+of $k_m$. The resulting maps span independently in the $m$
+summands, since the matrix of embeddings of the basis is invertible.
+The rank therefore sums the $m$ conjugate test ranks, with
+$Z$ unchanged. Finally take separate maps into separate summands
+for the different $X$. Conjugation permutes $\Omega$. Hence
+the resulting test $F'$ satisfies \eqref{eq:replace} with
+\[
+ \gamma=-\delta N+\frac{\sum_{X\in\Omega}\rk T_X}{Mc|\Omega|},
+ \qquad \lambda'=\frac{1}{Mc m|\Omega|}.
+\]
+The size bounds follow because $k$ is fixed. Empty lists of maps
+are allowed, with rank zero.
+\end{proof}
+
+\section{Going back one block}\label{sec:back}
+For $j$ columns and positive $\lambda$ use the geometric quantity
+\[
+ G(F,j,\lambda)=\max_a\left(
+       \dim\{Z\in W_K^j:\dim F(Z)=a\}-N\lambda a\right).
+\]
+One may equivalently use the rank \emph{at most} $a$, by
+stratifying. For $U\le W$ put
+\begin{equation}\label{eq:arithrank}
+ r(F,j,U)=\min_{D\le k^p}\left(\dim F_D(U)+j(p-\dim D)\right).
+\end{equation}
+The second minimum uses only rational subspaces. Its role will
+be to upper bound the rank of a tuple in $U$ nearly sharply on
+average. The number of choices for $D$ is bounded independently
+of $N$.
+
+\subsection{Geometric insertion}
+Fix positive rationals $\delta,\lambda$ and put
+$h=\lfloor\delta N\rfloor$. Suppose $j\ge h$.
+For any $D\le k^p$ of dimension $d$, use
+Lemma~\ref{lem:replace} on $B=F_D$. Then
+\begin{equation}\label{eq:geo}
+ G(F,j,\lambda)\ \ge\ G(F',j-h,\lambda')-N\gamma
+                  -N\lambda j(p-d)-\epsilon N^2-N .
+\end{equation}
+To see this, take prefixes $Z\in W_K^{j-h}$ in a rank
+stratum attaining $G(F',j-h,\lambda')$, say of rank $a'$.
+For each prefix use an $L$ attaining $C(Z)$.
+On a constructible subset of the same dimension we may fix
+$l=\dim L$ and $u=\dim(B(Z)+B(L))$. Indeed all possibilities
+are finite and the existence conditions are constructible by
+the Grassmannian incidence description and Chevalley's theorem.
+By \eqref{eq:replace},
+\[
+               \lambda u-\delta l\le\gamma+\lambda'a'+\epsilon N .
+\]
+A suffix of $h$ columns free in $L$ gives full test rank at
+most $u+j(p-d)$, using $p-d$ complementary combinations of maps.
+Thus over each prefix the fiber of this rank upper bound locus
+has dimension at least $h l$. Applying the fiber dimension
+theorem and $h l\ge\delta N l-N$ gives \eqref{eq:geo}.
+We need no regular choice of $L$ across prefixes.
+
+\subsection{Arithmetic exposure}
+Take an arbitrary random subspace $U$ over $k$, and conditional
+on $U$ take independent uniform columns in $U$. Write $Z_j$
+for the first $j$ columns and $H_j$ for their joint Shannon
+entropy in base $q$.
+
+\begin{lemma}\label{lem:rank}
+For every $U$ and $j$,
+\[
+   0\le r(F,j,U)-\E(\dim F(Z_j)\mid U)
+          \le\log_q\#\{D\le k^p\}.
+\]
+For any minimizing $D$ in \eqref{eq:arithrank}, the same bound
+holds for the expected codimension of $F_D(Z_j)$ in $F_D(U)$
+conditional on $U$.
+\end{lemma}
+\begin{proof}
+For each $D$ the rank is at most
+$\dim F_D(Z_j)+j(p-\dim D)$, proving the first inequality and
+reducing the last assertion to the upper bound on the deficit.
+The matrix of $p j$ image columns has kernel cardinality
+$q^{pj-\dim F(Z_j)}$. Group the possible relations by the span
+$D\le k^p$ of their $j$ coefficient vectors. With those coefficients
+fixed the tested sum is uniform on $F_D(U)$, since the original
+columns are independent uniform in $U$ and the image of their
+linear sum with the specified combinations is exactly $F_D(U)$.
+There are at most $q^{j\dim D}$ choices of coefficients. Thus
+\[
+ \E(q^{pj-\dim F(Z_j)}\mid U)\le
+              \sum_{D\le k^p} q^{j\dim D-\dim F_D(U)} .
+\]
+Take logarithms using Jensen's inequality.
+\end{proof}
+
+Suppose the same $D$ minimizes for every $U$ under consideration.
+With $B=F_D$, put
+\[
+                L_U=\{v\in W:B(v)\subseteq B(U)\}.
+\]
+Knowing $Z_j$, one can specify $B(U)$ at conditional entropy cost
+$O(N)$ by giving the codimension from Lemma~\ref{lem:rank} and
+that many supplementary vectors in $V$. Precisely, the integer
+costs at most $\log_q(1+\dim V)$ and, given its value $a$, the
+further conditional entropy is at most $a\dim V$.
+The next $h$ columns now lie in $L_U$, since $U\subseteq L_U$.
+The chain rule for entropy gives
+\begin{equation}\label{eq:entropy}
+                  H_{j+h}-H_j\le h\,\E\dim L_U+O(N).
+\end{equation}
+
+On the other hand, for every actual tuple,
+\[
+ \gamma+\lambda'\dim F'(Z_{j-h})\le C(Z_{j-h})
+                 \le\lambda\dim B(U)-\delta\dim L_U .
+\]
+Indeed use $(L_U)_K$ in the minimum. Compare this with
+\eqref{eq:entropy}. The arithmetic estimate used $j$ exposed columns
+to bound the next $h$, while the geometric minimum is evaluated
+after just $j-h$ columns. This one-block shift avoids requiring
+a sharp recovery statement at the earlier time.
+
+Write $\mathcal P(F,j,\lambda)=G(F,j,\lambda)+
+                       N\lambda\,\E r(F,j,U)$. Taking expectations
+and applying Lemma~\ref{lem:rank} to $F'$ gives
+\[
+ \gamma+\lambda'\E r(F',j-h,U)
+          \le\lambda\E\dim B(U)-\delta\E\dim L_U+O(1).
+\]
+Use $r(F,j,U)=\dim B(U)+j(p-d)$, \eqref{eq:geo} and
+\eqref{eq:entropy} to conclude
+\begin{equation}\label{eq:one}
+ \mathcal P(F,j,\lambda)
+ \ \ge\ \mathcal P(F',j-h,\lambda')
+                   +H_{j+h}-H_j-\epsilon N^2-O(N).
+\end{equation}
+All implicit constants so far may depend on the fixed bounds
+for tests, the field and the fixed parameters.
+
+\section{Telescoping and the comparison}\label{sec:sum}
+Let $\cU$ be any nonempty family of rational $u$-planes in $W$
+on which $\dim F(U)=v$ is fixed. Take $u\le a\le C N$ and
+$0\le b\le C N$, $a,b$ integers. We show, uniformly for the
+original test bounds,
+\begin{equation}\label{eq:sum}
+       \log_q|\cU|+a u-b v
+                       \le G(F,a,b/N)+o(N^2),
+\end{equation}
+where the definition of $G$ also applies to weight zero.
+
+Fix a large integer $B_1$, and take $\delta=1/B_1$,
+$h=\lfloor\delta N\rfloor$ and $j_0=h\lfloor a/h\rfloor$
+for $N$ sufficiently large. Choose a positive multiple $\lambda$
+of $1/B_1$ between $b/N$ and $b/N+1/B_1$.
+Apply the construction of \eqref{eq:one} at
+$j=j_0,j_0-h,\ldots,h$, always passing to the new test and weight.
+At each stage first retain a largest subfamily with a common
+minimizer $D$ and use it to define the next test. There are
+$O_C(B_1)$ stages. At fixed $B_1,\epsilon,k$ each new test and
+weight have bounds independent of $N$ by Lemma~\ref{lem:replace}.
+Thus the total cost for these choices is $O_{B_1,\epsilon,k,p,C}(1)$
+in the logarithm. A step involving no maps poses no problem.
+
+Use the \emph{same} uniform law on the final retained family
+in every inequality \eqref{eq:one}. Every earlier choice of $D$
+is still minimizing. The last potential at zero columns is zero.
+The entropy increments sum to $H_{j_0+h}-H_h$.
+Using $H_h\le hN$, $H_a\le H_{j_0+h}$ and $r(F,j_0,U)\le v$,
+\[
+ H_a\le G(F,j_0,\lambda)+N\lambda v+hN+
+                      O_C(B_1\epsilon N^2)+O_{B_1,\epsilon,k,p,C}(N).
+\]
+This includes $j_0=0$. Zero padding and the smaller penalty give
+$G(F,j_0,\lambda)\le G(F,a,b/N)$. We also have
+\[
+                    H_a\ge\log_q|\cU|+a u-O_{B_1,\epsilon,k,p,C}(N).
+\]
+Indeed conditional on the subspace, the columns have entropy
+$a u$. Conversely their span has expected codimension $O(1)$
+in $U$ by Lemma~\ref{lem:rank} for the identity since $a\ge u$.
+Given the columns, specifying $U$ thus costs $O(N)$ conditional
+entropy. Use the chain rule and the bounded loss in retaining
+the family. This proves \eqref{eq:sum} with normalized error
+$O_C(1/B_1+B_1\epsilon)+o(1)$. Take the length limit first,
+then decrease $\epsilon$ to zero and increase $B_1$ to infinity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bilinear}]
+Stratify the first matrix by the dimension $u\le a$ of its
+column span $U$ and by $v=\dim F(U)$, with $F=(f_i)_i$.
+The number of strata is $O_C((1+N)^2)$. For each $U$ there
+are at most $q^{au}$ choices of $X$ and exactly
+$q^{b(\dim V-v)}$ choices of $Y$. Applying \eqref{eq:sum}
+gives a total cost at most
+\[
+                      b\dim V+G(F,a,b/N)+o(N^2).
+\]
+The first two terms sum to $\dim\mathcal Z_K$, by the same
+linear fiber calculation over each geometric rank stratum of $X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $F$ a basis of $\cA$ and $a=b=N$. For $U$ a submodule
+one has $v=u$ because the identity acts. Over $K$, for every
+tuple $Z$ the span $F(Z)$ is itself a submodule, and $Z$
+has all its columns in that submodule. Thus in the rank-$v$
+locus the map to the submodule Grassmannian has fibers of
+dimension at most $N v$. The image map is regular on the
+rank stratum, as seen on minor charts. Consequently
+$G(F,N,1)\le d(W)$. Apply \eqref{eq:sum} separately at each
+of the $N+1$ possible dimensions $u$ and sum.
+\end{proof}
+
+In fact $G(F,N,1)=d(W)$ for this test. Over each geometric
+$v$-dimensional submodule the fiber includes the nonempty open
+set of $N$-tuples spanning it as a vector space. This observation
+identifies the geometric quantity used in the proof. It does
+not require the maximizing component to have rational points.
+
+\begin{thebibliography}{9}
+\bibitem{sparse} Companion manuscript, \emph{Successive compression
+of finite quotients}, \texttt{sparse.tex}.
+\bibitem{iqs} G.~Ivanyos, Y.~Qiao and K.~V.~Subrahmanyam,
+\emph{Constructive noncommutative rank computation is in deterministic
+polynomial time}, \href{https://arxiv.org/abs/1512.03531}{arXiv:1512.03531}.
+\bibitem{iwamasa} Y.~Iwamasa, \emph{Blow-up size for the noncommutative
+rank of linear symbolic matrices with low-rank coefficients},
+\href{https://arxiv.org/abs/2611.31963}{arXiv:2611.31963}.
+\end{thebibliography}
+\end{document}

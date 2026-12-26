@@ -71,4 +71,6 @@ Part of the Eidetic Arithmetic release program.
 
 ## Research drafts
 
-- [Local algebra counting and reconstruction (26 December 2026)](research-drafts/local-algebra-counting-2026-12-26/): five exact draft manuscripts on rectangular Hankel recovery, generic line rigidity, layer lower bounds, kernel flags and two-plane sections; fixed-field unrestricted quarter bound remains open. Dated source provenance and finite verification notes.
+- [Local algebra counting and reconstruction (26 December 2026)](research-drafts/local-algebra-counting-2026-12-26/): five exact draft manuscripts on rectangular Hankel recovery, generic line rigidity, layer lower bounds, kernel flags and two-plane sections; fixed-field unrestricted quarter bound was open at that source checkpoint; see the later continuation below. Dated source provenance and finite verification notes.
+
+- [Fixed-field quarter and extremal local algebra families (26 December 2026, later continuation)](research-drafts/fixed-field-quarter-2026-12-26/): eleven exact new research-draft manuscripts, including the claimed sharp quarter exponent over every finite field, socle spectrum, determinant contact, upper-tail Betti tables and two-step extremizers. Original proof checkpoints, ten fresh finite checker replays and proof inputs. These are draft theorems pending independent review.

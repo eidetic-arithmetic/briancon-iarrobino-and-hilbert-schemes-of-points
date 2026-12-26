@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\title{A plane determinant with prescribed residue data\\
+\large Newton polygons and the joint cost of long Smith factors}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the cost of imposing conditions on the Weierstrass
+polynomial of a matrix determinant while fixing its Smith type
+on an axis. On the characteristic polynomial map the correction
+is half the excess of the residue centralizer dimension over the
+degree. The proof counts lattices from a cyclic vector by ideals
+on a plane curve. It works in every characteristic, with an
+explicit subquadratic error over finite fields for jets of length
+linear in the degree. In three or more variables two intersecting
+coordinate planes give a simultaneous estimate for determinant
+order and the higher Smith lengths on a generic line.
+\end{abstract}
+
+\section{Plane data}\label{sec:main}
+Write $D=k[[y]]$ and $R=D[[x]]$. Take $b$ by $b$ matrices $P$
+over $R$. On $y=0$ prescribe the Smith lengths $\lambda$,
+including zero lengths, of finite sum $a$. Write $p_i$ for the
+number of lengths at least $i$, and
+\[
+                   E=\sum_{i\ge1}p_i^2 .
+\]
+The Weierstrass polynomial $f$ of $\det P$ is monic of degree
+$a$ in $x$, with $f(x,0)=x^a$. On its $a$ lower coefficient
+series impose a condition determined modulo $y^L$, $L\ge1$,
+including the stated residue condition. All events are cylinders,
+that is, constructible conditions on finite jets with arbitrary
+higher coefficients. Codimensions use the unrestricted ambient
+spaces, and probabilities use independent uniform coefficients
+over $k=\F_q$. For a monic polynomial condition write $c$ for
+its codimension in geometry or minus the base-$q$ logarithm
+of its probability in arithmetic.
+
+\begin{theorem}\label{thm:plane}
+The joint condition on $P$ has codimension at least
+\begin{equation}\label{eq:bound}
+                             c+(E-a)/2
+\end{equation}
+in geometry. Over finite fields its negative logarithmic
+probability is at least the same expression minus
+\[
+                O\big((1+a\sqrt L)\log(2+a+L)\big)
+\]
+with an absolute constant. Both assertions hold also for an
+$a$ by $a$ matrix $T$ over $D$ with residue of nilpotent Jordan
+type $\lambda$ and characteristic polynomial in the indicated
+set. Omit zero parts in this last statement.
+\end{theorem}
+For $a=0$ the assertions have the immediate interpretation with
+$f=1$. The term $(E-a)/2$ measures the cost beyond the
+polynomial conditions. In particular for $L=O(a)$ the
+arithmetic error is $o(a^2)$ as $a\to\infty$, even for fixed
+$q$. Two examples will be used.
+
+\begin{cor}\label{cor:order}
+If $\ord_{(x,y)}\det P\ge A$ for an integer $0\le A\le a$,
+jointly with the axis data, the cost is at least
+$(A^2+E)/2$ in geometry, and at least this up to
+$O((1+a^{3/2})\log(2+a))$ in arithmetic.
+\end{cor}
+\begin{proof}
+The polynomial itself has order at least $A$ since its
+complementary factor is a unit. Thus take $L=\max(A,1)$ and
+$c=A(A+1)/2+(a-A)\ge(A^2+a)/2$.
+\end{proof}
+
+\begin{cor}\label{cor:newton}
+In geometry let $\Delta$ be a convex upward Newton polygon
+with integral vertices and finite axis intercepts $a,d$.
+If the determinant support lies in $\Delta$, jointly with
+the axis data above, the codimension is at least
+\begin{equation}\label{eq:polygon}
+                  (G+E)/2,\qquad
+        G=2\operatorname{area}(\mathbb R_+^2\setminus\Delta).
+\end{equation}
+\end{cor}
+\begin{proof}
+Multiplying by a unit preserves the Newton polygon, by
+multiplicativity of the lowest part for every positive weight.
+The number of missing coefficients in $f$ is
+\[
+      c=\big(G+a+d-\sum_e \gcd(|e_1|,|e_2|)\big)/2
+                          \ge (G+a)/2 ,
+\]
+where $e$ runs over the compact edge vectors. This is Pick's
+formula under the boundary, omitting the compact edges and
+including the axes short of the intercepts. The gcd sum is
+at most the total vertical drop $d$. Use Theorem~\ref{thm:plane}.
+\end{proof}
+
+\section{The characteristic polynomial map}\label{sec:map}
+We give the argument for both costs. For parameter counts
+use dimension in geometry and base-$q$ logarithm of the number
+of choices in arithmetic. All additive error terms in this
+section and the next are needed only in arithmetic.
+
+First reduce to the statement for $T$ when $a>0$.
+The cokernel of $P$ is finite free of rank $a$ over $D$.
+Indeed the determinant gives finiteness by Weierstrass division,
+reduction modulo $y$ gives the rank of the special fiber and
+injectivity of $P$ modulo $y$ excludes $y$-torsion. In a
+$D$-basis let $T$ represent $x$. Its residue has the stated
+type and the characteristic polynomial generates the determinant
+ideal by the zeroth Fitting ideal, as $x-T$ presents the module.
+This also proves the assertion over an arbitrary base field.
+
+Work modulo $y^n$ for $n$ sufficiently large and with $P$
+modulo $(x,y)^N$ for $N>an$. Indeed $(x,y)^a$ lands in the
+multiple by $y$ of this module. Choosing the basis adds
+$na^2$ parameters up to a bounded error, by the formula for
+$\GL_a(D/y^n)$. Conversely for fixed $T$ choose images of
+$b$ generators at cost at most $nab$. If they generate, each
+column of $P$ must map to zero, independently imposing $an$
+linear conditions. These images recover the basis identification.
+Thus the codimension for $T$ transfers to $P$, with at most a
+bounded arithmetic loss. All these operations are maps on
+finite rank strata. Increasing $n,N$ does not change the original
+conditions.
+
+Fix the first basis vector $e$ in $D^a$ and set
+\[
+              H=(e,Te,\ldots,T^{a-1}e),\qquad
+                    h=\ord_y\det H .
+\]
+We may restrict to
+\begin{equation}\label{eq:h}
+                         h\le a^2 L
+\end{equation}
+at a loss of at most $O(a)$ parameters. In fact, over every
+fixed jet of $T$ modulo $y^L$ choose an adapted basis
+$e=e_1,e_2,\ldots$ successively. At stage $i<a$ project
+$Te_i$ modulo the span of $e_1,\ldots,e_i$. If the valuation
+$v_i$ of the result is at most $L$, take its primitive part
+as the next basis vector, lifting it to a basis extension.
+Conditional on the preceding columns, the probability of this
+success is at least $1-1/q$. To justify conditioning, once
+the low jet is fixed the free higher part is a uniform linear
+map. Each next input extends the previously exposed primitive
+basis list and is chosen from the observations so far. An
+invertible basis change fixing the exposed inputs keeps the
+remaining higher columns uniform. Projection onto the free
+output quotient is surjective. One may make these choices
+on power series and then use only the event on the finite
+jet in \eqref{eq:h}. The successive subdiagonal valuations
+give $h=\sum_{i<a}(a-i)v_i$, as seen by expanding the powers
+of $T$ in this basis. In geometry the same choices exist
+over every low jet and \eqref{eq:h} is open, so each component
+keeps its dimension.
+
+Take $n$ larger than $2a^2L+2L+2$ and fix $h$.
+The map
+\[
+           T\longmapsto(H,f)
+\]
+omits the fixed first column of $H$ and the leading coefficient
+of $f$, so the number of scalar series is unchanged. Its Jacobian
+determinant has valuation $(a-1)h$. Indeed over $k((y))$ the
+inverse is $T=H B_f H^{-1}$ with $B_f$ the companion matrix.
+Conjugation has determinant one on all matrices. The map
+$dH\mapsto U=H^{-1}dH$ on matrices with zero first column
+has determinant $(\det H)^{-(a-1)}$. Finally
+\[
+          (U,df)\longmapsto [U,B_f]+dB_f,\qquad Ue=0
+\]
+is invertible over $D$, by recovering the columns of $U$
+successively from the first $a-1$ output columns and then
+the coefficients of $df$ from the last. This proves the claim
+without any restriction on the characteristic.
+
+On jets of order $n$ the fibers therefore cost at most
+$(a-1)h$ parameters. Indeed any two inputs with the same
+output satisfy $(T-T')H=0\bmod y^n$ by the companion identity.
+Their difference is divisible by $y^{n-h}$. All terms of order
+at least two in its Taylor expansion vanish modulo $y^n$.
+By Smith reduction the kernel of the differential has dimension
+at most $(a-1)h$, which bounds the whole fiber.
+
+For fixed $f$ put $O=D[x]/(f)$, with the power basis identifying
+$O=D^a$. The lattice
+\[
+                      \mathcal L=H^{-1}D^a
+\]
+contains $O$ with excess length $h$, is stable under $x$,
+and has residue Jordan type $\lambda$. For a fixed lattice
+the allowable $H$ have codimension at least $ah$ among matrices
+with first column $e$. Indeed if one choice is $H_0$, all are
+$G H_0$ with $G\in\GL_a(D)$ fixing $e$. Right multiplication
+by $H_0$ on rows annihilating $e$ has determinant of valuation
+$h$, since its action on the one-dimensional quotient is the
+identity. Use all $a$ rows. These are finite jet computations.
+The lattice lies between $O$ and $y^{-h}O$ and is determined
+by $H$ modulo $y^n$. Changing the lifted $f$ above this cutoff
+alters multiplication by $x$ there by terms in
+$y^{n-h}O\subset y\mathcal L$, leaving both stability and
+residue type unchanged.
+
+Pair two elements of $O$ by the coefficient of $x^{a-1}$
+in their product. This perfect pairing, with unit antidiagonal
+and zeros before it, is invariant under multiplication by $x$.
+The dual of $\mathcal L$ is therefore an ideal $I\subseteq O$
+of colength $h$ with $I/yI$ of the same Jordan type, by
+transposition. This operation is injective on lattices, and
+algebraic in bounded lattice charts by taking annihilators
+between the two fixed powers of $y$.
+
+\section{Ideals on a plane curve}\label{sec:ideals}
+\begin{lemma}\label{lem:ideals}
+For fixed $f$ the space of ideals just obtained costs at most
+\begin{equation}\label{eq:ideals}
+       h-(E-a)/2+O\big((1+a+\sqrt h)\log(2+a+h)\big)
+\end{equation}
+parameters, with zero error in geometry.
+\end{lemma}
+\begin{proof}
+Put $W=O/I$ and let $X,Y$ be the actions of $x,y$ on $W$.
+Set $V=\ker Y$, $s=\dim V$, $F=\dim\End_{k[x]} V$.
+From the sequence
+\[
+  0\longrightarrow V\longrightarrow I/yI\longrightarrow
+             O/yO\longrightarrow W/yW\longrightarrow0
+\]
+we have $s\le a$ and $(I/yI)/V$ cyclic over $k[x]$.
+For the column lengths $q_i$ of $X|_V$ one has
+$q_i\le p_i\le q_i+1$. Indeed compare generator numbers
+of the images of $x^{i-1}$ on $V$ and $I/yI$, using the
+submodule bound over a principal ideal ring and the cyclic
+quotient. Thus
+\begin{equation}\label{eq:central}
+              (E-a)/2=\sum_i\binom{p_i}2
+                      \le\sum_i\binom{q_i+1}2=(F+s)/2.
+\end{equation}
+
+We can count all punctual plane ideals of length $h$ satisfying
+the condition on $V$. Choose a Jordan type for $Y$ and write
+$D_0$ for its centralizer dimension. Its orbit costs $h^2-D_0$
+up to $O(\sqrt h)$, and the choices of type cost at most
+$O((1+\sqrt h)\log(2+h))$. For the latter record the
+multiplicities of parts up to $\sqrt h$ and the list of larger
+parts. For the orbit estimate the unit proportion of the
+centralizer is at least $\prod_{i\ge1}(1-2^{-i})$ per distinct
+block size. In a Jordan decomposition the induced matrices on
+the top preserve the flag by block sizes, have unrestricted
+square diagonal blocks for each size, and invertibility there
+suffices by Nakayama.
+
+The centralizer maps onto the full parabolic algebra of
+endomorphisms of $V$ preserving the flag $V\cap\im Y^i$.
+Indeed on the bottom vectors of the Jordan chains a coefficient
+from length $j$ to length $l$ is arbitrary for $l\ge j$ and
+zero otherwise. Requiring a given nilpotent type of $X|_V$
+costs at least $(F+s)/2$ in that algebra, up to
+$O((1+a)\log(2+a))$. To verify this, the full nilpotent
+orbit costs $s^2-F$ parameters up to $O(s)$. For each such
+nilpotent the stable full flags cost at most
+$(F-s)/2$ up to $O(s\log(2+s))$. Induct on the first line
+of the flag, stratifying by the last image containing it.
+If this is the image of power $i-1$, the choices cost at
+most $q_i-1$ up to a bounded error, and passing to the
+quotient decreases just column $i$ by one by the ranks of
+powers. Sum $\binom{q_i}2$ and allow at most $s$ choices
+of column per step.
+
+Every stable partial flag lifts to a stable full flag, since
+the actions on the successive quotients are nilpotent over
+$k$. For a fixed partial flag with block sizes $m_i$, subtract
+the partial flag dimension $(s^2-\sum m_i^2)/2$ from the bound
+on pairs, by transitivity. The flag count is at least $q$ to
+this dimension. Comparing with the parabolic dimension
+$(s^2+\sum m_i^2)/2$ gives the asserted cost. Allow all
+possible types on $V$ satisfying \eqref{eq:central}, at the
+same error scale.
+
+The choice of $X$ for fixed $Y$ therefore costs at most
+$D_0-(E-a)/2$ up to the stated error. Add a cyclic vector
+of cost $h$ and divide out the free change of basis of
+dimension $h^2$, at bounded arithmetic loss. This gives
+\eqref{eq:ideals}, also when $h=0$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:plane}]
+The codimension of the image in $(H,f)$ is at least
+\[
+     c+ah-h+(E-a)/2-O\big((1+a+\sqrt h)\log(2+a+h)\big).
+\]
+Subtract the fiber cost $(a-1)h$ and use \eqref{eq:h}.
+The number of possible values of $h$ costs at most
+$O(\log(2+a+L))$ in arithmetic. All errors vanish in geometry.
+\end{proof}
+
+\section{Two planes and the unused coefficients}\label{sec:joint}
+Now work in $r\ge3$ variables and take a $b$ by $b$ power series
+matrix $P$. On the generic line $(x_1,\ldots,x_r)=z(1,t_2,\ldots,t_r)$
+use Smith lengths over $k(t_2,\ldots,t_r)[[z]]$, allowing infinite
+lengths. Let $w_i$ count lengths at least $i$, and
+$a_T=\sum_{i=1}^T w_i$. Set $D_j=\binom{j+r-1}{r-1}$.
+
+\begin{theorem}\label{thm:joint}
+For fixed integers $T\ge1$, $r\ge3$, prescribe the numbers
+$w_i$ through $T$, with sum $A$. Their joint cost in codimension
+or in negative logarithmic probability is at least
+\begin{equation}\label{eq:joint}
+    A^2+\sum_{i=1}^T(D_{i-1}-2i+1)w_i^2
+                 -O_{r,T}\big((1+b^{3/2})\log(2+b)\big).
+\end{equation}
+The error vanishes in geometry. In particular for $r=3$
+the additional sum is $\sum_{i=3}^T\binom{i-1}2w_i^2$.
+\end{theorem}
+\begin{proof}
+Use the planes $(x_1,x_2)$ and $(x_1,x_3)$. Only coefficients
+of degree below $T$ decide the prescribed numbers. In a free
+completion we may require the lengths on the first axis to
+equal their truncations at $T$. Indeed the next residual Smith
+block is uniform and invertible on a dense open of probability
+at least $\prod_{i\ge1}(1-2^{-i})$. Thus the axis sum $a$ is
+at most $Tb$. Every completion has determinant order at least
+$A$ on both planes since it has at least this order in the
+ambient variables.
+
+For fixed axis type of cost $E$ expose the axis and the two
+planes. In geometry the axis orbit has codimension $E$ and
+in arithmetic its probability is $q^{-E+O_T(1)}$. This follows
+by successively requiring residue coranks $p_i$ and dividing
+the residual block by $x_1$. At each step the next matrix is
+free, and imposing corank $p_i$ costs $p_i^2$ up to bounded
+arithmetic error by the ordinary rank count. The conditional
+plane cost of order at least $A$ is the same over every axis
+matrix on this orbit. Left and right invertible changes on
+the axis extend to the plane, preserving order and giving
+bijections on fibers. The remaining data of the two planes
+are disjoint. Thus the cost so far is at least
+\[
+                    2(A^2+E)/2-E=A^2
+\]
+up to the errors from Corollary~\ref{cor:order}. Types with
+$a<A$ are impossible, and summing over the others costs
+$O_T(b)$ at most in arithmetic.
+
+Now reveal the remaining coefficients in increasing degree.
+In degree $i-1$ there are $D_{i-1}-2i+1$ monomials still
+unused per entry. On the generic line the Smith step requiring
+corank $w_i$ has residual block of the form $QXR+Z$.
+Here $X$ is the matrix of those new forms evaluated at the
+direction, $Z$ is known and $Q,R$ have full row and column
+rank respectively over the direction field. Indeed diagonalize
+through the preceding degree, lift the basis changes, and
+take the remaining block. Earlier pivots have order at most
+$i-2$ while both off-diagonal blocks have order at least $i-1$.
+This is the residual calculation of \cite[Lemma 6.1]{contact}.
+
+Choose pivot columns of $Q$ and pivot rows of $R$ and change
+the two residual bases so their indicated submatrices become
+identity matrices. Given the other inputs the corresponding
+square of $X$ now occurs additively. Select a maximal nonsingular
+minor of the residual block. The opposite $w_i$ by $w_i$
+submatrix is determined by the other entries by Schur
+complement, also for a minor of size zero. Uniqueness in the
+direction field determines all coefficients of those forms
+over $k$ because dehomogenization is injective on a fixed
+degree. This costs at least $(D_{i-1}-2i+1)w_i^2$ up to
+$O(b)$ for minor choices in arithmetic, exactly as a lower
+bound in geometry. In the latter assertion the rank charts
+can be given by nonvanishing of some coefficient of a minor.
+Summing proves \eqref{eq:joint}.
+\end{proof}
+
+\begin{cor}\label{cor:three}
+In three variables let $b\asymp M\to\infty$, with $H=H(M)\ge3$
+of at most polynomial growth. Consider the events with
+$a_H=(1/2+o(1))M$ and
+$\sum_{i=3}^H w_i\ge\delta M$ for a fixed $\delta>0$.
+Their probability over any finite field is at most
+$q^{-(1/4+\epsilon)M^2}$ for some $\epsilon>0$.
+\end{cor}
+\begin{proof}
+One can assume $\delta\le1/2$. For each value $A=a_H$ use
+the long-factor estimate \cite[Lemma 6.1]{contact} and
+$C_b(A)\ge A^2$. For any fixed sufficiently small $\eta>0$
+take fixed $T$ large enough that the event $a_T<(1-\eta)A$
+costs at least $2A^2$ if $H>T$. The choice may be uniform
+since $A/b$ stays in a compact positive interval.
+Otherwise $a_{\min(T,H)}\ge(1-\eta)A$ and its sum from
+index three is at least $\delta M/2$. By Cauchy--Schwarz
+the extra sum in \eqref{eq:joint} is at least
+$\delta^2M^2/8$, since
+$\sum_{i\ge3}1/\binom{i-1}2=2$.
+Choose $\eta$ small compared with $\delta^2$ before choosing
+$T$. There are only polynomially many values of $A$ and
+lists of the fixed shorter length. This gives the assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{contact} \emph{The order of a multivariable determinant},
+\texttt{contact.tex}.
+\end{thebibliography}
+\end{document}

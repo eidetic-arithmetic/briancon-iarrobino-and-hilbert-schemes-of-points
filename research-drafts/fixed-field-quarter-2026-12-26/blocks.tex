@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+
+\title{Large socles and large relation spaces\\
+\large Sharp upper tails and the effect of bounding the lengths of separate blocks}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $r\ge3$ and count length $n$ quotients of $e=o(n)$ generators
+over the power series ring in $r$ variables. Above half the
+boundary layer, the logarithmic count at prescribed socle
+dimension $s$ is $s(\Lambda-s)+o(\Lambda^2)$ over every finite
+field. Exactly the same formula holds for a prescribed number of
+minimal relations. Here $\Lambda=rn/(r!n/e)^{1/r}$ and the fraction
+of the layer is bounded away from one. Both formulas also give
+geometric dimension. We count graphs by adjoining a second block
+of generators with a different length bound. At equality, deleting
+the socle leaves almost the maximum number of relations, and
+multiplying the kernel by the maximal ideal gives the converse
+statement on the other tail. This identifies which part of an
+extremal family carries its parameters.
+\end{abstract}
+
+\section{Length bounds on blocks}\label{sec:blocks}
+Let $R=k[[x_1,\ldots,x_r]]$, $\m=(x_1,\ldots,x_r)$, $r\ge3$.
+Use $\ell$ for length and $\mu$ for dimension modulo $\m$.
+Write
+\[
+ \alpha=1-1/r,\qquad
+ \Lambda_e(n)=\frac{(r!)^\alpha}{(r-1)!}\,e^{1/r}n^\alpha .
+\]
+Cost is geometric dimension or logarithmic count in base $q$
+over $\F_q$, taking $-\infty$ on the empty set.
+Consider a decomposition $F=\bigoplus_{i=1}^h F_i$ with
+$F_i=R^{e_i}$, $e=\sum e_i$, and nonnegative length bounds $n_i$
+of sum $n$. Set $\Lambda=\Lambda_e(n)$.
+
+\begin{theorem}\label{thm:blocks}
+Allowing all total lengths, the cost of the kernels $K\subset F$
+satisfying $\ell(F_i/(K\cap F_i))\le n_i$ for every $i$ is
+\begin{equation}\label{eq:blocks}
+                   \frac14\left(\sum_i\Lambda_{e_i}(n_i)\right)^2
+                      +o_r(\Lambda^2)
+\end{equation}
+as $n/e\to\infty$. The error is uniform over the fields and
+the number and sizes of blocks.
+\end{theorem}
+
+The estimate applies in particular to the submodules of a direct
+sum of arbitrary punctual modules, using generator and length
+bounds on each summand, by lifting to their free presentations.
+The lower bound is for the free blocks with separate length caps.
+
+\begin{proof}
+We give the detail for many blocks, where paying an interval
+width separately in each block could be too expensive. Use
+lowest-degree-first initial terms in the truncation at depth
+$n$, with the order on positions and generic coordinates of
+\cite[\S4]{rigidity}. Let $w_j$ be the number of standard
+monomials in position $j$, and $W_i$ their sum over the
+positions of $F_i$. Then $W_i\le n_i$ since the initial
+kernel contains the initial terms of the pure-block kernel.
+This holds with the same variable change in all blocks.
+
+The geometric estimate of \cite[\S4]{rigidity}, before the
+final application of concavity, gives cost at most
+\[
+       \frac14\left(\sum_{j=1}^e\Lambda_1(w_j)\right)^2
+                            +o_r(\Lambda^2).
+\]
+To specify the needed uniformity, for any fixed total colength
+$v\le n$ with $v/e\to\infty$ its record cost is
+$O_r(ve\log^{2r}(2+v/e))=o_r(\Lambda^2)$. Its remaining
+bound adds the costs of the Borel bands before squaring.
+The scalar estimate for those costs has positive error
+$o_r(\Lambda_1(w_j))$ at growing $w_j$, summing to
+$o_r(\Lambda)$ by using a fixed cutoff and then increasing it.
+At bounded $v/e$ the matrix bound $rv^2+ev$ suffices instead.
+There are finitely many initial data at each $n,e$.
+Now use concavity separately in each block to obtain
+$\sum_j\Lambda_1(w_j)\le\sum_i\Lambda_{e_i}(W_i)$.
+The same argument applies to any geometric family for which
+only
+\begin{equation}\label{eq:excess}
+                         \sum_i(W_i-n_i)_+=o(n)
+\end{equation}
+is known, since the excess in the unsquared estimate is at most
+$\Lambda_e(\sum_i(W_i-n_i)_+)=o(\Lambda)$ by H\"older.
+
+For the arithmetic bound first fix $v$ on a largest class, at
+cost at most $\log_q(n+1)$. Apply the same matrix bound for
+bounded $v/e$. Otherwise use \cite[Proposition~2.3]{fixed}
+with both scales increasing sufficiently slowly. Its geometric
+family lies in a common interval with an original rational
+kernel, of width $o(v)$, and its dimension bounds the cost up
+to $o(\Lambda^2)$. For each geometric member use a common
+change of coordinates on it, the two endpoints and the rational
+kernel. Inclusions persist on taking initials. Thus the number
+of extra standard terms, summed over all positions, is at most
+the interval width. This proves \eqref{eq:excess}, giving the
+arithmetic assertion. The geometric colength can be $n+o(n)$,
+which changes none of the error estimates.
+
+For the lower bound put
+\[
+       N_l=\binom{l+r-1}r,\qquad D_l=N_{l+1}-N_l .
+\]
+Take the largest $l_i\ge0$ with $e_iN_{l_i+1}\le n_i$ when
+possible, and omit the other blocks by killing them.
+The sum of the top layers of $(R/\m^{l_i+1})^{e_i}$ has
+dimension $\sum_i\Lambda_{e_i}(n_i)+o(\Lambda)$.
+This follows by the binomial estimate in each block with growing
+$n_i/e_i$, the other contributions being $O(e)$ at every fixed
+cutoff. Vary a middle-dimensional plane of relations in that
+sum. Its Grassmannian gives both lower bounds.
+\end{proof}
+
+\section{The two upper tails}\label{sec:tails}
+Return to a single free module $F=R^e$ and colength $n$.
+For $A=F/I$ write
+\[
+    s(I)=\dim\soc A,\qquad g(I)=\mu(I),\qquad
+                  d=(r!n/e)^{1/r}.
+\]
+The second number allows a redundant frame. In a minimal
+presentation these are the last and first Betti numbers of $A$.
+The surface estimates \cite[\S1]{pressure} give
+$s(I)\le\Lambda$ and $g(I)\le\Lambda+o(\Lambda)$.
+
+\begin{theorem}\label{thm:tails}
+Let $u$ denote either $s$ or $g$ and suppose $b/\Lambda\to c$
+as $n/e\to\infty$. For $1/2\le c<1$ the cost of $u(I)\ge b$
+and the cost of $u(I)=b$ are both
+\begin{equation}\label{eq:tail}
+                       (c(1-c)+o(1))\Lambda^2 .
+\end{equation}
+One can in either case also require $\mu(A)=e$. At $c=1$
+the upper bound is $o(\Lambda^2)$, with no assertion of
+nonemptiness. For $0\le c<1/2$ the lower restriction $u(I)\ge b$
+has the unrestricted cost $(1/4+o(1))\Lambda^2$.
+\end{theorem}
+
+\begin{proof}[Upper bounds]
+For $c\le1/2$ use the unrestricted bound of \cite{fixed,rigidity}.
+For $c>1/2$ introduce $G=R^e$ and choose $l$ with
+\[
+        B=eD_l=(2c-1+o(1))\Lambda,\qquad
+          n_2=eN_{l+1},\qquad \Lambda_e(n_2)=B+o(\Lambda).
+\]
+Let $V=\m^l G/\m^{l+1}G$, a trivial module of dimension $B$.
+We produce kernels $\widetilde I$ in $F\oplus G$ with the
+following two graph constructions.
+\begin{itemize}
+\item For $s(I)\ge b$ take any linear map
+$f:V\to\soc A$. Take all $(z,w)$ with $w\in\m^l G$ and
+$z\bmod I=f(\bar w)$. Intersection with $F$ recovers $I$.
+\item For $g(I)\ge b$ take any linear map $f:I/\m I\to V$.
+Take all $(z,w)$ with $z\in I$, $w\in\m^l G$ and
+$\bar w=f(\bar z)$. Projection to $F$ recovers $I$.
+\end{itemize}
+In either case the kernel determines $f$, so the gain is at
+least $bB$ in cost. In geometry these are graph maps on
+Grassmannian charts, after stratifying by the indicated ranks.
+The pure blocks have colengths at most $n+B,n_2$ in either case.
+As $B=o(n)$ and $n_2=O(n)$, Theorem~\ref{thm:blocks} gives
+an upper bound on the original cost of
+\[
+          (\Lambda+B)^2/4-bB+o(\Lambda^2)
+                       =(c(1-c)+o(1))\Lambda^2 .
+\]
+\end{proof}
+
+\begin{proof}[Lower bounds]
+For exact socle one can use \cite[Theorem~7.1]{contact}.
+We give a common elementary construction for both statistics.
+Choose $k=\lfloor d\rfloor-r-5$ and put $t=x_r$.
+Take a monomial kernel $L$ containing every term of degree
+at least $k$ except the powers $t^k,\ldots,t^{k+p-1}$ in the
+first position. No lower degrees belong to it. Here $p$ is
+a positive integer specified below. Thus
+\[
+             \ell(F/L)=eN_k+p,\qquad \mu(L)=eD_k\sim\Lambda .
+\]
+The basis of $L/\m L$ consists of all degree-$k$ terms except
+the pure power in position one, together with $t^{k+p}$ in
+that position. In $\m L/\m^2L$ replace $k$ by $k+1$ in this
+description. Both dimensions are $\Lambda+o(\Lambda)$.
+For any nonzero linear form, multiplication between these spaces
+is injective on the nonpure part in degree $k$ by polynomial
+multiplication. Here the nonpure part includes all other
+positions.
+
+In the first construction take $p=n-b-eN_k$, and take $I$
+between $\m L$ and $L$ by a uniform plane $P=I/\m L$ of
+codimension $b$. Then $\ell(F/I)=n$ and the socle has dimension
+$b$ precisely when the map
+\[
+          \soc(F/L)\longrightarrow(L/I)^r,\qquad
+                   y\longmapsto(x_i\widetilde y\bmod I)_i
+\]
+is injective. Here $p\ge2$ for large $d$. The source consists
+of the nonpure degree $k-1$ part and one terminal power.
+For a vector with nonzero degree $k-1$ part, the $r$ products
+are independent in $L/\m L$. Union bounding over such vectors
+gives failure probability $O_r(q^{eD_{k-1}+1-rb})=o(1)$.
+The terminal power by itself costs $O(q^{-b})$.
+
+In the second construction take $p=n+b-eN_{k+1}$, again at
+least two for large $d$, and choose a uniform $b$-plane
+$P=I/\m L$. Now $\ell(F/I)=n$ and $g(I)=b$ precisely when
+the multiples of $P$ span $\m L/\m^2 L$. A nonzero functional
+on that target gives $r$ equations on the source. If independent,
+the chance that they kill $P$ is $O_r(q^{-rb})$. Otherwise the
+functional kills the image of some nonzero linear form, so it
+lies in one of at most $q^r$ spaces of dimension $o(\Lambda)$
+by the preceding injectivity. In every case at least one
+equation is nonzero since multiplication jointly spans the
+target. The total failure probability is again $o(1)$.
+These tests also give open conditions of full dimension by the
+same incidence counts. The Grassmannians have dimension
+$b(eD_k-b)$ in both constructions and all quotients have top
+$e$. This proves \eqref{eq:tail}. For a lower threshold below
+half choose the nearest integer to $\Lambda/2$ instead.
+\end{proof}
+
+\section{Where the parameters lie}\label{sec:structure}
+The following form of stability applies to any family of kernels
+attaining the leading term in Theorem~\ref{thm:tails}.
+For finite fields a conclusion $X=o(\Lambda)$ on such families
+means that each fixed violation $|X|\ge\epsilon\Lambda$ has
+a strict normalized cost gap. Thus all conclusions hold
+simultaneously on all but a vanishing fraction with uniform
+errors tending to zero. In geometry use the same interpretation
+with dimensions of the offending strata.
+
+\begin{theorem}\label{thm:structure}
+Let $1/2\le c<1$ and $b/\Lambda\to c$.
+\begin{enumerate}
+\item At equality for $s(I)\ge b$ one has
+\[
+                 s(I)=c\Lambda+o(\Lambda),\qquad
+                     \mu(I:\m)=\Lambda+o(\Lambda).
+\]
+\item At equality for $g(I)\ge b$ one has
+\[
+                 g(I)=c\Lambda+o(\Lambda),\qquad
+                      s(\m I)=\Lambda+o(\Lambda).
+\]
+\end{enumerate}
+In either case, after a loss negligible on the $\Lambda^2$
+scale, the family lies in a union of Grassmannians whose base
+cost is $o(\Lambda^2)$. A single fiber already carries the full
+leading cost. Also
+$\ell(\m^{\lfloor d\rfloor}(F/I))=o(n)$ at equality.
+\end{theorem}
+
+We give explicitly the version of socle deletion used in the proof.
+Write $s(K),g(K)$ relative to the entire free module in the
+following lemma.
+
+\begin{lemma}\label{lem:pressure}
+In Theorem~\ref{thm:blocks} suppose $h$ stays bounded,
+$H=\sum_i\Lambda_{e_i}(n_i)\asymp\Lambda$, and allow the
+individual length bounds to increase by $o(n)$.
+At cost $H^2/4+o(\Lambda^2)$ one has
+\[
+ \begin{split}
+    g(K)&=s(K)+o(\Lambda),\qquad
+        \dim\m(K:\m)/\m K=o(\Lambda),\\
+    \mu(K:\m)&=2s(K)+o(\Lambda),\qquad
+        s(\m K)=2g(K)+o(\Lambda).
+ \end{split}
+\]
+All four statistics $g(K),s(K),\mu(K:\m),s(\m K)$ are
+bounded above by $H+o(\Lambda)$ even without the cost hypothesis.
+\end{lemma}
+\begin{proof}
+The last assertion follows by taking initial terms. In each
+position bound minimal nonstandard and maximal standard terms
+by the two surface bounds of \cite[\S1]{pressure}. The former
+lift to generators and socle pivots belong to the latter.
+Sum as in Theorem~\ref{thm:blocks}. The errors sum to
+$O_r(e^{2/r}n^{1-2/r}+e)=o(\Lambda)$. This works also for
+$K:\m$ and $\m K$ since their distances in length from $K$
+are $O_r(\Lambda)$.
+
+Here are the details of applying \cite[Sections 2--3]{pressure}
+with a different upper bound. Work first over finite fields and
+call a sequence maximal if its logarithmic cost differs from
+$H^2/4$ by $o(\Lambda^2)$, allowing individual length bounds
+$n_i+o(n)$. Every inclusion of kernels with length difference
+$O(\Lambda)$ changes each pure length by at most $O(\Lambda)$.
+Thus the very same upper bound holds after any fixed number
+of the operations below. It also holds if one first fixes the
+total colength and a bounded list of ranks on a largest stratum.
+All surface and chain estimates in that proof need only total
+colength $O(n)$.
+
+Write $U=\soc(F/K)$, $C=K/\m K$ and $D_i:U\to C$ for
+multiplication by $x_i$ on lifts. With $s=s(K)$, $g=g(K)$,
+delete a $p$-plane $W$ of $U$ to obtain $K'$. If
+$z=\dim\sum D_iW$, the gain before fibers is $p(s-p)+O(1)$,
+the fiber costs at most $p(g-z)+O(1)$, and $g'=g+p-z$.
+In the opposite direction impose $p$ relations on $C$,
+gaining $p(g-p)+O(1)$ before a fiber of cost at most
+$ps+O(1)$. Taking $p$ near $|s-g|/2$ proves balance by the
+block upper bound.
+
+If $D_t$ has rank $\ge\delta\Lambda$ for one variable $t$,
+take $p=\lfloor\delta\Lambda/4\rfloor$ and require injectivity
+on $W$. Now $z\ge p$, so for any system of
+$q^{p(s-p)-o(\Lambda^2)}$ such choices per kernel, the images
+are maximal and $z=p+o(\Lambda)$ on typical pairs. Indeed a
+fixed excess in $z/\Lambda$ would save a fixed multiple of
+$\Lambda^2$ in the fiber. The same fiber bound transfers every
+strict saving on images to pairs. Moreover the induced $D_t'$
+has rank at least $\delta\Lambda-z$ by restriction to $U/W$.
+These are precisely the transfer and balance inputs to
+\cite[Proposition 3.1]{pressure}. The witness minors there
+depend only on $U,C,D_i$ and the lifted maps in that induction.
+Its proof gives, for each fixed $a$, a regular system
+$t,z_1,\ldots,z_{r-1}$ with
+\[
+ \dim\big(t^{a-1}(0:_{F/K}(z_1,\ldots,z_{r-1}))\cap\ker t\big)
+                  \ge(\delta-o(1))\Lambda
+\]
+on typical kernels. The chain bound \cite[Lemma 3.2]{pressure}
+is $O_r(\Lambda a^{-(r-1)/r})$, a contradiction for large
+fixed $a$. This proves the second estimate by summing ranks.
+
+Finally $\mu(K:\m)=s+g-\dim\sum_i D_iU$.
+The socle after multiplying $K$ by $\m$ has dimension $g$
+plus the dimension of the common kernel in $U$, whose codimension
+is at most $r\dim\sum_i D_iU$. This proves the remaining estimates.
+As all violations here are constructible rank and length
+conditions defined over the integers, the uniform finite-field
+upper bounds give the geometric ones by Lang--Weil and spreading
+out, as in \cite[\S4]{spectrum}. One takes arbitrarily large
+field extensions for each fixed list of integers before passing
+to asymptotics.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}]
+By Theorem~\ref{thm:tails} the restricted statistic must be
+$c\Lambda+o(\Lambda)$, since $c(1-c)$ is strictly decreasing
+on $[1/2,1]$. When $c=1/2$, Lemma~\ref{lem:pressure} applied
+to one block gives the other statistic in each assertion.
+
+For $c>1/2$ pass to the graph family in the upper bound.
+Its cost is maximal for the two blocks since
+\[
+           c(1-c)+c(2c-1)=c^2,\qquad
+                        H=(2c+o(1))\Lambda .
+\]
+In the first case $\widetilde s\ge s$ by inclusion of $A$
+in the new quotient, in the second $\widetilde g\ge g$ by
+projection of $\widetilde I$ onto $I$. The lemma forces
+\[
+            \widetilde s,\widetilde g=(c+o(1))\Lambda,\qquad
+     \mu(\widetilde I:\m),s(\m\widetilde I)=(2c+o(1))\Lambda .
+\]
+Here and below a common estimate on a list holds for each entry.
+One can always start with a maximal family violating an asserted
+conclusion and fix $s,g$ on a largest class before taking graphs.
+
+For the first graph there are inclusions
+\[
+           \widetilde I\ \subseteq\ (I:\m)\oplus\m^l G\
+                              \subseteq\ \widetilde I:\m .
+\]
+The first difference has length $s$ by projection onto
+$\m^lG$, so the second difference has length $o(\Lambda)$.
+For the second graph
+\[
+           \m\widetilde I\ \subseteq\ \m I\oplus\m^{l+1}G\
+                              \subseteq\ \widetilde I
+\]
+and the first difference has length $\widetilde g-g=o(\Lambda)$.
+Under an inclusion with difference of length $a$, either
+surface statistic changes by at most $(r+1)a$, by passing
+one simple factor at a time and using the Tor or socle sequence.
+It follows respectively that
+\[
+          \mu(I:\m)+B=(2c+o(1))\Lambda,\qquad
+               s(\m I)+B=(2c+o(1))\Lambda.
+\]
+Subtract $B$ to obtain the two conclusions.
+
+We detail the fiber assertion. For $L=I:\m$ fix $s$ and
+choose a codimension $s$ plane $P$ in $L/\m L$. The test
+that its preimage $I$ has $I:\m=L$ is injectivity on
+$\soc(F/L)$ of the map of products into $(L/I)^r$.
+For $J=\m I$ fix $g$ and choose a $g$-plane $P$ in
+$\soc(F/J)$. The test on its preimage is that multiplication
+of lifts of $P$ span $J/\m J$, by Nakayama. These are open
+conditions. If there is one rational witness the logarithmic
+cost is within $O_r(\Lambda)$ of the entire Grassmannian,
+by the minor bound \cite[Lemma 2.2]{pressure} applied to a
+frame of the quotient or the subspace, respectively. The
+requested ranks have sum $O_r(\Lambda)$. Thus at either
+endpoint every nonempty such fiber has leading cost
+$c(1-c)\Lambda^2$. Meanwhile the bases cost $o(\Lambda^2)$
+by Theorem~\ref{thm:tails} at the opposite endpoint one,
+with colength $n-s$ or $n+g$. In particular an extremal
+subfamily has a fiber of full leading cost. The statements
+with vanishing errors follow from fixed tolerances by taking
+them to zero sufficiently slowly.
+
+For the last assertion apply the uniform chain proof of
+\cite[Proposition 6.1]{pressure} to $L$ in the first case
+and to $J$ in the second. In the latter proof use a hit
+on a maximal standard term of degree $j$ and
+$Z=eN_{j+1}/\ell(F/J)$, zero on a miss. The chain is standard
+through $j$, so $\mathbb E Z\le1$ and the socle bound from
+these terms gives $\mathbb E Z^\alpha\ge1-o(1)$.
+In both cases strict concavity forces $Z\to1$ in probability.
+The expected number of standard terms below depth $\lfloor d\rfloor$,
+weighted at each level by its size and summed over positions,
+is therefore $(1-o(1))n$. Passing to $I$ costs $O(\Lambda)$
+in length. This proves the claim.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{contact} \emph{The order of a multivariable determinant},
+\texttt{contact.tex}.
+\bibitem{fixed} \emph{The sharp count of finite local algebras},
+\texttt{fixed-fields.tex}.
+\bibitem{pressure} \emph{Socle deletion at the arithmetic maximum},
+\texttt{pressure.tex}.
+\bibitem{rigidity} \emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\bibitem{spectrum} \emph{The socle sizes at the sharp Hilbert exponent},
+\texttt{spectrum.tex}.
+\end{thebibliography}
+\end{document}

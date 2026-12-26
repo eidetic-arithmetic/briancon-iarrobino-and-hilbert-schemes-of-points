@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\title{The sharp count of finite local algebras\\
+\large Hilbert and Quot schemes, arithmetic stability and Hall mass over every finite field}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $r\ge3$. Over every finite field of order $q$, the logarithm
+to base $q$ of the number of ideals of colength $n$ in $r$ variables
+is asymptotic to $r^2 n^{2-2/r}/(4(r!)^{2/r})$, already at one
+rational point. For quotients of a free module of rank $e=o(n)$
+multiply by $e^{2/r}$. We bound the action on a sparse interval
+by cutting at fixed depth \emph{inside the interval}. A bound
+on the socle makes the discarded information inexpensive.
+The comparison of submodule counts to dimension then preserves
+the sharp geometric constant, even over the binary field.
+We characterize modules with the largest submodule counts and
+prove stability of the unrestricted count. We also treat abstract
+local algebras, closed points of higher degree, Hall mass and
+rectangular Hankel moments.
+\end{abstract}
+
+\section{The count}\label{sec:main}
+Let $k=\F_q$, $R=k[[x_1,\ldots,x_r]]$, $F=R^e$ and
+$\m=(x_1,\ldots,x_r)$. Throughout $r=m+1\ge3$ is fixed. Set
+\[
+ \alpha=\frac mr,\qquad d=(r!n/e)^{1/r},\qquad
+ \Lambda=\frac{e d^m}{m!}=\frac{rn}d,\qquad
+ D_e(n)=\frac{\Lambda^2}{4}
+        =\frac{r^2 e^{2/r}}{4(r!)^{2/r}}\,n^{2-2/r}.
+\]
+Write $C^0_{r,e}(n,q)$ for the number of submodules $I\subset F$
+with $\ell(F/I)=n$ and $C_{r,e}(n,q)$ for the analogous number
+in the polynomial ring with arbitrary support. These count
+rational points of the punctual and full Quot schemes of affine
+space. For $e=1$ they count Hilbert scheme points.
+Every punctual module of length $n$ is killed by $\m^n$, so
+completion does not affect this interpretation.
+
+\begin{theorem}\label{thm:main}
+As $n/e\to\infty$, uniformly over the field and rank,
+\[
+       \log_q C^0_{r,e}(n,q)\ \sim\
+       \log_q C_{r,e}(n,q)\ \sim\ D_e(n).
+\]
+The same estimates hold when exactly $e$ module generators are
+required. In rank one the same leading term counts isomorphism
+classes of commutative local $k$-algebras of dimension $n$,
+residue field $k$ and embedding dimension $r$, or at most $r$.
+\end{theorem}
+
+The geometric theorem is \cite[Theorem 1.1]{rigidity}, building
+on \cite{families}. The growing-field comparison of \cite{sparse}
+leaves a degree loss of order $\Lambda^2/\log q$ at a fixed
+compression scale. We replace this final degree estimate.
+In particular no generic change of coordinates over $k$ will
+be needed. The proof also transfers geometric rigidity to
+arithmetic stability. Sections~\ref{sec:stable}--\ref{sec:modules}
+give the structure statements, Section~\ref{sec:global} allows
+arbitrary support, and Section~\ref{sec:hall} treats modules
+and moments.
+
+\section{The cut inside a sparse interval}\label{sec:cut}
+
+For a family of rational kernels let cost mean the base-$q$
+logarithm of its cardinality. For $I\subseteq F$ let
+$c(I)=\ell(F/I)$. The geometric dimension of a family refers
+to base change to the algebraic closure.
+
+\begin{lemma}[Sparse records]\label{lem:sparse}
+For fixed $T\ge1$ there are records for all kernels of
+colength $n$, of total cost
+\[
+           O_r(\Lambda^2 T^{-(m-3/2)})+o_r(\Lambda^2),
+\]
+each specifying common endpoints $J_-\subseteq I\subseteq J_+$
+with $w=\ell(J_+/J_-)\le C_r T\Lambda$.
+\end{lemma}
+\begin{proof}
+This is the construction through the hierarchy in
+\cite[\S3]{sparse} with $\theta=1/2$. To recall the accounting,
+take echelon forms in the common truncation by $\m^n$, with
+lowest degree first. Fix the $e$ standard downsets at cost
+$O_r(n+e)$ by rooted trees. For a chosen nonstandard term retain
+its relation to its normal form. For a chosen standard term retain
+the coefficient functional of that term on normal forms and
+impose vanishing under all translates to define the upper endpoint.
+The relations enlarge the lower endpoint. A new choice costs at
+most the previous interval length, by taking differences of
+records on the same interval. At the first step a relation costs
+at most $n$.
+
+The grid lemma of \cite[\S2]{sparse}, summed over the positions
+by concavity, uses $O_r(\Lambda/h^{m-1/2})$ records at scale $h$
+and leaves $O_r(h\Lambda)$ terms uncovered. The uncovered count
+bounds the next interval length by comparing initials. Starting
+with the initial box and coarse relations as there costs
+$O_r(ne(n/e)^{1/(2r)})=o_r(\Lambda^2)$. At the dyadic scales
+ending at $T$ the preceding interval has length $O_r(h\Lambda)$.
+The costs sum to $O_r(\Lambda^2 T^{-(m-3/2)})$.
+Here $m\ge2$, and also $en=o(\Lambda^2)$.
+\end{proof}
+
+\begin{lemma}[Deep socle and recovery]\label{lem:recover}
+For any module $V$ of finite length $w$ over $R$ and $H\ge0$,
+\begin{equation}\label{eq:deep}
+           \dim\soc(\m^H V)\le rw/(H+r).
+\end{equation}
+For $A=F/I$ of length $n$ and an $R$-submodule $B\subseteq A$ of socle dimension
+at most $b\le C\Lambda$, the extra cost to recover $I$ after
+specifying the kernel giving $A/B$ is at most
+\begin{equation}\label{eq:recover}
+        O_{r,C}\big(\Lambda^2(b/\Lambda)^{1-1/m}\big)+o_{r,C}(\Lambda^2).
+\end{equation}
+There is no need to know $B$ in advance.
+\end{lemma}
+\begin{proof}
+Take any finite free presentation of $V$. With lowest degree
+first, pivots of an echelon basis of the indicated socle are
+maximal standard monomials of degrees $j\ge H$ in the various
+positions. Indeed a standard successor would remain leading on
+multiplication. In one position take a random saturated chain
+with each degree uniform, by adding to coordinate $i$ at
+$\beta$ with probability $(1+\beta_i)/(r+|\beta|)$.
+Uniformity follows by induction. Hits on the maximal monomials
+are disjoint events. A hit at $j$ guarantees standard terms
+through $j$, and occurs with probability
+$1/\binom{j+r-1}{r-1}$. Weighting the degrees of the chain
+by their full sizes, the expected standard count from this
+event is at least
+$\binom{j+r}r/\binom{j+r-1}{r-1}=(j+r)/r$.
+Sum over positions to obtain \eqref{eq:deep}.
+
+For recovery lift $b$ generators of $B^*$ to $A^*$ and let
+$U$ be their $R$-span, with duals taken over $k$.
+Record the kernel of $F\to U^*$. Its intersection with the
+given kernel is $I$, since the translates separate $B$.
+The new quotient has length at most $n$ and socle dimension at
+most $b$. At $b=0$ no further record is necessary. Otherwise
+the quotient row of \cite[\S3]{common}, allowing all lengths
+up to $n$, gives cost at most
+\[
+ \left[(e^{1/m}+b^{1/m})^m-b\right]n
+       +O_r((e^{1/r}+b^{1/r})n^\alpha+\log(2+n)).
+\]
+The bracket is $O_r(e+e^{1/m}b^{1-1/m})$, and
+$n e^{1/m}\Lambda^{1-1/m}=O_r(\Lambda^2)$.
+This proves \eqref{eq:recover}.
+\end{proof}
+
+\begin{prop}[Transfer with a movable colength]\label{prop:transfer}
+Let $\mathcal S$ be a nonempty collection of rational kernels
+of colength $n$. Fix $H\ge T\ge1$ integral. There is an irreducible
+geometric family $Y$ in a punctual Quot scheme for $F$, of some
+colength $n'$ with $|n'-n|\le C_rT\Lambda$, and $I\in\mathcal S$
+such that, for every member $J$ of $Y$ and every ideal $P$ of
+the geometric local ring,
+\begin{equation}\label{eq:near}
+ \big|\ell(F/(I+PF))-\ell(F/(J+PF))\big|\le C_r T\Lambda .
+\end{equation}
+Here base change on the first term is understood. We have
+\begin{equation}\label{eq:transfer}
+ \log_q\#\mathcal S\le \dim Y+
+ O_r\left(\Lambda^2\left(T^{-(m-3/2)}
+                    +\min\{T^2/H,(T/H)^{1-1/m}\}\right)\right)+o_{r,T,H}(\Lambda^2).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Keep a largest class of the records in Lemma~\ref{lem:sparse}.
+Set
+\[
+ J_H=J_-+\m^H J_+,\qquad M=J_+/J_H,\qquad I_H=I+\m^H J_+ .
+\]
+Then $I_H/J_H$ is a submodule of $M$. For any $I$ in the class,
+\[
+        I_H/I=\m^H(J_+/I),\qquad
+        \dim\soc(I_H/I)\le rw/(H+r)\ll_r (T/H)\Lambda .
+\]
+For a direct recovery choose $\dim\soc(I_H/I)$ linear forms on
+$J_+/I$ separating that socle. Record them on $J_+/J_-$.
+Within $I_H$ their common kernel under all translates is $I$,
+since every nonzero submodule of $I_H/I$ meets its socle.
+This costs $O_r(w^2/H)$ and suffices on its own. The second
+option is the stronger estimate for some scales from
+Lemma~\ref{lem:recover}. Both truncate the action on an
+interval, even if the endpoints themselves are deep.
+
+The algebra acting on $M$ has dimension at most
+$\binom{H+r-1}r$, independently of $n,e,q$. By
+\cite[Theorem~1.1]{comparison} the cost of \emph{all} submodules
+of $M$ is at most their largest geometric dimension plus
+$o_{r,T,H}(\Lambda^2)$, since $\ell M\le C_r T\Lambda$.
+This also holds for bounded $\ell M$ by the elementary
+Grassmannian bound. Lift a component of that dimension to kernels
+$J$ between $J_H$ and $J_+$. These are precisely the usual
+Grassmannian incidence conditions in the common finite truncation,
+so the dimension is unchanged. They have a common colength $n'$.
+All such $J$ and the original $I$ lie between $J_-$ and $J_+$.
+The same bound on the difference of colengths holds after adding
+$PF$ to both endpoints, which proves \eqref{eq:near}. Adding the
+three costs proves \eqref{eq:transfer}.
+\end{proof}
+
+\begin{proof}[Punctual upper bound in Theorem~\ref{thm:main}]
+For fixed $T,H$ we have $n'/n\to1$. By the geometric theorem
+\cite[Theorem~1.1]{rigidity},
+$\dim Y\le (1+o(1))D_e(n')=(1+o(1))D_e(n)$.
+Divide \eqref{eq:transfer} by $\Lambda^2$, take the upper limit,
+then let $H$ tend to infinity and finally $T$ tend to infinity.
+This gives the required coefficient $1/4$ even at $m=2$.
+\end{proof}
+
+\section{Lower bounds and local algebras}\label{sec:lower}
+Use the notation
+\[
+       N_j=\binom{j+r-1}r,\qquad B_j=N_{j+1}-N_j.
+\]
+Thus $N_j$ is the length below degree $j$ in one position.
+
+\begin{prop}[Prescribing the two ends]\label{prop:exact}
+For any integers $b\sim\Lambda/2$ one can require both minimal
+generator number $e$ and socle dimension $b$ in the punctual
+lower bound, at every sufficiently large $n/e$. The same lower
+bound holds for geometric dimension in every characteristic.
+\end{prop}
+\begin{proof}
+Choose $j$ largest with $eN_{j+1}\le n$. Then $j=d+O_r(1)$
+and $c=eB_j\sim\Lambda$. Use the full layers below $j$.
+In degree $j$ choose a $(c-b)$-plane $P$ of relations in the
+coordinate hyperplane complementary to $x_r^j$ in position one.
+Above degree $j$ retain just the next $n-eN_j-b$ powers of $x_r$
+in that position. This number is positive for large $d$.
+All the other terms there are relations. These data specify
+a homogeneous submodule, since no multiple of $P$ can have
+a component along a retained higher power.
+
+The terminal power and the $b-1$ surviving directions in the
+hyperplane give $b$ socle vectors. Extra socle is possible only
+in degree $j-1$. For each nonzero vector there the $r$ multiples
+are independent, by freeness before imposing $P$. The chance
+that all lie in $P$ is at most $O_r(q^{-r(b-1)})$, also when
+some multiple is outside the hyperplane. Thus the exceptional
+fraction is $O_r(q^{eB_{j-1}-r(b-1)})=o(1)$ since $r\ge3$.
+The same incidence bound in dimension gives a nonempty open set
+over every algebraically closed field. The original parameter
+space has dimension $(c-b)(b-1)\sim D_e(n)$, and the plane
+is recovered in degree $j$. Degree zero gives $e$ generators.
+\end{proof}
+
+In rank one every algebra in Theorem~\ref{thm:main} is a quotient
+by choosing lifts of generators of the maximal ideal modulo its
+square. At most $q^{rn}$ choices give a fixed isomorphism class.
+Since $rn=o(D_1(n))$ and the construction has full degree one,
+this proves the abstract algebra assertion.
+
+One can also fix the residue degree $f\mid n$ and use embedding
+dimension over the residue field. The coefficient field is
+canonical, by the unique lifts of the roots of $X^{q^f}-X$
+across a nilpotent ideal. Identifying this field with $\F_{q^f}$
+introduces a factor at most $f$ in the class count. Thus for
+fixed $f$ the cost is asymptotic to $f^{1-2\alpha}D_1(n)$.
+Allowing all $f$ gives the split leading term. Indeed the uniform
+upper bound over $\F_{q^f}$ gives at most
+$(1+\epsilon)fD_1(n/f)$ for $n/f$ large, while bounded $n/f$
+costs $O_{r,\epsilon}(n)$ in base $q$. There are at most $n$
+choices. Since $2\alpha>1$, the nonsplit part alone has a strict
+leading loss.
+
+\section{Exponential stability}\label{sec:stable}
+For $A=F/I$, put $t=\lfloor d\rfloor$ and
+\[
+ \Delta_t(A)=eN_t-\ell(A/\m^t A),\qquad
+ H_j(A)=\dim_k\m^j A/\m^{j+1}A .
+\]
+A maximal family of rational points means any sequence of
+collections of cost $(1-o(1))D_e(n)$.
+
+\begin{theorem}\label{thm:stable}
+For each $\epsilon>0$ and sufficiently large $n/e$, the cost of
+the punctual kernels with $\Delta_t(A)\ge\epsilon n$ is at most
+$(1-\delta)D_e(n)$ for some $\delta=\delta(r,\epsilon)>0$.
+Consequently all but a vanishing fraction in any maximal family
+satisfy the following equivalent conditions, with uniform errors
+tending to zero on that part of the family.
+\begin{enumerate}
+\item $\Delta_t(A)=o(n)$.
+\item $\sum_{j\ge0}|H_j(A)-eB_j\one_{j<t}|=o(n)$.
+\item The sum of the Smith exponents on the generic line is
+$(1-o(1))ed$.
+\item For some $s\le t$ with $s\sim d$, the module $A/\m^s A$
+contains a copy of $(R/\m^s)^{e'}$ with $e'/e\to1$.
+\end{enumerate}
+In particular $A$ has a free subquotient over $R/\m^s$ of
+length $(1-o(1))n$. At bounded $e$ one has $I\subseteq\m^s F$.
+\end{theorem}
+
+\begin{proof}
+Otherwise a maximal sequence would violate the first test by
+a fixed proportion. Apply Proposition~\ref{prop:transfer},
+taking $T,H/T$ to infinity so slowly that $T\Lambda=o(n)$
+and the last error in \eqref{eq:transfer} is $o(\Lambda^2)$.
+This is a diagonal choice using the fixed-parameter estimates.
+Then $n'\sim n$ and $\dim Y\sim D_e(n')$. The depth for $n'$
+differs from $t$ by $o(d)$, and changing between the depths
+affects the lengths by at most $o(n)$, by the free layer bounds.
+Taking $P=\m^t$ in \eqref{eq:near} gives a fixed positive
+relative violation throughout $Y$. This contradicts the
+geometric stability theorem \cite[Theorem~3.1]{free}.
+The same theorem gives the equivalences over arbitrary fields.
+For (3) one substitutes $x_i=zT_i$ over the rational function
+field in independent $T_i$ and sums the invariant factor lengths
+over the resulting discrete valuation ring. For (4) the free
+copy lifts to a subquotient over the original field. At bounded
+rank $e'=e$ eventually, giving equality of lengths at depth $s$.
+A fixed violation costs an exponentially small fraction of any
+maximal family. Let the threshold tend to zero diagonally.
+\end{proof}
+
+The same reasoning and \cite[Theorem~4.1]{free} give an exact
+criterion for imposing relations in $e-1$ positions when
+$e\to\infty$. For $L\subseteq R^{e-1}$ a maximal family with
+$(L,0)\subseteq I$ exists if and only if
+\[
+ (e-1)N_t-\ell(R^{e-1}/(L+\m^t R^{e-1}))=o(n).
+\]
+Indeed the left side is at most $\Delta_t(A)$, and for sufficiency
+the Grassmannian construction there works over the ground field.
+For growing rank one cannot in general replace a free subquotient
+in the theorem by a free quotient at comparable depth
+\cite[\S4]{free}.
+
+There are also constraints at the scale of a single layer.
+Put $s_0=\dim\soc A$, $L=I:\m$ and $\mu(U)=\dim U/\m U$.
+By \cite[Theorem~1.1 and \S5]{pressure}, now with arithmetic
+coefficient $1/4$, on all but a vanishing fraction
+\[
+  \mu(I)=s_0+o(\Lambda),\qquad \dim\m L/\m I=o(\Lambda),
+   \qquad \mu(L)=2s_0+o(\Lambda),\qquad
+   s_0\le\Lambda/2+o(\Lambda).
+\]
+For every $B\subseteq A$ simultaneously on this part one has
+\[
+ \frac{1-(1-\ell(B)/n)^{2\alpha}}4
+ \le \frac{m(m!)^{1/m}}r
+           \left(\frac{\dim\soc B}{\Lambda}\right)^{1-1/m}+o(1).
+\]
+Conversely, for fixed integer data $s_0,c,h$ with $c=O_r(\Lambda)$,
+count colength $n-s_0$ kernels $L$ with $\mu(L)=c$ passing
+the two tests of \cite[\S4]{pressure} at $(s_0,h)$ over $k$.
+Their cost is at most $D_e(n)-s_0(c-s_0)+o(\Lambda^2)$,
+by the lower bound on each disjoint fiber of $I\mapsto I:\m$.
+At $c=2s_0+o(\Lambda)$ the saving is $c^2/4+o(\Lambda^2)$.
+
+\section{Which ambient modules have the most submodules?}\label{sec:modules}
+For $M$ of length $n$ generated by at most $e$ elements, let
+$S(M)$ denote the number of all its submodules over $k$, and let
+$G(M)$ be the largest dimension of any of its submodule varieties
+after base change to an algebraic closure, allowing all dimensions
+of the submodule.
+
+\begin{theorem}\label{thm:sub}
+For any such sequence with $n/e\to\infty$, one has
+\[
+       \log_q S(M)\le(1+o(1))D_e(n),\qquad
+       G(M)\le(1+o(1))D_e(n).
+\]
+In either bound the ratio tends to one if and only if
+$\Delta_t(M)=o(n)$. The geometric statement works over any field.
+Both upper bounds hold for every subquotient with the same ambient
+$n,e$.
+\end{theorem}
+\begin{proof}
+Fix a presentation $F\to M$. Submodules of quotient length $v$
+give a closed incidence in the punctual Quot scheme of that length.
+For $v/e\to\infty$ use Theorem~\ref{thm:main} or the geometric
+theorem. For $v\le Ce$ the crude bound $rv^2+ev=O_{r,C}(en)$
+suffices by choosing the action matrices and a frame. There are
+only $n+1$ possible lengths. This proves both upper bounds and
+forces $v\sim n$ for a maximizing stratum at equality. Apply
+Theorem~\ref{thm:stable} or \cite[Theorem~3.1]{free} to that
+stratum. The deficit of $M$ is no larger than that of its
+quotient at the same depth, and changing the depth from the one
+for $v$ costs $o(n)$. This proves necessity.
+
+Conversely, $\sum_{i<t}(eB_i-H_i(M))=o(n)$. Taking the average
+over the last $\lceil\eta d\rceil$ layers below $t$, with
+$\eta\downarrow0$ sufficiently slowly, gives some $j\sim d$
+with $H_j(M)=(1-o(1))\Lambda$. In $M/\m^{j+1}M$ any subspace
+of that layer is a submodule. Pulling back a middle Grassmannian
+gives both lower bounds. Finally submodules of a subquotient lift
+to an interval of submodules of $M$, a closed incidence for the
+dimension assertion.
+\end{proof}
+
+Thus the large count in a near-full ambient module can be seen
+in just one of its truncations. A specified subquotient can have
+far fewer submodules. No lower bound for all subquotients follows.
+
+\section{Closed points and arbitrary support}\label{sec:global}
+Let $X$ be a fixed nonempty smooth quasi-projective scheme of
+pure dimension $r$ over $k$, let $E$ be a vector bundle of rank
+$e$, and write $f$ for the least degree of a closed point of $X$.
+The set of attainable lengths is the additive semigroup generated
+by the closed point degrees.
+
+\begin{theorem}\label{thm:global}
+Along attainable lengths with $n/e\to\infty$, uniformly in $E$,
+\[
+       \log_q\#\Quot^n_X(E)(k)\sim f^{1-2\alpha}D_e(n).
+\]
+For affine space the result is uniform also in $q$.
+In a family attaining this cost up to $o(D_e(n))$ all but
+a vanishing fraction have one point of
+degree $f$ carrying $(1-o(1))n$ of the $k$-length. Its summand
+satisfies Theorem~\ref{thm:stable} over its residue field,
+using its local length there. After extension to an algebraic
+closure the full Quot dimension is asymptotic to $D_e(n)$.
+\end{theorem}
+
+\begin{proof}
+At a point of degree $f_i$ the completion is a power series ring
+over $\F_{q^{f_i}}$, by smoothness and separability, and the
+completed bundle is free. All local lengths $v_i\ge1$ occur by
+a curvilinear quotient. A finite quotient splits over its distinct
+closed points, with independently chosen local kernels, and
+$\sum_i f_i v_i=n$. Conversely such data give a global quotient
+by restriction to the disjoint infinitesimal neighborhoods.
+Support data cost $O_X(n)$ since $\#X(\F_{q^j})\le q^{O_X(j)}$
+by a finite affine cover, and the ordered lists of positive
+degrees and local lengths have sums at most $n$ each.
+
+For any $\epsilon>0$ the total local cost is at most
+\[
+ (1+\epsilon)\sum_i f_iD_e(v_i)+O_{r,\epsilon}(en).
+\]
+Indeed the punctual upper bound applies above a fixed cutoff
+on $v_i/e$, and below it use the matrix bound from
+Section~\ref{sec:modules}. With $w_i=f_iv_i/n$, divide the sum by
+$D_e(n)$ to get
+\[
+         \sum_i f_i^{1-2\alpha}w_i^{2\alpha}
+            \le f^{1-2\alpha}(\max_i w_i)^{2\alpha-1}.
+\]
+This proves the upper bound. For each attainable residue class
+modulo $f$ choose once and for all a bounded representative sum,
+omitting any terms at a chosen degree-$f$ point. Put all the
+remaining length there and use Proposition~\ref{prop:exact}.
+This proves the lower bound. For affine space take just the
+origin, also giving exactly $e$ generators. This completes
+Theorem~\ref{thm:main}.
+
+Any fixed failure of concentration has a strict cost gap by the
+last display, since $2\alpha>1$. With concentration, a largest
+point of higher degree also has a strict gap since $f+1>f$.
+All remaining points now have cost $o(D_e(n))$, so apply the
+punctual stability theorem to the largest factor. These arguments
+can be applied after fixing support data on a largest class of
+any offending family. The geometric assertion is
+\cite[Theorem~1.1]{rigidity}.
+\end{proof}
+
+\section{Hall mass, commuting tuples and Hankel moments}\label{sec:hall}
+Return to affine space. Use either only the origin or arbitrary
+support. Take modules $A$ of $k$-dimension $n$ generated by
+at most $e$ elements. Write $T_e(n)$ for the number of commuting
+$r$-tuples on $k^n$ giving these modules, and set
+\[
+  Z_e(n)=\sum_{[A]}\frac1{|\Aut A|},\qquad
+  J_e(n)=\#\{[A]\}.
+\]
+Automorphisms and isomorphisms preserve the polynomial action.
+At the origin each operator is nilpotent. For arbitrary support,
+the minimal generator number is the maximum of the local ones by
+the Chinese remainder theorem. Write $\cQ_e(n)$ for the set of
+kernels counted in Theorem~\ref{thm:main} in the chosen setting.
+
+\begin{cor}\label{cor:hall}
+With either support convention, and also requiring exactly $e$
+generators, as $n/e\to\infty$,
+\[
+ \begin{aligned}
+  \log_q J_e(n)&=D_e(n)+o(D_e(n)),\\
+  \log_q Z_e(n)&=D_e(n)-en+o(D_e(n)),\\
+  \log_q T_e(n)&=n^2+D_e(n)-en+o(D_e(n)).
+ \end{aligned}
+\]
+In the punctual case one can impose in addition any exact socle
+dimension $b\sim\Lambda/2$. For a cap on the generator number of
+the dual, $b\ge(1/2-o(1))\Lambda$ suffices in both settings.
+\end{cor}
+\begin{proof}
+Each isomorphism class gives between one and $q^{en}$ kernels.
+The count of generating lists in $A$ is
+\[
+ q^{en}\prod_i\gamma_{q^{f_i}}(e,z_i),
+ \qquad \gamma_Q(e,z)=\prod_{j=0}^{z-1}(1-Q^{j-e})
+\]
+where $z_i$ is the minimal generator number at the $i$th point.
+This follows by reduction to the residue fields.
+Each factor lies between $\prod_{l\ge1}(1-2^{-l})>0$ and one.
+The automorphism action on generating lists is free, so
+$\log_q\#\cQ_e(n)=en+\log_q Z_e(n)+O(n)$, with $O(1)$
+error at a single point. Also $T_e(n)=|\GL_n(k)| Z_e(n)$.
+Use $en=o(D_e(n))$ and Proposition~\ref{prop:exact}, taking
+$b'=\min(b,\lfloor\Lambda/2\rfloor)$ when imposing the cap.
+The displayed shifts come from exact changes of marking. The
+error here need not be smaller than $en$.
+\end{proof}
+
+For an $e$ by $b$ array of linear functionals on $k[x_1,\dots,x_r]$
+use the rank of the pairing
+\[
+             (u,v)\longmapsto\sum_{i,j}\nu_{ij}(u_i v_j)
+\]
+on polynomial vectors. Support refers to the quotient by the left
+kernel. Let $\mathcal H_{e,b}(n)$ be the rank $n$ locus. Its
+cost means logarithmic count, or geometric dimension.
+
+\begin{cor}\label{cor:hankel}
+For $b\ge(1/2-o(1))\Lambda$ and $n/e\to\infty$, with either
+support convention,
+\[
+             \operatorname{cost}\mathcal H_{e,b}(n)
+                        = bn+D_e(n)+o(D_e(n)).
+\]
+This includes the term of order $D_e(n)$ even for arbitrarily
+many columns. One may require the left quotient to need $e$
+generators, and at $b\sim\Lambda/2$ impose exact generator numbers
+on both sides.
+\end{cor}
+\begin{proof}
+Over a fixed kernel with quotient $A$ the fiber is the set of
+ordered $b$-tuples generating the dual, by evaluation on polynomial
+translates of the original frame. Indeed the left kernel is
+unchanged exactly when these translates separate $A$. This costs
+$bn+O(n)$ uniformly in $b$ if nonempty, and has dimension $bn$
+in geometry. For a point of higher residue degree the dual uses
+the residue trace pairing, hence the same local generator test.
+The maps here are algebraic on rank charts as in
+\cite[\S\S3--4]{common}. Use the preceding lower construction
+and the unrestricted upper bounds.
+\end{proof}
+
+For comparison, when $e\le b=o(\Lambda)$, putting
+$P=(e^{1/m}+b^{1/m})^m$, the punctual logarithmic Hall mass is
+$(1+o(1))(P-e-b)n$ by \cite[\S3]{common}. Thus a fixed
+positive fraction of $\Lambda$ is the scale at which the
+unrestricted Hall coefficient can first occur. A bound on
+generators of the dual is distinct from requiring that one
+generic line detect the module.
+
+\begin{thebibliography}{9}
+\bibitem{common} \emph{One power for both sides of a Hankel pairing},
+\texttt{common-power.tex}.
+\bibitem{comparison} \emph{Counting submodules by geometric dimension},
+\texttt{comparison.tex}.
+\bibitem{families} \emph{The leading dimension of the Hilbert scheme of points},
+\texttt{families.tex}.
+\bibitem{free} \emph{What a generic line sees of a large Quot family},
+\texttt{free-ranks.tex}.
+\bibitem{pressure} \emph{Socle deletion at the arithmetic maximum},
+\texttt{pressure.tex}.
+\bibitem{rigidity} \emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\bibitem{sparse} \emph{Successive compression of finite quotients},
+\texttt{sparse.tex}.
+\end{thebibliography}
+\end{document}

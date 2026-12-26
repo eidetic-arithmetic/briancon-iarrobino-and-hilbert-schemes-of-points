@@ -1,0 +1,85 @@
+Fresh exact-source finite checker replay — 26 December 2026 UTC
+Snapshot: 14d4cf83792073c86fa94f1c0b28b3d5bb182447
+The read-only environment loaded source bytes in memory, preserving module names and __main__ semantics. SHA-256 of executed UTF-8 matched exact archived blobs. Finite scripts all passed; no full proof/Lean/LaTeX audit.
+
+=== pressure.py; exit 0 ===
+F2, rank 1, every ideal through colength 4: {'admissible deletions': 244, 'benefit exceeds dimension': 170, 'colon accepted': 254, 'colon rejected': 161, 'curve levels': 488, 'deletions': 415, 'dimension >= 2': 57, 'kernels': 255, 'nonzero curve errors': 792, 'positive defect accepted': 198, 'positive defect rejected': 161, 'positive lift at height >= 2': 26, 'reconstruction tests': 415, 'reverse fibers': 53, 'zero defect accepted': 56}
+F2, rank 2: {'admissible deletions': 12, 'benefit exceeds dimension': 2, 'colon accepted': 26, 'colon rejected': 19, 'complete reconstruction strata': 3, 'curve levels': 24, 'deletions': 12, 'dimension >= 2': 3, 'kernels': 2, 'nonzero curve errors': 30, 'positive defect accepted': 25, 'positive defect rejected': 18, 'positive lift at height >= 2': 8, 'reconstruction tests': 45, 'zero defect accepted': 1}
+F3, rank 2: {'admissible deletions': 15, 'benefit exceeds dimension': 4, 'colon accepted': 70, 'colon rejected': 28, 'complete reconstruction strata': 3, 'curve levels': 30, 'deletions': 15, 'dimension >= 2': 3, 'kernels': 2, 'nonzero curve errors': 36, 'positive defect accepted': 69, 'positive defect rejected': 27, 'positive lift at height >= 2': 9, 'reconstruction tests': 98, 'zero defect accepted': 1}
+F4, rank 2: {'admissible deletions': 18, 'benefit exceeds dimension': 6, 'colon accepted': 152, 'colon rejected': 39, 'complete reconstruction strata': 3, 'curve levels': 36, 'deletions': 18, 'dimension >= 2': 3, 'kernels': 2, 'nonzero curve errors': 38, 'positive defect accepted': 151, 'positive defect rejected': 38, 'positive lift at height >= 2': 10, 'reconstruction tests': 191, 'zero defect accepted': 1}
+
+=== comparison.py; exit 0 ===
+Kernel means by coefficient span: 4128 cases, 13856 tuples, 2104 positive rank deficits
+Alternating matrices over F2: scalar rank 2, subspace minimum 3, 2-block witness rank 6, bidiagonal 3-block witness rank 7
+Alternating matrices over F3: scalar rank 2, subspace minimum 3, 2-block witness rank 6, bidiagonal 3-block witness rank 7
+Alternating matrices over F4: scalar rank 2, subspace minimum 3, 2-block witness rank 6, bidiagonal 3-block witness rank 7
+F4 grid: 112 prefix/substitution pairs, 12 unequal conjugate ranks, mean losses [('0', 4), ('1/4', 2), ('1/2', 1)]
+F2 scalar: 67 submodules, dimension 4, weighted rank count 54589/1024
+F2 square-zero: 15 submodules, dimension 2, weighted rank count 1733/128
+F2 product of scalars: 25 submodules, dimension 2, weighted rank count 351649/16384
+F2 two copies of the M2 module: 5 submodules, dimension 1, weighted rank count 163073/32768
+F3 scalar: 212 submodules, dimension 4, weighted rank count 11722729/59049
+F3 square-zero: 23 submodules, dimension 2, weighted rank count 16409/729
+F3 product of scalars: 36 submodules, dimension 2, weighted rank count 166590649/4782969
+F3 two copies of the M2 module: 6 submodules, dimension 1, weighted rank count 86075947/14348907
+
+=== fixed_fields.py; exit 0 ===
+F2 ideals by colength 1–5: [1, 7, 35, 211, 1043]
+Interval recovery: {'intervals': 11632, 'cuts': 34896, 'nonzero tails': 12244, 'nonzero tails at height at least two': 4641, 'proper nonzero auxiliary quotients': 3276, 'cut kernels with multiple originals': 198}, 5470 distinct ordered kernel records
+F2 lower construction: 1364 planes, 32 exceptional degree-(j−1) socle contributions
+F3 lower construction: 10164 planes, 50 exceptional degree-(j−1) socle contributions
+F4 lower construction: 47740 planes, 72 exceptional degree-(j−1) socle contributions
+
+=== spectrum.py; exit 0 ===
+Line weights and discrete contact optimization: 1645 Smith types
+Homogeneous multiplication: 1212 maps, 568 strict rank inequalities
+F2, 3 variables, 2x2 matrices modulo m²: counts {0: 24576, 1: 32256, 2: 8388, 3: 315, 4: 1}, codimensions {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+F2, 4 variables, 2x2 matrices modulo m²: counts {0: 393216, 1: 552960, 2: 101004, 3: 1395, 4: 1}, codimensions {0: 0, 1: 1, 2: 4, 3: 11, 4: 20}
+F2, 1x2, tail 1: 192 arrays, 6 kernels, largest fiber 32 against bound 64
+F2, 1x2, tail 2: 192 arrays, 6 kernels, largest fiber 32 against bound 64
+F2, 1x2, tail 3: 192 arrays, 6 kernels, largest fiber 32 against bound 64
+F2, 2x1, tail 1: 192 arrays, 24 kernels, largest fiber 8 against bound 8
+F2, 2x1, tail 2: 192 arrays, 24 kernels, largest fiber 8 against bound 8
+F2, 2x1, tail 3: 192 arrays, 24 kernels, largest fiber 8 against bound 8
+F3, 1x1, tail 1: 81 arrays, 9 kernels, largest fiber 9 against bound 9
+F3, 1x1, tail 2: 81 arrays, 9 kernels, largest fiber 9 against bound 9
+F3, 1x1, tail 3: 81 arrays, 9 kernels, largest fiber 9 against bound 9
+
+=== capped.py; exit 0 ===
+F2, b=1: 6 complete matrix spaces
+F2, b=2: 6 complete matrix spaces
+F3, b=1: 6 complete matrix spaces
+F3, b=2: 3 complete matrix spaces
+F4, b=1: 6 complete matrix spaces
+F4, b=2: 3 complete matrix spaces
+Three independent counts agree on 30 tests, 157711 matrices.
+
+=== contact.py; exit 0 ===
+Profile maxima and mixed-type endomorphism dimensions: 280 exact comparisons
+Band nullities: 960 cases, 792 strict lower and 368 strict upper bounds
+Residual Smith block: 6144 cubic completions, one surviving coefficient in each of six fibers
+F2 lexicographic extensions: {'lists': 200, 'injections': 179, 'exact socles': 93, 'necessary tests exclude all extras': 93, 'kernels': 179, 'mixed fibers': 2}
+F3 lexicographic extensions: {'lists': 1530, 'injections': 1520, 'exact socles': 852, 'necessary tests exclude all extras': 852, 'kernels': 792}
+
+=== blocks.py; exit 0 ===
+Graph recovery and endpoint inclusions: {'strict colon gaps': 5, 'socle': 82, 'nonzero maps': 946, 'strict radical gaps': 100, 'generators': 880}
+Exact generator plane test: {'socle extending parent': 2, 'planes': 1302, 'exact generator planes': 740, 'extra generators': 562}
+Weighted edges and direct Koszul homology over F2/F3: 787 staircases, 36889 multidegrees
+Strict concavity and interpolation equality: 700 slopes, 1512 sums of truncations
+Exact bounds for two-position layer planes in three variables: {'layer planes': 2959, 'nonmonomial planes': 2891, 'equality planes': 11, 'nonmonomial equality planes': 3}
+Finite fat-layer analogue of the typical table: {'sampled planes': 827, 'maximal connecting ranks': 659, 'high-s examples': 436, 'high-g examples': 284}
+
+=== defects.py; exit 0 ===
+Exact truncation defects and uniform residual rank comparisons: {'quotients': 358, 'nonhomogeneous': 128, 'nonzero constant terms': 18, 'nonzero residual ranks': 343, 'unequal residual ranks': 285}
+
+=== relations.py; exit 0 ===
+Lexicographic rounding: {'power tests': 444, 'target lengths': 123, 'positive adjustments': 69}
+F2 boundary injections: {'lists': 384, 'injections': 244, 'exact relation counts': 82, 'extra relations': 162, 'kernels': 224, 'padded exact relation counts': 26}
+F3 boundary injections: {'lists': 384, 'injections': 335, 'exact relation counts': 166, 'extra relations': 169, 'kernels': 325, 'padded exact relation counts': 78}
+F4 boundary injections: {'lists': 384, 'injections': 365, 'exact relation counts': 177, 'extra relations': 188, 'kernels': 359, 'padded exact relation counts': 78}
+
+=== interior.py; exit 0 ===
+Pencil compression and mixed Schur tests: {'compressed pencils': 1059, 'nonconstant kernel supports': 20, 'compression counts': 18, 'mixed Schur tests': 6817, 'nonzero mixed terms': 3984, 'full-support cancellation examples': 3}
+Higher Smith coefficients: {'unused coefficient profiles': 21, 'Smith completions': 4112, 'nonempty residual fibers': 126}
+Scalar versus nonscalar relation supports: {'support splits': 20195, 'scalar supports': 5}
+Exact monomial two-step flags and higher layers: {'colon-oriented flags': 81, 'radical-oriented flags': 15}

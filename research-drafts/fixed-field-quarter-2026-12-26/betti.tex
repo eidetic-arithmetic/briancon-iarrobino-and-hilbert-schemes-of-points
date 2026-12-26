@@ -1,0 +1,735 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\title{Betti numbers on the two upper tails\\
+\large A staircase bound, Koszul homology and random restrictions}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite length quotients of a free module in $r$ variables we
+bound all total Betti numbers by a single weighted count of edges.
+Equality in the concave length bound for any one positive Betti
+number forces a direct sum of consecutive ordinary truncations.
+An exact identity in one fewer variable shows that if any positive
+Betti number is asymptotically maximal, all are.
+Multiplication by every nonzero linear
+form then has almost full rank between the first two layers of
+the kernel and between the last two socle layers of the quotient.
+For $r\ge3$, on either upper tail of the socle or relation count,
+we determine the entire typical Betti table at leading order.
+Every fixed deviation loses a positive fraction of the quadratic
+scale in geometric dimension and in the logarithmic count over
+every finite field.
+\end{abstract}
+
+\section{The two laws}\label{sec:laws}
+Let $R=k[[x_1,\dots,x_r]]$, $\m=(x_1,\dots,x_r)$, $r\ge2$
+fixed, $F=R^e$, $A=F/I$ of length $n$, and
+\[
+ d=(r!n/e)^{1/r},\quad \Lambda=\frac{ed^{r-1}}{(r-1)!},
+ \quad d_j=\binom rj,\quad h_j=\binom{r-1}j.
+\]
+Write $\mu(M)=\dim_k M/\m M$,
+$\beta_j(M)=\dim_k\Tor_j^R(k,M)$, $s=\dim_k\soc A$ and
+$g=\mu(I)$. Thus $\beta_r(A)=s$ and
+$\beta_1(A)=g-e+\mu(A)$. We let $n/e\to\infty$, so $e=o(\Lambda)$.
+
+\begin{theorem}[Individual modules]\label{thm:det}
+For $1\le j\le r$ one has, uniformly over all fields,
+\begin{equation}\label{eq:betti}
+ \beta_j(A)\le h_{j-1}
+              \big(\Lambda+O_r(e(1+d^{r-2}))\big).
+\end{equation}
+If $\beta_i(A)\sim h_{i-1}\Lambda$ for any $1\le i\le r$, then
+$\beta_j(A)\sim h_{j-1}\Lambda$ for every $1\le j\le r$.
+This persists after any bounded number of operations
+$I\mapsto\m I$ and $I\mapsto I:\m$. For every nonzero linear
+form $t$, both maps
+\begin{equation}\label{eq:directions}
+  I/\m I\xrightarrow{t}\m I/\m^2I,\qquad
+  (0:_A\m^2)/\soc A\xrightarrow{t}\soc A
+\end{equation}
+have rank $\Lambda+o(\Lambda)$, uniformly also over field
+extensions.
+\end{theorem}
+
+For families, cost denotes dimension over an algebraically
+closed field or the base-$q$ logarithm of the count over $\F_q$.
+For $r\ge3$ and $b/\Lambda\to c\in[1/2,1)$ each condition
+$s=b$, $s\ge b$, $g=b$ or $g\ge b$ on colength $n$ kernels
+has cost $(c(1-c)+o(1))\Lambda^2$ by \cite[Theorem 2.1]{blocks}.
+This holds also for a minimal frame $\mu(A)=e$.
+
+\begin{theorem}[Typical table]\label{thm:typical}
+For any of these conditions put $p=1-c$ on the socle side
+and $p=c$ on the relation side. For $1\le j\le r$ set
+\begin{equation}\label{eq:law}
+ B_j(p)=d_j(j/r-p)_++d_{j-1}(p-(j-1)/r)_+,
+                      \qquad x_+=\max(x,0).
+\end{equation}
+For every $\epsilon>0$ the locus on which
+$\max_j|\beta_j(A)/\Lambda-B_j(p)|\ge\epsilon$ has cost at most
+\[
+             \big(c(1-c)-\delta\big)\Lambda^2
+\]
+for some $\delta>0$ and all sufficiently large indices.
+The saving is uniform in the field and rank. In particular on
+either upper tail the opposite statistic divided by $\Lambda$
+tends to
+\[
+               (1-c)+(1-r(1-c))_+.
+\]
+\end{theorem}
+At $c=1$ interpret the table by Theorem~\ref{thm:det}
+whenever the prescribed loci exist. At $c=1/2$ the two
+formulas agree. For $r\ge4$ the table at the midpoint holds
+also on the unrestricted family, by \cite[Theorem 1.1]{spectrum}
+and the proof below. For $r=3$ the unrestricted maximizing
+socle fraction can vary over $[1/4,1/2]$. In this case balance
+\cite[Theorem 1.1]{pressure} and the alternating sum determine
+the table at any such fraction $u$, giving $(u,2u,u)$
+in positive homological degrees after division by $\Lambda$.
+
+\section{The cost of crossing a staircase}\label{sec:edges}
+Take lowest-degree-first initial terms with a multiplicative
+tie order, retaining the position of a monomial. The initial
+quotient has standard staircases $\mathcal O$. In each position
+consider the edges $(\gamma,i)$ with $\gamma-e_i$ standard and
+$\gamma$ nonstandard. Here $e_i$ is the $i$-th unit exponent.
+Give such an edge weight $\gamma_i/|\gamma|$ and put
+\[
+                  W=\sum_{(\gamma,i)}\frac{\gamma_i}{|\gamma|}.
+\]
+The next bound is finite, before any estimate by volume.
+
+\begin{prop}\label{prop:edges}
+For $1\le j\le r$ one has
+\[
+         \beta_j(A)\le h_{j-1}
+              \sum_{(\gamma,i)}\frac{\gamma_i}{|\gamma|+j-1}
+              \le h_{j-1}W,\qquad
+          W\le\Lambda+O_r(e(1+d^{r-2})).
+\]
+\end{prop}
+\begin{proof}
+Passing to the initial quotient can only increase the Betti
+numbers, by semicontinuity for the Koszul complex in a finite
+truncation. For example take a degeneration by weights realizing
+the finite list of leading terms there. In a positive multidegree
+$\eta$ in one position choose $i$ with $\eta_i>0$.
+First take homology for the $i$-th variable alone. Its pairs
+are indexed by subsets $J$ of the other variables, with
+$\gamma=\eta-\one_J$. They go from $\gamma-e_i$ to $\gamma$,
+discarding negative exponents. If the target is standard the
+source is standard and they cancel. Thus at homological degree
+$j$ the only survivors come from edges $(\gamma,i)$ with
+$|J|=j-1$. Further differentials cannot increase the bound,
+by the filtration in the other variables. Multidegree zero
+contributes nothing for $j>0$.
+Average these bounds in $i$ with weights $\eta_i/|\eta|$
+and sum over $\eta$. Each edge occurs with at most $h_{j-1}$
+subsets, at the weight in the assertion.
+
+For the volume bound choose a position uniformly and run a
+chain from zero, using probabilities
+$(\gamma_i+1)/(|\gamma|+r)$ for the steps from $\gamma$.
+It is uniform at every degree by induction. Put
+$N_l=\binom{l+r-1}r$, $D_l=N_{l+1}-N_l$, and let $H$ be
+the first nonstandard degree on the chain. An edge into degree
+$l$ is crossed with probability $\gamma_i/(elD_l)$.
+Consequently
+\[
+    n=e\,\mathbb E N_H,\qquad
+                 W=e\,\mathbb E[D_H\,\mathbf 1_{\{H>0\}}].
+\]
+The first identity weights each standard level by its size.
+Use $D_l=l^{r-1}/(r-1)!+O_r(1+l^{r-2})$ and
+$\mathbb E H^r\le r!n/e$ for the second.
+\end{proof}
+
+\subsection{A sharp finite interpolation and its equality case}
+Define $f_j$ by linear interpolation between
+\begin{equation}\label{eq:interp}
+     f_j(0)=0,\qquad
+     f_j(N_l)=h_{j-1}D_l\,\frac{l}{l+j-1}\quad(l\ge1).
+\end{equation}
+The same quantities occur in the minimal resolution of an
+ordinary power. We include a proof of equality and its converse.
+
+\begin{theorem}\label{thm:finite}
+For every length and rank, and every $1\le j\le r$,
+\begin{equation}\label{eq:finite}
+ \beta_j(A)\le
+ \sum_{l\ge0} a_l\,\frac{f_j(N_{l+1})-f_j(N_l)}{D_l}
+        \le e f_j(n/e),\qquad a_l=\dim\m^lA/\m^{l+1}A .
+\end{equation}
+Equality with the last expression for any one $j$ is equivalent
+to the following description, and implies equality for every $j$.
+Choose $l$ by $N_l\le n/e<N_{l+1}$. After a constant change
+of frame $A$ with its given presentation is a direct sum of
+$e$ truncations $R/\m^l$ or $R/\m^{l+1}$. Here $R/\m^0=0$.
+In particular equality requires $D_l\mid(n-eN_l)$.
+At $n=eN_l$ the unique maximizing kernel is $\m^lF$.
+\end{theorem}
+The Hilbert function upper bound also follows by taking the
+associated graded module and summing the bounds of Boij and
+Smith \cite[Proposition 4.5]{bs} for modules generated in degree
+zero. In their notation take regularity bound strictly above
+the last degree. The result below gives an edge proof and
+determines equality after passing to length.
+
+\begin{proof}[Proof of the bounds]
+The edge sum in Proposition~\ref{prop:edges}, with its factor
+$h_{j-1}$, is $e\,\mathbb E f_j(N_H)$ by the crossing
+probabilities. Since $\Pr(H>l)=a_l/(eD_l)$ this is the
+first upper bound in \eqref{eq:finite}. The slope on
+$[N_l,N_{l+1}]$, divided by $h_{j-1}$, is
+\[
+             \frac{r-j}{l+j}+\frac{j-1}{l+j-1},
+\]
+where the second term is zero for $j=1$, except that one must
+add one to the slope at $j=1,l=0$. These slopes decrease strictly
+since $r\ge2$. Jensen gives the last bound. Equality requires
+$H\in\{l,l+1\}$ almost surely, hence all terms below degree
+$l$ are standard and all above degree $l$ are nonstandard.
+In the original filtration this says
+$\m^{l+1}F\subseteq I\subseteq\m^lF$ by Nakayama. At $l=0$
+the assertion follows immediately.
+\end{proof}
+
+Let $V=k^r$ with the variable basis, $E=k^e$ and $S_l$ the
+space of forms of degree $l$. Write $\iota_i$ for contraction
+by the $i$-th coordinate covector. For $P\subseteq S_l\otimes E$
+let $\partial_j(P)$ denote the restriction of the Koszul map
+\[
+ \bigwedge^j V\otimes P\longrightarrow
+ \bigwedge^{j-1} V\otimes S_{l+1}\otimes E,\qquad
+     w\otimes v\longmapsto\sum_i\iota_i(w)\otimes x_iv .
+\]
+\begin{lemma}\label{lem:layer}
+For every $1\le j\le r$ and $l\ge0$,
+\begin{equation}\label{eq:layer}
+       \rk\partial_j(P)\ \ge\
+                  h_{j-1}\frac{l+r}{l+j}\dim P.
+\end{equation}
+Every $P=S_l\otimes E'$ attains equality. For $j<r$ these
+are the only equality cases.
+\end{lemma}
+\begin{proof}
+First suppose $P$ monomial. In multidegree $\eta$ of size
+$l+j$ in one position the input faces are the $j$-subsets
+$J$ of the support with $\eta-\one_J$ in $P$. The differential
+is signed simplicial boundary. For each $i$ in the support its
+rank is at least the number of input faces containing $i$,
+by their distinct rows deleting $i$. Average with weights
+$\eta_i/(l+j)$ and sum over $\eta$. A degree $l$ monomial of
+$P$ contributes $(h_{j-1}l+jd_j)/(l+j)$, as required.
+For the full set of faces the indicated columns span by the
+boundary-of-boundary relation, giving equality for full positions.
+
+Equality requires for every $i$ in the support that the columns
+containing $i$ span. From any input face $J$ missing $i$, each
+row $J\setminus\{t\}$ in its boundary then requires the input
+face $(J\setminus\{t\})\cup\{i\}$. At $j<r$ this forces every
+degree-preserving exchange on a monomial of $P$. Indeed choose
+$J$ containing the incoming variable and omitting the outgoing
+one, and add $\one_J$ to that monomial's exponent. Exchanges
+connect the entire degree in that position.
+
+For arbitrary $P$, degenerate to a monomial subspace by weights
+on the variables and frame positions separating the finite list
+of terms. Rank is invariant under the nonzero rescalings and
+can only drop in the limit. At equality with $j<r$ the initial
+subspace is therefore a sum of full positions. Thus $P$ is
+the graph over those positions of a matrix of maps
+$T:S_l\to S_l$. Equality of the ranks before and after
+projection implies that $1\otimes T$ carries the kernel of
+the full one-position $\partial_j$ into that kernel.
+For $l\ge1$ take the boundary of a $(j+1)$-face times a form
+$u\in S_{l-1}$. Applying $1\otimes T$ and then the differential
+gives, in the row missing any two distinct vertices $a,b$,
+\[
+                         x_a T(x_bu)=x_b T(x_au).
+\]
+Any pair can be included. Thus $T(v)/v$ in the fraction field
+is the same for all monomials $v$ of degree $l$ by exchanges.
+Their gcd is one, so the ratio is a scalar. The case $l=0$
+is immediate. This proves the assertion over every field.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:finite}]
+For a single copy of $R/\m^{l+1}$ all positive Koszul homology
+comes from cycles in degree $l$ of the coefficients, by
+exactness in the polynomial ring in lower degrees. Modulo
+boundaries their dimension is the rank of the full differential
+on those degree $l$ coefficients in the polynomial ring.
+Lemma~\ref{lem:layer} gives $f_j(N_{l+1})$. Direct sums
+therefore attain equality when the lengths are consecutive.
+
+Conversely take $l\ge1$ and $P=I/\m^{l+1}F$. In
+$0\to P\to F/\m^{l+1}F\to A\to0$ the map on $\Tor_j$ from
+$P$ has rank $\rk\partial_j(P)$ by the same argument. The
+map on $\Tor_0$ is zero. Hence, writing $\rk\partial_0(P)=0$,
+\[
+ \beta_j(A)=e f_j(N_{l+1})-\rk\partial_j(P)
+                   +d_{j-1}\dim P-\rk\partial_{j-1}(P).
+\]
+Substituting the lower bounds of Lemma~\ref{lem:layer} gives
+exactly $e f_j(n/e)$, by linearity and the two full endpoints.
+Equality requires equality in each applicable rank bound. At
+least one of the positive indices is strictly below $r$.
+The lemma now gives the claimed splitting.
+\end{proof}
+
+At lengths where the interpolation is strict, the exact integer
+maximum of an individual $\beta_j$ can also be computed by a
+finite optimization. Let $v_j(a)$ be the number for the
+very compressed lex quotient of length $a$ in $r$ variables,
+with $v_j(0)=0$. This is the rank-one maximum by Valla's theorem
+in the form of \cite[Theorem 2.2]{cms}, including nonminimal
+regular presentations. The rank-$e$ maximum is
+\[
+                \max_{\sum a_i=n}\sum_{i=1}^e v_j(a_i)
+                          \qquad(a_i\in\N).
+\]
+Indeed initial degeneration splits the frame into positions
+and the direct sum realizes each candidate. This last optimization
+is separate for each homological degree.
+
+\section{All defects come from one tuple of maps}\label{sec:defects}
+Suppose $\m^D F\subseteq J$, $D\ge1$. Represent
+$P=J/\m^D F$ by polynomials of degree strictly below $D$.
+Take $t=x_r$, $V'=k^{r-1}$ and ordinary polynomial products
+through degree $D$. Put
+\[
+ Q=\Big(\sum_{i=1}^r x_iP\Big)/tP,\quad
+ B_i:P\longrightarrow Q,\quad u\longmapsto x_i u\bmod tP
+                       \qquad(i<r).
+\]
+Let $R_j$ be the rank of
+\begin{equation}\label{eq:tuple}
+ \bigwedge^j V'\otimes P\longrightarrow
+ \bigwedge^{j-1} V'\otimes Q,\qquad
+ w\otimes u\longmapsto\sum_{i<r}\iota_i(w)\otimes B_i u ,
+\end{equation}
+with $R_0=R_r=0$. In particular $R_1=\dim Q$ and $R_{r-1}$
+is the codimension in $P$ of the common kernel.
+
+\begin{prop}\label{prop:defects}
+For every $1\le j\le r$,
+\begin{equation}\label{eq:defect}
+ \beta_j(F/\m^D F)-\beta_j(F/J)
+      =R_j+R_{j-1}+\mathbf 1_{\{j=1\}}\dim((J+\m F)/\m F).
+\end{equation}
+For $1\le j<r$ one has
+\[
+           \binom{r-2}{j-1}\frac{R_1}{r-1}\le R_j\le h_{j-1}R_1 .
+\]
+\end{prop}
+\begin{proof}
+Use the ordinary Koszul differential on polynomial inputs from
+$P$, denoting its rank in degree $j$ by $T_j$ and setting
+$T_0=0$. We first show
+\[
+              T_j=h_{j-1}\dim P+R_j\qquad(1\le j\le r).
+\]
+Columns containing the last basis vector are independent, by
+projection onto rows missing that vector, where they give
+the injective map $t$ in each of $h_{j-1}$ rows.
+The remaining columns have only those rows. Any combination
+whose entries lie in $tP$ can be cancelled completely with
+the first columns. Indeed after cancelling the rows missing
+the last vector one has a Koszul cycle supported only on
+rows containing it. The next differential, projected onto
+rows missing it, is multiplication by $t$ up to signs and
+is injective there. For $j=1$ no rows remain. This proves
+the rank formula by reduction modulo $tP$.
+
+Write $J=P\oplus\m^D F$ as vector spaces. Relative to the
+complex for $\m^D F$ the space of cycles at degree $j-1$
+gains $d_{j-1}\dim P-T_{j-1}$ dimensions, since the images
+of the two summands have disjoint degree ranges. Boundaries
+gain $T_j$ dimensions for the same reason. These differences
+are finite, so the change in homology is their difference
+by the two quotient sequences for cycles and boundaries.
+For $j\ge2$ this computes the change in $\beta_j$ of the
+quotients of $F$. At $j=1$ it computes the change in the
+generator number of the kernels, giving the indicated correction.
+Substitute the rank formula, using $h_{-1}=0$ and
+$h_{j-1}+h_{j-2}=d_{j-1}$.
+
+The upper bound on $R_j$ counts output rows.
+Some $B_i$ has rank at least $R_1/(r-1)$ since the images
+span $Q$. Use all input wedges containing $i$ and project onto
+rows omitting $i$ to see $\binom{r-2}{j-1}$ copies of this map.
+\end{proof}
+
+\begin{cor}\label{cor:near}
+If $\beta_i(A)\sim h_{i-1}\Lambda$ for any $1\le i\le r$,
+then all positive Betti numbers reach their asymptotic bounds.
+Also $\ell(\m^{\lfloor d\rfloor}A)=o(n)$.
+\end{cor}
+\begin{proof}
+In the edge bound let $Z=eN_H/n$ and $\alpha=(r-1)/r$.
+We have $\mathbb E Z=1$ and $\mathbb E Z^\alpha\to1$
+by the estimate of $W$, using $D_H=(r!N_H)^\alpha/(r-1)!
++O_r(1+H^{r-2})$. Thus $Z\to1$ in $L^1$ by the strict
+concavity defect $1+\alpha(Z-1)-Z^\alpha$. In particular
+$H/d\to1$ in probability. Weighting the levels below
+$\lfloor d\rfloor$ by their sizes gives the length assertion.
+Take $D=d+o(d)$ just above $d$ with $\Pr(H\ge D)=o(1)$,
+letting the relative gap decrease to zero sufficiently slowly.
+Then $a_D=o(\Lambda)$ and the weight of edges above $D$
+is $e\,\mathbb E[D_H\mathbf 1_{\{H>D\}}]=o(\Lambda)$
+by H\"older and $\mathbb E H^r\le d^r$.
+
+All Betti numbers of $T=\m^D A$ are $o(\Lambda)$.
+Indeed after initial degeneration it is enough to use the
+standard monomials of degree at least $D$. This degeneration
+commutes with the cut by lowest-degree-first order, since the
+standard monomials in those degrees give a basis of $T$.
+In the directional Koszul pairs of Proposition~\ref{prop:edges}
+the only new survivors are standard targets in degree $D$
+whose predecessors have been removed. These contribute at
+most $d_j a_D$ at degree $j$. All other contributions are
+bounded by the indicated weight above $D$ times $h_{j-1}$.
+At degree zero use $\mu(T)=a_D$.
+
+The Tor sequence therefore preserves all Betti numbers up
+to $o(\Lambda)$ on replacing $A$ by $A/T$. Apply
+Proposition~\ref{prop:defects} with $J=I+\m^D F$.
+The full truncation has positive Betti numbers
+$(h_{j-1}+o(1))\Lambda$ by \eqref{eq:interp}. Hence one
+$R_j$ with $1\le j<r$ is $o(\Lambda)$ and then all are.
+The frame correction is at most $e=o(\Lambda)$.
+\end{proof}
+
+\section{Multiplication at an endpoint}\label{sec:koszul}
+For colength $n+O_r(\Lambda)$ we keep the original scale
+$\Lambda$. We say a module has the endpoint property if it
+satisfies either hypothesis $s\sim\Lambda$ or $g\sim\Lambda$
+in Theorem~\ref{thm:det}.
+
+\begin{lemma}\label{lem:both}
+The endpoint property implies all the Betti asymptotics of
+Theorem~\ref{thm:det}, and persists under the two operations there.
+\end{lemma}
+\begin{proof}
+Consider $0\to U\to A'\to A''\to0$ with $U$ killed by $\m$,
+$\dim U\sim\Lambda$, and both remaining terms quotients of
+$F$ of lengths $n+O_r(\Lambda)$. For $1\le j<r$ one has
+\[
+ d_j\dim U\le\beta_j(A')+\beta_{j+1}(A'')
+              \le (h_{j-1}+h_j)(\Lambda+o(\Lambda))
+\]
+by the Tor sequence and Proposition~\ref{prop:edges}.
+Every summand must reach its leading bound since
+$h_{j-1}+h_j=d_j$. Moreover $\beta_r(A')\ge\dim U$
+and $\beta_1(A'')\ge\dim U-e$ by the socle and Tor sequences.
+For $g\sim\Lambda$ use $A'=F/\m I$, $A''=F/I$.
+For $s\sim\Lambda$ use $A'=F/I$, $A''=F/(I:\m)$.
+Either application now permits both of them at the next step.
+\end{proof}
+
+We will need a strong rank statement for maps on the socle.
+Let $A=F/J$ with $U=\soc A$ of dimension $\sim\Lambda$ and set
+\[
+ \Theta_j:\bigwedge^jV\otimes U
+     =\Tor_j^R(k,U)\longrightarrow\Tor_j^R(k,A)
+\]
+using the inclusion. Every rank estimate below is uniform over
+subspaces, choices of coordinates and fields.
+
+\begin{prop}\label{prop:expand}
+For $1\le j\le r$ and $W'\subseteq\bigwedge^jV$,
+\begin{equation}\label{eq:expand}
+ \dim\Theta_j(W'\otimes U)
+ \ \ge\ \Lambda\max_i\rk(\iota_i|_{W'})-o(\Lambda)
+ \ \ge\ \Lambda\frac{j}{r}\dim W'-o(\Lambda).
+\end{equation}
+\end{prop}
+\begin{proof}
+Put $L=J:\m$, so $\m L\subseteq J\subseteq L$ and
+$L/J=U$. Thus $\mu(L)\sim\Lambda$ and $\dim J/\m L=o(\Lambda)$.
+Fix a coordinate $t=x_i$. Choose a multiplicative order with
+lowest degree first and $t$ first among the variables. Write
+$L_0$ for the initial submodule and $G$ for its minimal monomial
+generators. Then $|G|\sim\Lambda$ by lifting and the upper bound
+in Proposition~\ref{prop:edges}, allowing at most $e$ constants.
+In fact
+\begin{equation}\label{eq:good}
+             tg\notin\operatorname{in}(\m J)
+                   \quad\text{for all but }o(\Lambda)
+                                   \text{ terms }g\in G.
+\end{equation}
+
+To see this first use $\m^2L_0$. Every positive-degree $g\in G$
+takes weight one from the incoming edges in the sum $W$.
+All edges with upper endpoint outside $G$ therefore have total
+weight $o(\Lambda)$. If $tg\in\m^2L_0$ one can delete a variable
+$x_a$ other than $t$ from it to obtain a monomial of $\m L_0$,
+since $g\notin\m L_0$. This exhibits an edge from $g/x_a$
+to $tg/x_a$ with upper endpoint outside $G$. Its weight
+is $(g_i+1)/|g|$, using $g_i$ for the $t$-exponent.
+Each such edge is used at most $r$ times.
+
+For completeness the number of $g\in G$ with $|g|>M d$
+is $O_r(\Lambda/M)$ for $M\ge1$. Indeed a chain hitting $g$
+has all earlier levels standard. The hit events are disjoint
+and $N_l/D_l=l/r$. Among terms of degree at most $Md$, those
+with $g_i<\eta d$ number at most
+$O_{r,M}(e(1+\eta d)d^{r-2})$, by dropping a coordinate
+different from $i$, an injection on the antichain in each
+position. The remaining edge weights are at least $\eta/M$.
+Take the limit first with $M,\eta$ fixed and then decrease
+$\eta$ and increase $M$. This proves the claim for $\m^2L_0$.
+
+Next use
+\[
+ \m^2L_0\ \subseteq\ \operatorname{in}(\m^2 L)
+                      \ \subseteq\ \operatorname{in}(\m J).
+\]
+The first length difference is
+$|G|+\mu(\m L_0)-\mu(L)-\mu(\m L)=o(\Lambda)$ by
+Lemma~\ref{lem:both} for both kernels. The second is at most
+$r\dim J/\m L=o(\Lambda)$. The terms $tg$ are distinct,
+proving \eqref{eq:good}.
+
+If a cycle in $\bigwedge^j V\otimes U$ dies in the homology of
+$A$, lifting it to $F$ gives a boundary plus entries in $J$.
+Its differential in $F$ is therefore zero modulo $\m J$.
+Choose lifts in $L$ of the terms $g$ in \eqref{eq:good} with
+the specified initial terms. Restrict the wedge factor to a
+subspace of $W'$ of dimension $\rk(\iota_i|_{W'})$ on which
+$\iota_i$ is injective. For a nonzero combination of these
+lifts with coefficients in that subspace, take the earliest
+$g$ with nonzero coefficient $w_g$. The differential has
+initial term $tg$ with vector coefficient $\iota_i(w_g)\ne0$,
+since $t$ is first. It survives modulo $\m J$. Thus all these
+inputs have independent images, giving the first inequality.
+For the second, take distinct pivot wedge monomials on $W'$.
+For every $i$, pivots containing $i$ remain independent after
+contraction, and each pivot is counted $j$ times.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:det}]
+Corollary~\ref{cor:near} and Lemma~\ref{lem:both} give the
+common endpoint property and its persistence.
+For multiplication on $I/\m I$ use $J=\m I$ and $j=1$
+in Proposition~\ref{prop:expand}. Then $I/\m I$ has negligible
+codimension in $U$, and the map into $J/\m J$ is multiplication
+on lifts, by the Tor sequence of $0\to J\to F\to F/J\to0$.
+Here $W'$ is the line of the chosen variable.
+For the socle layers take $A=F/I$, $U=\soc A$. Write
+$B=0:_A\m^2$, so $\dim B/U\sim\Lambda$ by Lemma~\ref{lem:both}.
+With a volume element $\Omega\in\bigwedge^rV$ the top
+connecting map for $0\to U\to A\to A/U\to0$ is
+\[
+    B/U\longrightarrow\bigwedge^{r-1}V\otimes U,\qquad
+          a\longmapsto\sum_i \iota_i(\Omega)\otimes x_i a .
+\]
+It is injective and has image in $\ker\Theta_{r-1}$.
+If $x_i a=0$ the image lies in $W'\otimes U$ for $W'$ spanned
+by the facets $\iota_a(\Omega)$ with $a\ne i$.
+Contraction by the $i$-th covector is injective there, so the
+first inequality in \eqref{eq:expand} bounds this kernel by
+$o(\Lambda)$. One can make any prescribed nonzero form a
+coordinate, also after base extension.
+\end{proof}
+
+\section{A random restriction of one tensor factor}\label{sec:random}
+The following estimate applies without a commutativity hypothesis.
+In geometry, a probability bound $q^{-b}$ below means that the
+exceptional set has codimension at least $b$.
+\begin{lemma}\label{lem:random}
+Let $E,C,B$ have dimensions $a,\Lambda+o(\Lambda)$ and
+$a\rho\Lambda+o(\Lambda)$ with $a$ a fixed positive integer
+and $0<\rho\le1$ fixed. Suppose $\Phi:E\otimes C\to B$ satisfies
+\begin{equation}\label{eq:tensor}
+                  \dim\Phi(W\otimes C)\ge
+                  \rho\Lambda\dim W-o(\Lambda)
+                      \qquad(W\subseteq E)
+\end{equation}
+uniformly. Let $P\subseteq C$ be a uniform $l$-plane.
+For each fixed $\epsilon>0$, the probability that
+\[
+             \dim\Phi(E\otimes P)
+                      <\min(al,\dim B)-\epsilon\Lambda
+\]
+is at most $q^{-\Omega_{a,\rho,\epsilon}(\Lambda^2)}$.
+If $|l/\Lambda-\rho|$ stays bounded below by a positive
+constant, then outside probability $q^{-\Omega(\Lambda)}$
+the rank is exactly $\min(al,\rk\Phi)$.
+\end{lemma}
+\begin{proof}
+Use $l$ independent random columns $c_i$ of $C$ before
+conditioning on linear independence, whose probability is bounded
+below by $\prod_{j\ge1}(1-2^{-j})>0$. In geometry this is the
+full-rank open set, a frame bundle over the Grassmannian.
+
+First suppose $l\le(\rho-\eta)\Lambda$ for fixed $\eta>0$.
+If there is a rank deficiency of at least $\epsilon\Lambda$,
+take $k_0=\lfloor\tau\Lambda\rfloor$ independent relations with
+$0<\tau<\min(\epsilon,\eta/(2a))$. Write their coefficients
+at column $i$ as $w_i\in k^{k_0}\otimes E$. Their span $Z$
+has dimension $z$ between $k_0/a$ and $ak_0$, since the
+components of the $w_i$ together span $k^{k_0}$.
+Specifying $Z$ by a basis and the $w_i$ by coordinates costs
+at most $ak_0z+lz$. With this list fixed the conditions
+\[
+            \sum_i (1\otimes\Phi)(w_i\otimes c_i)=0
+                                \quad\text{in } k^{k_0}\otimes B
+\]
+have rank at least $\rho\Lambda z-k_0o(\Lambda)$.
+Indeed their image is $(1\otimes\Phi)(Z\otimes C)$.
+Filter by the coordinates of $k^{k_0}$. Each leading subspace
+of $Z$ lies in a copy of $E$ and contributes at least the
+bound \eqref{eq:tensor} in that coordinate of the output.
+Sum the ranks. The union bound is therefore at most
+\[
+           \sum_{k_0/a\le z\le ak_0}
+              q^{-(\rho\Lambda-l-ak_0)z+k_0o(\Lambda)}
+                         =q^{-\Omega(\Lambda^2)}.
+\]
+In geometry use the identical parameter and linear condition
+bounds on the incidence strata. For general $l$, retain only
+the first $\min(l,\lfloor(\rho-\eta)\Lambda\rfloor)$ columns
+with $0<\eta<\min(\rho/2,\epsilon/(4a))$. The target rank
+decreases by less than $\epsilon\Lambda/2$ for large $\Lambda$.
+This gives the first assertion.
+
+Below the transition the same estimate with $k_0=1$ excludes
+a single relation at cost $q^{-\Omega(\Lambda)}$.
+Above the transition replace $B$ by $\im\Phi$. For a nonzero
+functional on it let $W$ be the kernel of the induced map
+$E\to C^*$, of codimension $z\ge1$. Choosing $W$ costs
+$O_a(1)$, and choosing the functional costs at most
+$\rho\Lambda z+o(\Lambda)$ by \eqref{eq:tensor}.
+It imposes $lz$ conditions on the columns. This proves the
+second assertion as well.
+\end{proof}
+
+\section{Where the Betti table changes}\label{sec:apply}
+\begin{proof}[Proof of Theorem~\ref{thm:typical}]
+If there were no fixed saving, take a sequence of offending
+strata attaining the full leading cost. On the socle side
+Theorem 3.1 of \cite{blocks} gives $s/\Lambda\to c$ and
+$\mu(L)\sim\Lambda$ for $L=I:\m$, after restriction to
+a subfamily of full leading cost. Put $J=\m L$, so that
+\[
+               P=I/J\subseteq L/\m L\subseteq U=\soc(F/J),
+            \qquad \dim P=(1-c+o(1))\Lambda .
+\]
+On the relation side it gives $g/\Lambda\to c$ and for
+$J=\m I$ one has
+\[
+               P=I/J\subseteq U=\soc(F/J),\qquad
+                     \dim P=(c+o(1))\Lambda .
+\]
+In both cases $\dim U\sim\Lambda$ and the bases ($L$ or $J$)
+cost $o(\Lambda^2)$ by the opposite upper tail at one.
+These reductions may be made by fixing integer statistics on
+largest strata and using the strict savings at fixed tolerances.
+The same proof applies if the prescribed statistic divided by
+$\Lambda$ is known to tend to $1/2$ at unrestricted maximal cost.
+In that case use the lower tail threshold
+$b=(1/2-o(1))\Lambda$ rounded below the statistic.
+
+For fixed base use the whole Grassmannian of $\dim P$ planes
+in $U$ as an upper bound. Its cost is
+$p(1-p)\Lambda^2+o(\Lambda^2)$, exactly the available leading
+cost. Apply Proposition~\ref{prop:expand} and
+Lemma~\ref{lem:random} to $\Theta_j$ with
+$a=d_j$, $\rho=j/r$, $\dim B=(h_{j-1}+o(1))\Lambda$.
+Outside a strict saving, the ranks $R_j$ on
+$\bigwedge^j V\otimes P$ satisfy
+\[
+       R_j=\min(d_j p,h_{j-1})\Lambda+o(\Lambda)
+           \quad(1\le j\le r),\qquad R_0\le e=o(\Lambda).
+\]
+The Tor sequence of $0\to P\to F/J\to F/I\to0$ gives
+\[
+         \beta_j(F/I)=\beta_j(F/J)-R_j+
+                                d_{j-1}\dim P-R_{j-1}.
+\]
+Use Lemma~\ref{lem:both} and $h_{j-1}=d_j j/r$ to obtain
+\eqref{eq:law}. Only finitely many ranks occur, so a fixed
+deviation in the table forces a fixed saving in one of the
+rank tests, contradicting the choice of strata.
+\end{proof}
+
+\begin{cor}[Size of a nonempty fiber]\label{cor:fiber}
+Over finite fields, for every sequence of bases as in the proof
+and $c\in[1/2,1)$, the size of the actual fiber is
+\[
+  (1+O(q^{-\Omega_r(\Lambda)}))
+   \begin{cases}
+    \#\operatorname{Gr}_{s}((L/\m L)^*) &\text{on the socle side},\\
+    \#\operatorname{Gr}_{g}(U) &\text{on the relation side},
+   \end{cases}
+\]
+provided the fiber is nonempty. Here the only tests imposed are
+$I:\m=L$ and the indicated $s$, or $\m I=J$ and the indicated
+$g$, respectively. The corresponding open conditions are dense
+in geometry.
+\end{cor}
+\begin{proof}
+On the socle side set $U_0=\soc(F/L)$ and $C=L/\m L$.
+Let $T_i:U_0\to C$ be the maps given by multiplication on lifts.
+The joint kernel vanishes by nonemptiness. Every nonzero linear
+combination has rank $\Lambda+o(\Lambda)$ by
+Proposition~\ref{prop:expand} at $j=1$ applied to $F/L$.
+The identification with multiplication follows from the
+connecting map to $L/\m L$ as before. The dimensions of both
+spaces are $\Lambda+o(\Lambda)$. Thus there are at most
+$q^{r+o(\Lambda)}$ nonzero vectors with dependent products.
+The test that a codimension $s$ plane contain all the products
+of one of them has probability $O(q^{-s})$ per vector.
+For every other nonzero vector the probability is $O_r(q^{-rs})$.
+The union bound gives the result since $rc\ge3/2$.
+
+On the relation side use $T_i:U\to J/\m J$.
+The images jointly span by nonemptiness, and again every
+nonzero combination has rank $\Lambda+o(\Lambda)$. A $g$-plane
+fails if the products of some nonzero functional under the
+transposed maps all vanish on it. Apply the preceding count with
+$g$ in place of $s$. The same dimension bounds give the geometric
+version.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bs} M.~Boij and G.~G.~Smith, \emph{Cones of Hilbert
+functions}, \href{https://arxiv.org/abs/1404.7341}{arXiv:1404.7341}.
+\bibitem{cms} G.~Caviglia, A.~Moscariello and A.~Sammartano,
+\emph{Bounds for syzygies of monomial curves},
+\href{https://arxiv.org/abs/2307.05770}{arXiv:2307.05770}.
+\bibitem{blocks} \emph{Large socles and large relation spaces},
+\texttt{blocks.tex}.
+\bibitem{pressure} \emph{Socle deletion at the arithmetic maximum},
+\texttt{pressure.tex}.
+\bibitem{spectrum} \emph{The socle sizes at the sharp Hilbert exponent},
+\texttt{spectrum.tex}.
+\end{thebibliography}
+\end{document}

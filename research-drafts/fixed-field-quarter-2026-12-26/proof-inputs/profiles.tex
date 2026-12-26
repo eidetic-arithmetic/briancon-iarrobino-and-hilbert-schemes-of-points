@@ -1,0 +1,555 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\typ}{\asymp_{\Pr}}
+\newcommand{\ps}{\psi}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\slots}{\operatorname{slots}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pp}{\operatorname{pos}}
+\DeclareMathOperator{\Tor}{Tor}
+\title{Cancelling the common part of two ideals\\
+\large Arithmetic bounds from the union of their rank intervals}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given lower and upper ideals in a finite power truncation,
+we bound the number of intermediate ideals using only
+the dimensions of the corresponding graded pieces.
+In each degree take the interval between the two dimensions.
+The leading bound for the logarithm is one quarter of the
+square of the length of the union of these intervals, over
+every finite field. Counting a direction once even if it occurs
+at many degrees is essential. The proof permits arbitrary
+extensions between successive cyclic factors, and controls
+losses from incomplete interpolation on Frobenius orbits.
+\end{abstract}
+
+\section{Statement}
+
+Fix $r\ge3$, put $k=\F_q$, let $\m$ be the ideal of all variables and
+\[
+        R=k[t,X,Y,z_4,\ldots,z_r]/\m^D,\qquad
+        L=\binom{D+r-2}{r-1},\qquad D\ge1.
+\]
+For an ideal $J$ write $a_j(J)$ for the dimension in degree $j$
+of the associated graded subspace for the ambient $\m$-adic
+filtration, that is,
+\[
+               a_j(J)=\dim_k(J\cap\m^j)/(J\cap\m^{j+1})
+                          \qquad(0\le j<D).
+\]
+These dimensions are nondecreasing by multiplication by $t$.
+
+\begin{theorem}\label{main}
+Let $J_-\subseteq J_+$ be ideals of $R$. Set $a_j^\pm=a_j(J_\pm)$
+and define
+\[
+              B=\left|\bigcup_{j=0}^{D-1}
+                          \{a_j^-+1,\ldots,a_j^+\}\right|.
+\]
+For the number $N$ of ideals $I$ with $J_-\subseteq I\subseteq J_+$,
+uniformly in $q,J_-,J_+$,
+\[
+              \log_q N\le \frac{B^2}{4}
+                       +O_r\big(L^2 D^{-1/2}(\log(2D))^2\big).
+\]
+\end{theorem}
+
+No homogeneity is required of any of the three ideals.
+The ideals being counted correspond exactly to the submodules of
+$J_+/J_-$. Notice that $B\le L$ and
+\[
+              B\le \sum_j(a_j^+-a_j^-)=\dim_k J_+/J_- .
+\]
+Using just these two separate bounds in the theorem would miss
+the dependence on the positions of the intervals.
+When $J_-=0$ and $J_+=R$ this gives the leading coefficient
+of \cite{rational}. If the two ideals agree except in one
+graded layer, the subquotient is a vector space killed by
+$\m$ of dimension $B$, so the coefficient cannot be decreased.
+A family of examples with many nonzero layers is given below.
+
+Our proof extends the choice of successive curves in \cite{adaptive}.
+Projection along a new direction has a cyclic kernel on the
+subquotient. An index outside the union is expected to give a
+zero kernel. We first give an estimate that only counts nonzero
+cyclic kernels, including for nonsplit extensions. The finite-field
+interpolation argument then bounds the number of such indices.
+
+\section{Extensions along one direction}
+
+Let $K$ be any field. In this section we work with finite
+length $K[t,X,Y]$-modules on which all three variables act
+nilpotently. For $\nu=(\lambda,\mu)$ define
+\[
+      H_\nu(V)=V/\big((X-\lambda t)V+(Y-\mu t)V\big),\qquad
+                 h_\nu(V)=\dim H_\nu(V).
+\]
+Write $h(V)$ for the value with $\lambda,\mu$ algebraically
+independent over $K$, extending the scalars of $V$.
+Some nonzero polynomial in the parameters of degree at most
+$\dim V$ guarantees this value off its zero set, by taking a
+maximal minor of the two maps side by side. For rank zero use $1$.
+
+Call $K[t]/t^a$ with $X,Y$ acting by $\lambda t,\mu t$ a cyclic
+module of direction $\nu$. Suppose that $M$ is filtered by $s$
+nonzero cyclic modules of given directions. All submodules
+have induced filtrations with at most $s$ such factors.
+Append one extension
+\[
+                 0\longrightarrow P\longrightarrow M'
+                              \longrightarrow M\longrightarrow0
+\]
+with $P$ cyclic of direction $\nu_*$.
+Assume that all first coordinates are distinct.
+For $V'\subseteq M'$ write $V$ for its projection,
+$K_*=V'\cap P$, and fix a test $\nu$ off all old and new
+vertical lines and all lines joining $\nu_*$ to an old direction.
+Put
+\[
+                  h=h_\nu(V),\qquad e=h_\nu(V')-h.
+\]
+By right exactness $e\in\{0,1\}$ since $H_\nu(K_*)$ has
+dimension at most one. By the same argument $h\le s$.
+
+\begin{lemma}\label{one}
+Given $V,K_*$ and $e$, the choices of $V'$ lie in an affine
+space of dimension at most
+\[
+                    \begin{cases}
+                      h_{\nu_*}(V) & e=0,\\
+                      s-h & e=1 .
+                    \end{cases}
+\]
+Here, when choices exist, differences are measured by the
+difference of the splittings on $V$ modulo $K_*$.
+\end{lemma}
+\begin{proof}
+The differences are homomorphisms $f:V\to P/K_*$.
+They factor through $H_{\nu_*}(V)$, and a map to a cyclic
+$K[t]$-module of finite length costs at most the dimension of
+the source. This proves the first bound.
+
+For the second, subtract the scalar actions at $\nu_*$ from
+$X,Y$, writing the shifted variables again as $X,Y$.
+Put $(\alpha,\beta)=\nu-\nu_*$ and set
+\[
+                 C=\beta X-\alpha Y,\quad A=X-\alpha t,
+                 \qquad H=V/CV.
+\]
+On each old factor $C$ acts by a nonzero multiple of $t$.
+Thus $\dim H\le s$. The kernel of $A$ on $H$ has dimension
+$h$, since $A,C$ give the two test relations and kernel and
+cokernel of an endomorphism have the same dimension.
+Also $f$ factors through $H$.
+
+Suppose $e=1$. The image of $K_*$ in $H_\nu(V')$ then has
+length one, so $K_*\ne0$ and
+\[
+                    K_*\cap(AV'+CV')=t K_* .
+\]
+For $w\in V$ representing a kernel member on $H$, write
+$Aw=Cu$ in $V$. Lift $w,u$ to $V'$ and apply $A,C$
+respectively. Their difference lies in $tK_*$.
+Do this for two choices of $V'$ and subtract. Since $C$
+vanishes on $P$ and $A$ acts there by $-\alpha t$,
+we get $t\widetilde{f(w)}\in tK_*$ for a lift to $P$.
+The kernel of $t$ on $P$ belongs to every nonzero submodule,
+so $f(w)=0$. These linear conditions leave at most
+$\dim H-h\le s-h$ parameters.
+\end{proof}
+
+The two costs, with $h_{\nu_*}(V)$ replaced by $h$, are
+precisely the increments of
+\[
+                         \Phi(s,h)=h(s-h)
+\]
+on replacing $(s,h)$ by $(s+1,h+e)$.
+Zero factors change neither coordinate.
+
+\section{A rational block of directions}
+
+We count in blocks defined over $k$. Suppose $M$ and $V$ in
+the preceding section are defined over $k$, and that after scalar
+extension $M$ has a filtration by $s$ nonzero cyclic factors.
+Append a surjection $\widetilde M\to M$ over $k$ that after scalar
+extension decomposes into $m$ successive surjections as above,
+allowing zero kernels. Denote the prefix modules over the splitting
+field by $M_j$ for $0\le j\le m$, and let $s_j$ count all
+nonzero factors so far, including the $s$ old ones.
+Assume $t^D$ annihilates all the modules, the first coordinates
+are all distinct, and the $m$ new pairs $\nu_j$ satisfy
+\begin{equation}\label{good}
+                        h_{\nu_j}(V)=h(V).
+\end{equation}
+For a $k$-submodule $\widetilde V\subseteq\widetilde M$
+projecting to $V$, prescribe also $h_j=h(V_j)$ at each projected
+prefix after splitting. We use $h_0=h(V)$.
+\begin{prop}\label{block}
+The logarithm to base $q$ of the number of choices of
+$\widetilde V$ with these data is at most
+\[
+  \Phi(s_m,h_m)-\Phi(s_0,h_0)
+                +O\big(Dm^2+m^3\log(2+D+m+s)\big).
+\]
+\end{prop}
+\begin{proof}
+Let $P$ be the kernel of $\widetilde M\to M$.
+It has dimension at most $Dm$ and is generated over $k[t]$ by
+at most $m$ elements, since these bounds hold after splitting.
+The intersection $K_0=\widetilde V\cap P$ also has at most
+$m$ generators, as seen on kernels of $t$. Record it by such
+a list at cost $Dm^2$. For fixed intersection, the remaining
+choices, before prescribing the $h_j$, form an affine space
+of splittings into the module modulo $K_0$ over $V$,
+or there are no choices. Its dimension $d'$ is at most $s Dm$
+by the bound on generators of $V$. We may disregard any extra
+operators besides $t,X,Y$.
+
+As in \cite[\S3]{adaptive}, extend scalars and take a single
+test pair $\nu$ algebraically independent over $\overline k$,
+working over an algebraic closure of the resulting field.
+Impose the lengths $h_j$ at this fixed pair. This retains every
+rational choice of the prescribed profile.
+The intersection of $V_j$ with the kernel of $M_j\to M$
+is exactly the projection $K_j'$ of $K_0$, hence is fixed for
+all the choices. In particular the one-step intersections are fixed.
+The successive projections of a splitting are affine functions
+of it. For a fixed preceding projection the next one is described
+injectively by the one-step splitting data in Lemma~\ref{one}.
+Indeed on differences the one-step map is pulled back by
+the surjection $V_{j-1}\to V$, and a submodule with its
+projection and intersection determines its splitting modulo the
+intersection uniquely.
+
+At each nonzero step,
+\[
+            h_{\nu_j}(V_{j-1})\le h(V)+j-1\le h_{j-1}+m
+\]
+by \eqref{good} and right exactness applied to the preceding
+steps with this new pair as test. Distinct first coordinates suffice
+here. The fixed test $\nu$ meets the noncollinearity requirements
+in Lemma~\ref{one}. Thus the dimension at this step is bounded
+by the potential increment plus $m$. Zero steps force the whole
+projection. Summing fiber dimensions bounds the stratum by the
+claimed potential difference plus $m^2$.
+
+We recall why the degree cost of this dimension argument is
+small over $k$. The short exact sequence
+\[
+                       0\to K_j'\to V_j\to V\to0
+\]
+at each prefix gives a connecting map
+\[
+            \Tor^{K[t,X,Y]}_1(K[t]_\nu,V)
+                                     \longrightarrow H_\nu(K_j')
+\]
+over the working extension $K$. Here $K[t]_\nu$ has the
+test actions. The target dimension is at most $j$ by the
+filtration. The source is finite dimensional by the Koszul
+resolution of the two test relations. The map has matrix
+entries affine linear in the original splitting coordinates.
+Indeed lift representatives of a basis of Koszul cycles using
+the splitting modulo $K_j'$ and any fixed linear section on
+the underlying vector spaces. Taking the boundary and passing
+to its class in $H_\nu(K_j')$ gives exactly this affine rule.
+Its required rank is $h_0+\dim H_\nu(K_j')-h_j$.
+
+To impose this rank use a Grassmann chart for a subspace of the
+target of that dimension. Containment of the image in it is
+given by equations of bidegree at most $(1,1)$ in splitting
+and chart variables. The complementary lower rank bound is open.
+Altogether this uses $p=O(m^3)$ auxiliary variables and
+$2^{O(m^2)}$ choices of charts. The affine Segre estimate
+\cite[Lemma~3.1]{rational} bounds the number of rational
+splitting vectors in a projection of dimension $d$ by
+$\binom{d'+p}{p}q^d$, also over the present extension.
+This follows by projective Segre intersection, keeping only
+components meeting the open, then projecting and applying the
+degree bound for points in a finite grid.
+The chart and binomial costs give the asserted error.
+\end{proof}
+
+\section{The interpolation schedule}
+
+For a list of tuples $v=(\lambda,\mu,\ldots)$ of length $r-1$
+use evaluation
+\[
+       (t,X,Y,z_4,\ldots,z_r)\longmapsto
+                              (t,\lambda t,\mu t,\ldots)
+\]
+in copies of $K[t]/t^D$. A whole Frobenius orbit of size $m$
+can equally be viewed over $k$ as a single copy of
+$\F_{q^m}[t]/t^D$. For any prefix let $J_\pm^{\rm ev}$ be
+the images of $J_\pm$ there and put
+\[
+                        M=J_+^{\rm ev}/J_-^{\rm ev}.
+\]
+Appending one coordinate gives a surjection to the old $M$.
+The kernel is the quotient of the new-coordinate images of
+the two evaluation kernels on the old list. In fact a member
+projecting into $J_-^{\rm ev}$ may be corrected by an element
+of $J_-$ to project to zero, and the ambiguity is exactly the
+old evaluation kernel on $J_-$. The two new-coordinate images
+are ideals of $K[t]/t^D$, so this is a cyclic kernel in the
+new direction, possibly zero.
+
+For either endpoint ideal, retain the subspace $E$ of members
+vanishing on all old coordinates. This is itself an ideal.
+For $0\le j<D$ let $A_j$ be its initial space in degree $j$,
+dehomogenized at $t=1$, and write $a_j=\dim A_j$.
+These spaces are nested, and for $j+1<D$ each $A_{j+1}$
+also contains the products of $A_j$ by the affine coordinates.
+The dimensions $a_j$ are those at the start of the current
+block and will decrease after it.
+
+Set
+\[
+  c=\lceil(3r+6)\log_2(2D)\rceil,\qquad
+  m=\lceil D^{1/2}(\log(2D))^2\rceil,\qquad m_0=m-c.
+\]
+We henceforth take $D$ large enough that $m_0\ge m/2$.
+Use $b=\lceil L/m_0\rceil$ successive orbits of length $m$.
+For an unknown intermediate ideal retain at each stage its
+image modulo $J_-^{\rm ev}$ as the submodule $V$ of $M$.
+It determines the whole image by taking the preimage.
+The next orbit is chosen at this history.
+\begin{lemma}\label{choose}
+It is possible to satisfy \eqref{good}, with the first coordinates
+of all tuples distinct, and to make evaluation on the first
+$m_0$ members of the orbit have rank $\min(a_j,m_0)$ on every
+$A_j$ of both endpoint ideals.
+\end{lemma}
+\begin{proof}
+At the block start the spaces are defined over $k$.
+In each space take a $k$-subspace of dimension $\min(a_j,m_0)$.
+For a uniform tuple in $\F_{q^m}^{r-1}$, the probability
+that any nonzero polynomial in any of the chosen subspaces
+vanishes is at most
+\[
+                          2D^2 q^{m_0-m}
+\]
+by the polynomial zero bound. Otherwise the values of a basis
+in each subspace are $k$-independent. Evaluating at consecutive
+Frobenius conjugates starting with this tuple gives full rank
+on the first $\min(a_j,m_0)$ rows. This is the Moore determinant
+criterion, since a dependence of $h$ rows would give a nonzero
+linearized polynomial of degree at most $q^{h-1}$ vanishing on
+a space of $q^h$ elements.
+
+The probability of a proper subfield for $\lambda$ or equality
+with an old first coordinate is at most
+$m q^{-m/2}+bm q^{-m}$. For \eqref{good} the minor bound
+of Section~2 gives probability of failure at most $m(bmD)q^{-m}$,
+since $\dim V\le bmD$. These probabilities sum to less than
+one for large $D$.
+\end{proof}
+
+
+\section{Changes of profile inside an orbit}
+
+Call the first $m_0$ coordinates of each orbit good.
+Work at one endpoint and write $a'_j$ for the dimensions
+at the end of the entire orbit. The first $m_0$ coordinates
+act just as ordinary independent evaluations. To verify this,
+after $u\le m_0$ such coordinates the degree-$j$ initial space
+of the remaining kernel has dimension
+\begin{equation}\label{exact}
+                             (a_j-u)_+ .
+\end{equation}
+Indeed any surviving initial form must vanish on these coordinates.
+If $a_j>u$, all forms there vanishing on the coordinates lift:
+start with any lift in $E$ and correct its higher coefficients
+successively, using surjectivity of the evaluation on the
+higher initial spaces. If $a_j\le u$ no nonzero initial form
+can remain. This proves \eqref{exact}.
+
+For good coordinate $u$ numbered from $1$, the image of the
+preceding kernel in the new cyclic module has order
+\begin{equation}\label{threshold}
+               \min\big(\{j:a_j\ge u\}\cup\{D\}\big).
+\end{equation}
+At the first qualifying degree, the rank gain on initial forms
+and the lifting just proved produce a form having nonzero
+value in that degree. No smaller degree is possible.
+
+We must control how the remaining $c$ coordinates move the
+thresholds for \emph{later} orbits. Losing a few unrestricted
+coordinates at every degree separately could be too costly.
+The next estimate uses multiplication by an affine coordinate.
+
+\begin{lemma}\label{shift}
+For a full orbit as above,
+\[
+               \sum_{j<D}|a'_j-(a_j-m)_+|=O(c^3).
+\]
+\end{lemma}
+\begin{proof}
+If $a_j\le m_0$, then $a'_j=0$. Let $j_*$ be the first
+degree with $a_j>m_0$ and stop if there is none.
+Evaluation on $A_{j_*}$ on the whole orbit has rank at least
+$m-c$. On moving up one degree, the image contains both the
+previous image and its product by the diagonal matrix of the
+first coordinates. Over $k$ this is multiplication by
+$\lambda$ on $\F_{q^m}$. Since $\lambda$ has degree $m$,
+there is no proper nonzero invariant $k$-space.
+Thus the rank increases by at least one until full, so is full
+in every degree $j\ge j_*+c$ below $D$.
+In all those degrees successive correction of higher terms as
+in \eqref{exact} proves $a'_j=a_j-m$.
+
+There are at most $c$ intermediate degrees $j\ge j_*$.
+In each such degree the rank is between $m-c$ and $m$.
+Initial forms vanishing on the entire orbit thus have dimension
+between $a_j-m$ and $a_j-m+c$. When lifting them from $E$,
+the correction in each subsequent intermediate degree imposes
+at most $c$ extra linear conditions. Indeed choose initial lifts
+linearly and take the residue of their current coefficients
+modulo the evaluation image in the next degree. On its kernel
+choose corrections linearly and continue. Higher degrees of
+full rank cost nothing further.
+Consequently $a'_j$ differs from $(a_j-m)_+$ by at most
+$c+c^2$ in any of these degrees, as asserted.
+\end{proof}
+
+\begin{prop}\label{active}
+After the $b$ orbits the evaluation on $J_+$ is injective.
+The total number $s$ of nonzero cyclic kernels in the
+successive modules $M$ satisfies
+\[
+                               s\le B+O(bc^3).
+\]
+\end{prop}
+\begin{proof}
+By \eqref{exact} the dimensions drop by at least $m_0$ per
+orbit or reach zero, so the count $b$ ensures injectivity.
+
+For one endpoint and degree $j$, let $a^{(i)}$ denote its
+dimension after $i$ orbits. In the good positions of orbit
+$i+1$ mark those $u\le a^{(i)}$. We compare these markings
+on the global list with the marks obtained from the fixed
+initial interval
+\[
+                            \{1,\ldots,a^{(0)}\}.
+\]
+Let $\delta_i=|a^{(i+1)}-(a^{(i)}-m)_+|$.
+The number of differences on the good positions is at most
+$\sum_{i<b}\delta_i$. Indeed if $x,y$ are the current actual
+and reference remaining lengths, the number of differences
+on the first $m_0$ positions is at most
+\[
+    |\min(x,m)-\min(y,m)|=|x-y|-|(x-m)_+-(y-m)_+|.
+\]
+The reference updates by subtracting $m$ with cutoff at zero.
+The actual update has error $\delta_i$, so the bound telescopes.
+
+By Lemma~\ref{shift}, summed over all degrees and both
+endpoints this gives only $O(bc^3)$ differences.
+In a good position without a difference, the two orders
+\eqref{threshold} agree unless its global index belongs
+to the union in Theorem~\ref{main}. Equal orders give a zero
+cyclic kernel. There are only $bc$ further positions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At every history make one fixed choice as in Lemma~\ref{choose}.
+The images recorded at the end determine the ideal by
+Proposition~\ref{active}. There is no cost for the choices
+of tuples, since at a given history they are the same for all
+its completions.
+
+Specify the $0,1$ increments of the test length on all
+coordinates at cost $O(bm)$. Within one block the ambient
+surjections are fixed at its start. Proposition~\ref{block}
+bounds the branching at that history. Along each complete path
+the increments of the potential telescope, giving at most
+$B^2/4+O(Lbc^3+(bc^3)^2)$ by Proposition~\ref{active}.
+This bound on the pathwise sum suffices: keep only histories
+with a completion and use at each node its branching number
+times the largest subtree count as an upper bound on the
+number of leaves below it.
+Since $b=O(L/m)$, $c=O_r(\log(2D))$ and $L\gg_r D^2$,
+\[
+  Lbc^3+(bc^3)^2+
+            b\big(Dm^2+m^3\log(2+D+bm)\big)
+           =O_r\big(L^2D^{-1/2}(\log(2D))^2\big).
+\]
+For the $m^3$ term one uses
+$(\log(2D))^3=O(D^{1/2})$.
+This proves the result.
+\end{proof}
+
+\section{Reading the overlap}
+
+One may separate the degrees into consecutive intervals
+$[p_i,q_i]$ and use the estimate
+\[
+                    B\le\sum_i(a_{q_i}^+-a_{p_i}^-).
+\]
+The union formula avoids charging an index again when it
+reappears. In degree ranges with sustained small gaps it also
+gives $B\le\sum_j(a_j^+-a_j^-)$ there, and degrees with no gap
+may be discarded without regard to the sizes of the ideals.
+
+Here is an example where neither the full truncation nor
+the vector space estimate alone gives the sharp coefficient.
+Take $D\to\infty$ and let $d=\lfloor D/2\rfloor$.
+In the top degree $D-1$ choose a vector subspace $V$ of
+dimension $\lfloor L/2\rfloor$ containing all multiples in
+that degree of $t^d$. This is possible since those multiples
+have dimension $(2^{1-r}+o(1))L$. Let $J_+=(t^d)+V$ and
+choose $J_-=0$. Then $B=\lfloor L/2\rfloor$ although the
+length of the subquotient grows on the order of $D^r$.
+All subspaces of $V$ are ideals in the indicated interval,
+giving the matching leading count.
+
+\begin{thebibliography}{9}
+\bibitem{rational} Companion manuscript,
+\emph{Rational ideals by testing one more direction},
+\texttt{rational.tex}.
+\bibitem{adaptive} Companion manuscript,
+\emph{Choosing the next curve after the previous projections},
+\texttt{adaptive.tex}.
+\end{thebibliography}
+\end{document}
+

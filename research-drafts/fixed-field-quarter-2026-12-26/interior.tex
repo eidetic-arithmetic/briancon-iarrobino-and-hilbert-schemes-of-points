@@ -1,0 +1,709 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\V}{\mathcal V}
+\title{Two steps from the boundary\\
+\large Classification at the quarter exponent in three variables}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In three variables the socle fraction at maximum leading
+dimension or logarithmic count can be anywhere between a quarter
+and a half. We classify the intermediate families. Two successive
+socle deletions, or two multiplications of the kernel by the maximal
+ideal, reach an endpoint where every positive Betti number is
+asymptotically maximal. The two orientations have explicit and
+usually different numerical signatures. Over the endpoint the
+parameters lie in two successive Grassmannians and each contributes
+its full leading dimension. Both orientations occur at every
+interior fraction over every finite field. The proof uses the long
+Smith factors of a random relation matrix and a restriction argument
+for its linear coefficients.
+\end{abstract}
+
+\section{Statement}\label{sec:main}
+Let $R=k[[x,y,z]]$, $\m=(x,y,z)$, $F=R^e$,
+$I\subseteq F$ of colength $n$, and
+\[
+      d=(6n/e)^{1/3},\qquad \Lambda=ed^2/2,\qquad n/e\to\infty .
+\]
+For a kernel $K$ put $g(K)=\mu(K)=\dim K/\m K$ and
+$s(K)=\dim\soc(F/K)$. Cost is dimension in geometry or
+logarithmic count to base $q$ over $\F_q$.
+By \cite{fixed,spectrum} the maximum cost is
+$(1/4+o(1))\Lambda^2$ and the possible limits of
+$s(I)/\Lambda$ at the maximum are exactly $[1/4,1/2]$.
+At that maximum \cite{pressure} gives $g(I)=s(I)+o(\Lambda)$
+and
+\begin{equation}\label{eq:pressure}
+  L=I:\m,\qquad J=\m L,\qquad
+       \dim J/\m I=o(\Lambda),\quad g(L)=2s(I)+o(\Lambda).
+\end{equation}
+In fact $J:\m=L$ since $\m L\subseteq I$.
+We have $J\subseteq I\subseteq L$, and $s(J)=g(L)$.
+
+Here and below a limiting assertion at the maximum means
+that every fixed violation has cost at most
+$(1/4-\epsilon)\Lambda^2$ for some $\epsilon>0$ and all
+sufficiently large indices. Work on strata with $s(I)/\Lambda\to c$.
+The estimates are uniform over fields and ranks. In applications
+one can prescribe the integer statistics on largest strata,
+since all lists used have polynomially many choices.
+A sequence of violations with costs tending to the maximum
+would suffice to disprove any assertion.
+
+\begin{theorem}\label{thm:main}
+Let $1/4\le c<1/2$ and put
+\[
+       t=1/2-c,\qquad a=1-t,\qquad
+       v=3t+(1-6t)_+,\qquad D_j=\binom{j+2}2 .
+\]
+At the maximum one has, as an unordered pair,
+\begin{equation}\label{eq:pair}
+             \{s(L)/\Lambda,\ g(J)/\Lambda\}
+                       \ \longrightarrow\ \{a,v\}.
+\end{equation}
+In particular $v<a$ for $0<t<1/4$. The following descriptions
+apply according to which statistic is asymptotic to $a\Lambda$.
+\begin{enumerate}
+\item If $s(L)\sim a\Lambda$ put $M=L:\m=I:\m^2$. Then
+\[
+     \m^2 M\subseteq J\subseteq I\subseteq L\subseteq M,\qquad
+           g(M)\sim\Lambda,\qquad \dim L/\m M\sim t\Lambda.
+\]
+For every fixed $j\ge0$ one has
+\begin{equation}\label{eq:layers}
+          g(\m^j L)/\Lambda\longrightarrow
+                      \min(D_j t,1)+(1-D_{j+1}t)_+ .
+\end{equation}
+\item If $g(J)\sim a\Lambda$ put $H=\m J$. Then
+\[
+ H\subseteq J\subseteq I\subseteq L\subseteq H:\m^2,\qquad
+          s(H)\sim\Lambda,\qquad \dim J/H\sim a\Lambda .
+\]
+Formula \eqref{eq:layers} holds with $s(J:\m^j)$ in place
+of $g(\m^j L)$. Also $s(\m^2 I)\sim\Lambda$.
+\end{enumerate}
+The endpoint $M$ or $H$ costs $o(\Lambda^2)$.
+In the first case choose $L/\m M\subset M/\m M$ and in
+the second choose $J/H\subset\soc(F/H)$. Finally choose
+$I/J\subseteq L/J$. The two plane choices contribute,
+respectively,
+\begin{equation}\label{eq:costs}
+              (t(1-t)+o(1))\Lambda^2,\qquad
+                         (c^2+o(1))\Lambda^2 .
+\end{equation}
+Both descriptions apply at $c=1/4$ and both orientations occur
+at each $1/4<c<1/2$, even with exact socle dimension
+$b$ for every $b/\Lambda\to c$.
+\end{theorem}
+
+At the right endpoint $c=1/2$ the single deletion already
+satisfies $g(L)\sim\Lambda$ and $s(\m I)\sim\Lambda$
+by \cite[Theorem 3.1]{blocks}. In $r\ge4$ variables this is
+the only maximizing fraction \cite[Theorem 1.1]{spectrum}.
+In every case the endpoint property forces all positive Betti
+numbers by \cite[Theorem 1.1]{betti}. It permits variation of the
+endpoint with the kernel. The assertions about plane costs
+mean that each is an upper bound and any fixed normalized loss
+in either is impossible in a maximizing family.
+
+\subsection{Reduction to one inequality}
+With the ranks in \eqref{eq:pressure} fixed, the last plane
+costs at most $c^2\Lambda^2+o(\Lambda^2)$. Thus the possible
+$L$, equivalently the possible $J$, must cost at least
+\[
+                (1/4-c^2-o(1))\Lambda^2
+                    =(t(1-t)-o(1))\Lambda^2 .
+\]
+The two upper tails \cite[Theorem 2.1]{blocks} imply
+$s(L),g(J)\le(a+o(1))\Lambda$. We will prove
+\begin{equation}\label{eq:target}
+               \max\{s(L),g(J)\}\ge(a-o(1))\Lambda.
+\end{equation}
+Once this is done, $L$ or $J$ is on a maximizing upper tail,
+and the two statements follow by the equality case there and
+a further multiplication estimate. The proof of
+\eqref{eq:target} works over finite fields. All its conclusions
+are rank and length tests on finite truncations defined over
+the integers, so their uniform savings transfer to arbitrary
+algebraically closed fields by Lang--Weil on fixed strata and
+spreading out, as in \cite[\S4]{spectrum}.
+
+\section{Linear matrices in three variables}\label{sec:pencils}
+For a $b$ by $b$ matrix of linear forms $xA+yB+zC$, call
+the spans of the rows of $A,B,C$ together and of their columns
+together its two supports. Rank without further qualification
+means rank over $k(x,y,z)$.
+
+\begin{lemma}\label{lem:linear}
+The number of matrices of rank at most $k_0$ over $\F_q$ is
+at most
+\begin{equation}\label{eq:linear}
+           q^{4bk_0-k_0^2+O(\log(2+b))},\qquad 0\le k_0\le b.
+\end{equation}
+If both supports have dimension at least $k_0+\delta b$,
+the exponent decreases by $\Omega_\delta(b^2)$ for large $b$.
+\end{lemma}
+\begin{proof}
+Put $u=b-k_0$. First consider the pencil $A+yB$.
+There exist spaces $L_0,R_0$ of dimensions $l+u,l$ with
+$A L_0+B L_0\subseteq R_0$. Indeed take $W$ spanned over
+the ground field by the coefficient vectors of all polynomial
+kernel elements. Equating coefficients, including both end
+equations, gives $AW=BW$. The restriction of the pencil
+to $W$ has rank $\dim AW$, by specialization at zero and
+containment. Its kernel over $k(y)$ is the entire rational
+kernel, by clearing denominators. Hence $\dim W-\dim AW\ge u$.
+Take $R_0=AW$ and shrink $W$ to a suitable $L_0$.
+
+Fix $A$ of rank $s=k_0-\xi$. For $\alpha=\dim A L_0$
+the pair costs at most
+\[
+    (l+u)(b-s-l-u+\alpha)+\alpha(s-\alpha)
+                       +(l-\alpha)(b-l)+O(1)
+\]
+in base-$q$ logarithm. Choose $L_0\cap\ker A$, its image
+$AL_0$ and a graph, then $R_0$. The condition on $B$ costs
+$(l+u)(b-l)$ independent equations. Writing $d'=l-\alpha$,
+one has $0\le d'\le\xi$. Thus for fixed integer data the
+remaining parameter count for $B$ is at most
+\[
+          bk_0+u\xi+d'(\xi-d')+O(1)\le
+                              bk_0+u\xi+\xi^2/4+O(1).
+\]
+Use this for $B,C$ separately and add $2bs-s^2+O(1)$ for $A$.
+The resulting bound is
+$4bk_0-k_0^2-\xi^2/2+O(\log(2+b))$ including the integer choices.
+
+For the strict assertion we may assume $\xi$ sufficiently
+small compared to $\delta b$. Put $A$ in block form with
+identity of size $s$ and zeros. For $D=B,C,B+C$ the Schur
+complement of $A+yD$, divided by $y$, has generic rank at most
+$\xi$. Its constant coefficient $D_{22}$ has rank at most
+$\xi$, and the next coefficient $-D_{21}D_{12}$ has rank
+at most $2\xi$. Indeed any matrix series of rank at most
+$\xi$ acts modulo $y^2$ with rank at most $2\xi$ over $k$
+by Smith form, and this coefficient is a submatrix of that
+action. Subtracting the three identities gives
+\begin{equation}\label{eq:mixed}
+                 \rk(B_{21}C_{12}+C_{21}B_{12})\le6\xi .
+\end{equation}
+The two support hypotheses force some lower-left and some
+upper-right block to have rank at least $(\delta b-2\xi)/2$,
+using the combined images modulo the first $s$ coordinates
+and their transposes. After interchanging $B,C$ and possibly
+adding one to the other we can require
+$\rk B_{21},\rk C_{12}\ge\delta b/10$. Indeed if both large
+blocks come from $B$ and $C_{12}$ has small rank, use $B+C$
+in place of $C$. These finitely many changes preserve the
+original rank condition.
+
+In the product of the two pencil loci, with $A,B$ fixed,
+act on $C$ by block diagonal matrices on the left and right
+with diagonal pairs $(G^{-1},1)$ and $(G,H)$, where
+$G\in\GL_s$, $H\in\GL_{b-s}$. This preserves $A$ and the
+rank condition on $C_{12}$. Take $G,H$ independent uniform.
+Except with probability $q^{-\Omega_\delta(b^2)}$ the product
+$R'=B_{21}G^{-1}C_{12}$ has rank at least $\delta b/30$.
+Indeed for a free matrix in place of $G^{-1}$ this is the
+usual rank bound on a rectangle with both side lengths at
+least $\delta b/10$, and conditioning on invertibility costs
+a bounded factor. Given such $G$, the probability that
+$R'H+C_{21}GB_{12}$ has rank at most $6\xi$ is again
+$q^{-\Omega_\delta(b^2)}$, by projecting to independent rows
+of $R'$ and using a free matrix before conditioning.
+Averaging this bijective action bounds the fraction satisfying
+\eqref{eq:mixed}. This proves the saving.
+\end{proof}
+
+\section{The first relations of the dual}\label{sec:relations}
+Assume $s(L)\le(a-\delta)\Lambda$ on a maximal sequence,
+for some fixed $\delta>0$. Write
+\[
+    A=F/I,\quad M_0=A^*,\quad X=M_0/\m M_0,\quad
+    u=s(L)=\dim\m M_0/\m^2M_0,\quad
+    \kappa=c-t=2c-1/2 .
+\]
+Let $V$ be the three-space of linear forms. For any subspace
+of $V\otimes X$ write $\supp$ for the span in $X$ of all its
+coefficient vectors. Put
+\[
+        R_1=\ker(V\otimes X\longrightarrow\m M_0/\m^2M_0).
+\]
+We will need the following assertion on the support after
+removing a small part of $X$.
+
+\begin{prop}\label{prop:support}
+Under the preceding hypothesis $\kappa>0$ and
+\begin{equation}\label{eq:support}
+                 \dim\supp R_1=(\kappa+o(1))\Lambda
+\end{equation}
+at the maximum. Fix $0<\eta<\min(\kappa/3,t/5)$ and
+$m_0=\lfloor\eta\Lambda\rfloor$. We can retain a family
+of full leading cost in which at least a $q^{-o(\Lambda^2)}$
+fraction of the codimension $m_0$ subspaces $X_0\subseteq X$
+satisfy both
+\begin{equation}\label{eq:robust}
+ \begin{split}
+ \dim\im(V\otimes X_0\to\m M_0/\m^2M_0)&=u-o(\Lambda),\\
+ \dim\supp(R_1\cap(V\otimes X_0))&=(\kappa-\eta+o(1))\Lambda .
+ \end{split}
+\end{equation}
+\end{prop}
+
+\subsection{Discarding late generators}
+By \cite[Theorem 4.1]{fixed} the length beyond depth
+$\lfloor d\rfloor$ is $o(n)$ on a subfamily of full leading
+cost. Choose $D\sim d$ with $\dim\soc(\m^D A)=o(\Lambda)$,
+by applying \cite[Lemma 2.2]{fixed} to that tail a further
+$o(d)$ steps later. The choice can be uniform on retained
+strata. Lift a minimal list of generators of $(\m^D A)^*$ to
+$M_0$, and let $H_0$ be their generated submodule. It costs
+$o(\Lambda^2)$ to record $H_0$ by the small type bound
+\cite[\S3]{common} on its dual quotient. The images of the
+lifts in $X$ are independent by the surjection on tops.
+Consequently $H_0\cap\m M_0=\m H_0$.
+
+Fix this record on a largest class. We can recover $M_0$ by
+inverse image from
+\[
+     M'=M_0/H_0\subseteq
+        W=\big((F/\m^D F)^*+H_0\big)/H_0 .
+\]
+Indeed the chosen translates span the restriction to $\m^D A$.
+The first two layer dimensions change by $o(\Lambda)$, since
+$\m H_0$ contributes at most $3\mu(H_0)$ to the second one.
+Write $X'=M'/\m M'$ and $R'_1$ for its relation space.
+The projection $V\otimes X\to V\otimes X'$ carries $R_1$
+onto $R'_1$, since the removed part of the second layer is
+precisely the image of the removed top multiplied by $V$.
+Set $b=\dim X'=(c+o(1))\Lambda$, again fixing the integer.
+This quotient step keeps the relation map on the smaller top.
+
+\subsection{Incidence with a random matrix}
+Use the matrix incidence \cite[Theorem 1.1]{capped} on $W$
+with a $b$ by $b$ matrix $P$ of uniform independent series.
+It suffices to take coefficients to any depth at least $D$.
+Count pairs consisting of $P$ and a generating list of length
+$b$ of one of the retained $M'$, annihilated by $P$, dividing
+the count by the number of all $P$. Each module contributes
+between $\prod_{i\ge1}(1-2^{-i})$ and one, since the number
+of generating lists cancels the $b\dim M'$ conditions on the
+rows up to this factor. The normalized count thus has logarithm
+$(1/4+o(1))\Lambda^2$. Conditional on a generating list the
+rows are independent uniform relations. In the basis of $X'$
+from that list the constant term of $P$ vanishes and the rows
+of the linear part $P_1$ are uniform independent elements of
+$R'_1$. Indeed every linear relation lifts by subtracting
+terms of order at least two, since those translates of the
+list span $\m^2 M'$.
+
+For any fixed $P$ the number of possible lists is at most
+$q^{\nu_W(P)}$ where $\nu$ is nullity. With $w_i$ the
+generic-line Smith column lengths of $P$, set
+$A_D=\sum_{i=1}^D w_i$. By the subquotient inequality,
+duality and \cite[Lemma 5.1]{contact},
+\begin{equation}\label{eq:null}
+                  \nu_W(P)\le e D_{D-1} A_D
+                                 =(1+o(1))\Lambda A_D.
+\end{equation}
+Here transpose preserves the Smith lengths. By
+\cite[Theorem 1.2]{contact} the probability that $A_D\ge z$
+is at most $q^{-(1-o(1))z^2}$ when $z\to\infty$, uniformly
+in its ratio to $b$. Thus in the normalized count one must have
+$A_D=(1/2+o(1))\Lambda$ outside a strict saving. Values
+$z=o(\Lambda)$ are immediate from \eqref{eq:null}, and
+$z/\Lambda\to\infty$ is negligible by the same quadratic bound.
+There are only polynomially many integer values.
+By \cite[Corollary 4.2]{plane}, on the central range we also
+have $\sum_{i=3}^D w_i=o(\Lambda)$ outside a strict saving.
+It follows that
+\begin{equation}\label{eq:smith}
+       w_1=b,\qquad w_2=(t+o(1))\Lambda,\qquad
+           k_0=\rk P_1=b-w_2=(\kappa+o(1))\Lambda .
+\end{equation}
+We first impose fixed tolerances and then pass to a sufficiently
+slow diagonal choice.
+
+Requiring zero constant term and using Lemma~\ref{lem:linear}
+already costs
+\[
+                b^2+3b^2-4bk_0+k_0^2
+                    =(2b-k_0)^2=(1/4+o(1))\Lambda^2
+\]
+in negative logarithmic probability, up to lower order errors.
+Any further fixed quadratic saving in the count of $P_1$
+would therefore contradict maximality, by \eqref{eq:null}
+and \eqref{eq:smith}. In particular one support of $P_1$ has
+dimension $k_0+o(\Lambda)$ except at a strict saving.
+
+\subsection{From rows of a matrix to a whole relation space}
+\begin{proof}[Proof of Proposition~\ref{prop:support}]
+Since $u\le(a-\delta)\Lambda$,
+\[
+      \dim R'_1=3b-u+o(\Lambda)\ge(\kappa+\delta+o(1))\Lambda .
+\]
+Also $c>\kappa$. Conditional on any generating list, the rank
+of the $b$ sampled rows as a list in $V\otimes X'$ is therefore
+at least $(\kappa+\delta_0)\Lambda$ for some $\delta_0>0$,
+except with probability $q^{-\Omega(\Lambda^2)}$ by the
+ordinary rank count. This is the dimension of the joint
+\emph{column} support of $P_1$, seen by concatenating the
+three coefficient matrices horizontally. Hence the joint
+\emph{row} support $Y$ has dimension
+$y=(\kappa+o(1))\Lambda$. This support contains the three
+coefficients of each sampled row. The case $\kappa=0$ is
+impossible since the sampled rows lie in $V\otimes Y$.
+
+The full support of $R'_1$ has the same dimension to leading
+order. Indeed while the current sampled support is at least
+$\epsilon\Lambda$ short of the full one, the conditional
+probability that the next row fails to enlarge it is at most
+$q^{-\epsilon\Lambda/3}$. The image of $R'_1$ in the quotient
+tensor has dimension at least a third of the missing support.
+If the full support were larger by a fixed fraction of
+$\Lambda$, ending at dimension $y$ would require a fixed
+positive fraction of the $b$ steps to fail with such a gap
+since $b-y\sim t\Lambda$. Sum over at most $2^b$ choices of steps.
+This gives a strict saving. Pulling back to $X$ adds at most
+$\mu(H_0)=o(\Lambda)$ to the support, proving \eqref{eq:support}.
+
+Now choose a uniform codimension $m_0$ subspace $X'_0\subset X'$
+independently, using the basis given by the list.
+With probability $1-o(1)$ the projection $Y\to X'/X'_0$
+is onto, since $y-m_0$ grows linearly. Write $Y_0=Y\cap X'_0$.
+Outside a strict saving in the normalized count of these pairs,
+the sampled rows project onto $V\otimes(Y/Y_0)$ up to
+codimension $o(\Lambda)$, and the combinations vanishing there
+have coefficient support of dimension $y-m_0-o(\Lambda)$.
+Here is a count that does not require independence after
+conditioning on $Y$. First choose $Y$ and then allow the three
+$b$ by $y$ coefficient matrices to be completely free. The
+cost
+\[
+               y(b-y)+3by+O(1)=4bk_0-k_0^2+o(\Lambda^2)
+\]
+retains the equality scale of \eqref{eq:linear}. For each
+fixed $Y,X'_0$ as above, the quotient columns form a free
+$b$ by $3m_0$ matrix in this upper count. Given those columns,
+the combinations vanishing there have a space of coefficients
+of dimension at least $b-3m_0$. Apply an independent one of
+the remaining three blocks of $y-m_0$ columns to this space.
+It gives a free matrix of at least $b-3m_0$ rows and $y-m_0$
+columns. Both rank tests lose a fixed quadratic amount for
+each fixed proportional defect, since
+$b-3m_0>y-m_0$ by a fixed multiple of $\Lambda$. This proves
+the two assertions by averaging over $X'_0$.
+
+The first assertion implies that restricting the full relation
+map to $V\otimes X'_0$ misses at most $o(\Lambda)$ dimensions
+of its image, by quotienting out $R'_1$. The second gives the
+lower estimate on the support of the restricted kernel.
+The upper estimate follows from \eqref{eq:support} on the
+smaller top and surjectivity of $Y\to X'/X'_0$.
+For the inverse image $X_0$ in $X$, the intersection of $R_1$
+with $V\otimes X_0$ projects onto the corresponding intersection
+for $R'_1$. The change in support and image dimensions is
+$o(\Lambda)$. The fraction of codimension $m_0$ planes in $X$
+containing the lost top of dimension $\mu(H_0)$ is at least
+$q^{-m_0\mu(H_0)-O(1)}=q^{-o(\Lambda^2)}$.
+
+Finally, each module had comparable weight in the normalized
+count. The good pairs above account for a fraction tending to
+one after taking the error tolerances to zero sufficiently
+slowly. Thus on a subfamily of full cost the conditional
+fraction giving the module properties is bounded below by
+a positive constant before passing to the inverse image.
+This proves \eqref{eq:robust}.
+\end{proof}
+
+\section{The support forces a large neighboring invariant}\label{sec:force}
+We continue in the case $u\le(a-\delta)\Lambda$.
+For fixed $L$ put
+\[
+     C=L/J,\quad E=C^*,\quad U=\soc(F/L),\qquad
+     \Phi:V\otimes E\longrightarrow U^* ,
+\]
+where $\Phi$ is the transpose pairing given by the three maps
+from $U$ to $C$ multiplying lifts by the variables. Each
+$I$ over $L$ determines the subspace
+$X=(I/J)^\perp\subset E$, identified with the top of $M_0$.
+The map $\Phi$ on $V\otimes X$ is onto by $I:\m=L$,
+and its kernel is $R_1$ by duality with multiplication.
+Conversely these data determine $I$.
+
+We can fix $L$ with a full leading cost of choices of $X$
+satisfying Proposition~\ref{prop:support}. The upper bound on
+the number of admissible bases is essential here.
+For each $L$ occurring in the family, the test $I:\m=L$
+on a quotient frame $C\to k^{s(I)}$ is injectivity of the
+three product maps combined into $U\to(k^{s(I)})^3$.
+One witness for this and the frame rank gives at least
+\[
+        q^{s(I)(g(L)-s(I))-O(\Lambda)}
+\]
+kernels, by \cite[Lemma 2.2]{pressure} on the product of
+witnessing minors and division by the frame count. Each kernel
+recovers $L$ and has colength $n$. By the unrestricted
+quarter bound the cost of the bases is at most
+$(1/4-c^2+o(1))\Lambda^2$. Hence some fixed $L$ carries
+$q^{c^2\Lambda^2-o(\Lambda^2)}$ good planes $X$.
+
+Count flags $X_0\subset X$ from \eqref{eq:robust}.
+Both the cost of choosing $X$ and the conditional cost of
+choosing $X_0$ are the respective full Grassmannian dimensions
+up to $o(\Lambda^2)$. Counting in the reverse order, fix
+one $X_0$ with at least
+\begin{equation}\label{eq:extensions}
+                   q^{m_0(\dim E-\dim X)-o(\Lambda^2)}
+\end{equation}
+good extensions $X$. Set
+\[
+       Y_0=\supp\ker(\Phi|_{V\otimes X_0}),\qquad
+       X_0=Y_0\oplus Z,\qquad E=X_0\oplus F_0 .
+\]
+Thus $\dim Y_0=(\kappa-\eta+o(1))\Lambda$ and
+$\dim Z=(t+o(1))\Lambda$. By definition the images of
+$V\otimes Y_0$ and $V\otimes Z$ are disjoint and $\Phi$
+is injective on the second space. Their sum has codimension
+$o(\Lambda)$ in $U^*$. Take a linear map $\pi:U^*\to V\otimes Z$
+inverse on the second image and zero on the first.
+
+\begin{lemma}\label{lem:scalar}
+The map
+\[
+       F_0\longrightarrow(\End(V)/k\,1)\otimes Z,\qquad
+       f\longmapsto [v\mapsto\pi\Phi(v\otimes f)]
+\]
+has rank $o(\Lambda)$.
+\end{lemma}
+\begin{proof}
+Write a good extension as $X=X_0\oplus P$ for an $m_0$-plane
+$P\subset F_0$. The kernel $K$ of $\Phi$ on $V\otimes X$
+projects onto $V\otimes P$ up to codimension $o(\Lambda)$
+by the image estimate of \eqref{eq:robust}. Its support contains
+$Y_0$ and so has projection to $Z\oplus P$ of dimension at
+most $m_0+o(\Lambda)$ by \eqref{eq:support}. The projection
+to $P$ has dimension at least $m_0-o(\Lambda)$, since its
+tensor with $V$ contains the indicated projection of $K$.
+Thus after quotienting $Z$ by a subspace $Z_0$ of dimension
+$o(\Lambda)$, the support in $(Z/Z_0)\oplus P$ is contained
+in the graph of a map $f_P:P\to Z/Z_0$. Indeed kill the
+kernel of its projection to $P$ and extend the graph map
+from that projected subspace.
+
+Apply $\pi\Phi$ to the relations in $K$. On their projection
+to $V\otimes P$, its restriction there agrees with
+$-1\otimes f_P$ modulo $V\otimes Z_0$. Hence for any lift
+of $f_P$ the difference on $V\otimes P$ has rank $o(\Lambda)$.
+Taking the three basis inputs gives rank $o(\Lambda)$ on
+$P$ for the displayed map in the lemma. Were its rank on
+$F_0$ at least $\epsilon\Lambda$, the number of such $P$
+would fall short of \eqref{eq:extensions} by a fixed quadratic
+amount. This follows from the rectangular rank count on
+$m_0$ independent random columns, conditioning on a frame.
+\end{proof}
+
+Pass to a quotient $Z'$ of $Z$ losing $o(\Lambda)$ dimensions
+so that $\pi\Phi$, followed by the quotient, is $1\otimes b_0$
+for a surjection $b_0:E\to Z'$. Indeed take a complement to
+the scalars in $\End(V)$ and kill the coefficient span in $Z$
+of the error from Lemma~\ref{lem:scalar}. This costs at most
+eight times its rank. On $V\otimes Z$ the original composite
+is the identity. Dualizing, for $Q=\im b_0^*\subseteq C$ the
+joint map $U\to V^*\otimes C$ has image containing
+$V^*\otimes Q$, and $\dim Q=(t+o(1))\Lambda$.
+
+For each $q_0\in Q$ every variable kills $q_0$ under the
+maps $C\to\m L/\m J$ on lifts. Indeed to test $x_i$ choose
+a different $x_j$ and realize $q_0$ in slot $j$ and zero in
+the other slots of the map from $U$. Commuting $x_i$ past
+$x_j$ on that lift proves the assertion. Let $J'$ be the
+inverse image of $Q$ in $L$. Thus $\m J'=\m J$.
+Moreover
+\[
+     s(J')\ge\dim C-\dim Q+3\dim Q
+                 =(2c+2t+o(1))\Lambda\sim\Lambda .
+\]
+The two contributions are $L/J'$ and the preimages in $U$ of
+the three slots. Since $J'$ has colength $n+O(\Lambda)$,
+the surface bound and \cite[Theorem 1.1]{betti} give
+$g(J')\sim\Lambda$. Therefore
+\[
+                   g(J)=g(J')-\dim Q=(a+o(1))\Lambda .
+\]
+This proves \eqref{eq:target} by contradiction with any
+fixed violation on both sides.
+
+\section{Further layers and both orientations}\label{sec:layers}
+We need one consequence of the individual Betti bound.
+In the next lemma allow any fixed $r\ge2$, writing
+$d=(r!n/e)^{1/r}$, $\Lambda=rn/d$,
+$D_i=\binom{i+r-1}{r-1}$, and $S_i$ for forms of degree $i$.
+
+\begin{lemma}\label{lem:poly}
+Let $B$ be a kernel in $F$ of colength $n+O(\Lambda)$ or
+the dual of a quotient of $F$ of that length. Suppose
+$\mu(B)\sim\Lambda$. For every nonzero form $f\in S_i$ of
+fixed degree, multiplication
+\[
+        B/\m B\longrightarrow \m^i B/\m^{i+1}B
+\]
+has rank $\Lambda+o(\Lambda)$, uniformly over $f$ and the field.
+If $P$ is a random plane of dimension $(t+o(1))\Lambda$ in
+$B/\m B$, and $B'$ is its preimage, then for each fixed $j$
+\begin{equation}\label{eq:shadow}
+        \mu(\m^j B')/\Lambda=
+            \min(D_jt,1)+(1-D_{j+1}t)_++o(1)
+\end{equation}
+outside a strict quadratic saving in the plane count or dimension.
+\end{lemma}
+\begin{proof}
+All $\mu(\m^lB)$ are $\sim\Lambda$ for fixed $l$ by
+\cite[Theorem 1.1]{betti}, using the colon operation on the
+dual side. Use lowest-degree-first initial terms for a kernel
+and the reverse order on the dual basis of a finite truncation
+for a dual quotient. Let $B_0$ be the resulting monomial module.
+In the second case it is the dual of the initial quotient,
+by echelon duality. One has $\mu(B_0)\sim\Lambda$ by
+semicontinuity and the surface bound. Moreover
+\[
+        \m^{i+1} B_0\subseteq\operatorname{in}(\m^{i+1} B)
+\]
+with length difference $o(\Lambda)$. Indeed a surviving leading
+monomial product or contraction is the leading term of the
+corresponding action on a lift. The difference of the lengths
+is controlled by the sums of the first $i+1$ layer dimensions
+for $B$ and $B_0$, all $\sim\Lambda$.
+
+Let $x^\alpha$ be the first monomial of $f$ in the primal
+order. On the monomial module it has rank $\Lambda+o(\Lambda)$
+between the stated layers by composition of the variable
+maps of \cite[Theorem 1.1]{betti}. Their dimensions are all
+$\Lambda+o(\Lambda)$. Thus the products or contractions of
+at least $\Lambda-o(\Lambda)$ monomial generators give distinct
+terms outside $\operatorname{in}(\m^{i+1}B)$. On lifting and
+multiplying by $f$ they are still first terms. For contractions,
+if $g$ is the leading dual term and $g-\alpha$ survives, all
+other surviving targets are earlier in the primal order, hence
+later in the dual order, by multiplicativity. The independent
+classes prove the rank assertion.
+
+Apply \cite[Lemma 5.1]{betti} to multiplication with fixed
+factor $S_j$ and $\rho=1/D_j$. The rank bound for even one
+nonzero form gives the expansion inequality on each nonzero
+subspace of $S_j$. It follows that
+$\dim S_jP=(\min(D_j t,1)+o(1))\Lambda$ in the $j$-th layer,
+and similarly at $j+1$. Filtering $\m^j B'/\m^{j+1}B'$
+at $\m^{j+1}B$ gives exactly
+\[
+          \mu(\m^jB')=\dim S_jP+\mu(\m^{j+1} B)-\dim S_{j+1}P .
+\]
+This proves \eqref{eq:shadow}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use \eqref{eq:target}, passing to strata fixing the side
+that reaches $a\Lambda+o(\Lambda)$. On the first side the
+distinct $L$ attain the upper tail at socle fraction $a$.
+By \cite[Theorem 3.1]{blocks} their $M=L:\m$ have
+$g(M)\sim\Lambda$ and cost $o(\Lambda^2)$.
+Now $L/\m M$ has dimension $g(M)-s(L)\sim t\Lambda$ and
+its entire Grassmannian costs $(t(1-t)+o(1))\Lambda^2$.
+Any exceptional set of the planes from Lemma~\ref{lem:poly}
+therefore loses a fixed quadratic amount even after including
+the last plane. This proves \eqref{eq:layers} with $B=M$,
+$B'=L$. In particular $g(J)/\Lambda\to v$ at $j=1$.
+
+On the second side the distinct $J$ attain the upper tail at
+relation fraction $a$. The same theorem gives $s(H)\sim\Lambda$
+with $H=\m J$ of cost $o(\Lambda^2)$. The choice of
+$J/H\subseteq\soc(F/H)$ has dimension $g(J)\sim a\Lambda$
+as a plane. Put $B=(F/H)^*$, $B'=(F/J)^*$. Then $B'/\m B$
+is the annihilator of that plane in the dual of the socle
+and has dimension $\sim t\Lambda$. Apply Lemma~\ref{lem:poly}
+to see \eqref{eq:layers} for
+$\mu(\m^j B')=s(J:\m^j)$. In particular $s(L)/\Lambda\to v$.
+Also $\dim H/\m^2I\le3\dim J/\m I=o(\Lambda)$, giving the
+assertion on $s(\m^2I)$. The inclusions follow from the indicated
+colon and product identities. This proves \eqref{eq:pair}
+and \eqref{eq:costs}, since $t(1-t)+c^2=1/4$.
+At $t=1/4$ one has $a=v=3/4$, so both arguments apply.
+
+It remains to realize both orientations at the interior fractions.
+For the first use \cite[\S6]{spectrum} with exact socle
+dimension $b$ and first plane of dimension $\lfloor t\Lambda\rfloor$.
+After deleting the socle, the nonpure degree $k$ space modulo
+that first plane lies in $\soc(F/L)$, since all its products
+belong to the nonpure degree $k+1$ layer already deleted or
+already zero. Its dimension is $(1-t+o(1))\Lambda$.
+The maximum cost in that construction forces the first orientation.
+
+For the second use the exact type construction of
+\cite[\S7.1]{contact} with $j=1$ and $v'$ copies of
+$R/\m^2$, where $v'/\Lambda\to t$. Denote its outer kernel
+by $J_0$. Then
+\[
+           J_0/I\simeq
+           \big(k^{b-v'}\oplus (R/\m^2)^{v'}\big)^*
+\]
+contains the entire socle, so $J_0/L$ is trivial of dimension
+$3v'$. In particular
+$\m^2J_0\subseteq J=\m L\subseteq\m J_0$ and
+$\m J\subseteq\m^2J_0$. The first two layers of $J_0$
+each have dimension $\Lambda+o(\Lambda)$ by the lexicographic
+shadow estimate there. Thus
+\[
+  g(J)\ge\dim J/\m^2J_0
+      =\dim J_0/\m^2J_0-3v'-g(L)=(1-t+o(1))\Lambda
+\]
+on the maximizing family, by \eqref{eq:pressure}.
+This realizes the second orientation. Both constructions have
+full top and attain the quarter over each finite field and
+in geometry.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{betti} \emph{Betti numbers on the two upper tails},
+\texttt{betti.tex}.
+\bibitem{blocks} \emph{Large socles and large relation spaces},
+\texttt{blocks.tex}.
+\bibitem{capped} \emph{Counting submodules with a bound on generators},
+\texttt{capped.tex}.
+\bibitem{common} \emph{One power for both sides of a Hankel pairing},
+\texttt{common-power.tex}.
+\bibitem{contact} \emph{The order of a multivariable determinant},
+\texttt{contact.tex}.
+\bibitem{fixed} \emph{The sharp count of finite local algebras},
+\texttt{fixed-fields.tex}.
+\bibitem{plane} \emph{A plane determinant with prescribed residue data},
+\texttt{plane-determinants.tex}.
+\bibitem{pressure} \emph{Socle deletion at the arithmetic maximum},
+\texttt{pressure.tex}.
+\bibitem{spectrum} \emph{The socle sizes at the sharp Hilbert exponent},
+\texttt{spectrum.tex}.
+\end{thebibliography}
+\end{document}

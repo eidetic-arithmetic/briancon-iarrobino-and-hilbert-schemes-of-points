@@ -1,0 +1,883 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\im}{im}
+\title{The order of a multivariable determinant\\
+\large Sharp codimensions, probabilities over fixed finite fields and the socle profile of an ordinary truncation}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a square matrix over a power series ring in at least three
+variables we determine the exact codimension of vanishing of its
+determinant through any prescribed order. An optimum uses generic
+line exponents differing by at most one. The answer interpolates
+the dimensions of spaces of forms, with a quadratic correction.
+It also gives the logarithmic probability for growing matrices
+over any finite field, uniformly in the contact order. We prove
+the plane estimate by counting stable lattices, and lift it to
+higher dimensions by grouping low degrees in a single interpolation
+on a hyperplane arrangement. For the finite field estimate we
+test multiplication on a band of homogeneous layers. This gives
+the entire leading Hall and Quot profile for ordinary truncations
+and for families with negligible late socle. In that range the
+same profile holds under a cap on the number of relations.
+\end{abstract}
+
+\section{The formula}\label{sec:main}
+Let $R=k[[x_1,\ldots,x_r]]$, $\m=(x_1,\ldots,x_r)$,
+$r\ge3$, $m=r-1$. Put
+\[
+  D_j=\binom{j+r-1}{r-1},\qquad N_j=\binom{j+r-1}r .
+\]
+Thus $D_j=N_{j+1}-N_j$. For integers $b\ge1$ and $a\ge0$
+write $a=jb+v$ with $0\le v\le b$. Define
+\begin{equation}\label{eq:cost}
+ C_b(a)=b^2N_j+(D_j-1)bv+v^2
+       =a^2+b^2\ell_r(a/b),
+\end{equation}
+where $\ell_r$ is the piecewise linear interpolant of $N_j-j^2$
+at the nonnegative integers. Either choice at a breakpoint gives
+the same result. We use this definition also at real $a\ge0$.
+The successive slopes of $\ell_r$ are $D_j-1-2j$, nonnegative
+and nondecreasing. In particular $C_b$ is increasing and convex.
+
+For $P\in\Mat_b(R)$ let $a(P)=\ord_\m\det P$, including
+infinity. Restrict to $x_i=T_i z$ with independent $T_i$
+and take the Smith exponents $\lambda_i$, so that
+$a(P)=\sum_i\lambda_i$. Define
+\[
+              a_T(P)=\sum_i \min(\lambda_i,T)
+\]
+for integral $T\ge1$. This is the nullity on the generic length
+$T$ line jet. It is determined modulo $\m^T$.
+Codimension refers to coefficient space over an algebraic
+closure, using any sufficiently long truncation.
+
+\begin{theorem}\label{thm:main}
+For every field, the loci $a(P)\ge a$ and $a(P)=a$ have
+codimension $C_b(a)$ for every integer $a\ge0$. The same holds
+with $a_T$ in place of $a(P)$ for $0\le a\le bT$.
+The bound is attained with $b-v$ generic exponents $j$ and
+$v$ exponents $j+1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:count}
+Take independent uniform entries of $P$ over $\F_q[[x_1,\ldots,x_r]]$
+in the sense of independent coefficients. Uniformly in $q$ as
+$b\to\infty$ and $a\to\infty$, with no rate condition,
+\[
+ -\log_q\Pr\{a(P)\ge a\}\sim
+ -\log_q\Pr\{a(P)=a\}\sim C_b(a).
+\]
+The same estimates hold for $a_T$ at all $T$ with $bT\ge a$.
+\end{theorem}
+
+For example in three variables $C_b(a)=a^2$ for $a\le2b$,
+then $C_b(a)=a^2+b(a-2b)$ through $3b$. The minimizing type need
+not be unique. At $b=a=2$, both $(1,1)$ and $(0,2)$ give
+codimension four, the latter by taking a unit pivot and requiring
+the scalar Schur complement to have order two.
+For $a/b\to\infty$ one has $C_b(a)\sim a^r/(r!b^{r-2})$.
+We treat the application to submodule counts in
+Section~\ref{sec:application}.
+
+
+\section{The sharp examples and the line calculation}\label{sec:line}
+For a lower bound on the size of the locus, kill all coefficients
+below degree $j$. In degree $j$ let the images of all $D_j$
+coefficient matrices lie in a common $(b-v)$-plane, requiring
+rank $b-v$ at the first coordinate direction. The plane is
+recovered there. Leave degree $j+1$ unrestricted except for
+requiring an isomorphism from the remaining kernel to the
+cokernel at this same direction. Use arbitrary coefficients
+above. Then the Smith type at that direction, and generically,
+is the one stated in Theorem~\ref{thm:main}. Indeed every
+direction has leading rank at most $b-v$ and the first direction
+realizes the minimum possible determinant order. The cost in
+codimension is exactly
+\[
+           b^2N_j+D_j bv-v(b-v)=C_b(a).
+\]
+This also works at $v=0$ or $v=b$. Over finite fields its
+probability is at least $\gamma^2 q^{-C_b(a)}$ where
+$\gamma=\prod_{i\ge1}(1-2^{-i})$. Use the Grassmannian lower
+bound for the common image and the two full-rank probabilities.
+Thus it suffices to give upper bounds on dimensions and counts.
+
+Work now over an algebraically closed field. For fixed type
+write $p_i=\#\{l:\lambda_l\ge i\}$ and $E=\sum_i p_i^2$.
+At a length $T$ cutoff use zero for $p_i$ with $i>T$.
+The codimension of the Smith orbit on the line modulo $z^T$ is
+\begin{equation}\label{eq:orbit}
+   \sum_{i=1}^T p_i^2 .
+\end{equation}
+For the corresponding arc formula see
+\cite[Proposition~5.4]{docampo}. Indeed, for the diagonal
+representative $D$ the stabilizer of left and right base change
+is open in the linear space $LD=DR$. Each entry gives
+$T-\min(\lambda_i,\lambda_j,T)$ independent scalar equations,
+and summing gives the orbit dimension. Subtract from $Tb^2$.
+In particular, conditional on the preceding coefficients, the
+dimension added in degree $l<T$ is
+\begin{equation}\label{eq:dl}
+                        d_l=b^2-p_{l+1}^2.
+\end{equation}
+
+When estimating the dimension of a geometric family of a given
+generic line type, take a maximal irreducible piece and saturate
+by left and right invertible truncated polynomial matrices.
+The groups are connected and the type is preserved. The image
+at one generic direction is dense in the entire line orbit,
+since the group maps onto the two line groups after extending
+scalars. Thus \eqref{eq:dl} gives the actual successive
+transcendence degrees at a generic direction for this family.
+If a type is specified only through a cutoff $T$, adjoining
+free higher coefficients gives exactly the capped lengths as
+full generic lengths on a dense open. This follows by filling
+the remaining Smith block invertibly at degree $T$ on one
+generic line. We can therefore use arbitrarily long
+truncations without a change of codimension.
+
+\section{A plane estimate}\label{sec:plane}
+Here use two variables $x,y$ and a fixed type $\lambda$ of
+finite sum $a$. We include the details in order to handle all
+characteristics.
+
+\begin{lemma}\label{lem:plane}
+The plane locus of generic line type $\lambda$ has codimension
+at least
+\[
+                         (a^2+E)/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose $a>0$. Use a generic $x$-axis. The cokernel of $P$
+is a free module of rank $a$ over $D=k[[y]]$. Indeed the
+determinant has order $a$ on the axis so Weierstrass division
+gives finiteness. Multiplication by $y$ is injective on the
+cokernel since $P$ is injective modulo $y$. The rank follows
+by reduction. In a $D$-basis let $X(y)$ be multiplication by
+$x$. Its residue $X_0$ has nilpotent type $\lambda$ with
+zero lengths omitted. The characteristic polynomial of $X$
+and $\det P$ generate the same ideal by the zeroth Fitting
+ideal. Here $x-X(y)$ presents the module since $X(y)$ is
+topologically nilpotent. Thus the $i$th characteristic
+coefficient is divisible by $y^i$, as $\ord_\m\det P=a$.
+
+Write $B=D^a$. By Cayley--Hamilton $X/y$ preserves the lattice
+\[
+   L=B+(X/y)B+\dots+(X/y)^{a-1}B,\qquad B\subseteq L\subseteq y^{1-a}B.
+\]
+We bound the dimension of such $X$ modulo $y^n$ with $n>a$.
+Write $L=g\operatorname{diag}(y^{s_i})B$, $g\in\GL_a(D)$,
+with $1-a\le s_i\le0$. Let $m_j$ be the multiplicities of the
+distinct $s_i$. In these coordinates the condition is
+\begin{equation}\label{eq:val}
+               \ord_y(g^{-1}Xg)_{ij}\ge1+s_i-s_j .
+\end{equation}
+In particular the residue flag of $g$, in order of increasing
+$s_i$, is taken strictly down by $X_0$.
+
+The residue orbit costs $E$ in codimension, by the centralizer
+dimension of a Jordan matrix. The space of full stable flags
+for $X_0$ has dimension at most $\sum_i\binom{p_i}{2}$.
+For a proof, stratify the first line by the last image
+$X_0^{j-1}k^a$ containing it. In the kernel its choices have
+dimension at most $p_j-1$. Passing to the quotient decreases
+$p_j$ by one and preserves the other column lengths, by the
+ranks of powers. Induction proves the bound.
+All refinements of a strictly lowered flag are stable, adding
+$\sum_j\binom{m_j}{2}$ dimensions. Thus for given $X_0$ the
+residue flags cost at most $(E-\sum_j m_j^2)/2$ parameters.
+
+Over a fixed residue flag the lattices cost at most
+$\sum_{i,j}(s_i-s_j-1)_+$ further parameters. Indeed the
+stabilizer of the diagonal lattice has entries of valuation
+at least $s_i-s_j$, and reduces onto the parabolic preserving
+the flag. The stated sum counts its codimension in the kernel
+of reduction, after intersecting with that kernel. These
+calculations take place already modulo $y^n$.
+For each given lattice, \eqref{eq:val} imposes
+$\sum_{i,j}(s_i-s_j)_+$ conditions on the higher coefficients
+of $X$. Conjugation with fixed residue is an affine isomorphism
+on their space. Subtracting the lattice cost leaves at least
+\[
+      \#\{(i,j):s_i>s_j\}-(E-\textstyle\sum_j m_j^2)/2
+                          =(a^2-E)/2
+\]
+further codimension. The finite choice of exponents does not
+affect dimension. With the residue orbit the cost is
+$(a^2+E)/2$.
+
+Finally take $P$ modulo $\m^H$ for $H$ sufficiently large
+with $H>an$. Its cokernel modulo $y^n$ is determined there,
+since $x^a$ acts into $yB$, and in fact $\m^{an}$ kills the
+quotient. Choosing a basis adds $na^2$ parameters. Conversely
+for given $X$ choose the $b$ generating vectors in $B/y^nB$ at
+cost at most $nab$. Each of the $b$ columns of $P$ must map to
+zero there, an independent loss of $an$ for each column since
+these generators span over the plane ring. The choices of the
+basis identification are recovered by the generator images.
+All conditions are finite matrix conditions on rank charts.
+The generator costs cancel, giving the same codimension for
+$P$. For $a=0$ the assertion is immediate.
+\end{proof}
+
+\section{From planes to the exact codimension}\label{sec:interpolate}
+Use a generic matrix of the saturated family from
+Section~\ref{sec:line}. Let $T$ be the truncation depth,
+larger than every Smith length and larger than all fixed
+degrees to be used below. Let $H_r,H_2,H_1$ be the
+transcendence degrees of the coefficient data, of the
+restriction to a generic plane and of the restriction to a
+generic line. We include all independent parameters for test
+directions in the base field. Thus
+$H_1=\sum_{l<T}d_l$. Write $H(Y)$ for transcendence degree
+of a tuple, and $H(Y\mid Z)=H(Y,Z)-H(Z)$. We use the chain
+rule and submodularity, in particular that further conditioning
+cannot increase this quantity.
+
+\begin{lemma}[Group the low degrees]\label{lem:interpolate}
+For any $1\le j<T$, let $\psi=(D_j-1)/j$. Then
+\begin{equation}\label{eq:entropy}
+ H_r-H_1\le \psi(H_2-H_1)
+                 +\sum_{j<l<T}(D_l-1-l\psi)d_l .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Group \emph{all} degrees zero through $j$ into one tuple $Y$.
+For interpolation consider $j+m$ independent hyperplanes
+in projective $m$-space. The $D_j$ intersections of $m$ of
+them determine every homogeneous form of degree $j$. Indeed
+the products of the $j$ omitted equations are Lagrange forms.
+They also determine all smaller degrees by homogenizing with
+one fixed linear form nonzero on the nodes. Values are taken
+at fixed normalized representatives of projective points.
+
+A projective line cut out by $m-1$ of the hyperplanes contains
+$j+1$ nodes, generic on that line. These values determine $Y$
+on the corresponding two-dimensional vector space. Write $h_i$
+for the transcendence degree of the values at $i$ of these nodes.
+The increments $h_i-h_{i-1}$ are nonincreasing by exchangeability
+and submodularity. The use of all hyperplane parameters in the
+base does not change these degrees. Indeed the hyperplanes are
+generic independently of the matrix, and, conditional on the line,
+the remaining hyperplanes cut independent generic points there.
+Thus for $1\le i\le j+1$,
+\[
+         h_{j+1}-h_i\le (j+1-i)(h_{j+1}-h_1)/j .
+\]
+Order these lines so each after the first shares at least one
+node with an earlier one. This is possible since the sets of
+$m-1$ hyperplane indices are connected under single replacements.
+The first line costs $h_{j+1}$. On each subsequent line with $i$
+nodes already known the last display bounds the cost of all new
+nodes by conditioning only on the known ones of that line.
+Adding proves
+\[
+                  H(Y)-h_1\le\psi(h_{j+1}-h_1) .
+\]
+This is the part of \eqref{eq:entropy} through degree $j$.
+Using a single tuple lets the first node carry all the
+dependencies between these degrees.
+
+For $l>j$ let $R_l,B_l$ be the increments of $H_r,H_2$
+from degree $l$, conditional on the earlier data in the
+respective space. Interpolate this layer on the arrangement
+with $l+m$ hyperplanes. Conditional on all earlier ambient
+coefficients, the sum of the transcendence degrees on the
+lines is at least $mR_l$. Indeed order the nodes once. On
+each line give each node only the earlier nodes on that line,
+increasing its contribution, and every node occurs $m$ times.
+On the other hand each line costs at most $B_l$ by conditioning
+only on the earlier restrictions there. Counting incidences,
+\[
+                R_l\le\frac{D_l}{l+1} B_l,\qquad
+                B_l\le(l+1)d_l ,
+\]
+the latter by conditioning separately at the $l+1$ points.
+Here $D_l/(l+1)\ge D_{j+1}/(j+2)\ge\psi$. For the second
+inequality use
+\[
+ j D_{j+1}-(j+2)(D_j-1)
+          =D_j\frac{j(r-3)-2}{j+1}+j+2\ge0.
+\]
+It is equality for $r=3$, and for $r\ge4$ the only negative
+first term occurs at $r=4,j=1$. The first inequality follows
+by consecutive ratios. Consequently
+\[
+        R_l\le\psi B_l+\big(D_l-(l+1)\psi\big)d_l .
+\]
+Subtract $d_l$ from the left and rearrange the right to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The generic line type on the plane is the prescribed type.
+With $C=N_T b^2-H_r$ and $E=\sum_i p_i^2$, substitute
+$H_1=Tb^2-E$ and $H_2\le\binom{T+1}2 b^2-(a^2+E)/2$
+from Lemma~\ref{lem:plane} into \eqref{eq:entropy}. This gives
+\begin{align}
+ C\ \ge\ &\tfrac{\psi}{2}a^2-(\tfrac{\psi}{2}-1)E
+        -b^2\sum_{l=0}^j(1+l\psi-D_l)\notag\\
+       &\hspace{23mm}+\sum_{j<l<T}(D_l-1-l\psi)p_{l+1}^2 .
+                                                        \label{eq:support}
+\end{align}
+In fact the coefficient of $b^2$ follows by subtracting
+$\sum_{l<T}(1+l\psi)$ from $\sum_{l<T}D_l$ and cancelling
+the excess for $l>j$. The last sum is nonnegative and
+$\psi\ge2$. If $a\ge b$ use $j=\lfloor a/b\rfloor$ and
+$v=a-jb$. Since $0\le p_i\le b$ and $\sum p_i=a$,
+concentration at the cap gives $E\le jb^2+v^2$.
+Dropping the last sum and using this upper bound in
+\eqref{eq:support} gives
+\[
+ C\ge N_j b^2+j\psi bv+v^2=C_b(a).
+\]
+If $a\le b$ take $j=1$ and $E\le a^2$ to obtain $C\ge a^2$.
+
+Thus every fixed-type locus satisfies the bound for its sum.
+For capped lengths take a free extension as in
+Section~\ref{sec:line} and use the finite union of types.
+For the ordinary determinant the event $a(P)\ge a$ is exactly
+$a_T(P)\ge a$ at $T\ge\max(1,a)$. Monotonicity of $C_b$
+and the examples in Section~\ref{sec:line} finish the proof.
+\end{proof}
+
+\section{A test on consecutive degrees}\label{sec:band}
+For a finite length $R$-module $W$ write $D_b(W)$ for the largest
+geometric dimension of its submodule loci with at most $b$
+generators, and $\nu_W(P)$ for the nullity of the action of $P$
+on $W^b$. By \cite[Theorem~1.1]{capped}, over a finite field
+\[
+  Z_b(W):=\E_P q^{\nu_W(P)}
+\]
+is the number of these submodules with each weighted by the
+probability of generation by $b$ independent uniform vectors
+in it. The weights lie in $[\gamma,1]$.
+Geometrically $D_b(W)$ is the maximum of the nullity minus
+codimension in the matrix space. These quantities are unchanged
+by duality and can only decrease on taking a subquotient.
+
+\begin{lemma}\label{lem:band}
+Let $W=(R/\m^D)^e$, $L=eD_{D-1}$. Then
+\[
+         D_b(W)\le\max_{0\le a\le bD}\{La-C_b(a)\}.
+\]
+For $0\le k<D$ and $T=D-k$ one has, for every $P$,
+\[
+              \nu_W(P)\ge eD_k\,a_T(P).
+\]
+The same lower bound holds on the submodule $(\m^k/\m^D)^e$.
+\end{lemma}
+\begin{proof}
+Work first on $B=(\m^k/\m^D)^e$. Dehomogenize the coefficient
+forms at $x_r=1$. Degree $s$ in one position identifies with
+the polynomials of degree at most $s$ in $m$ variables.
+Multiplication in the band is the convolution matrix of $P$
+on a generic length $T$ line, acting on these polynomial
+spaces with $s=k,\ldots,D-1$, one copy per position.
+Over the rational function field this matrix has nullity
+$a_T(P)$ and rank $bT-a_T(P)$.
+
+For an upper bound on nullity select that many independent
+columns. Restricting to the corresponding input positions is
+injective even on the polynomial spaces, so projection onto
+the remaining $a_T(P)$ positions is injective on the kernel.
+This gives $\nu_B(P)\le eD_{D-1}a_T(P)$, also for $B=W$.
+Apply Theorem~\ref{thm:main} to deduce the dimension bound.
+
+For the other direction choose $bT-a_T(P)$ independent rows.
+Projection of the image onto their positions is injective.
+If those positions have total dimension $s_0$, this gives
+$\nu_B(P)\ge b\dim B-s_0$. The omitted output positions have
+dimension at least $eD_k a_T(P)$ in total. Finally
+$\nu_W(P)\ge\nu_B(P)$.
+\end{proof}
+
+The two estimates use only independence over a rational
+function field. No interpolation loss depending on the degrees
+of the minors occurs, even for growing $b$.
+
+\section{Logarithmic probabilities}\label{sec:prob}
+\begin{lemma}[Long invariant factors]\label{lem:tail}
+In the finite field model, suppose $b\to\infty$ and $a\ge c_0 b$
+with $c_0>0$. Fix $0<\epsilon<1$. For
+$T=\lceil K\max(1,a/b)\rceil$ and sufficiently large fixed
+$K=K(r,c_0,\epsilon)$,
+\[
+ \Pr\{a(P)\ge a,\ a_T(P)<(1-\epsilon)a\}
+                       \le q^{-2C_b(a)}
+\]
+for all sufficiently large $b$.
+\end{lemma}
+\begin{proof}
+Expose successive homogeneous coefficients of $P$. For given
+column lengths $p_i$ through level $s$ the probability is at
+most
+\begin{equation}\label{eq:tail}
+    q^{-\sum_{i=1}^s D_{i-1}p_i^2}
+                       \prod_{i=1}^s\binom b{p_i}^2 .
+\end{equation}
+Indeed, at level $i$ the preceding data on the generic line
+leave a residual Smith block of size $p_{i-1}$, with $p_0=b$.
+Over the field of rational functions in the direction, changes
+of basis determined by the preceding data turn the current
+coefficient matrix into an affine invertible transform of
+itself. Its residual block must have corank $p_i$. More
+explicitly, diagonalize modulo $z^{i-1}$ and lift the two
+changes of basis. The remaining bottom block at $z^{i-1}$
+is the projection of the transformed new coefficient plus a
+known matrix. At this order eliminating the earlier pivots
+does not change the block, as both off-diagonal blocks have
+order at least $i-1$ and earlier pivots have order at most
+$i-2$.
+
+Choose a maximal invertible minor of the residual block.
+The $p_i^2$ entries opposite it are determined by all other
+entries using the Schur complement. To count over the ground
+field take a little care with the preceding basis changes.
+The residual affine projection has linear part $QXR$ where
+$Q$ has full row rank and $R$ full column rank over the
+direction field. Choose fixed pivot rows and columns of the
+original matrix on which these maps are invertible. After
+additional changes of basis on the residual block it takes
+the form of that submatrix of $X$ plus an expression in the
+other entries. Now choose the maximal minor in these residual
+coordinates. Given the other original entries, each of the
+$p_i^2$ remaining homogeneous forms is uniquely determined
+over the direction field and hence as a polynomial over the
+ground field. This gives \eqref{eq:tail}, including the choice
+of minor.
+
+Stop at the first $s$ with $\sum_{i\le s}p_i\ge a$. The sum
+is at most $a+b$ and all terms are positive. The possible
+lists and minor choices together cost $O((a+b)\log(2b))$ in
+base $q$, by the composition count. If the indicated event
+occurs then $s>T$, and Cauchy--Schwarz gives
+\[
+   \sum_{i>T}^s D_{i-1}p_i^2
+      \ge\frac{\epsilon^2 a^2}{\sum_{i>T}1/D_{i-1}}
+      \gg_r \epsilon^2 a^2 T^{r-2}.
+\]
+Use $r\ge3$ and
+$C_b(a)\asymp_r a^2\max(1,a/b)^{r-2}$. The list cost is
+$o(C_b(a))$. Increasing $K$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+It suffices to bound the probability of $a(P)\ge a$, since the
+examples in Section~\ref{sec:line} give the reverse bounds even
+for exact contact and $a_T(P)\le a(P)$.
+
+First take $a/b$ in a fixed compact subinterval of $(0,\infty)$.
+Take $T$ as in Lemma~\ref{lem:tail}. Let $L_0$ be a supporting
+slope of the convex function $C_b$ at $a$, so $L_0\asymp_r a$
+with constants here allowed to depend on the compact interval.
+Choose $D$ with $L=D_{D-1}=L_0+o(b)$, possible since
+$D\asymp b^{1/m}$. Set $W=R/\m^D$. Combining the comparison
+\cite[Theorem~3.1]{capped}, duality and Lemma~\ref{lem:band} gives
+\[
+ \log_q Z_b(W)
+     \le\max_{u\ge0}(Lu-C_b(u))+o(b^2)
+     \le La-C_b(a)+o(b^2).
+\]
+Indeed the maximum occurs at $u=O(b)$ since $C_b(u)\ge u^2$,
+and the comparison error is $o(L^2)$. Here $T$ is bounded for
+fixed $\epsilon$, so $D_{D-T}=L+o(b)$. By the lower nullity
+bound and Markov's inequality,
+\[
+     \log_q\Pr\{a_T(P)\ge(1-\epsilon)a\}
+         \le -C_b(a)+\epsilon La+o(b^2).
+\]
+Use Lemma~\ref{lem:tail} and let $\epsilon$ decrease to zero.
+
+Next take $a/b\to\infty$. Set
+\[
+         D\sim a b^{1/m-1},\qquad W=R/\m^D,\qquad L=D_{D-1}.
+\]
+Then $T/D\to0$ for each fixed $K$ and $C_b(a)\sim La/r$.
+Here the error $o(L^2)$ would be too large. Instead count
+quotients of $W$ of type at most $b$, using the equality
+of the weighted counts on $W,W^*$ and the rectangular moment
+estimate of \cite[\S3]{common}. Summing over lengths at most
+$N_D$ gives
+\[
+\begin{split}
+ \log_q Z_b(W)&\le
+  \big((1+b^{1/m})^m-b\big)N_D\\
+ &\qquad+O_r((1+b^{1/r})N_D^{1-1/r}+\log(2+N_D))\\
+             &\le (m/r+o(1))La .
+\end{split}
+\]
+We used $N_D\sim LD/r$, $b^{1-1/m}D\sim a$ and $b\to\infty$.
+As $D_{D-T}\sim L$, the same Markov bound gives cost at most
+$-(1/r-\epsilon+o(1))La$ for the event with $a_T$.
+Again apply the tail lemma.
+
+Finally suppose $b\ge a$. Conditional on the constant matrix
+having corank $u$, isolate its unit block and take the Schur
+complement. This leaves a $u$ by $u$ matrix uniform among
+series matrices with zero constant coefficient. Indeed conditional
+on all other blocks the free bottom block is merely translated.
+The corank probability is between absolute positive constants
+times $q^{-u^2}$, by the ordinary rank count. For $u\le a$
+the same conditional law occurs in size $a$ with comparable
+probability. The remaining terms total $O(q^{-(a+1)^2})$.
+Comparison to size $a$ thus proves the desired upper bound
+also for $a/b\to0$. The cases exhaust all sequences by
+subsequences.
+\end{proof}
+
+\section{The full profile near an ordinary truncation}\label{sec:application}
+Return to $F=R^e$, length $n$, and put
+\[
+      d=(r!n/e)^{1/r},\qquad \Lambda=ed^m/m!=rn/d .
+\]
+A quotient $A=F/I$ has type $s(A)=\dim\soc A$.
+Cost again means geometric dimension or logarithmic count.
+For $c>0$ define
+\begin{equation}\label{eq:profile}
+     F_r(c)=\max_{0\le x\le1}
+                  \{x(1-x)-c^2\ell_r(x/c)\}.
+\end{equation}
+There is a unique maximizer by strict concavity. On the piece
+$jc\le x\le(j+1)c$ the expression is a quadratic with linear
+coefficient $1-(D_j-1-2j)c$. Thus on
+\[
+                \frac1{D_j+1}\le c\le\frac1{D_j-1}
+\]
+the maximizer is $x=(1-(D_j-1-2j)c)/2$, with infinite right
+endpoint at $j=0$. In each intervening interval
+$1/(D_j-1)\le c\le1/(D_{j-1}+1)$ for $j\ge1$ it is $jc$.
+In particular $F_r(c)=1/4$ starting at $c=1/4$ for $r=3$
+and at $c=1/2$ for $r\ge4$. In three variables
+$F_3(1/5)=6/25$ and $F_3(9/50)=2329/10000$.
+
+\begin{theorem}\label{thm:profile}
+Suppose $n/e\to\infty$ and $b/\Lambda\to c\in(0,\infty)$.
+\begin{enumerate}
+\item Any family of kernels with $s(A)\le b$ and
+$\dim\soc(\m^D A)=o(\Lambda)$ at some $D\sim d$ has cost
+at most $(F_r(c)+o(1))\Lambda^2$.
+\item This cost is attained at every sufficiently large length
+with $\mu(A)=e$, even requiring
+\[
+       \m^{l+j+2}F\subseteq I\subseteq\m^lF
+                  \qquad(l=d+O_{r,c}(1),\quad j=O_{r,c}(1)).
+\]
+For $0<c\le1/2$ the same holds with exact type $b$.
+\item For $1/2<c<1$ exact type $b$ has the lower bound
+$(c(1-c)-o(1))\Lambda^2$ with the same width and top conditions.
+\end{enumerate}
+The bounds are uniform over the fields.
+\end{theorem}
+
+The arithmetic conclusions transfer to the Hall and Hankel
+exponents by subtracting $en$ or adding $bn$, respectively,
+up to bounded error for the corresponding punctual loci
+\cite[\S7]{spectrum}. Part (2) gives an unrestricted lower bound.
+Part (1) also works when $\ell(\m^{\lfloor d\rfloor}A)=o(n)$,
+by applying the deep socle estimate of \cite[Lemma~2.2]{fixed}
+a further $o(d)$ steps later.
+
+\begin{proof}[Proof of the upper bound]
+Use the deletion in \cite[Proposition~4.1]{spectrum}. More
+explicitly, in $U=A^*$ lift $o(\Lambda)$ generators of
+$(\m^D A)^*$, complete the basis modulo $\m$ by vectors in
+$(A/\m^D A)^*$, and record the two generated spans. The first
+costs $o(\Lambda^2)$ by the small type estimate in
+\cite[\S3]{common}. The second lies in $W^*=(F/\m^D F)^*$
+and has at most $b$ generators. By
+\cite[Theorem~3.1]{capped} its cost is at most
+$D_b(W)+o(\Lambda^2)$. This last dimension is bounded in
+Lemma~\ref{lem:band}, with $L=eD_{D-1}\sim\Lambda$.
+Substitute \eqref{eq:cost} there. After division by $\Lambda^2$
+the result is \eqref{eq:profile}, since $C_b(a)\ge a^2$.
+For the geometric assertion use the same two-span argument with
+dimension on rank strata, or the uniform transfer by Lang--Weil
+and spreading out in \cite[\S4]{spectrum}.
+\end{proof}
+
+\subsection{Filling the boundary at an exact length}\label{sec:exact}
+Let $j\ge1$ be fixed, $0\le v\le b$, and use $b-v$ integers
+$d_i=j$ and $v$ integers $d_i=j+1$. Suppose with fixed $\delta>0$
+that
+\begin{equation}\label{eq:gap}
+ \sum_i D_{d_i-1}\le(1-\delta)\Lambda,\qquad
+ \sum_i D_{d_i}\ge(1+\delta)\Lambda .
+\end{equation}
+Write $a=\sum_i d_i=jb+v$ and $B=\bigoplus_i R/\m^{d_i}$,
+of length $w=\sum_i N_{d_i}$. We will attain cost
+\begin{equation}\label{eq:lower}
+                   \Lambda a-C_b(a)+o(\Lambda^2)
+\end{equation}
+by insisting that the extension at the boundary be dual to $B$.
+
+Choose $l$ with $eN_l\le n-w<eN_{l+1}$, so $l=d+O_{r,c,j}(1)$.
+In $F$ take a homogeneous submodule $J$ equal to the entire
+free module in degrees above $l$, zero below $l$, and in degree
+$l$ the initial lexicographic segment $P$ of monomials making
+$\ell(F/J)=n-w$. Take whole positions first, then the largest
+terms in one position with $x_r$ last. Put $S=k[x_1,\ldots,x_r]$,
+and use $S_i=0$ in negative degrees.
+For each fixed $u\ge0$,
+\begin{equation}\label{eq:shadow}
+        \dim S_uP=\dim P+O_{r,u}(e(l+1)^{m-1}).
+\end{equation}
+Indeed multiplication by $x_r^u$ embeds $P$ in $S_uP$, and
+these are all the monomials of $S_uP$ divisible by $x_r^u$.
+For if a product belongs to that shadow, dividing by the
+last variable $u$ times, when possible, gives a degree-$l$
+monomial at least as large in the same position as the original
+divisor in $P$. Count the remaining terms by fixing the last
+exponent below $u$.
+
+The successive layers of $J$ have descriptions
+\[
+     C_s=\m^sJ/\m^{s+1}J
+        = S_s P\ \oplus\ (F_{l+s+1}/S_{s+1}P),
+\]
+where $F_i$ denotes the degree-$i$ free space. By
+\eqref{eq:shadow} they have dimension $\Lambda+o(\Lambda)$
+at every fixed $s$. Multiplication by any nonzero form of
+fixed degree $u$ from $C_s$ to $C_{s+u}$ has rank
+$\Lambda+o(\Lambda)$, uniformly in the form.
+Indeed it is injective on the first summand, and on the
+second the kernel has dimension at most
+$\dim S_{s+u+1}P-\dim S_{s+1}P$ by injectivity before
+passing to quotients.
+
+Choose independently uniform functionals
+$\eta_i$ on $J/\m^{d_i}J$. These give a map
+\[
+                   B\longrightarrow (J/\m^{j+1}J)^*.
+\]
+It is injective with probability $1-o(1)$. For any kernel
+element with coefficients $f_i$, use representatives of degrees
+below $d_i$ and take $s=\max_{f_i\ne0}(d_i-1-\ord f_i)$.
+Test on $C_s$. Only the terms of degree $d_i-1-s$ of $f_i$
+can contribute there, lower ones being absent. At least one is
+nonzero. For fixed such terms the vanishing condition has
+probability at most $q^{-\Lambda+o(\Lambda)}$, by the
+multiplication rank on $C_s$. There are at most
+$q^{\sum_i D_{d_i-1}}$ possible lists at each $s$, with the
+zero list excluded from testing. Use the first gap in
+\eqref{eq:gap}.
+
+Let $I\subset J$ be the annihilator under evaluation of the
+image of the map, so $J/I\simeq B^*$ on this event. We need
+the entire socle of $F/I$ to lie in $J/I$. For this it is
+enough to exclude any nonzero $y\in\soc(F/J)$ with
+$\m\widetilde y\subseteq I$ for some lift $\widetilde y$.
+There are at most $q^{\Lambda+o(\Lambda)}$ such candidates
+$y$ before testing. In fact only the degrees $l-1,l$ occur.
+The first space has dimension at most $\dim P$, by multiplication
+by $x_r$, and the second has dimension $eD_l-\dim P$.
+
+Use a representative $y$ in those degrees. Since
+$\m^{d_i}J$ is killed by $\eta_i$, a necessary condition
+independent of the chosen lift is
+\[
+                        \eta_i(S_{d_i} y)=0\quad\text{for all }i .
+\]
+If the component of degree $l-1$ is nonzero, these give
+$D_{d_i}$ independent conditions for each $i$, just by the
+lowest degree. For a pure degree-$l$ class they do the same
+unless some nonzero form of degree $u=j$ or $j+1$ multiplies
+the representative into $S_uP$. For each fixed such form the
+space of these exceptional classes modulo $P$ has dimension at
+most $\dim S_uP-\dim P=o(\Lambda)$. There are at most
+$q^{D_j}+q^{D_{j+1}}$ forms to test. Even for these classes
+$x_r^{d_i}y$ survives modulo $\m^{d_i}J$ for each $i$, by
+the lexicographic property in \eqref{eq:shadow}. Thus all
+exceptional classes together cost probability at most
+$q^{o(\Lambda)-b}=o(1)$. For all other classes apply the
+second gap in \eqref{eq:gap}. This proves the required socle
+assertion, giving type exactly $b$. The length is $n$, the
+top has dimension $e$, and
+$\m^{l+j+2}F\subseteq I\subseteq\m^l F$.
+
+All these probability arguments give the corresponding open
+incidence bounds in geometry by using dimensions in place of
+logarithms. Equivalently one can transfer the resulting lower
+bound uniformly as in the upper proof. The dimension of the
+space of original lists is $\sum_i\ell(J/\m^{d_i}J)
+=\Lambda a+o(\Lambda^2)$. Two injections giving the same
+kernel $I$ have the same image and differ by an automorphism
+of $B$. Finally
+\[
+ \dim\End_R B
+  =\sum_{i,h}\big(N_{d_h}-N_{(d_h-d_i)_+}\big)
+  =bw-(b-v)v=C_b(a).
+\]
+Here we used the annihilator of $\m^{d_i}$ in $R/\m^{d_h}$.
+Invertible maps form an open, and their number over $\F_q$ is
+at most $q^{C_b(a)}$. This proves the lower bound
+\eqref{eq:lower}.
+
+\begin{proof}[Completion of Theorem~\ref{thm:profile}]
+For $0<c\le1/2$ choose the maximizing $x$ in
+\eqref{eq:profile} and $j\ge1$ with $jc\le x\le(j+1)c$,
+using the appropriate piece of the formula above the theorem.
+Put $v/\Lambda\to x-jc$ by rounding into $[0,b]$.
+On a mixed interval
+$\eta=x-jc=(1-(D_j-1)c)/2$.
+The two limiting ratios in \eqref{eq:gap} are
+\[
+        cD_{j-1}+\eta(D_j-D_{j-1}),\qquad
+        cD_j+\eta(D_{j+1}-D_j).
+\]
+They are affine in $c$. At $c=1/(D_j+1)$ they are
+$D_j/(D_j+1)$ and $D_{j+1}/(D_j+1)$.
+At $c=1/(D_j-1)$ they are $D_{j-1}/(D_j-1)$ and
+$D_j/(D_j-1)$. In both cases they strictly straddle one,
+since consecutive $D_i$ differ by at least two. In a pure
+interval $\eta=0$ and the same strict gaps follow from
+its two endpoints. This proves (2) for $c\le1/2$.
+
+For $c>1/2$ take a smaller cap asymptotic to $\Lambda/2$
+to prove (2). For exact type in (3) take $j=1$ and $v=0$.
+The ratios $c,rc$ again strictly straddle one, and the resulting
+coefficient is $c-c^2$.
+\end{proof}
+
+The boundary construction also gives another proof of all the
+attainable exact types in \cite[Theorem~1.1]{spectrum}. It avoids
+a long chain even when $n$ lies strictly between the natural
+compressed lengths.
+
+\section{Prescribing the number of relations}\label{sec:relations}
+The profile on the other side of the presentation agrees,
+including its arithmetic interpretation for framed quotients.
+Here $\mu(I)=\dim I/\m I$ counts relations in the given frame.
+
+\begin{theorem}\label{thm:relations}
+Theorem~\ref{thm:profile} holds with the type condition replaced
+by the same condition on $\mu(I)$, keeping the late socle
+hypothesis in the upper bound. In the lower bounds the
+containment is $\m^{d+O_{r,c}(1)}F\subseteq I\subseteq
+\m^{d+O_{r,c}(1)}F$ with integer exponents.
+\end{theorem}
+\begin{proof}
+For the upper bound record $I+\m^D F$. Its image in $F/\m^D F$
+is generated by at most $b$ elements. Thus the same capped
+ambient dimension as in Theorem~\ref{thm:profile} applies,
+using duality in \cite[Corollary 1.2]{capped}. To recover $I$,
+lift $o(\Lambda)$ generators of $(\m^D A)^*$ to $A^*$ and
+record their generated span as in that proof. Together with
+the annihilator of $I+\m^D F$ this spans $A^*$. The arithmetic
+cost of the extra record is $o(\Lambda^2)$.
+The uniform geometric upper bound follows by the same transfer.
+
+For the lower bound use $j,v,d_i,B,w$ and the two strict gaps
+of Section~\ref{sec:exact}, with exactly the same choices from
+the optimization. For a cap above half, use the construction
+at half. Set $u=j+1$. This time we need a kernel $J$ of
+colength $n+w$ of the form $\m^u L$. We specify the rounding
+to every length, as divisibility by a power of $\m$ will be
+used to test the generator number.
+
+Choose $k$ so that $eN_{k+u}\le n+w<eN_{k+u+1}$.
+Thus $k=d+O_{r,c}(1)$. Take $L_0$ given by a lex segment
+$P$ at degree $k$, with all higher degrees included, as
+in Section~\ref{sec:exact}. The possible colengths
+\[
+          \ell(F/\m^u L_0)=eN_{k+u+1}-\dim S_uP
+\]
+run between the two endpoints in steps of size at most $D_u$,
+since a new monomial contributes at most $D_u$ products.
+Choose the largest available colength not exceeding $n+w$.
+If the remaining difference $p$ is positive, $P$ omits the
+last pure power in the last position. Indeed omission of that
+term alone gives colength $eN_{k+u}+1$.
+Delete also $x_r^{k+1},\ldots,x_r^{k+p}$ in that position
+from the monomial basis of $L_0$ to obtain $L$. For each $a\ge0$
+the same deletion in $\m^aL_0$ starts at degree $k+a+1$.
+Every other monomial in those degrees has a surviving divisor
+of degree $k+1$. Thus $J=\m^u L$ has the required colength.
+When $p=0$ just use $L=L_0$.
+
+Write $C_a=\m^aL/\m^{a+1}L$. For each fixed $a$, its dimension
+is $\Lambda+o(\Lambda)$ and multiplication from $C_a$ by any
+nonzero form of fixed degree $v'$ into $C_{a+v'}$ has rank
+$\Lambda+o(\Lambda)$. This was proved for $L_0$ after
+\eqref{eq:shadow}. The natural layer maps to the layers for
+$L_0$ have kernel and cokernel of dimension at most $p=O_{r,c}(1)$,
+and commute with each such multiplication.
+
+Choose independent uniform elements
+$z_i\in\m^{u-d_i}L/J$. Sending the $i$-th generator to $z_i$
+defines $B\to F/J$. Injectivity may be tested on $\soc B$.
+For a fixed nonzero list $f_i\in S_{d_i-1}$ the equation
+$\sum f_i z_i=0$ in $C_{u-1}$ has rank $\Lambda+o(\Lambda)$
+in the choices, using any one nonzero coefficient.
+The first gap of \eqref{eq:gap} therefore gives injectivity
+with probability $1-o(1)$. Let $I$ be the preimage of the
+image of $B$. Then $F/I$ has length $n$.
+
+We claim the products $S_{d_i}\widetilde z_i$ on lifts
+jointly span $J/\m J=C_u$ with probability $1-o(1)$.
+For a nonzero functional on $C_u$ they impose $D_{d_i}$
+conditions per index unless some nonzero form of degree $j$
+or $j+1$ has its entire image in the kernel. For each fixed
+form such functionals belong to a space of dimension
+$o(\Lambda)$ by the preceding rank estimate. There are only
+$q^{O_{r,c}(1)}$ forms to consider. Even these exceptional
+functionals impose at least one condition for every $i$ since
+$S_{d_i} C_{u-d_i}$ spans $C_u$ for each of the two degrees.
+The exceptional probability is at most $q^{o(\Lambda)-b}$,
+and the second gap of \eqref{eq:gap} deals with the other
+functionals. This proves the claim.
+
+Consequently $J\subseteq\m I$ by Nakayama and
+$I/\m I\simeq B/\m B$ has dimension exactly $b$. The
+presentation has top $e$ and both power bounds since
+$\m^{k+1+p+u}F\subseteq J\subseteq I\subseteq L\subseteq\m^kF$.
+The input lists cost $\Lambda\sum_i d_i+o(\Lambda^2)$,
+and the fibers cost at most $\dim\End_R B=C_b(a)$
+by the same automorphism argument as before. All open tests
+again have full geometric dimension by the incidence estimates.
+This proves the lower bounds.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{capped} \emph{Counting submodules with a bound on generators},
+\texttt{capped.tex}.
+\bibitem{common} \emph{One power for both sides of a Hankel pairing},
+\texttt{common-power.tex}.
+\bibitem{docampo} R.~Docampo, \emph{Arcs on determinantal varieties},
+\href{https://arxiv.org/abs/1011.1930}{arXiv:1011.1930}.
+\bibitem{fixed} \emph{The sharp count of finite local algebras},
+\texttt{fixed-fields.tex}.
+\bibitem{spectrum} \emph{The socle sizes at the sharp Hilbert exponent},
+\texttt{spectrum.tex}.
+\end{thebibliography}
+\end{document}

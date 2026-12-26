@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cI}{\mathcal I}
+\title{The arithmetic cost of a monomial band\\
+\large Slicing along two planes before choosing curves}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The thin bands on Borel staircases used in the dimension proof
+satisfy the same quarter bound for their submodule counts over
+every finite field. This holds for direct sums, for actual
+extensions and in sublinear growing rank. We divide each
+positive-normal patch between two coordinate planes before
+slicing. Mixed multiplicity retains the smaller of the two
+slopes in every interaction. A separate estimate allows
+exceptional patches on other planes. At near equality the
+staircases have the same simplex rigidity as in geometry.
+\end{abstract}
+
+\section{The arithmetic statement}\label{sec:main}
+
+Work over $k=\F_q$ with $R=k[z_1,\ldots,z_r]$, $r\ge3$ fixed,
+$m=r-1$, $\alpha=m/r$, and put
+\[
+        L(h)=\frac{(r!h)^\alpha}{m!},\qquad
+        D_e(n)=\tfrac14 e^{2/r}L(n)^2 .
+\]
+Write $\cI(M)$ for all $R$-submodules of $M$. If
+$S\subset\N^r$ is finite and order convex, $M(S)$ has basis
+the monomials in $S$, with multiplication zero on leaving it.
+Here $\N$ includes zero. For a downset $O$ of size $h$ take the
+grid of \cite[\S3]{families}, starting in each coordinate at zero,
+with increments $\max(1,\lfloor(1+a)/\log(2+h)\rfloor)$ at $a$
+and endpoint $h$. A band $S$ has
+\[
+        \beta^-\in O,\qquad \beta^+\notin O \quad(\beta\in S)
+\]
+for the two componentwise roundings. Use the empty band for $h=0$.
+The proof works as well for grids of uniformly bounded relative
+increments tending to zero on the scale $h^{1/r}$ on every compact
+box of the open orthant, with the same two rounding conditions and
+$\prod_i(1+\beta_i)=O_r(h)$ throughout.
+
+\begin{theorem}\label{thm:band}
+Let $O_j$ be Borel staircases in a common variable order, of
+sizes $h_j$ summing to $n$, $1\le j\le e$, and $S_j$ bands on
+them. As $n/e\to\infty$,
+\[
+ \log_q\#\cI\left(\bigoplus_{j=1}^e M(S_j)\right)
+       \le \tfrac14\left(\sum_j L(h_j)\right)^2+o(D_e(n))
+       \le (1+o(1))D_e(n)
+\]
+uniformly over finite fields. This also bounds subquotients
+and any module with a filtration by these pieces.
+If the cost reaches $(1-o(1))D_e(n)$, then outside $o(e)$
+positions one has $h_j\sim n/e$ and $O_j$ contains all
+monomials of degree below $(1-o(1))(r!n/e)^{1/r}$. The exceptional
+positions have total size $o(n)$.
+\end{theorem}
+
+The Borel hypothesis is used only for the order of the positive
+limiting normals. The relevant limiting graph results hold in
+varying characteristic by \cite{borel}. For instance, between
+monomial endpoints whose difference is such a band the theorem
+directly prices all intermediate submodules. It also allows
+nonsplit extensions by the splitting inequality of \cite[\S1]{planes}.
+For arbitrary endpoints the simultaneous initial degeneration of
+\cite[\S3]{families} generally rescales the variables. It need not
+be an ordinary filtration with these factors, so an additional
+argument is needed there.
+
+\section{Two finite estimates}\label{sec:finite}
+
+A coordinate grid subdivision gives an upper bound by the sum
+of its pieces as a direct sum. Indeed the part on the high side
+of any coordinate cut is a submodule. Apply the splitting inequality
+repeatedly, also inside a previously chosen piece. In particular
+one may fix all exponents except a chosen pair, independently in
+each box. A resulting planar slice is a subquotient of any planar
+downset containing it after translation by its coordinate minima.
+Take its upward closure in that downset and quotient out the other
+successors, using order convexity.
+
+
+\begin{lemma}[Arbitrary pairs of coordinate planes]\label{lem:hom}
+For two plane cyclic quotients of lengths $a,b$ and any
+subquotients $U,W$ of them, respectively,
+\[
+                         \dim\Hom_R(U,W)\le2\sqrt{ab}.
+\]
+\end{lemma}
+\begin{proof}
+Extend scalars and retain only two sufficiently general linear
+forms, which give coordinates on both planes. Over the resulting
+ring $T=K[[x,y]]$ we may enlarge the Hom space by taking $U$ a
+submodule and $W$ a quotient, using preimages and inclusions.
+Write $U=J/I$, $W=T/K'$ and $c$ for colength. Set
+$c(I)=a$, $c(J)=a'\le a$, $c(K')=b'\le b$.
+The two-variable Euler formula of \cite{briancon} gives
+$\dim\Hom_T(J,W)=b'+a'-c(J:K')$. The restriction to $I$
+contains all multiplication maps, of dimension $c(K':I)$.
+Thus the desired dimension is at most
+\[
+             a'+b'-c(J:K')-c(K':I).
+\]
+By the product inequality in \cite[\S2]{planes} the two subtractions
+are at least $(\sqrt{a'}-\sqrt{b'})_+^2$ and
+$(\sqrt{b'}-\sqrt a)_+^2$, respectively. If $a'\ge b'$ use the
+first, if $a'\le b'\le a$ use $a'+b'\le2b'$, and if $b'>a$ use
+the second.
+\end{proof}
+
+Suppose some pieces to be discarded have a planar rectangle
+cover by successive slices as above. Write $B$ for the sum of
+square roots of the rectangle lengths. Suppose the retained
+part also has such a cover with sum $G$. Then the cost of
+adding the discarded pieces to the retained part is at most
+\begin{equation}\label{eq:bad}
+                          O(B^2+BG).
+\end{equation}
+Indeed split only the discarded pieces, enlarge to rectangles
+and append one at a time to the direct sum. The internal cost
+of one rectangle of length $a$ is $O(a)$ by the two-variable
+bound in \cite[Lemma~2.2]{flags}, summed over lengths.
+A gluing from a submodule of the preceding sum into a quotient
+of this rectangle costs at most $2\sqrt a$ times the preceding
+sum of square roots by Lemma~\ref{lem:hom}. The retained cover
+is used here only for Hom, by the induced filtration on the
+submodule and left exactness. In particular we do not pay for
+its submodule count using rectangles.
+
+For the main pieces use only two planes, with common variable
+$t=z_r$ and the other variable $x=z_{m-1}$ or $y=z_m$.
+A slice assigned to one of the planes may be covered by a
+downset in a rectangle of integer side lengths $a_i,b_i$,
+in that order for the other variable and $t$.
+In a given plane the mixed multiplicity of two such cyclic
+ambient quotients is at most
+\[
+           \min(a_i b_j,a_j b_i).
+\]
+Indeed the two ideals contain the indicated pure powers and
+the generic intersection is at most either finite intersection
+obtained by taking one power of each variable. This follows
+from ranks in a sufficiently high truncation, or monotonicity
+of mixed multiplicities. Define a pair of functions $l$ on
+$[0,\infty)$ by adding
+\[
+                 a_i\one_{[0,b_i/a_i]}
+\]
+to the component for each slice's plane. The sum of the mixed
+bounds within the two planes is at most $\|l\|_2^2/2$ by
+expanding the squares. Theorem~1.1 of \cite{planes} gives
+\begin{equation}\label{eq:main}
+ \log_q\#\cI(\text{main sum})
+        \le \tfrac12\|l\|_2^2+
+                  O(V'\log(2+V')+s\sum_i\sqrt{a_i b_i}),
+ \qquad V'=\sum_i a_i b_i ,
+\end{equation}
+where $s$ counts the nonempty slices. We can simply take
+the rectangles themselves in this application.
+
+
+\section{Slicing a limiting boundary}\label{sec:boundary}
+
+We detail the input from \cite[\S\S4--6]{families} to specify which
+estimates survive over the ground field. Fix one position, write
+$N=h^{1/r}$, and pass to a subsequence along which the diagonal
+graphs of the staircases scaled by $N^{-1}$ converge locally.
+In the open orthant the limit is a downset of volume $V\le1$.
+Its boundary is a Lipschitz graph in the diagonal chart and
+the scaled band lies within $o(1)$ of it locally. We normalize
+sums of square roots and the pair $l$ by $N^m$ in this section.
+
+\subsection*{Before taking a compact box}
+For a box of side lengths $D_i$ in lattice points, write
+$D_{(1)}\le\cdots\le D_{(r)}$ for their rearrangement.
+Slice along the two longest sides. The normalized sum of
+square roots for the full rectangles is at most
+\[
+               N^{-m}\frac{\prod_iD_i}
+                             {\sqrt{D_{(r)}D_{(r-1)}}}.
+\]
+On dyadic boxes $2^{j_i}N\le1+\beta_i<2^{j_i+1}N$
+this is $O_r(2^{\sum_i j_i-(j_{(r)}+j_{(r-1)})/2})$.
+The sum over occupied boxes is bounded uniformly, with tail
+$\tau_J\to0$ outside $-J\le j_i\le J$, since $\sum j_i$ is
+bounded above. Indeed the exponent is at most $\alpha\sum j_i$
+minus a positive dimensional constant times the spread of
+the $j_i$ by $r\ge3$. Only polynomially many indices have
+given sum and spread.
+
+Separate this exterior first by cuts, keeping a single central
+box. The Hom bound \eqref{eq:bad} uses the same dyadic estimate
+for the central part too. Thus its interaction with the exterior
+is $O_r(\tau_J)$ in normalized squared cost, uniformly in $J$.
+Using a bound growing with the size of the central box at this
+step would not justify discarding the exterior.
+
+\subsection*{Inside a fixed compact box}
+Write $\nu$ for the normal with coordinate sum one.
+On the positive-normal part, almost everywhere,
+$\nu_1\ge\cdots\ge\nu_r>0$ by \cite{borel}. Project this part
+onto the first $m$ coordinates, with base $D$ and height $g$.
+Put
+\[
+                A=\nu_{m-1}/\nu_r,\qquad B=\nu_m/\nu_r .
+\]
+For $p=\lceil m/2\rceil$ we have
+\[
+        \int_D\left(A\sum_{i\le p}u_i+
+                    B\sum_{p<i\le m}u_i\right)\,du\le mV.
+\]
+In fact the integrand is bounded by $\sum_i u_i(-\partial_i g)$,
+which gives the estimate by integration along the axes, allowing
+singular parts of the monotone derivatives. For an assignment
+$0\le\theta\le1$ form the pair
+\[
+        l_*=\int_D
+        \left(\theta(u)\one_{[0,A(u)]},
+            (1-\theta(u))\one_{[0,B(u)]}\right)du .
+\]
+The assignment theorem of \cite[\S2]{families} supplies one with
+$\|l_*\|_2\le L(V)/\sqrt2$.
+
+Use the compact sets and mesh of \cite[\S6]{families}.
+Here are the precise properties used. With a fixed margin around
+the central box, two disjoint compact sets $K_+,K_0$ in the
+diagonal chart cover it up to chart measure $\epsilon$. On the
+first the normals are positive and ordered, on the second some
+normal coordinate vanishes. Normals are continuous on each and
+$\theta$ is continuous on the base projection $U$ of $K_+$.
+For any $\eta>0$ a sufficiently fine mesh $\delta$ gives, for
+a tag $P$ in either compact and every graph point $Q$ within
+$C_r\delta$,
+\[
+                   |\nu(P)\cdot(Q-P)|\le\eta\delta .
+\]
+These are the uniform differentiability and Lusin restrictions
+of that proof. There are $O_J(\delta^{-m})$ occupied cells,
+of which $O_r(\epsilon\delta^{-m})$ lie farther than $\delta$
+from both sets. This follows by placing chart balls of radius
+$c_r\delta$ at nearby graph points. They have bounded overlap,
+and those for the latter cells avoid the compact sets. For all
+other cells choose a tag within $2\delta$ of the cell in the
+corresponding compact. For fixed mesh and large $N$ the displayed
+flatness holds on the scaled band with $2\eta$ in place of $\eta$.
+
+
+All occupied cells together have a full rectangle cover of
+normalized sum $O_J(1)$ using sides of length $O(\delta N)$.
+The cells without tags contribute only $O_r(\epsilon)$.
+In a cell tagged on $K_0$ keep one zero-normal coordinate
+and a coordinate of largest normal component. Once the others
+are fixed, the latter varies over $O_r(\eta\delta N+1)$
+lattice positions by flatness. Thus the normalized rectangle
+sum of these cells is $O_J(\sqrt\eta)+o_N(1)$.
+Apply \eqref{eq:bad} inside the central box, with bounds
+independent of the positive lower bound for the normals on $K_+$.
+
+\subsection*{Cut first, then use two different slices}
+For a positive tag $P=(u_P,g(u_P))$ write
+$\lambda_i=\nu_i(P)/\nu_r(P)$ and
+$L_P(u)=g(u_P)-\sum_{i\le m}\lambda_i(u_i-u_{P,i})$.
+The slopes belong to $[1,M]$ for fixed $M$ on this compact.
+In a cell $I\times J'$ the bases of all scaled band points
+lie in
+\[
+      E=\{u\in I:\operatorname{dist}(L_P(u),J')\le C\eta\delta\},
+\]
+with $C$ allowed to depend on the compact sets.
+Cut the cell by a hyperplane perpendicular to a base axis so
+that the two parts $E_P,E_Q$ have respective volumes
+$\theta(u_P)|E|,(1-\theta(u_P))|E|$. This uses continuity of
+volume in the cut position, and a rounding of one lattice step
+is harmless. In the first part fix all exponents except those
+of $z_{m-1},z_r$. In the second part keep $z_m,z_r$. These are
+actual submodule filtrations, including the preliminary cut.
+
+For one nonempty slice let $H$ be the length in lattice units
+of the corresponding interval of $E_P$ or $E_Q$ along the
+retained base coordinate. It is an interval by convexity.
+For the relevant slope $\lambda=A(u_P)$ or $B(u_P)$ the two
+coordinate spans are at most $H+O(1)$ and
+$\lambda H+O(\eta\delta N+1)$ by the displayed flatness.
+Enclose the translated slice in a rectangle with
+\[
+         a_i=\lceil H+C'\eta\delta N\rceil+2,\qquad
+         b_i=\lceil\lambda a_i\rceil+2
+\]
+for fixed sufficiently large $C'$. By Fubini, or Riemann
+summation on these fixed polytopes, in the first part
+\[
+             N^{-m}\sum_i a_i
+                 \le \theta(u_P)|E|+O(\eta\delta^m)+o_N(1).
+\]
+There are $O((\delta N)^{m-1})$ slices per cell. The second
+part has the complementary estimate. The rounding errors in
+the interval endpoints $b_i/a_i$ tend uniformly to zero for
+fixed mesh and $\eta$. In particular we have obtained the same
+two contributions as the assignment, with no general-position
+condition on points of the field.
+
+For completeness, the sum over cells charges the projected
+area only once up to a vanishing error. The height is Lipschitz
+on $U$ by uniform differentiability and $\inf_{K_+}\nu_r>0$
+as in \cite[\S6]{families}. The sets $E$ lie within $O(\delta)$
+of $U$ and have bounded overlap since the slopes are bounded.
+Volume off $U$ thus tends to zero. On $U$, if $u\in E$,
+the graph height lies within $O(\eta\delta)$ of the cell's
+height interval. Average the grid offset in the height coordinate
+to arrange that the base measure of points this close to a grid
+boundary is $O(\eta|U|)$. Use the full grid for internal boundaries
+and clip at the outer box only. Outside this exceptional set,
+and up to null sets on base cell boundaries, a point of $U$
+occurs at most once. On the intersection with $U$, uniform
+continuity of the slopes and the assignment and the identity
+$\|\one_{[0,a]}-\one_{[0,b]}\|_2=\sqrt{|a-b|}$ allow replacement
+of the tags by the actual values, with $o_\delta(1)$ error
+in norm. Nonnegativity allows missing parts to be added.
+Thus for the good pieces the normalized norm is bounded by
+$\|l_*\|_2+O(\eta)+o_\delta(1)+o_N(1)$.
+
+
+\section{Combining positions and the equality test}\label{sec:sum}
+
+For clarity we spell out the uniform passage to many summands.
+Use the following bounds per position in unnormalized units.
+\begin{itemize}
+\item The exterior rectangle sum is at most $\tau_J N^m$ and
+the whole position has a rectangle cover of sum $O_r(N^m)$.
+\item The discarded compact cells have sum at most
+$O_r(\epsilon)N^m+O_J(\sqrt\eta)N^m+o(N^m)$, with central
+rectangle sum for Hom at most $O_J(N^m)$.
+\item The good part has an assignment with
+$\|l\|_2\le L(h)/\sqrt2+o(N^m)$ in the successive limits.
+At fixed choices of the parameters it uses $O(N^{m-1})$ rectangles
+of side lengths $O(N)$. In particular $V'=O(h)$.
+\end{itemize}
+
+We allow different mesh and compact choices at different positions.
+Write $B_0,B_1$ for the first two discard sums, and let $G_1$
+be the rectangle sum for Hom of the retained compact cells
+\emph{before} splitting them into the two planes. Thus $G_1/N^m$
+is bounded depending only on $J$, using the full mesh cells.
+Let $K$ be a large fixed dimensional constant. For a given
+subdivision use the scalar cost
+\[
+         A=\|l\|_2/\sqrt2+
+                  K\left(B_0+B_1(1+(G_1+B_1)/N^m)\right).
+\]
+Set $c=L(1)/2$. Given $\xi>0$, for all sufficiently large $h$
+we can achieve $A\le(c+\xi)N^m$ with uniform constants in the
+last item above. Indeed otherwise choose a sequence with $h$
+tending to infinity defeating bounds on the constants tending
+to infinity. On a convergent graph subsequence, first take $J$
+large, then $\epsilon$ small depending on $J$, then the compacts,
+$\eta$, and the mesh, and finally $N$ large. The construction gives
+the claimed estimate with fixed finite constants, a contradiction.
+
+For any fixed relative violation of the simplex containment in
+Theorem~\ref{thm:band}, the same argument gives
+$A\le(c-\xi_0)N^m$ for some $\xi_0>0$. Otherwise choose
+offending positions of lengths tending to infinity defeating
+even savings tending to zero with allowed constants tending to
+infinity. On a limiting graph the least assignment norm must
+be $L(1)/\sqrt2$, since any fixed drop allows the discard
+terms in $A$ to be made sufficiently small in the order just
+given. Hence $V=1$ and the equality and scalar rigidity proofs
+of \cite[\S\S2--3]{rigidity} give the simplex and convergence
+in measure to it. But a missing monomial at a fixed relative
+distance below its boundary omits a fixed positive volume of
+the simplex by omitting its whole upper orthant.
+
+We justify the scalar cost in the sum. Put $W=\sum_j h_j^\alpha$
+and ignore empty positions. Send positions below the fixed length
+threshold wholly to the exterior, charging $O(e)$ in the sum of
+the $A$'s with that threshold fixed. Discard all exteriors at
+once using \eqref{eq:bad} and the uniform dyadic cover. For the
+second discard perform the central mesh cuts one position at a
+time in increasing order of $(G_1+B_1)/N^m$. At each position
+discard its exceptional cells by \eqref{eq:bad}, keeping its
+good cells intact until \emph{all} discards have been estimated.
+Earlier retained cells have total rectangle sum at most
+$W(G_1+B_1)/N^m$ by the ordering. Later positions still have
+their unsplit central boxes and thus a dyadic cover of total
+sum $O_r(W)$. The current position costs at most $G_1+B_1$
+in rectangle sum. Thus all discards together cost at most
+\[
+          (C_r/K)W\left(\sum_j A_j-X\right),
+          \qquad X=\sum_j\|l_j\|_2/\sqrt2
+\]
+with an absolute choice of $C_r$ depending only on $r$.
+
+Now split the good cells. In \eqref{eq:main} for their union,
+\[
+ V'=O(n),\qquad s=O(e(n/e)^{(m-1)/r}),\qquad
+                  \sum_i\sqrt{a_i b_i}=O(e^{1/r}n^\alpha).
+\]
+By the triangle inequality their cost is at most $X^2+o(D_e(n))$.
+Choose $K$ so $C_r/K<c/2$. With $A_*=\sum_j A_j$, convexity in
+$0\le X\le A_*$ gives the combined bound
+\[
+           \max\{A_*^2,(c/2)W A_*\}+o(D_e(n)).
+\]
+Since $A_*\le(c+\xi)W+O(e)$ and $e=o(e^{1/r}n^\alpha)$,
+letting $\xi$ decrease to zero proves the upper bounds.
+
+
+
+At equality in the total cost, concavity forces
+$\sum_j|h_j-n/e|=o(n)$ by the tangent deficit
+$1+\alpha(x-1)-x^\alpha$ for $x=h_j/(n/e)$, as in
+\cite[\S3]{free}. If a positive fraction of the typical positions
+failed containment by a fixed amount, use the strict scalar
+estimate on just these positions and take the discard errors
+smaller than the resulting saving. This contradicts equality.
+A diagonal choice of the two relative tolerances proves the
+stated uniform containment outside $o(e)$ positions.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{families} \emph{The leading dimension of the Hilbert
+scheme of points}, \texttt{families.tex}.
+\bibitem{borel} \emph{Limiting normals of Borel-fixed staircases},
+\texttt{borel-limit.tex}.
+\bibitem{rigidity} \emph{What a large family of finite schemes
+forces}, \texttt{rigidity.tex}.
+\bibitem{briancon} \emph{The maximum tangent dimension on Hilbert
+schemes of points}, \texttt{briancon.tex}.
+\bibitem{planes} \emph{Cutting a finite module along two planes},
+\texttt{planes.tex}.
+\bibitem{flags} \emph{A saving from every semisimple layer of a
+kernel}, \texttt{kernel-flags.tex}.
+\bibitem{free} \emph{What a generic line sees of a large Quot
+family}, \texttt{free-ranks.tex}.
+\end{thebibliography}
+\end{document}

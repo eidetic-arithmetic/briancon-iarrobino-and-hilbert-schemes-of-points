@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\rk}{rank}
+\title{Socle deletion at the arithmetic maximum\\
+\large Balance of the two ends of a resolution and vanishing of the connecting maps}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give necessary conditions for a family of punctual quotients
+to achieve the largest logarithmic count. The number of relations
+and the type agree to leading order. More strongly, multiplication
+of lifts of the socle accounts for only a negligible part of the
+minimal relations. A nonzero limiting rank would force long chains
+on a single smooth curve inside the module, in excess of a section
+bound. We reduce the maximal exponent to a weighted count of
+closed submodules which pass two simultaneous linear tests.
+The argument works at the actual arithmetic supremum, without
+knowing its value, and includes the binary field.
+\end{abstract}
+
+\section{Conditions at the maximum}\label{sec:main}
+Fix $r=m+1\ge3$. Take any nonempty set $\mathcal P$ of pairs
+$(e,q)$ of positive ranks and prime powers. In particular one can
+fix both entries. Put
+\[
+ k=\F_q,\quad R=k[[x_1,\ldots,x_r]],\quad
+ \m=(x_1,\ldots,x_r),\quad F=R^e,\quad A=F/K,\quad\ell(A)=n.
+\]
+The completed and polynomial counts coincide since $\m^n A=0$.
+Write
+\[
+ d=(r!n/e)^{1/r},\quad \Lambda=e d^m/m!,\qquad
+ \xi=\limsup_{\substack{n/e\to\infty\\(e,q)\in\mathcal P}}
+          \Lambda^{-2}\log_q \#\{K:\ell(F/K)=n\}.
+\]
+Use $\log_q 0=-\infty$. A sequence of families is \emph{maximal}
+if its normalized logarithm tends to $\xi$. A nonnegative statistic
+is \emph{negligible at the maximum} if for each fixed positive
+threshold the families exceeding the threshold have strictly
+smaller limsup. We write little-oh at the maximum in this sense,
+dividing first by the indicated scale. Any fixed finite list
+of such conclusions holds simultaneously on all but a vanishing
+fraction of any maximal family, with errors tending to zero by
+a diagonal choice. All conclusions allowing an extra hypothesis
+apply to the intersection with that locus.
+
+Write $U=\soc A=0:_A\m$, $C=K/\m K$, $s=\dim U$,
+$g=\mu(K)=\dim C$. With $L=K:\m$ we have $U=L/K$. Define
+\[
+ D_z:U\longrightarrow C,\qquad
+ D_z(u)=z\widetilde u\bmod\m K\qquad (z\in\m),
+\]
+where $\widetilde u\in F$ is any lift. This depends only on
+$z\bmod\m^2$. The maps have joint image span $\m L/\m K$.
+
+\begin{theorem}[Balance and vanishing]\label{thm:pressure}
+We have $1/4\le\xi<\infty$. At the maximum,
+\begin{equation}\label{eq:main}
+     |g-s|=o(\Lambda),\qquad \dim\m L/\m K=o(\Lambda).
+\end{equation}
+In particular $\mu(L)=2s+o(\Lambda)$ and $s\le\Lambda/2+o(\Lambda)$.
+\end{theorem}
+
+The identity for $\mu(L)$ follows by filtering $L/\m K$ at $K/\m K$.
+We use the following uniform estimates in $b\ge2$ variables for
+length $v$ quotients of a free module of rank $e$ with kernel $I$,
+from \cite[Lemma 2.1]{flags}:
+\begin{equation}\label{eq:surface}
+ \dim\soc(R_b^e/I)\le B_b(v),\quad
+ \mu(I)\le B_b(v)+O_b(e^{2/b}v^{1-2/b}+e),\qquad
+ B_b(v)=\frac{(b!)^{1-1/b}}{(b-1)!}e^{1/b}v^{1-1/b}.
+\end{equation}
+Here $R_b$ is the corresponding power series ring. In particular
+$B_r(n)=\Lambda$ and $\Lambda=o(n)$. This proves the last bound
+on $s$ from the estimate for $\mu(L)$. It also gives $s,g=O_r(\Lambda)$.
+The upper bound on $\xi$ follows by putting $\lfloor\Lambda\rfloor$
+outputs in the quotient estimate of \cite[\S3]{common}.
+The lower bound already follows at one sequence of lengths from an
+arbitrary middle-dimensional subspace in one homogeneous layer,
+killing all higher degrees. Throughout, changing $n$ by $O_r(\Lambda)$
+preserves the normalization to a factor $1+o(1)$. Prescribing a
+bounded list of integer data of polynomial size by keeping a
+largest class costs $o(\Lambda^2)$.
+
+\section{Two incidence counts}\label{sec:inc}
+For a $k_0$-plane $W\subset U$ enlarge $K$ to its inverse image
+$K'$ in $F$. Use primes for the data at $K'$ and put
+\[
+       b(W)=\dim\sum_{i=1}^r D_{x_i}W,\qquad
+         g'=g+k_0-b(W).
+\]
+Indeed $\m K'/\m K$ is the indicated span. With $K'$ known,
+$K/\m K'$ is a codimension $k_0$ subspace of $C'$,
+and $W$ is determined. Each fiber thus costs at most
+$k_0(g-b(W))+O(1)$ in base-$q$ logarithm. All Grassmannian errors
+are bounded uniformly by the product bound
+$\prod_{i\ge1}(1-2^{-i})>0$. For fixed $s,g$, allowing all $W$
+gains at least $k_0(s-g-k_0)-O(1)$ in the logarithm of the number
+of resulting kernels.
+
+In the reverse operation choose a codimension $k_0$ subspace of
+$C$ and take its preimage $K''$ in $K$. The socle of $F/K''$
+maps into $U$ with kernel of dimension $k_0$. The fiber over
+$K''$ costs at most $k_0s+O(1)$. This gives a gain of at least
+$k_0(g-s-k_0)-O(1)$. On any maximal family with
+$|g-s|\ge\epsilon\Lambda$ choose
+$k_0=\lfloor\epsilon\Lambda/2\rfloor$ and the profitable direction.
+The resulting positive normalized gain contradicts the definition
+of $\xi$. This proves the first assertion of \eqref{eq:main}.
+
+\subsection{Deletions preserving the maximum}
+Fix a variable $t$ and $\delta>0$. Suppose $X=D_t$ has rank
+$D\ge\delta\Lambda$ on a maximal family. Take
+$k_0=\lfloor\delta\Lambda/4\rfloor$ and keep only $W$ on which
+$X$ is injective. We call these choices admissible.
+We shall use any system giving at least
+\begin{equation}\label{eq:many}
+                      q^{k_0(s-k_0)-o(\Lambda^2)}
+\end{equation}
+admissible choices per kernel, uniformly on the family with $s,g$
+prescribed. All estimates below can first discard a vanishing
+fraction of kernels to use earlier conclusions.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+The images $K'$ form a maximal family. On all but a vanishing
+fraction of the pairs $(K,W)$ in such a system,
+\[
+ b(W)=k_0+o(\Lambda),\quad g'=g+o(\Lambda),\quad
+ s'=s+o(\Lambda),\quad \rk D_t'\ge\delta\Lambda/2.
+\]
+Any statistic negligible at the maximum is negligible on those
+images, with the same convention of discarding a vanishing fraction
+of pairs.
+\end{lemma}
+\begin{proof}
+The fiber cost is at most $k_0(g-k_0)+O(1)$ since
+$b(W)\ge k_0$. Use $g=s+o(\Lambda)$ and \eqref{eq:many}.
+Any image set of strictly smaller limsup therefore accounts for
+an exponentially small fraction at every fixed threshold.
+If $b(W)\ge k_0+\epsilon\Lambda$, the fiber cost falls by another
+$k_0\epsilon\Lambda$, which gives the same conclusion even with
+all images allowed. This proves the first three estimates, using
+balance on the images. For the last estimate, restrict to $U/W$
+in $U'$ and compose the old map with $C\to C'$, whose kernel
+has dimension $b(W)$.
+\end{proof}
+
+In particular we may use results on $K'$ under the active-rank
+hypothesis for threshold $\delta/2$ (or any slightly smaller
+constant). Conversely a vanishing fraction of original kernels
+could carry many choices if the systems are uneven. We always
+take equal numbers per kernel in \eqref{eq:many}, by truncation.
+
+\subsection{Imposing witnesses over the ground field}
+\begin{lemma}\label{lem:witness}
+A polynomial of degree $B$ in $p$ variables which takes a nonzero
+value over $\F_q$ is nonzero on at least $q^{p-B}$ inputs.
+Consequently one may impose on admissible $W$ any fixed list of
+rank lower bounds on matrices linear in the $k_0$ input columns,
+of total requested rank $O(\Lambda)$, if a single admissible $W$
+with a frame witnessing all the bounds exists. There are still
+at least \eqref{eq:many} choices.
+\end{lemma}
+\begin{proof}
+Reduce powers by $Z_i^q=Z_i$. Use induction on $p$ with the leading
+coefficient in the last variable. If its degree in the last
+variable is positive, pay at least one unit of degree for using
+only one good last coordinate per good input to the coefficient.
+If it is zero all last coordinates work. Apply this to the product
+of the witnessing minors including injectivity on the frame,
+on the $s k_0$ entries of the columns, and divide by at most
+$q^{k_0^2}$ frames per subspace.
+\end{proof}
+
+There are two useful consequences, for any fixed $\gamma>0$.
+\begin{enumerate}
+\item If $Y:U\to C$ has
+$\min_{\lambda\in k}\rk(Y-\lambda X)\ge\gamma\Lambda$, we can impose
+$\dim(XW+YW)\ge k_0+c\Lambda$ for some $c=c(\delta,\gamma)>0$.
+Indeed first choose $\lceil c\Lambda\rceil$ vectors whose $X,Y$
+images are all independent. In the quotient by preceding images,
+$X$ still has rank at least two and $Y$ is not proportional to $X$,
+for small enough $c$. Some vector then has independent images.
+Otherwise adding vectors with two independent $X$-images to a
+vector of $\ker X$ forces $Y$ to kill that kernel, and the
+induced map on $\operatorname{im}X$ preserves every line, hence
+is scalar. Extend to $k_0$ vectors with new $X$-images independent
+modulo the entire span already chosen.
+\item If $P\subset U$ has codimension at least $\gamma\Lambda$,
+we can impose $\dim W/(W\cap P)\ge c\Lambda$. First choose vectors
+with independent images both under $X$ and in $U/P$.
+At each step two proper subspaces cannot cover $U$.
+Extend using $X$ alone.
+\end{enumerate}
+In both cases use Lemma~\ref{lem:witness} after obtaining the witness.
+
+\section{From one active variable to a smooth curve}\label{sec:curve}
+Let $y_1,\ldots,y_m$ be the other variables. For each $K$ choose
+scalars $a_{j,l}\in k$ successively as specified below. Define
+\[
+ \begin{aligned}
+ z_{j,h}&=y_j-\sum_{l=1}^h a_{j,l}t^l,& z_{j,0}&=y_j,\\
+ L_h&=\{w\in A:t^h w=0,\ z_{j,h-1}w=0\ \forall j\},&
+ P_h&=t^{h-1}L_h\subset U,\\
+ E_{j,h}&:L_h\longrightarrow C,&
+ E_{j,h}(w)&=z_{j,h}\widetilde w\bmod\m K .
+ \end{aligned}
+\]
+Thus $L_h$ is unchanged if one uses $z_{j,h}$ in its definition.
+Choose $a_{j,h}$ to minimize $\rk E_{j,h}$ with fixed tie breaking.
+For $h=1$ we have $L_1=P_1=U$.
+
+\begin{prop}[Lifting the active direction]\label{prop:lift}
+On $\rk D_t\ge\delta\Lambda$, for every fixed $\delta>0$ and
+every fixed $h\ge1$, at the maximum we have
+\begin{equation}\label{eq:lift}
+    s-\dim P_h=o(\Lambda),\qquad
+                       \rk E_{j,h}=o(\Lambda)\quad (1\le j\le m).
+\end{equation}
+\end{prop}
+\begin{proof}
+Induct on $h$ simultaneously for all positive thresholds. Assume
+the assertion on $P_h$ and all assertions at smaller heights.
+Apply Lemma~\ref{lem:transfer} in any of the systems above.
+Statements about typical pairs below hold outside vanishing
+fractions in each such system.
+
+First the two kernels have the same coefficients through height
+$h-1$ on typical pairs. Indeed, proceed in increasing order of
+$l<h$. If the previous coefficients agree, $L_l$ maps into $L_l'$.
+After mapping into $C'$, the two errors at level $l$ on $L_l$
+differ by the difference of the coefficients times the composite
+\[
+          L_l\xrightarrow{t^{l-1}} U\xrightarrow{X} C\longrightarrow C'.
+\]
+This has rank at least $D-b(W)-(s-\dim P_l)\gg_\delta\Lambda$.
+Both errors have negligible rank by induction and transfer. The
+coefficients must agree.
+For typical pairs the map
+\begin{equation}\label{eq:lifts}
+ T=\{w\in A:t^h w\in W,\ z_{j,h-1}w\in W\ \forall j\}
+                          \xrightarrow{\ t^h\ } W
+\end{equation}
+has image of codimension $o(\Lambda)$. In fact $T$ is the
+preimage of $L_h'$, and $\dim P_h'=s+o(\Lambda)$.
+Modulo $U/W$ the image of $P_h'$ has dimension at least
+$k_0-o(\Lambda)$. Multiplication by $t$ on lifts of $U'$ to $A$
+gives an injection $U'/(U/W)\to W$. To see this, if $v$ is
+such a lift with $tv=0$, then $y_jv\in W$ and
+$D_t(y_jv)=D_{y_j}(tv)=0$ by commutation on $F$.
+Admissibility forces $y_jv=0$ for every $j$, so $v\in U$.
+
+Now define $E^0_{j,h}$ using $z_{j,h-1}$ before choosing the new
+coefficient. For $h>1$ its restriction to the kernel of
+$t^{h-1}:L_h\to P_h$ is $E_{j,h-1}$ on $L_{h-1}$, hence has
+negligible rank. For $h=1$ this kernel is zero.
+Compose $E^0_{j,h}$ with a linear section of $L_h\to P_h$
+and extend by zero on a complement in $U$, giving $Y_j:U\to C$.
+All these choices can be made from $K$ alone. For $w\in T$ we have
+$tw\in L_h$ and
+\[
+             E^0_{j,h}(tw)=D_t(z_{j,h-1}w)\in XW.
+\]
+By \eqref{eq:lifts}, up to $o(\Lambda)$ dimensions every member
+of $W$ occurs as $t^{h-1}(tw)$, and changing the preimage to the
+chosen section costs only the rank on the kernel. Thus
+$\dim(XW+Y_jW)=k_0+o(\Lambda)$ on typical pairs.
+If $\min_{\lambda\in k}\rk(Y_j-\lambda X)\ge\gamma\Lambda$
+on a maximal family for some fixed $\gamma>0$, the first consequence
+of Lemma~\ref{lem:witness} gives a system contradicting this.
+The negligible rank on the kernel and the minimizing choice of
+$a_{j,h}$ now give $\rk E_{j,h}=o(\Lambda)$.
+
+Finally $z_{j,h}w\in W$ for $w\in T$ and
+$D_t(z_{j,h}w)=E_{j,h}(tw)$. By injectivity on $W$ the additional
+conditions $z_{j,h}w=0$ for all $j$ cut out codimension $o(\Lambda)$
+in $T$. These vectors belong to $L_{h+1}$ since $tW=0$.
+Hence $\dim(W\cap P_{h+1})\ge k_0-o(\Lambda)$ on typical pairs.
+If $P_{h+1}$ had codimension at least $\gamma\Lambda$ on a maximal
+family, the second consequence of Lemma~\ref{lem:witness} would
+contradict this. This proves the induction. Each contradiction
+uses its own system of witnesses, chosen before transfer.
+\end{proof}
+
+\begin{lemma}[A bound for chains on any smooth curve]\label{lem:chains}
+For any regular system of parameters $t,z_1,\ldots,z_m$ and $h\ge1$ put
+$B=0:_A(z_1,\ldots,z_m)$ and
+$b=\dim(t^{h-1}B\cap\ker t)$. Then
+\[
+                       b\ll_r \Lambda h^{-m/(m+1)} .
+\]
+\end{lemma}
+\begin{proof}
+Let $\ell_i=\dim t^iA/t^{i+1}A$ and take the first $i_0$
+with $\ell_{i_0}\le b/2$, assuming $b>0$.
+In $B/(B\cap t^{i_0}A)$ the displayed intersection still has
+image of dimension at least $b/2$ since
+$\dim(\ker t\cap t^{i_0}A)=\ell_{i_0}$. Thus the quotient has at
+least $b/2$ Jordan chains for $t$ of length at least $h$.
+Each graded piece of $B$ for the induced filtration embeds in the
+socle of the corresponding section in the $m$ variables $z_j$.
+These sections still have at most $e$ generators. Hence
+\[
+   hb/2\le\sum_{i<i_0} B_m(\ell_i)
+                    \ll_r e^{1/m}n b^{-1/m}
+\]
+by \eqref{eq:surface}, proving the estimate.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:pressure}]
+For each $K$ use $z_j=z_{j,h}$. Together with $t$ they are regular
+parameters, and the intersection in Lemma~\ref{lem:chains} is
+$P_h$. On a maximal family with $D\ge\delta\Lambda$,
+Proposition~\ref{prop:lift} gives $\dim P_h\ge(\delta-o(1))\Lambda$
+on all but a vanishing fraction. Choosing $h$ sufficiently large
+and fixed contradicts the lemma. Apply this to the $r$ variables
+and bound the dimension of the sum by the sum of the ranks.
+\end{proof}
+\section{A weighted count after deletion}\label{sec:weighted}
+For a fixed $L\subset F$ set
+\[
+ C_L=L/\m L,\qquad D_L=\m L/\m^2L,\qquad U_L=\soc(F/L),\quad
+ c=\dim C_L,\quad b=\dim D_L .
+\]
+Multiplication by the variables gives maps
+$U_L\xrightarrow{A_i}C_L\xrightarrow{T_i}D_L$ as above.
+Call $L$ closed if $(\m L:\m)=L$, equivalently the $A_i$ have
+zero common kernel. For $0\le s\le c$ and $h\ge0$ use the following
+two tests for a codimension $s$ subspace $P\subset C_L$:
+\begin{equation}\label{eq:tests}
+ U_L\longrightarrow(C_L/P)^r,\quad u\longmapsto(A_i u\bmod P)_i
+ \ \text{is injective},\qquad
+             \dim\sum_i T_iP\ge b-h .
+\end{equation}
+Write $\mathcal L_{n,s,h}$ for those $L$ of colength $n-s$ for
+which such a $P$ exists over $k$. All are closed.
+
+\begin{prop}[Two rank tests]\label{prop:two}
+For $L\in\mathcal L_{n,s,h}$, the number of $K$ of colength $n$
+with $K:\m=L$ and $\dim\m L/\m K\le h$ is between
+\[
+                 q^{s(c-s)-O_r(\Lambda)}
+        \quad\text{and}\quad q^{s(c-s)+O(1)}
+\]
+as $n/e\to\infty$. Outside the specified locus the number is zero.
+\end{prop}
+\begin{proof}
+Such $K$ contain $\m L$ and have $P=K/\m L$.
+The first test says precisely $K:\m=L$, by testing in
+$(L:\m)/L$. For the second use $\m^2L\subset\m K$.
+This proves the equivalence in both directions and the upper
+bound. Take a Grassmann chart through a witness. In graph coordinates
+both the quotient map to $C_L/P$ in a fixed complementary basis and
+the inclusion from a fixed domain into $C_L$ are affine linear.
+Take a nonzero product of witnessing minors of total degree at most
+$\dim U_L+b$. The surface estimates give $\dim U_L,c=O_r(\Lambda)$,
+and $b\le rc$. Apply Lemma~\ref{lem:witness}.
+\end{proof}
+
+In particular the following formula keeps just the largest
+arithmetic coefficient:
+\begin{equation}\label{eq:weighted}
+ \xi=\lim_{\eta\downarrow0}
+ \limsup_{\substack{n/e\to\infty\\(e,q)\in\mathcal P}}
+ \Lambda^{-2}\log_q
+ \sum_{\substack{0\le s\le n,\ L\in\mathcal L_{n,s,\lfloor\eta\Lambda\rfloor}\\
+                    |\mu(L)-2s|\le\eta\Lambda}}
+                   q^{\mu(L)^2/4}.
+\end{equation}
+Indeed by Theorem~\ref{thm:pressure} the corresponding choices
+of $K$ account for the full limsup for each fixed $\eta>0$.
+Each $K$ determines $L,s$. Apply Proposition~\ref{prop:two}
+and use $s(c-s)=c^2/4-(s-c/2)^2$.
+
+For example, if a maximal family has $s/\Lambda\to\sigma$,
+then, after keeping typical kernels, its distinct $L$ have
+logarithmic count $(\xi-\sigma^2+o(1))\Lambda^2$.
+For the lower bound use the upper fiber estimate. For the upper
+bound use all the successful choices above each $L$, choosing
+the error thresholds by diagonalization. In particular at such
+$L$ we must have
+\[
+              \dim U_L\le rs,\qquad
+              \mu(\m L)\le r(\mu(L)-s)+o(\Lambda).
+\]
+For a quarter upper bound in \eqref{eq:weighted}, the required
+estimate at fixed $c=\mu(L)$ is
+$\log_q\#\{L\}\le(\Lambda^2-c^2)/4+o(\Lambda^2)$ in the same
+successive limits. A saving of $c^2/4$ relative to the unknown
+$\xi\Lambda^2$ alone would recover only $\xi$.
+\section{Mass cannot hide in a small socle}\label{sec:mass}
+Put $\alpha=m/r$, $\theta=1-1/m$ and
+$A_m=m(m!)^{1/m}/r$.
+\begin{prop}\label{prop:mass}
+At the maximum, simultaneously for all submodules $B\subset A$,
+\begin{equation}\label{eq:mass}
+ \xi\left[1-\left(1-\frac{\ell(B)}n\right)^{2\alpha}\right]
+       \le A_m\left(\frac{\dim\soc B}{\Lambda}\right)^\theta+o(1).
+\end{equation}
+In particular $s/\Lambda\ge(\xi/A_m)^{1/\theta}-o(1)$.
+For a constant $C_r$ and all real $T\ge1$, at the maximum,
+\[
+            \frac{\ell(\m^{\lceil Td\rceil}A)}n
+                      \le C_r T^{-(r-2)}+o(1).
+\]
+\end{prop}
+\begin{proof}
+To exclude a fixed positive violation of \eqref{eq:mass},
+take one witness for each offending $K$ and prescribe
+$v=\ell(B)$ and $b=\dim\soc B$ on a largest class.
+Record the kernel giving $A/B$ and lift $b$ generators of $B^*$
+to $A^*$. Record the kernel defining the quotient dual to their
+$R$-span. These two kernels intersect in $K$ since the translates
+of the lifts separate $B$. The second record has length at most $n$
+and socle dimension at most $b$. By \cite[\S3]{common} its cost,
+including the choice of length, is at most
+\[
+ \big[(e^{1/m}+b^{1/m})^m-b\big]n+o_r(\Lambda^2)
+     = A_m\Lambda^2(b/\Lambda)^\theta+o_r(\Lambda^2).
+\]
+Indeed $b\le\Lambda$, $e=o(\Lambda)$ and the two shape errors are
+$o(\Lambda^2)$ uniformly. For $b=0$ no second record is required.
+The first record costs at most
+$\xi(1-v/n)^{2\alpha}\Lambda^2+o(\Lambda^2)$ by the limsup
+definition if $(n-v)/e\to\infty$. If this ratio stays bounded
+the multiplication matrices and generators cost $O_r(e^2)$ with
+constant depending on the bound. This suffices by subsequences.
+Together the records prove \eqref{eq:mass}. Take $B=A$ for the
+first consequence.
+
+For integers $j>i\ge0$ there is an elementary localized bound
+\begin{equation}\label{eq:local}
+ \dim\soc(\m^j A)\le\frac r{j-i}\ell(\m^i A).
+\end{equation}
+Use a degree-first monomial staircase and the uniform chain in
+each position of \cite[Lemma 2.1]{flags}. A socle pivot at degree
+$l\ge j$ is maximal standard. Its hit probability is
+$1/\binom{l+r-1}{r-1}$, and all degrees from $i$ through $l$
+on the hitting chain are standard. The ratio
+\[
+ \frac{\binom{l+r}r-\binom{i+r-1}r}{\binom{l+r-1}{r-1}}
+          \ \ge\ \frac{l-i+1}{r}
+\]
+follows by summing the levels or comparing the binomial products.
+Hits in one position are disjoint. Summing the contributions gives
+\eqref{eq:local}.
+
+Let $v(T)=\ell(\m^{\lceil Td\rceil}A)/n$. Since
+$2\alpha>1$, $\xi\ge1/4$ and $\Lambda=rn/d$, the two bounds imply
+\[
+              v(2T)\le C'_r(v(T)/T)^\theta+o(1)\quad(T\ge1).
+\]
+On dyadic $T$ this gives $v(T)\le C T^{-(m-1)}+o(1)$ by induction
+with $C\ge1$ and $C^{1-\theta}\ge2^{m-1}C'_r$. Monotonicity
+interpolates with a constant factor. For any fixed allowed additive
+error it suffices to run the induction to a fixed large $T$ and
+use monotonicity thereafter.
+\end{proof}
+\section{The endpoint of the range}\label{sec:fat}
+\begin{prop}\label{prop:fat}
+If $\mu(L)\sim\Lambda$ for $L=K:\m$, then
+$\ell(\m^{\lfloor d\rfloor}A)=o(n)$ and the family costs at most
+$\Lambda^2/4+o(\Lambda^2)$. In particular if $\xi>1/4$, there
+exists $\epsilon>0$ such that at the maximum
+\[
+          (\xi/A_m)^{1/\theta}-o(1)\le s/\Lambda\le 1/2-\epsilon .
+\]
+\end{prop}
+\begin{proof}
+Take initial terms of $L$ by lowest degree first. Choose a position
+uniformly and a uniform chain there. If it hits a minimal
+nonstandard term at degree $j$, put
+$Z=\binom{j+r-1}r/(n/e)$, and set $Z=0$ on a miss.
+The proof of \eqref{eq:surface} gives
+\[
+          \mathbb E Z\le1,\qquad
+          \mu(L)/\Lambda\le\mathbb E Z^\alpha+O_r(1/d).
+\]
+Indeed the levels before a hit are standard, and minimal initial
+terms lift to generators. Thus the expectation of the nonnegative
+function $1+\alpha(Z-1)-Z^\alpha$ tends to zero.
+Its only zero is at one and it grows linearly at infinity.
+Consequently $Z\to1$ in probability and almost every chain has
+all levels up to $(1-\delta)d$ standard for any fixed $\delta>0$.
+Uniformity at each level gives
+$\ell(F/(L+\m^{\lfloor d\rfloor}F))\sim n$ on sending
+$\delta\downarrow0$. The same holds with $K\subset L$ in its
+place, proving the tail assertion.
+
+Choose $j=\lfloor d\rfloor+o(d)$ sufficiently far above
+$\lfloor d\rfloor$ that \eqref{eq:local} gives
+$\dim\soc(\m^j A)=o(\Lambda)$. The late-socle bound
+of \cite[\S6]{common} gives the quarter upper bound.
+For the last assertion, if every fixed gap at the right had
+full limsup, a diagonal maximal sequence and
+Theorem~\ref{thm:pressure} would give $\mu(L)\sim\Lambda$.
+This is impossible when $\xi>1/4$.
+\end{proof}
+
+Thus an excess must persist after the two rank tests of
+\eqref{eq:tests}, at generator numbers separated from both zero
+and the largest possible value. This condition concerns the
+kernel after deleting the whole socle. It allows that a subsequent
+deletion changes the generator number by a positive fraction of
+$\Lambda$.
+
+\begin{thebibliography}{9}
+\bibitem{flags} Companion manuscript, \emph{A saving from every
+semisimple layer of a kernel}, \texttt{kernel-flags.tex}.
+\bibitem{common} Companion manuscript, \emph{One power for both
+sides of a Hankel pairing}, \texttt{common-power.tex}.
+\end{thebibliography}
+\end{document}

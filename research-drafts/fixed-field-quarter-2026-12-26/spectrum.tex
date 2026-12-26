@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\cU}{\mathcal U}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\title{The socle sizes at the sharp Hilbert exponent\\
+\large A threshold for Hall mass and the number of Hankel outputs}
+\author{Local algebras research program}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The smallest leading socle bound giving the full exponent for
+punctual Quot is a quarter of a boundary layer in three variables
+and half a layer in four or more. For exact socle size the full
+range in three variables is the interval between these fractions.
+In higher dimension only the upper endpoint survives. The result
+holds over every finite field and for geometric dimension in
+arbitrary characteristic, allowing a growing number of generators.
+We prove a finite dimension bound involving all the invariant
+factors on a generic line. We also give lower bounds below the
+threshold by prescribing coefficients of a compressed pairing.
+\end{abstract}
+
+\section{The threshold}\label{sec:result}
+Set $r=m+1\ge3$, $R=k[[x_1,\ldots,x_r]]$, $\m=(x_1,\ldots,x_r)$,
+$F=R^e$. Consider length $n$ quotients $A=F/I$, with
+\[
+    d=(r!n/e)^{1/r},\qquad \Lambda=\frac{ed^m}{m!}=\frac{rn}d ,
+    \qquad s(A)=\dim_k\soc A,\qquad \mu(A)=\dim_k A/\m A.
+\]
+Cost is either geometric dimension or logarithmic count in base
+$q$ over $k=\F_q$. We consider the empty locus to have cost
+$-\infty$. All limits below have fixed $r$ and $n/e\to\infty$.
+Write $Q_{\le b}$ and $Q_{=b}$ for the loci of kernels imposing
+the respective restrictions on $s(A)$. We may also impose
+$\mu(A)=e$. The unrestricted cost is $(1/4+o(1))\Lambda^2$
+by \cite{fixed,rigidity}.
+
+\begin{theorem}\label{thm:threshold}
+Suppose $b/\Lambda\to c\in[0,\infty)$ and put
+\[
+          c_3=1/4,\qquad c_r=1/2\quad(r\ge4).
+\]
+The following equivalences hold both with and without the
+condition $\mu(A)=e$.
+\[
+ \begin{aligned}
+   \operatorname{cost} Q_{\le b}/\Lambda^2\to1/4
+                 &\quad\Longleftrightarrow\quad c\ge c_r,\\
+   \operatorname{cost} Q_{=b}/\Lambda^2\to1/4
+                 &\quad\Longleftrightarrow\quad c_r\le c\le1/2 .
+ \end{aligned}
+\]
+Outside the indicated ranges the corresponding upper limit is
+strictly below $1/4$, uniformly when the fraction stays a fixed
+positive distance from the range. These statements are uniform
+in the field and the rank.
+\end{theorem}
+
+Thus every maximal family in $r\ge4$ has socle size
+$(1/2+o(1))\Lambda$ away from an exponentially small exceptional
+set for each fixed tolerance. The incidence restrictions after
+socle deletion in \cite{pressure} then force the kernel of the
+quotient by the socle to need $(1+o(1))\Lambda$ generators.
+For $r=3$ prescribing an interior fraction still leaves the full
+leading exponent.
+
+The proof combines two operations. First we pass to an ordinary
+truncation on the dual side, separating a few generators to pay
+for the late socle. The remaining generators are still bounded.
+Then the matrix identity of \cite{capped} lets us measure
+dimension on the primal side. There, independent lines give
+an exact estimate with a correction depending on the number
+of generators. Sections~\ref{sec:compressed} and
+\ref{sec:three} give the constructions.
+
+\section{What a generic line costs}\label{sec:line}
+Work geometrically over an algebraically closed field, extending
+it when using independent parameters. A finite length $R$-module
+$V$ has generic line type $\lambda_i$ if its restriction along
+$x_i=T_i z$ with independent $T_i$ is a sum of cyclic modules
+of lengths $\lambda_i$ over the power series ring in $z$.
+Use enough zero padding when needed. The sum of the lengths is
+$h(V)$, the generic line length, and precisely $\mu(V)$ of the
+lengths are positive. Write $h_a(V)$ for the length upon
+restriction to a generic $a$-dimensional linear space through
+the origin, so $h_1=h$. Put
+\[
+            N_j^{(a)}=\binom{j+a-1}a\quad(j>0),
+        \qquad N_j^{(a)}=0\quad(j\le0).
+\]
+
+\begin{lemma}\label{lem:rank}
+On a module in $a$ variables of generic line type $\lambda$,
+multiplication by any nonzero homogeneous polynomial of degree
+$u$ has rank at least $\sum_i N_{\lambda_i-u}^{(a)}$.
+The polynomial may be chosen after any field extension.
+Consequently
+\[
+ h_a(V)-h_{a-1}(V)\ge\sum_i N_{\lambda_i-1}^{(a)}
+                      \qquad(2\le a\le r).
+\]
+\end{lemma}
+\begin{proof}
+Use a minimal free presentation and the projection argument
+of \cite[Theorem~1.1]{free}. In degree $j$ the coefficient space
+of line relations of order at least $j$, taken modulo order
+$j+1$, has dimension $\#\{i:\lambda_i\le j\}$ by Smith form.
+Projection onto some set of that many coordinates is injective
+on it. Degree $j$ initial relations evaluate into this space.
+Thus projection onto those coordinates is injective on the
+initial relations themselves, since evaluation of a form at
+independent variables is injective over the field of definition.
+This last injectivity of a linear projection persists under
+scalar extension.
+
+In the complementary coordinates, degree $j-u$ forms times the
+polynomial therefore give independent classes in degree $j$,
+using a basis of forms and injectivity of multiplication in
+the polynomial ring. Sum over $j\ge u$ to obtain the asserted
+rank. On a generic $a$-space, the generic line type is unchanged,
+as seen by taking a generic flag. Apply the rank bound to a
+further general linear equation.
+\end{proof}
+
+Define
+\[
+  w_j=\binom{j+m-2}{m-2}-\one_{j=1}\quad(j\ge1),\qquad
+  p_b(h)=\sum_{j\ge1}w_j(h-jb)_+,\qquad
+  \Psi_b(a)=\sum_{j\ge1}w_j\binom{(a-jb)_+}{2}.
+\]
+Here $b\ge1$ and the arguments of binomials are integers.
+Thus $\Psi_b(a)=\sum_{h=0}^{a-1}p_b(h)$.
+If $V$ has at most $b$ generators then
+\begin{equation}\label{eq:charge}
+ h_m(V)-h_2(V)+\sum_i N_{\lambda_i-2}^{(2)}
+              \ \ge\ p_b(h(V)).
+\end{equation}
+Indeed sum Lemma~\ref{lem:rank} for $a=3,\ldots,m$.
+For a positive $\lambda$ the contribution including the last term is
+\[
+ N_\lambda^{(m)}-N_\lambda^{(2)}+N_{\lambda-2}^{(2)}
+    =N_\lambda^{(m)}-2\lambda+1
+    =\sum_{j\ge1}w_j(\lambda-j)_+ .
+\]
+This sum vanishes at zero as needed. Use
+$\sum_i(\lambda_i-j)_+\ge(h-jb)_+$ and $w_j\ge0$.
+The first positive weight is at $j=2$ when $r=3$ and at $j=1$
+otherwise.
+
+\section{Joining two lines}\label{sec:join}
+A module $M$ is \emph{separated} if the map to its generic line
+restriction is injective as a map over the original field.
+The ordinary truncation $(R/\m^D)^e$ is separated. Write $D_b(M)$
+for the maximum dimension of submodule loci with at most $b$
+generators, allowing all submodule lengths, as in \cite{capped}.
+
+\begin{theorem}\label{thm:lines}
+Let $M$ be separated and $L=\dim\soc M$. For $b\ge1$, the
+dimension of the submodules $U\subset M$ with $\mu(U)\le b$
+and $h(U)=a$ is at most
+\begin{equation}\label{eq:lines}
+                       a(L-a)-\Psi_b(a).
+\end{equation}
+In particular $D_b(M)$ and $D_b(M^*)$ are at most the maximum
+of this expression for $0\le a\le L$. The same maximum works
+for every subquotient of either module.
+\end{theorem}
+
+\begin{proof}
+Over an extension embed $M$ into $L$ cyclic jets on jointly
+independent lines by \cite[\S5]{directional}. To recall the
+construction, as long as a nonzero socle vector remains unseen,
+restrict to a fresh generic line and project to a cyclic summand
+seeing it. Each projection cuts the remaining socle dimension by
+one, and separation persists under extension. The projections
+can be chosen successively over the fields of the directions
+used so far.
+
+Take a generic point $U$ of an irreducible stratum of the
+specified locus, with all directions chosen independently of that
+point. The conditions are constructible by rank, using polynomial
+coefficients of minors for generic line ranks. Let $V_s$ be
+the image at the first $s$ jets. Over the field of directions
+and embedding maps, the transcendence degree of $V_L$ is the
+dimension to be bounded, since $U$ is recovered. Each $V_s$
+has at most $b$ generators as a quotient of $U$. Its restriction
+to a generic hyperplane has length at most $s$. Indeed the
+filtration by projections has cyclic subquotients on the given
+lines, each of which restricts to length at most one.
+The next direction is generic relative to $V_s$, because the
+construction through $s$ uses only the earlier directions and
+$U$. This is the reason for measuring $D_b$ on the separated
+side before applying duality.
+
+Write $V=V_s$, $V'=V_{s+1}$, $h=h(V)$. Let $P$ be the new jet
+on line $\ell_*$ with parameter $t$, and $K=V'\cap P$.
+There are finitely many possible $K$. By right exactness
+$h(V')-h$ is zero or one. With $V$ and $K$ given, the choices
+of $V'$ are described by graphs of maps $f:V\to P/K$.
+They cost at most $h$ dimensions since every map factors through
+the restriction of $V$ to $\ell_*$, and a homomorphism to a cyclic
+$t$-module costs at most the length of its source.
+This is the bound we use if the length stays fixed.
+
+Suppose it increases. We sharpen the joining-plane argument
+of \cite[\S2]{profiles}. Take a further independent generic
+line $\ell$ and the plane spanned by $\ell,\ell_*$. Write
+$C_1,\ldots,C_{r-2}$ for independent equations of the plane,
+$H=V/\sum_i C_i V$. In the plane take linear equations
+$A,B$ for $\ell,\ell_*$ respectively. The plane is generic
+over $V$, so $\dim H=h_2(V)$. The chosen test $\ell$ has
+the generic line length on both $V,V'$.
+Since $K$ has image of length one after restriction,
+\[
+                  K\ne0,\qquad
+            K\cap(AV'+\textstyle\sum_i C_i V')=tK .
+\]
+Every $f$ kills $BH$ on $H$. It also kills $\ker(A|H)$.
+Indeed for $w\in V$ with $Aw=\sum_i C_i w_i$ lift this relation
+to $V'$. The error lies in $tK$ and is a nonzero scalar times
+$t\widetilde{f(w)}$ on the new jet. Since $\ker(t|P)\subset K$,
+one gets $f(w)=0$. All these linear conditions can be imposed
+over a transcendental extension by the test line. They bound
+the increase in transcendence degree because $\ell$ is
+independent of the entire graph.
+
+Consequently the cost of this step is at most
+\[
+ \begin{aligned}
+ \dim H/(\ker A+BH)
+    &=h_2(V)-h-\rk(AB|H)\\
+    &\le s-h-p_b(h).
+ \end{aligned}
+\]
+Here $\dim\ker A=h$, the first identity follows by applying $A$,
+and the inequality follows from Lemma~\ref{lem:rank} on $H$,
+\eqref{eq:charge} and $h_m(V)\le s$.
+The generic line of $H$ has the type of the generic line of $V$.
+
+Thus the cost at each step is at most the increment of
+$h(s-h)-\Psi_b(h)$. Sum from $s=0$ to $L$. Since $V_L\simeq U$,
+this proves \eqref{eq:lines}. Apply the matrix formula
+\cite[Corollary~1.2]{capped} for the last assertions.
+\end{proof}
+
+\begin{cor}[Geometric Hall bound]\label{cor:hallsep}
+The variety of commuting nilpotent $r$-tuples on a specified
+$n$-space giving separated modules $V$ with $h(V)=a$ and
+$\mu(V)\le b$ has dimension at most
+\[
+                      n^2-a^2-\Psi_b(a).
+\]
+\end{cor}
+\begin{proof}
+Work on a stratum of largest dimension. Separation is a rank
+condition after clearing generic denominators in the line map,
+using the common truncation by $\m^n$. Take the generic tuple
+and map its module to $n$ jets of length $n$ on independent
+lines, using a generic map at each step. The space of maps to
+each jet has dimension $a$, by the cyclic decomposition on that
+line. Joint injectivity holds on a nonempty open by separation,
+as above, composing with inclusions of shorter jets if necessary.
+Thus choosing these maps adds $na$ parameters. The image costs
+at most $a(n-a)-\Psi_b(a)$ by the proof of
+Theorem~\ref{thm:lines}, since the maps are independently generic
+given the tuple and their respective directions. A basis of the
+image recovers both the tuple and the maps. This adds $n^2$
+parameters and gives the result.
+\end{proof}
+
+This is the dimension version of a negative Hall exponent.
+For the finite field bound $-a^2+O(n)$ for separated modules in
+three variables see \cite{directional}. The separated hypothesis
+is on the module before restriction.
+
+\begin{cor}[Contact of a matrix with the singular locus]\label{cor:contact}
+For $b$ by $b$ matrices over $R/\m^T$, let $a$ be the sum of
+the Smith lengths after restriction to a generic line, counting
+a zero entry of the Smith diagonal with length $T$. The
+codimension of the locus with this sum is at least
+\[
+                              a^2+\Psi_b(a).
+\]
+\end{cor}
+\begin{proof}
+Take a generic matrix $P$ on a component of that locus, of
+codimension $C$ in the full matrix space of dimension $p$.
+Take $L$ independent line jets of length $T$. For each jet
+choose independently a generic element of the kernel of $P$
+on its $b$-fold sum. This costs $a$ parameters per jet.
+Together they give a list $X$ of $b$ elements of the direct sum
+of the $L$ jets. The pair $(P,X)$ has transcendence degree
+$p-C+La$ over the direction field.
+
+Write $U$ for the submodule generated by $X$. The proof of
+Theorem~\ref{thm:lines} applies to this image, since at each step
+the next direction is independent of the previous projection.
+For a given $U$ a list costs at most $b\dim U$ and the condition
+$PX=0$ costs exactly that much in codimension on $P$, by the
+matrix identity of \cite{capped}. Thus
+\[
+             La-C\le\max_{0\le h\le L}\{Lh-h^2-\Psi_b(h)\}.
+\]
+The function $h^2+\Psi_b(h)$ on the nonnegative integers has
+nondecreasing forward differences. Taking $L=2a+1+p_b(a)$,
+its forward difference at $a$, proves the claim.
+\end{proof}
+
+\section{Late socle and transfer}\label{sec:transfer}
+For $c>0$ define the continuous bound
+\[
+   G_r(c)=\max_{0\le x\le1}
+         \left\{x(1-x)-\frac12\sum_{j\ge1}w_j(x-jc)_+^2\right\}.
+\]
+It equals $1/4$ exactly for $c\ge c_r$, since equality requires
+$x=1/2$ and the first positive weight occurs as in
+Section~\ref{sec:line}. Put $G_r(0)=0$. This gives continuity at
+zero, since for any fixed $x>0$ the penalty tends to infinity
+as $c$ tends to zero, uniformly on compact subintervals of $(0,1]$.
+
+\begin{prop}\label{prop:late}
+If $b/\Lambda\to c$ and for some $D\sim d$ the required
+quotients have $\dim\soc(\m^D A)=o(\Lambda)$, their cost in
+$Q_{\le b}$ is at most $(G_r(c)+o(1))\Lambda^2$.
+\end{prop}
+\begin{proof}
+First work over finite fields. Put $t=\dim\soc(\m^D A)$,
+and write $U=A^*$ in the dual of a common truncation of $F$.
+Lift $t$ minimal generators of $(\m^D A)^*$ to $U$, and complete
+a basis modulo $\m U$ by at most $b-t$ vectors in $(A/\m^D A)^*$.
+Such a completion follows from right exactness of reduction
+modulo $\m$. The span over $R$ of the first list is determined
+by the kernel of its dual quotient of $F$, of length at most $n$
+and type at most $t$. This costs $o(\Lambda^2)$ by
+\cite[Lemma~2.2]{fixed}, using the second record in its proof.
+The remaining generators span a submodule of
+$M^*=(F/\m^D F)^*$ with at most $b$ generators.
+Their span and the first record recover $U$ by addition. It is
+important to complete the list in the kernel of restriction.
+That entire kernel need not have at most $b$ generators.
+
+Apply \cite[Theorem~3.1]{capped} to quotients of $M$ of type
+at most $b$. Here $\ell M\sim n$ and
+$L=\dim\soc M=e\binom{D+r-2}{r-1}\sim\Lambda$.
+The cost of the second span is at most $D_b(M^*)+o(\Lambda^2)$.
+Use Theorem~\ref{thm:lines} and divide by $\Lambda^2$.
+For $c>0$ only boundedly many terms of $\Psi_b$ matter,
+giving exactly the upper bound stated. At $c=0$ enlarge the
+cap to $\epsilon\Lambda$ up to rounding, then decrease $\epsilon$.
+
+For clarity, any of our two-sided or one-sided estimates uniform
+in all finite fields transfer to geometric dimension for the
+loci here, defined at each set of integer parameters by finite
+rank conditions over $\mathbb Z$. In positive characteristic
+let the field grow along extensions of a field of definition of
+a top-dimensional geometric component and its dense open piece.
+The base-field logarithm of the point count tends to the
+geometric dimension by Lang--Weil \cite{lw}, with logarithms
+taken in the size of each extension. In characteristic zero
+spread out the constructible locus, whose fiber dimension agrees
+with the generic dimension on a nonempty open of
+$\operatorname{Spec}\mathbb Z$. Only fixed integer parameters
+are used in each transfer, so no uniform degree estimate is needed.
+\end{proof}
+
+\begin{proof}[Upper exclusions in Theorem~\ref{thm:threshold}]
+Over finite fields, a sequence attaining the quarter would be
+maximal also among the unrestricted kernels. By
+\cite[Theorem~4.1]{fixed} all but a vanishing fraction satisfy
+$\ell(\m^{\lfloor d\rfloor}A)=o(n)$. With $D$ just sufficiently
+far above $\lfloor d\rfloor$ and still $D\sim d$, the bound
+\[
+ \dim\soc(\m^D A)
+   \le\frac{r\ell(\m^{\lfloor d\rfloor}A)}{D-\lfloor d\rfloor+r}
+\]
+from \cite[Lemma~2.2]{fixed} is $o(\Lambda)$. All choices here
+can be made uniformly after discarding the vanishing fraction.
+Proposition~\ref{prop:late} now requires $c\ge c_r$. At the
+other end $s(A)\le\Lambda/2+o(\Lambda)$ at the maximum by
+\cite[Theorem~1.1]{pressure}, ruling out exact types above the
+range. The positive gaps follow by contradiction along
+subsequences, using $s(A)\le\Lambda$ by the surface bound in
+\cite[\S1]{pressure}. Transfer to dimension as above.
+\end{proof}
+
+\section{Compressed pairings at the critical scale}\label{sec:compressed}
+Write $B_i=\binom{i+r-1}{r-1}$ and $N_i=N_i^{(r)}$.
+For $0<c<1$ put
+\[
+         L_r(c)=c\sum_{i\ge0}(1-c B_i)_+ .
+\]
+\begin{prop}\label{prop:pure}
+For $b/\Lambda\to c\in(0,1)$ one has
+\[
+       \operatorname{cost}\{ I\in Q_{=b}:\mu(A)=e\}
+                     \ \ge\ (L_r(c)-o(1))\Lambda^2 .
+\]
+The construction has late socle at most one at some depth
+asymptotic to $d$.
+\end{prop}
+\begin{proof}
+Use the array construction of \cite[\S2]{common}, keeping the
+restrictions on the output lists. Take $k=\lfloor(1-\eta)d\rfloor$
+with $\eta\downarrow0$ so slowly that $\eta d\to\infty$ and
+$|b/\Lambda-c|=o(\eta)$. Set
+\[
+   R_k=\sum_{i=0}^k\min(eB_{k-i},bB_i),\qquad p=n-R_k .
+\]
+Then $eN_{k+1}<n$, so $p>0$. Also
+\begin{equation}\label{eq:loss}
+ \frac{eN_{k+1}-R_k}{\Lambda}
+       =\sum_{i=0}^k \frac{(eB_{k-i}-bB_i)_+}{\Lambda}
+       \longrightarrow\sum_{i\ge0}(1-cB_i)_+ .
+\end{equation}
+Only a bounded number of terms contribute. Every gap
+$|eB_{k-i}-bB_i|$ is at least a positive constant times
+$\eta\Lambda$ for large $d$, including at $cB_i=1$, where the
+downward displacement of $k$ decides the comparison.
+
+For the $e$ by $b$ Hankel array leave all entries through
+degree $k$ free, imposing the open condition of maximal ranks
+on the complementary blocks in degree $k$ after removing the
+first pure power on both sides. For higher degrees use just a
+one at $x_r^{k+p}$ in position $(1,1)$ and zeros elsewhere.
+By the independent coefficient calculation, pure power block
+elimination and constant-vector tests in \cite[\S2]{common},
+the open has density $1-o(1)$, the rank is $R_k+p=n$ and the
+two generator numbers are $e,b$. Indeed the failure probability
+is at most $(k+1)q^{-\Omega(\eta\Lambda)}$, and the endpoint
+rank directions follow from $c<1$ and $e=o(\Lambda)$.
+Only a single chain survives in degrees above $k$.
+
+The array cost is $ebN_{k+1}+o(1)$. For each fixed left kernel,
+its output list is a list of $b$ functionals on $A$. In $A$ the
+$p$ powers $x_r^{k+1},\ldots,x_r^{k+p}$ in position one are
+independent, by pairing against $x_r^j$ for $0\le j<p$ in output
+one, with antidiagonal matrix. The values of \emph{every}
+functional of the list on these $p$ classes are already fixed.
+Thus the fiber costs at most $b(n-p)=bR_k$. Subtracting and
+using \eqref{eq:loss} proves the result. Subtracting $bn$ here
+would lose the leading estimate at general lengths.
+\end{proof}
+
+At $c=1/2$ this gives the quarter in every dimension.
+For $r=3$ it also gives the quarter at $c=1/4$.
+For the cap one may take $b'\le b$ tending to the threshold
+in units of $\Lambda$.
+
+\section{All intermediate exact types in three variables}\label{sec:three}
+Let $r=3$, $1/4<c<1/2$, $v=b$ and
+$u=\lfloor(1/2-c)\Lambda\rfloor$. Write the variables as $X,Y,t$.
+Choose $k=d-O(1)$ with $eN_{k+1}-u+v<n$, for instance
+$k=\lfloor d\rfloor-5$. In free degrees $k,k+1$ delete
+the pure power of $t$ in the first position, writing $C,D$
+for the remaining coordinate spaces and $M=\dim C$, $N=\dim D$.
+Both dimensions are $\Lambda+o(\Lambda)$. Multiplication gives
+three maps from $C$ to $D$, denoted together by $T$.
+
+Choose a uniform $u$-plane $P\subset C$, then a uniform plane
+$Q\subset D$ of codimension $v-1$ containing $TP$, the span of
+the three images. This is possible with room to spare since
+$3u+v<N$ by a positive fraction of $\Lambda$. Use $Q$ as
+relations and lift $P$ as relations with any graph $P\to D/Q$.
+Retain in addition to the quotient through degree $k+1$ the next
+$n-(eN_{k+1}-u+v)$ pure powers in the first position, killing all
+other higher terms. These are submodules because the deleted pure
+directions are avoided by all multiples of nonpure terms in these
+positions. The two planes and graph are recovered from the kernel.
+The top has dimension $e$. The cost before testing the socle is
+at least
+\begin{equation}\label{eq:planes}
+ u(M-u)+(v-1)(N-3u-v+1)+u(v-1)
+                     =(1/4+o(1))\Lambda^2 .
+\end{equation}
+
+The terminal power and the $v-1$ directions of $D/Q$ are in
+the socle. To exclude additional vectors it suffices to do so
+on the associated graded quotient, by taking leading terms of
+the socle filtration. A component on a retained pure power
+below the terminal one cannot occur, by multiplying by $t$.
+Below degree $k-1$ the tests are automatic. At $k-1$ each
+nonzero vector has three independent products, and the union
+bound for containment in $P$ costs probability at most
+$O(q^{eB_{k-1}-3(M-u)})=o(1)$.
+
+For $y\ne0$ modulo $P$ in $C$ put $j=\dim(Ty\bmod TP)$,
+using the span of the products. Given $P$ and the coset,
+the probability that $Q$ contains all of $Ty$ is
+$O(q^{-j(v-1)})$.
+\begin{itemize}
+\item For $j=3$ use at most $q^{M-u}$ cosets.
+For $j=2$ some nonzero linear form $L$ satisfies $Ly\in TP$.
+Injectivity of multiplication gives at most $q^{3+2u}$ cosets
+after division by $q^u$. Both estimates give $o(1)$ since
+$u+3v>M$ and $u<v$ by fixed fractions of $\Lambda$.
+\item Sample $P$ by independent uniform vectors $f_1,\ldots,f_u$
+in $C$, conditioning on independence, an event of probability
+$1-o(1)$. For $j=1$ take independent linear forms $L,L'$ and
+write $Ly=\sum_i a_i f_i$, $L'y=\sum_i a'_i f_i$ with linear
+forms $a_i,a'_i$. Thus
+\[
+                    \sum_i(L'a_i-La'_i)f_i=0 .
+\]
+For each $i$ the difference determines the coefficient pair
+modulo scalar multiples of $(L,L')$, by coprimality.
+All differences zero would give $y\in P$. Each nonzero tuple
+of differences costs probability at most $q^{-M}$ before
+conditioning, by solving for one $f_i$. It gives at most one
+coset of $y$. There are at most $q^{5u+6}$ choices including
+$L,L'$. After the $Q$ test the loss vanishes since
+$5u-M-v$ is negative by a fixed fraction of $\Lambda$.
+\item For $j=0$ dehomogenize at $t=1$. Write $y,Xy,Yy$ as
+combinations of the $f_i$ with affine linear coefficients
+$l_i,m_i,p_i$, respectively. Subtract a combination of the $f_i$
+from $y$ to assume the $l_i$ have constant term zero. At least
+one is nonzero. The two rows of coefficients
+\[
+                   (Xl_i-m_i,\ Yl_i-p_i)_{i=1}^u
+\]
+give two relations. At rank two over the rational function field,
+solving for two vectors bounds the probability by $q^{8u-2M}$
+after summing. At rank one all columns are polynomial multiples
+of a single coprime pair by unique factorization. This pair has
+degree one or two, since some column has independent leading
+quadratics $Xl_i,Yl_i$. Hence there are at most $q^{12}$
+choices of pair and $q^{3u}$ choices of multipliers. Solving
+for one vector gives cost at most $q^{12+3u-M}$ in probability.
+Both bounds vanish since $u/\Lambda\to1/2-c<1/4$.
+The same arguments apply to polynomial vectors of any rank.
+\end{itemize}
+Thus the conditional sampling yields exact type $v$ with probability
+$1-o(1)$. Every pair sampled has probability at most the reciprocal
+of the product of the two Grassmannian lower counts used in
+\eqref{eq:planes}, so the lower bound survives. This finishes
+the proof of Theorem~\ref{thm:threshold}.
+
+\section{Changing the marking}\label{sec:hall}
+For each of the two punctual type restrictions with generator
+bound $e$, write $Z$ for the sum of $1/|\Aut A|$ over the
+resulting isomorphism classes. Let $\mathcal C$ count the
+corresponding commuting nilpotent tuples on $k^n$. Let
+$\mathcal H$ be the rank-$n$ arrays of $e$ by $b$ Hankel
+functionals on the same restriction. For exact type $b$ this
+means the right quotient needs all $b$ generators.
+Write $B$ for the cost of the corresponding kernel locus.
+Then over finite fields, by \cite[\S3]{common},
+\[
+  \begin{aligned}
+    \log_q Z &= B-en+O(1),\\
+    \log_q\#\mathcal C &= n^2+B-en+O(1),\\
+    \log_q\#\mathcal H &= bn+B+O(1).
+  \end{aligned}
+\]
+The last two identities in dimension hold with no error.
+These changes of marking also respect an exact generator number
+on the left. Thus the thresholds in Theorem~\ref{thm:threshold}
+are the same for the Hall exponent and for the excess over
+the output-list cost of the moments. The threshold for a cap
+also holds on affine space with arbitrary support if $b$ bounds
+the generator number of the dual. Indeed the punctual lower
+bound suffices, and at the unrestricted maximum a single rational
+point carries length $\sim n$ by \cite[Theorem~6.1]{fixed}.
+Its local type must respect the cap. The other points and the
+choices of their positions have cost $o(\Lambda^2)$.
+
+The bounds at subcritical type leave a finer question. For
+$c<c_r$, the upper bound $G_r(c)$ uses small late socle.
+Stability guarantees that hypothesis at the quarter. Determining
+the sharp exponent strictly below it requires controlling families
+that could instead have a different limiting shape.
+
+\begin{thebibliography}{9}
+\bibitem{capped} \emph{Counting submodules with a bound on generators},
+\texttt{capped.tex}.
+\bibitem{common} \emph{One power for both sides of a Hankel pairing},
+\texttt{common-power.tex}.
+\bibitem{directional} \emph{The mass of modules separated by one generic line},
+\texttt{directional.tex}.
+\bibitem{fixed} \emph{The sharp count of finite local algebras},
+\texttt{fixed-fields.tex}.
+\bibitem{free} \emph{What a generic line sees of a large Quot family},
+\texttt{free-ranks.tex}.
+\bibitem{lw} S.~Lang and A.~Weil, \emph{Number of points of varieties
+in finite fields}, Amer.\ J.\ Math.\ \textbf{76} (1954), 819--827.
+\bibitem{pressure} \emph{Socle deletion at the arithmetic maximum},
+\texttt{pressure.tex}.
+\bibitem{profiles} \emph{Cancelling the common part of two ideals},
+\texttt{profiles.tex}.
+\bibitem{rigidity} \emph{What a large family of finite schemes forces},
+\texttt{rigidity.tex}.
+\end{thebibliography}
+\end{document}
