@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Choosing the kernel test along a flag},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Hom}{Hom}
+\title{Choosing the kernel test along a flag\\
+\large Two competing rank counts for a shared matrix}
+\author{Local algebras research program}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over any finite field take two independent random matrices of
+sizes $(p-1)a$ by $pa$ and $pa$ by $(p-1)a$. Insert $p$ copies of
+an arbitrary square matrix $f$ down the diagonal between them.
+We determine, to linear error in the logarithm, the number of
+choices of $f$ giving product of rank at most $h$, simultaneously
+for all $h$. The same upper bound holds for every additive shift,
+even one chosen after seeing the two factors. The larger of two
+quadratics controls the count. For $p\ge3$ every single size of
+kernel incidence loses a quadratic amount at their crossover.
+We choose the size according to the joint coordinate support
+seen along a flag. A second choice based on maximum ranks gives
+a deterministic criterion on any matrix space.
+\end{abstract}
+
+\section{A sharp profile for the balanced graph}
+All logarithms are to base $q$, with $\log 0=-\infty$. Over $\F_q$ consider
+\[
+ T:K\to X^p,\qquad S:U^p\to W,\qquad
+ \Phi f=S f^{\oplus p}T=\sum_{i=1}^p S_i f T_i,
+\]\[
+ A_h(Z)=\#\{f:X\to U:\rk(Z+\Phi f)\le h\}.
+\]
+Maps are linear. Take $p\ge2$ fixed. In this section and
+Sections~\ref{sec:support}--\ref{sec:lower} use
+$\dim X=\dim U=a$, $\dim K=\dim W=n=(p-1)a$.
+\begin{theorem}\label{thm:profile}
+Take $S,T$ independently uniform. With probability tending
+to one as $a\to\infty$, uniformly over the finite field, the
+following hold simultaneously for every integer $0\le h\le n$
+and every $Z:K\to W$:
+\begin{align}
+ V(h)&=\max\left\{\frac{2ah}{p}-\frac{h^2}{p^2},\
+                     a^2-(n-h)^2\right\},\label{eq:V}\\
+ \log A_h(Z)&\le V(h)+O_p(a),\qquad
+ \log A_h(0)=V(h)+O_p(a).\label{eq:res}
+\end{align}
+For $p\ge3$, take $h$ nearest $n-a/(p-1)$. For every integer
+$0\le b\le n-h$ the \emph{unfiltered} kernel bound
+\begin{equation}\label{eq:fixed}
+ U_b=\frac{1}{\gb{n-h}{b}}\sum_f\gb{n-\rk\Phi f}{b}
+\end{equation}
+satisfies $\log U_b\ge V(h)+\Omega_p(a^2)$ on the same event.
+\end{theorem}
+
+The shift can depend arbitrarily on the factors. We count
+parameters, so the same ratio bound holds on the image space
+by cancelling the size of the kernel of $\Phi$. One can impose
+invertibility of the first $p-1$ blocks taken together on each
+factor, costing at most a factor sixteen in failure probability.
+Normalizing these square parts by changes of basis on $K,W$
+leaves the other blocks independent uniform. For example at
+$p=3$ one can take
+\[
+ T(x,y)=(x,y,Ax+By),\qquad S(u,v,w)=(u+Cw,v+Dw)
+\]
+for independent uniform square matrices $A,B,C,D$.
+The same conditioning argument applies to invertibility of the
+four individual square matrices.
+
+These are actual graph problems for splitting radical arrows
+\cite[Section 2]{blocks}. Take quotient row $X^p\to X^p/T(K)$,
+subobject row $S$, full top projection and zero intersection.
+For injective $T$, a shift prescribed on $T(K)$ extends to the
+whole row. A restricted graph at a different projection and
+intersection has different dimensions and the estimates here do
+not assert simultaneous typicality of such restrictions. In
+particular Theorem~\ref{thm:profile} alone gives no bound for the
+sum over all projections and intersections.
+
+\section{A test selected on a flag}\label{sec:flags}
+For the moment let $E\le\Hom(K,W)$ be \emph{any} matrix space,
+$n=\dim K$, $0\le h\le n$, $k_0=n-h$.
+Write $E_R=\{G\in E:G|_R=0\}$ for $R\le K$. Use
+$N_h(Z)=\#\{G\in E:\rk(Z+G)\le h\}$. We use the estimates
+\[
+ q^{u(v-u)}\le\gb vu\le4q^{u(v-u)}\qquad(0\le u\le v)
+\]
+from the Gaussian product, with value zero outside the range.
+
+\begin{lemma}\label{lem:flag}
+Choose families $\mathcal R_b$ of $b$-planes for $0\le b\le k_0$.
+Suppose for every success $G$ at $Z$ there is a $k_0$-plane in
+$\ker(Z+G)$ in which a uniform complete flag meets the chosen
+families with probability at least $q^{-e}$. Then
+\begin{equation}\label{eq:flag}
+ N_h(Z)\le q^e\sum_{b=0}^{k_0}\frac{\sum_{R\in\mathcal R_b}|E_R|}
+                                             {\gb{k_0}{b}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every marginal of the flag is uniform. Sum the probabilities at
+all dimensions, then sum over successes and allow every $R$ in
+the kernel at the given dimension. For each $R$ the affine test
+on $G$ has either zero or $|E_R|$ solutions.
+\end{proof}
+The same count holds for parameters by multiplying through by
+the common multiplicity. The families may depend on the factors.
+Taking the entire Grassmannian at one size and empty families
+elsewhere gives \eqref{eq:fixed}. We first give a deterministic
+use of the freedom to choose the size.
+
+\begin{prop}\label{prop:cross}
+For integers $0\le w\le h$ let the chosen $R$ be those for which
+$E_R$ contains an affine subspace of codimension at most $D$
+in $E_R$ with maximum rank in $[h-w,h]$. Under the flag hypothesis
+of Lemma~\ref{lem:flag},
+\[
+           N_h(Z)\le4(k_0+1)q^{D+e+h+k_0w}N_h(0).
+\]
+\end{prop}
+\begin{proof}
+On each witnessing affine space a minor of size the maximum rank
+is nonzero somewhere. A polynomial of degree at most $h$ that
+is nonzero somewhere on a finite vector space is nonzero on a
+fraction at least $q^{-h}$. Indeed reduce individual degrees using
+$x^q=x$, take the leading coefficient in one variable and induct.
+For positive degree in that variable at least one value works
+whenever its leading coefficient is nonzero, which pays at most
+one unit of degree. This includes constant functions. Hence at
+least a fraction $q^{-D-h}$ of $E_R$ is in the band. Every
+matrix there contributes at most
+$\gb{k_0+w}{b}/\gb{k_0}{b}\le4q^{k_0w}$ at each size.
+Apply \eqref{eq:flag}.
+\end{proof}
+
+\begin{cor}\label{cor:gens}
+Suppose for each cover $R\subset R^+$ with $\dim R<k_0$ the
+quotient $E_R/E_{R^+}$ is spanned by classes of matrices in $E_R$
+of rank at most $w$. Then the comparison costs at most
+$4(k_0+1)q^{\dim W+h+k_0w}$.
+\end{cor}
+\begin{proof}
+The case $w\ge h$ follows directly from Proposition~\ref{prop:cross}
+with $R$ a $k_0$-plane and band $[0,h]$.
+If the maximum rank in $E$ is at most $h$ the comparison is
+automatic. Otherwise every flag has an edge across which the
+maximum goes from above $h$ to at most $h$. Start at $E_{R^+}$
+and adjoin the indicated generators one at a time up to the
+first maximum at least $h-w$. Each increase is at most $w$ and
+$\dim E_R/E_{R^+}\le\dim W$ by evaluation at one vector.
+Apply the proposition at $R$ with $e=0$.
+\end{proof}
+
+For $E=\im\Phi$ the parameters vanishing on
+$F_R=\sum_i T_iR$ give a subspace $L_R\le E_R$ spanned by
+matrices of rank at most $p$. The other parameters on $F_R$ are
+exactly the maps $\eta:F_R\to U$ with
+$\eta^{\oplus p}T(R)\subseteq\ker S$. Thus it suffices, for
+example, if these maps are always spanned modulo restrictions
+of $\ker\Phi$ by maps of rank at most a constant. Extend
+each such map by zero on a complement and use the corollary.
+Alternatively follow the maximum in $L_R$ alone. On a flag step
+it decreases by at most $p^2$, since $F_R$ increases by at most
+$p$ dimensions and one can zero out the new directions. If
+$\max\rk E>h$, the first $R$ where $\max\rk L_R\le h$ therefore
+gives the required band of width $p^2$ (clipped to $h$).
+It suffices to control $\dim(E_R/L_R)$ there. We do not assume
+any such condition in the random model.
+
+\section{Choosing by coordinate support}\label{sec:support}
+Return to the balanced dimensions of Theorem~\ref{thm:profile}.
+For this proof measure all dimensions in units of $a$, writing
+\[
+ k=\frac{n-h}{a},\quad
+ v(k)=\max\left\{1-\frac{(1+k)^2}{p^2},1-k^2\right\},
+ \qquad V(h)=a^2v(k).
+\]
+For planes $R$ of dimension $as$ put $ad=\dim F_R$. Choose
+\begin{equation}\label{eq:rule}
+ \sigma=\frac{1+k}{p^2}+\frac{d}{p},\qquad
+ s_*=\min(k,\sigma),\qquad 0\le s_*-s\le 1/a.
+\end{equation}
+Thus a dimension alone need not qualify. Along each flag in
+a kernel plane of dimension $ak$, $s-s_*$ starts nonpositive
+and ends nonnegative. Since $d$ is nondecreasing, $s-s_*$
+increases by at most $1/a$ per step. Take the last nonpositive
+value. This proves the flag hypothesis with $e=0$.
+
+Let $I(s,d)$ count the centered pairs $(f,R)$ at these dimensions,
+so $\Phi f$ vanishes on $R$.
+\begin{lemma}\label{lem:exponent}
+For any $0\le s\le k$ and $0\le d\le\min(1,ps)$, the expectation
+of $I(s,d)/\gb{ak}{as}$ is at most a polynomial in $a$ times
+$q^{a^2\max\Lambda}$, with
+\begin{align}
+ \Lambda={}&1-(1+k)s+psd-d^2
+       +t(1+d-ps-t)+j(s+pt-(p-1)-j),\label{eq:lambda}\\
+ &0\le t\le d,\qquad t/p\le j\le\min(s,pt).\nonumber
+\end{align}
+Here and below the polynomials can depend on $p$ only.
+\end{lemma}
+\begin{proof}
+A uniform $u$ by $v$ matrix has rank $r$ with probability
+between $q^{-(u-r)(v-r)}/4$ and $4q^{-(u-r)(v-r)}$ for feasible
+$r$, by choosing the image then a surjection. For fixed $R$,
+the coordinate support of $T|_R$ is the image of a uniform
+$a$ by $pas$ matrix. Thus support dimension $ad$ costs
+$(ps-d)(1-d)$ in negative log probability divided by $a^2$,
+up to absolute constant factors in the counts. Conditional on
+$F_R$, the maps $T_i|_R$ are uniform into $F_R$ with joint
+span $F_R$. The conditioning on spanning costs at most four.
+The number of $f$ with $\rk f|_{F_R}=at$ has exponent at most
+$1-d+t(1+d-t)$ in the same units. Before conditioning on spanning,
+$f^{\oplus p}T|_R$ has rank $aj$ at cost $(s-j)(pt-j)$.
+Under the conditioning one also needs $pj\ge t$ by joint span.
+Independently, $S$ kills its image at cost $(p-1)j$.
+Choosing $R$ and dividing by the indicated Gaussian adds
+$s(p-1-k)$. Adding the terms gives \eqref{eq:lambda}.
+\end{proof}
+
+The first three variable terms in \eqref{eq:lambda} explain the
+rule. At $t=j=0$, subtracting $1-(1+k)^2/p^2$ gives
+\[
+        \left(d-\frac{1+k}{p}\right)
+        \left(ps-d-\frac{1+k}{p}\right).
+\]
+A single size cannot in general make all the other terms work as
+well. The second factor vanishes at $s=\sigma$.
+
+\begin{lemma}\label{lem:optimization}
+At $s=s_*$ the exponent \eqref{eq:lambda} is at most $v(k)$.
+\end{lemma}
+\begin{proof}
+First suppose $s=\sigma\le k$, or
+$k\ge k_0=(1+pd)/(p^2-1)$. Then
+\[
+ A=\Lambda-1+\frac{(1+k)^2}{p^2}
+  =t\left(1-\frac{1+k}{p}-t\right)
+        +j(s+pt-(p-1)-j).
+\]
+This is convex along $(t,j)\mapsto(t+x,j+x)$, with quadratic
+coefficient $p-2$. Check the boundary of the feasible polygon.
+The point $t=0$ forces $j=0$. Three edges give
+\begin{align*}
+ j=t/p:\quad&A=t((s-k)/p-t/p^2)\le0,\\
+ j=pt:\quad&A=t(1+d-p(p-1)-t)\le0,\\
+ j=s:\quad&A=t(1+d-t)-(p-1)s\\
+   &\hspace{9pt}\le d-(p-1)k_0=(d-1)/(p+1)\le0.
+\end{align*}
+For the last line use $s\ge k_0$ and $0\le t\le d\le1$.
+
+On $t=d$ lower $k$ keeping $d,t,j$ fixed, until $j=s$ or
+$k=k_0$. This can only increase $A$, since
+$\partial_k A=-t/p+j/p^2\le0$ and $s=\sigma$. At $k=k_0$ we
+have $s=k_0$ and the unconstrained vertex in $j$ is
+\[
+ j_*=(k_0+pd-(p-1))/2,\qquad
+ A_*=d(1-pk_0)+j_*^2.
+\]
+Its feasible $d$ form a closed interval, possibly empty,
+since all constraints are linear in $d$. The vertex is negative
+at $d=0$ and at least $s$ at $d=1$. Every endpoint where
+it is feasible is therefore on an edge already treated.
+The value $A_*$ is convex in $d$, with quadratic coefficient
+$-p^2/(p^2-1)+p^6/(4(p^2-1)^2)\ge0$. This proves $A\le0$.
+
+Next suppose $s=k\le\sigma$. At fixed $d,t,j$, $\Lambda-1+k^2$
+is affine in $k$ on $[\max(j,d/p),k_0]$. At the upper endpoint
+the first case suffices since $k_0\le1/(p-1)$, so
+$1-k_0^2\ge1-(1+k_0)^2/p^2$. At $k=j$ the difference is
+at most $-(pk-d)(1-d)\le0$ by $t(1+d-t)\le d$. At $d=pk$
+the difference is
+\[
+              -k+t(1-t)+j(k+pt-(p-1)-j).
+\]
+Again use convexity along $(1,1)$. At $t=d$ we must have $j=k$.
+At $j=pt$ the expression is $-k+t(1+d-p(p-1)-t)\le0$.
+At $j=t/p$ it is
+$-k+t(1+k)/p-t^2/p^2\le0$ by increasing $t$ to $pk$, since
+$k\le1$. The boundary $t=0$ gives $-k$. This proves the lemma.
+\end{proof}
+
+For the actual integer test increase $s$ to $s_*$ in the
+calculation, keeping $d,t,j$ fixed. All inequalities remain
+feasible by the one-sided rounding in \eqref{eq:rule}, and
+$\Lambda$ changes by $O_p(1/a)$. Thus the right side of
+\eqref{eq:flag} in parameters has expectation at most
+$q^{a^2v(k)+O_p(a)}$. Markov's inequality with a factor
+$(1+a)^3$ and a union bound over the cutoffs prove the upper
+bound in \eqref{eq:res}. There is no union over shifts.
+
+\section{Lower bounds and the cost of a fixed size}\label{sec:lower}
+Every $f$ of rank at most $\lfloor h/p\rfloor$ gives a centered
+success. Counting matrices of that rank supplies the first
+quadratic in \eqref{eq:V} within $O_p(a)$ in the logarithm.
+
+To get the second quadratic take
+\[
+ C_p\log(a+2)\le ak\le a/(p-1)-1,\qquad k'=k+1/a
+\]
+with a sufficiently large $C_p$. Keep the $ak$-planes $R$ with
+\[
+                  d\ge ((p^2-1)k'-1)/p .
+\]
+Simultaneously in this range at least half the planes are kept
+with probability tending to one over $T$. Indeed below the
+midpoint of $1/p$ and $1/(p-1)$ the threshold is less than
+$\min(1,pk)$ by a positive constant depending on $p$ for large
+$a$. Above the midpoint a fixed $R$ has full support except
+with probability $q^{-\Omega_p(a)}$. The rectangular rank
+estimate, Markov's inequality for the discarded fraction and
+a union bound prove the assertion. For every retained plane at
+least $q^{a^2(1-(p-1)k)}$ parameters pass by linearity. Their
+total incidence is thus at least
+\begin{equation}\label{eq:lower}
+                         q^{a^2(1-k^2)}/2 .
+\end{equation}
+
+Any such pair at rank less than $h$ extends to a vanishing
+$ak'$-plane still satisfying the support threshold. At these
+larger planes $s=k'\le\sigma$ for the new cutoff. There is
+\emph{no rounding} in Lemma~\ref{lem:optimization}, so by
+Lemma~\ref{lem:exponent} their expected incidence is at most
+a polynomial in $a$ times $q^{a^2(1-(k')^2)}$. Each accounts for
+at most $4q^{ak}$ smaller incidences. Relative to \eqref{eq:lower}
+the expected cost is at most a polynomial times
+$q^{ak+a^2(k^2-(k')^2)}=q^{-ak-1}$. Markov and a union bound
+leave at least half of \eqref{eq:lower} at exact rank $h$, where
+the kernel is unique. For smaller $ak$, use monotonicity in $h$
+from $\lceil C_p\log(a+2)\rceil$, losing $O_p(1+\log^2(a+2))$.
+In the one-unit range at $a/(p-1)$ the two quadratics differ
+by $O_p(a)$. This proves the centered lower bound.
+
+\paragraph{Failure of every fixed size.}
+Put $p\ge3$, $\kappa=1/(p-1)$,
+$h_*=(p-1-\kappa)a$, $h$ nearest $h_*$.
+The two slopes at $h_*$, divided by $a$, are $2\kappa/p$
+and $2\kappa$. Choose
+\[
+       \eta=\frac{\kappa-2\kappa/p}{4}>0,\qquad
+       u=\lfloor\eta a\rfloor,\qquad b_*=(\kappa-2\eta)a .
+\]
+If $b\ge b_*$, use all centered successes at $h-u$ in
+\eqref{eq:fixed}. Each contributes at least $q^{bu}/4$.
+The first quadratic gives
+\[
+ \log U_b\ge V(h)+(b-2\kappa a/p)u-u^2/p^2-O_p(a).
+\]
+If $b<b_*$, we have $b\le n-h-u$ for large $a$. Use all
+centered successes at $h+u$, each contributing at least
+$q^{-bu}/4$. The second quadratic gives
+\[
+ \log U_b\ge V(h)+(2\kappa a-b)u-u^2-O_p(a).
+\]
+Both gains are $\Omega_p(a^2)$. This finishes the proof of
+Theorem~\ref{thm:profile}. In particular a convex combination
+of the unfiltered normalized counts cannot give the adaptive
+estimate at this cutoff.
+
+\section{Searching for a test on a finite system}\label{sec:cut}
+There is an exact optimization for a particular class of proofs
+by Lemma~\ref{lem:flag}. At each dimension $b\le k_0$ group
+the $b$-planes by any statistic. One can also keep every plane
+separate. Make the groups vertices of a layered directed graph,
+with an arc for each possible one-step inclusion. A vertex $v$
+in layer $b$ has weight
+\[
+            c_v=\sum_{R\in v}|E_R|\big/\gb{k_0}{b}.
+\]
+A coarser graph containing all these arcs is also allowed.
+Consider nonnegative tests $z_v$ with total at least one on
+every path from layer zero to layer $k_0$.
+
+\begin{prop}\label{prop:cut}
+Each such test gives $N_h(Z)\le\sum_v c_v z_v$ for every
+shift. Among these tests an optimum takes only the values zero
+and one. Its cost is the minimum weight of a vertex cut, which
+equals the maximum amount of flow through the layers with
+vertex capacities $c_v$.
+\end{prop}
+\begin{proof}
+Use the expected sum of the test on a uniform flag in the proof
+of Lemma~\ref{lem:flag}. For integrality let $d_v$ be the minimum
+cost in $z$ of a path up to and including $v$. For a uniform real
+$u\in(0,1)$ take the vertices with $d_v-z_v<u\le d_v$.
+They meet every path, by the first vertex on it with $d_v\ge u$.
+The expected cost is at most $\sum c_v z_v$. Finally split
+each vertex into an entrance and exit joined by an edge of
+capacity $c_v$, taking all other edges, including those from
+a new source and to a new sink, of capacity greater than
+$\sum c_v$. Apply the max-flow min-cut theorem.
+\end{proof}
+With all planes separate each path is a flag. Grouping can add
+paths that arise from no flag. The result optimizes only the
+stated family of proofs. In particular it need not optimize the
+more general fractional tests requiring just the average over
+flags in each $k_0$-plane to be at least one.
+
+\paragraph{Scope.}
+The change of test uses only the support of $T$ on each
+candidate plane. The proof of the exponent uses randomness of
+both $T$ and $S$. For deterministic factors, the quantity to
+bound in \eqref{eq:flag} sees the full space of maps on that
+support taking the chosen relations into $\ker S$.
+The number of parameters vanishing on the support is only
+one summand. An unrestricted comparison still needs to control
+the others or use their contribution to the weighted sum
+at different projections and intersections.
+
+\begin{thebibliography}{9}
+\bibitem{blocks} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/graph-blocks.tex}
+{\emph{Splitting three arrows over one field}}, 2026.
+\end{thebibliography}
+\end{document}
