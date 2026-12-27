@@ -243,7 +243,7 @@ be894f17fd31e259581041634f7417190d58138ea5b26fe249266722258d9827  ./research-dra
 22992f459cb75e88aa1eab4e6a95b8d6976af1a83c09232d48d685a4c4f8a64a  ./research-drafts/random-arrow-counts-2026-12-26/checks/span_loss.py
 ca6a39cd8768d9d80c89b423698fcf148deebb4928af9fb548fe4ef9195787f1  ./research-drafts/random-arrow-counts-2026-12-26/README.md
 9f3965e7c27a8ca17efd98e2ed07c01a24b812c4ac0df9d7fb512e112a18f625  ./research-drafts/random-arrow-counts-2026-12-26/SOURCE-BLOBS.tsv
-9e7e2ee72c343126f89096e98b3c1019ec4b4250a31d36fec1f0fc4e87e3b7b1  ./README.md
+ac1d069ed0d62ecce6c6812cadc6beabdfa2bc20de6024aeb3bfa67532de5496  ./README.md
 9db29f7ac2cd4bce1b410723cc3ee0cd8aef0fa8b0e0720a9a3190d94a15e4c4  ./research-drafts/random-arrow-counts-2026-12-26/SHA256SUMS
 db8afa7be443a7f0f4115559f62577c48f36c5dff860d8986f93c844059ba4f4  ./research-drafts/affine-rank-comparisons-2026-12-27/free-corner.pdf
 036488e957a3355f04b3e4a5299cafbe8ce9efa27af09bedb8c7a709f386a4cf  ./research-drafts/affine-rank-comparisons-2026-12-27/free-corner.tex
@@ -283,3 +283,15 @@ be894f17fd31e259581041634f7417190d58138ea5b26fe249266722258d9827  ./research-dra
 483e8a3010ee5adf8f3de6abb227f46e0a734aa9f2be228e0184257737dfcc5e  ./research-drafts/affine-rank-comparisons-2026-12-27/README.md
 190ac46bfd2202a7ba020aa0589c008082c0ccd2a980ce8c3406fa686d963d38  ./research-drafts/affine-rank-comparisons-2026-12-27/SOURCE-BLOBS.tsv
 85380459d5d8b3d5ff0d90b1891118540904b7a3e477ef366e6ebc4617dd7b2d  ./research-drafts/affine-rank-comparisons-2026-12-27/SHA256SUMS
+05cc002713c64291ccd4b9ae0d9040271baad29754f743d76bbb627f02d2d929  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/Deformation.lean
+58326d3b486ce6b71a18941ba7641b2a946670760a0dbc48af1f67b8d8206a35  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/DualPolynomial.lean
+df3e90e5aa9c228a44be8d57b161d5e020ef616a8e8819255dcaf52e1b07d5b1  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/FiberModule.lean
+cf3eb5f1d3a6da10c030272a76e6d0a983a3fa11c10514ae72f870e3f8b0ab8b  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/FiberRules.lean
+06e867d31a600b51bcdb88dc7319372670d2bad4cdbc39006032294d9d74d0c2  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/FlatGraph.lean
+a454c1cc47fc36a4a10d6c1c6a33601741ab11eb57450570eb6d5eb56dce81ee  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/Geometric.lean
+1f4c8c6a827fef5bf2e592c313f2feeadccd20b484a66ef83d2bae7052dafc8a  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/Graph.lean
+398a3e3748a4a01531d7fc2b146cf07583d91a6af69e90408429bad67620b149  ./research-drafts/hilbert-first-order-2026-12-27/Lean/HilbertMax/QuotientRank.lean
+8bf4084a7cf5aab53aa1946483ec3d7def8de411fcab81894dc73bee7bcd505e  ./research-drafts/hilbert-first-order-2026-12-27/README.md
+3ff38f41eca61fced1db7f1324d5a1bcd2710c94968ce352a27218e7aa047dd6  ./research-drafts/hilbert-first-order-2026-12-27/SOURCE-BLOBS.tsv
+5daa26a85838f4a3a91f38305229429b74dae0402d9304f78ee2302302aea1a0  ./research-drafts/hilbert-first-order-2026-12-27/Lean/replay_geometric.py
+264e0196e26ed50bfb659c203e163ed0fa9fe39720f6d6bc03288b9c19411f1a  ./research-drafts/hilbert-first-order-2026-12-27/SHA256SUMS
