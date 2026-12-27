@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Two eliminations for a small rank cutoff},pdfauthor={Jason Gray and Nick Etz; Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\Gamma}
+\newcommand{\R}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\title{Two eliminations for a small rank cutoff}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a sum of products of the same rectangular matrix, we count
+solutions to a translated rank test under expansion hypotheses on
+the two tuples. Up to linear error in the logarithm the sharp upper
+bound is the number of parameters of rank at most the cutoff divided
+by the number of products. This retains the quadratic correction
+even in a range where every nonnegative positive definite majorant
+of the rank ball loses a quadratic term. We first remove the part
+giving the exact leading count. A second elimination, at two spaces
+selected by the cost of their relations, saves a positive fraction
+of the exponent on the remainder.
+\end{abstract}
+
+\section{A sharp count on translates}
+Let $k=\F_q$. Fix $p\ge3$ and consider arbitrary linear maps
+$S_i:V\to W$ and $T_i:K\to C$ for $1\le i\le p$.
+Write $S:V^p\to W$ for the row, $T:K\to C^p$ for the column
+and $Q_i=T_i^*:C^*\to K^*$. For $A=S,Q$ put
+$\G_A U=\sum_i A_i U$. Set
+\[
+ v=\dim V,\quad c=\dim C,\quad N=\max(c,v)>0,\quad
+ L=(c+v)/p,\qquad \Phi(f)=Sf^{\oplus p}T .
+\]
+The distance between two parameters is the rank of their difference.
+Use logarithms to base $q$ with $\log 0=-\infty$.
+
+\begin{theorem}\label{main}
+Fix $\eta,\theta>0$, $C_0\ge0$, and take $\mu$ in a fixed
+compact subinterval of $(0,p)$. Assume
+\begin{align}
+ \dim\G_S U&\ge\mu\dim U-C_0, &
+ \dim\G_Q U'&\ge(p-\mu)\dim U'-C_0\label{global}
+\end{align}
+on all subspaces of $V,C^*$, respectively. Suppose
+\begin{equation}\label{margins}
+ c/L+\eta\le\alpha_S\le p-\eta,\qquad
+ v/L+\eta\le\alpha_Q\le p-\eta .
+\end{equation}
+For $A=S,Q$ require
+\begin{equation}\label{local}
+ \dim\G_A U\ge\alpha_A\dim U+p-\alpha_A
+                      \qquad(1\le\dim U\le\theta N).
+\end{equation}
+Then there exists $\epsilon>0$ such that for $0\le h\le\epsilon N$
+and every $Z:K\to W$,
+\begin{equation}\label{count}
+ \log\#\{f:C\to V:\rk(Z+\Phi(f))\le h\}
+       \le P(h)+O(N),\qquad P(h)=Lh-h^2/p^2 .
+\end{equation}
+At $Z=0$ there is equality up to $O(N)$.
+All constants here and below may depend on the fixed data
+including $p$, independently of the field.
+\end{theorem}
+
+Indeed every $f$ of rank $a=\lfloor h/p\rfloor$ passes at zero.
+There are $q^{a(c+v-a)+O(1)}$ such maps by counting the
+image and a surjection onto it, using
+$\prod_{j\ge1}(1-q^{-j})>1/4$. We take $\epsilon$ small
+throughout. Both $c$ and $v$ are bounded below by a positive
+constant times $N$ by \eqref{margins}.
+
+\paragraph{Quotients also allowed.}
+Here is a relaxation we will use. For each $A$ assume just
+\begin{equation}\label{scaled}
+               \dim\G_A U\ge\alpha_A\dim U
+                        \qquad(\dim U\le\theta N)
+\end{equation}
+and that $A$ is obtained from a tuple $\widetilde A$
+satisfying \eqref{local}, with the same parameters, by dividing
+its source by a space $B$ of dimension $\le\sigma N$ and its
+target by $\G_{\widetilde A} B$. One can take $B=0$.
+Theorem~\ref{main} still holds for sufficiently small fixed
+$\sigma>0$ with \eqref{global} imposed on the resulting tuples.
+
+\section{The coefficient matrix and two projections}
+A rank-$t$ map $F:C\to V$ is a tensor on its two supports
+$U=\im F$ and $U'=\im F^*$ of dimension $t$. In any two bases
+the coefficient matrix is invertible. For $t\le\theta N$ the
+product through $pt$ coordinates gives
+\begin{equation}\label{close}
+ \rk\Phi(F)\ \ge\ \dim\G_S U+\dim\G_Q U'-pt
+          \ \ge\ \rho t,\qquad \rho=\alpha_S+\alpha_Q-p\ge2\eta ,
+\end{equation}
+by the rank inequality for a product. Use the row and column
+on the supports with $p$ copies of the coefficient matrix between
+them. This explains the occurrence of $Q$.
+
+Fix a matrix $P_0:K\to W$ of rank $b$ with image $I$ and row
+space $I'$. For $D\le U,D'\le U'$ put
+\[
+ a(D)=\dim((I+\G_S D)/I),\qquad
+ a'(D')=\dim((I'+\G_Q D')/I').
+\]
+Write $H=\dim U/D,\ H'=\dim U'/D'$ and
+\[
+ e=pH-a(U)+a(D),\qquad e'=pH'-a'(U')+a'(D').
+\]
+These are nonnegative. The image of $F$ in
+$(U/D)\otimes(U'/D')$ has some rank $w$.
+
+\begin{lemma}\label{pivot}
+With $t\le\theta N$ and $j=\rk(P_0+\Phi(F))$ one has
+\begin{equation}\label{second}
+       j\ge pw+\alpha_Q(H-w)+\alpha_S(H'-w)-e-e'.
+\end{equation}
+One can write $F=F_1+F_0$ of ranks $w,t-w$ with the
+supports of $F_0$ containing $D,D'$ and $F_0$ zero in the
+displayed tensor quotient. If $e=e'=0$, then
+\begin{equation}\label{first}
+           \rk\Phi(F_1)=pw,\qquad
+           j=pw+\rk(P_0+\Phi(F_0)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use bases starting with $D,D'$. In the block between the
+remaining indices make a rank-$w$ identity pivot, zero elsewhere
+in that block. Take $F_1$ to be the product of the $w$ full pivot
+columns and the $w$ full pivot rows. Subtraction clears their
+rows and columns. The remaining square is invertible since
+the original coefficients were. Thus $U_0=\im F_0$ and
+$U'_0=\im F_0^*$ have the claimed inclusions, and are complementary
+to the respective supports of $F_1$.
+
+Split $e=e_0+e_1$ into the deficits on the steps $D\le U_0\le U$,
+using $p$ times the dimension increment minus the $a$-increment.
+Define $e'_0,e'_1$ similarly and put $j_0=\rk(P_0+\Phi(F_0))$.
+Factor the latter matrix through $j_0$ dimensions and the
+other contribution through $pw$. The combined left factor has
+rank at least $j_0+pw-e_1$, since the first image is in
+$I+\G_S U_0$ and the new columns add $a(U)-a(U_0)$ modulo that
+space. The combined right factor similarly has rank at least
+$j_0+pw-e'_1$. Thus
+\[
+                  j\ge j_0+pw-e_1-e'_1.
+\]
+If $e=e'=0$, the upper rank bound gives \eqref{first} as well.
+
+On $P_0+\Phi(F_0)$ project the columns modulo $I+\G_S D$.
+The $H-w$ remaining column indices pair with $H-w$ independent
+vectors of $D'$ by invertibility and the zero block. Hence
+the projected rank is at least
+\[
+    p(H-w)-e_0+\alpha_Q(H-w)-p(H-w)
+\]
+by factoring through $p(H-w)$ dimensions. Projecting the rows
+instead gives at least $\alpha_S(H'-w)-e'_0$. The double projection
+is zero. Thus the ranks add as lower bounds on $j_0$, by using
+bases in which the two projected parts border a zero rectangle.
+This proves \eqref{second}.
+\end{proof}
+
+\section{Counting the support under a relation constraint}
+Use the relations of the $S$-support modulo $I$,
+\[
+ \R=\{(u_i)\in U^p:\textstyle\sum_i S_i u_i\in I\},\qquad
+ U_*=\sum_i\operatorname{pr}_i\R ,\qquad x=t-\dim U_* .
+\]
+Use primes for the same definitions with $Q,I',U'$.
+The relations on $U_*$ are exactly $\R$. Thus with
+$D=U_*$ we have $H=x$ and $e=0$. This holds also on
+restriction to any intermediate space between $U_*$ and $U$.
+
+Now identify $U$ with an abstract $k^t$. The relation space,
+in these coordinates, has at most $q^{O_p(t^2)}$ possibilities.
+Fix it, put $\lambda=1/(p-\alpha_S)$ and choose a minimizer
+\begin{equation}\label{min}
+ D\le k^t\quad\text{of}\quad
+  \dim D-\lambda\dim\R_D,\qquad \R_D=\R\cap D^p.
+\end{equation}
+The minimum here equals
+\[
+ \min_{J\le\R}\left(\dim\textstyle\sum_i\operatorname{pr}_i J
+                                      -\lambda\dim J\right).
+\]
+In one direction take $J=\R_D$ and in the other take the
+coordinate span of $J$ for $D$. Every minimizing $D$ is the
+coordinate span of $\R_D$ and in particular lies in $U_*$.
+Writing $H=t-\dim D$ and $e=\dim\R-\dim\R_D$, we obtain the
+same $e$ as in Lemma~\ref{pivot}, and
+\begin{equation}\label{free}
+                    0\le H-x\le pe .
+\end{equation}
+Indeed the relations modulo $D$ span $U_*/D$ in their coordinates.
+
+\begin{lemma}\label{cost}
+For fixed relations, with $t\le\theta N$, the cost in the logarithm
+of assigning a basis $X:k^t\to V$ to the support is at most
+\[
+                v(H-\lambda e)+p t(b+p\sigma N).
+\]
+For the primed support replace $v$ by $c$ and $\lambda$ by
+$\lambda'=1/(p-\alpha_Q)$.
+\end{lemma}
+\begin{proof}
+Use the larger tuple $\widetilde S$ of the quotient version, with
+$\sigma=0$ in the original version. Lift $X$ by a fixed section.
+The equations on $\R$ say that $\widetilde S X^{\oplus p}$
+takes values in the preimage of $I$, of dimension at most
+$b+p\sigma N$. This costs at most
+$(b+p\sigma N)\dim\R$ in addition to the dimension of the
+homogeneous solutions.
+
+Use as source the coordinate projections $\R\to k^t$ and
+as target the coordinate projections $\ker(\widetilde S|_{V^p})\to V$,
+identifying $V$ with its fixed section. A homogeneous solution is precisely the bottom
+map of a morphism, with top map uniquely determined. In any
+image of a subrepresentation under such a map the bottom
+dimension $d$ is at most $t$. If the top dimension is $u$ and
+the bottom space is $E$, then
+\[
+          u\le pd-\dim\G_{\widetilde S} E
+                \le (p-\alpha_S)(d-1)
+\]
+for a nonzero image, by \eqref{local}. Thus $d-\lambda u\ge1$.
+Proposition 4.1 of \cite{frac}, taking the short-source threshold
+to infinity, bounds the homogeneous dimension by
+\[
+    v\left(t-\lambda\dim\R
+                  -\dim D+\lambda\dim\R_D\right)
+                 =v(H-\lambda e).
+\]
+Only the images occurring on the fixed section are tested.
+
+Use $\dim\R\le pt$ and repeat on the other side.
+\end{proof}
+
+\section{The savings after the first elimination}
+Choose a fixed $\theta_0<\min(1,\theta)$, positive.
+For parameters passing the test, distance at most $\theta_0 N$
+is an equivalence relation when $h\le\epsilon N$.
+Indeed such pairs have distance at most $2h/\rho$
+by \eqref{close}. Take $4\epsilon/\rho\le\theta_0$ for
+transitivity. For each class choose an anchor $f_*$ minimizing
+the output rank there. Use $P_0=Z+\Phi(f_*)$ and $b=\rk P_0$.
+
+Apply Lemma~\ref{pivot} to $F=f-f_*$ with $D=U_*,D'=U'_*$.
+Denote the first pivot contribution by $G$, of rank $a$.
+For the remainder $F_0$ we have
+\begin{equation}\label{rem}
+ \rk\Phi(G)=pa,\quad
+ b\le j:=\rk(P_0+\Phi(F_0))\le h-pa,\qquad
+ \rk F_0\le 2j/\rho .
+\end{equation}
+Indeed \eqref{first} puts the remainder back in the class and
+then \eqref{close} applies. The two coordinate spans of its
+relations have not changed. Its coefficient tensor vanishes
+modulo these spans on the two sides.
+
+\begin{prop}\label{saving}
+For fixed anchor and $j$ the number of possible remainders has
+logarithm at most $(L-\kappa N)j+O(N)$ for some fixed $\kappa>0$.
+The bound includes any remainder as in \eqref{rem} with the
+stated zero block, independently of $G$.
+\end{prop}
+\begin{proof}
+Use $F,U,U',t$ from now on for the remainder, its supports
+and its rank. Choose the two minimizing spaces as in \eqref{min}.
+Put $E=e+e'$. Up to $O(j^2+\sigma Nj+N)$ in the logarithm the
+cost from Lemma~\ref{cost} is at most
+\[
+             M=vH+cH'-\lambda v e-\lambda' c e'.
+\]
+Here the abstract relations on both supports, their pairing
+and the choices of dimensions are included, since $t=O(j)$
+and $b\le j$.
+
+Use Lemma~\ref{pivot} a second time, now with the minimizing
+spaces. For some $w\le\min(H,H')$,
+\[
+       j\ge pw+\alpha_Q(H-w)+\alpha_S(H'-w)-E.
+\]
+By \eqref{margins}, $\alpha_Q L>v$, $\alpha_S L>c$,
+$\lambda v>L$ and $\lambda' c>L$, all with gaps at least
+a fixed positive multiple of $N$. For instance
+$v-(p-\alpha_S)L=\alpha_S L-c$. Since $pL=v+c$,
+\begin{equation}\label{one}
+                       M\le Lj-\kappa_1 NE
+\end{equation}
+for some $\kappa_1>0$.
+But using the coordinate spans again, the block between the
+two complements is zero and both deficits vanish.
+Hence $j\ge\alpha_Q x+\alpha_S x'$ by \eqref{second}.
+By \eqref{free},
+\begin{equation}\label{two}
+           M\le vx+cx'+pNE\le (L-\kappa_2 N)j+pNE
+\end{equation}
+for some $\kappa_2>0$. Take a strict convex combination of
+\eqref{one} and \eqref{two} canceling $E$. It saves a positive
+multiple of $Nj$. First take $\sigma$ and then $\epsilon$
+small enough to absorb the errors proportional to $Nj$.
+\end{proof}
+
+\paragraph{A count retaining the first pivot.}
+For fixed $b$ the number of anchors is at most
+$q^{\delta bN+O(N)}$ for any fixed $\delta>0$, after shrinking
+$\epsilon$. Apply Theorem 1.1 of \cite{sep} with separation
+$\theta_0$, global bounds \eqref{global}, and a window starting
+at zero and ending at $\theta_0$. At least one local slope exceeds
+its corresponding global slope by $\eta$ since their sums differ
+by at least $2\eta$. Transpose if needed. Therefore, for fixed
+$j$ the number of pairs of anchors and remainders, even taking
+the union over all $G$, is at most
+\begin{equation}\label{keep}
+                     q^{(L-\kappa N/2)j+O(N)}
+\end{equation}
+by Proposition~\ref{saving}, $\delta=\kappa/2$ and $b\le j$.
+This form of the bound allows a further test depending on the
+first pivot.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Sum \eqref{keep} over all rank-$a$ maps $G$ at cost
+$P(pa)+O(1)$. Since $pa+j\le h$,
+\[
+        P(h)-P(pa)\ge (L-2h/p^2)j .
+\]
+Shrink $\epsilon$ again. This absorbs the cost in \eqref{keep}
+up to $O(N)$ and the polynomial number of labels fits the error.
+\end{proof}
+
+\section{A quadratic gap even for a singular parametrization}
+Take $p=3$, $c=v=N$ even, and both matrix sizes
+$\dim K=\dim W=3N/2$. For the tuples of Theorem~\ref{main}
+the maximum logarithmic count is
+\[
+                 2Nh/3-h^2/9+O(N).
+\]
+Yet every nonnegative positive definite function on the ambient
+matrices majorizing the indicator at rank $h$ has logarithmic
+sum at least $2Nh/3-O(N)$ on $\Phi(f)$ over all $f$, by
+\cite[Theorem 1.1]{positive} with $N^2$ parameters. Thus even
+at a sufficiently small fixed positive fraction $h/N$, the
+quadratic saving requires going beyond this use of a majorant.
+
+For example, let $R=S$ be a uniform triple on spaces of
+dimensions $N,3N/2$ with row onto, and let $T$ be a basis
+inclusion of $\ker R$. Then $\Phi(1)=0$. With probability
+tending to one both $S,Q$ satisfy \eqref{global} with
+$\mu=3/2,C_0=0$ and \eqref{local} with $\alpha_S=\alpha_Q=2$,
+$\theta=1/4$. Indeed for unconditioned $S$ the expected count
+of $u$-planes mapping into $d$-planes is at most
+\[
+        16q^{u(N-u)-(3u-d)(3N/2-d)} .
+\]
+For $1\le u<N$ and $d=\lfloor 3u/2\rfloor$ the exponent is
+at most $-5u(N-u)/4$. For $1\le u\le N/4$ and $d=2u$
+it is at most $-Nu/4$. Sum these bounds and use the full
+row probability tending to one. The kernel is uniform on
+its Grassmannian, so with a uniform basis its transposed
+coordinates $Q$ have the same marginal distribution as $S$.
+The properties are independent of the selected basis.
+
+One can also take two copies of a successful smaller example.
+Intersection and projection give the same global slope and
+the local inequality through $N/8$. The kernel then contains
+the projection onto a half-dimensional summand. In these examples
+the overlaps on both sides are linear, and the estimate does not
+impose any expansion test on the adjoints of $S$ and $Q$.
+
+\paragraph{Replay.}
+\href{checks/two_pivots.py}{\texttt{checks/two\_pivots.py}}
+tests both eliminations, the coordinate relations and the
+rank inequalities on binary matrices. It also checks the
+support costs against direct linear equations.
+
+\begin{thebibliography}{9}
+\bibitem{frac} Local algebras research program,
+\href{fractional-maps.pdf}{Which slopes allow the sharp bound on a space of morphisms?}
+\bibitem{sep} Same program,
+\href{separated-maps.pdf}{Separated approximate morphisms and a common matrix test}.
+\bibitem{positive} Same program,
+\href{positive-tests.pdf}{The least cost of positive Fourier tests for rank}.
+\end{thebibliography}
+\end{document}

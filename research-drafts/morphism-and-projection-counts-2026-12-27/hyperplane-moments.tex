@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Delete a hyperplane before centering a moment},pdfauthor={Jason Gray and Nick Etz; Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\Gamma}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\title{Delete a hyperplane before centering a moment\\
+\large The whole interval below the first cutoff}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Annihilator incidences for a list of images decrease rapidly
+when the adjoint arrows have joint expansion greater than the
+number of arrows minus one. To prove a ratio bound we delete
+a hyperplane chosen according to the relations on each mark.
+When the decrease in the dimension of the equations is just one,
+the reverse choices are concentrated in a subspace controlled
+by the same expansion. A moment estimate conditional on the
+first rank then gives the weighted comparison over the entire
+interval below the first cutoff, for a family with any fixed
+number of arrows at least three. We compare with split lists
+having their second component zero.
+\end{abstract}
+
+\section{A ratio of consecutive incidences}
+Let $p\ge3$, $k=\F_q$, and take $R_i:C\to D$ over $k$.
+Write $R^*$ for the tuple of adjoints and $D_0=\dim D$.
+For a tuple $P$ put $\G_P E=\sum_i P_i E$. Define
+\[
+ a_E=\dim\G_{R^*} E,\qquad
+ M_g(j)=\sum_{\substack{E\le D^*\\\dim E=j}} q^{-g a_E}.
+\]
+For a uniform linear map $a:k^g\to C$, write
+$R[a]=[R_1a\ \cdots\ R_pa]$ and let $I_a\le D^*$ be the
+annihilator of its image. Then $M_g(j)$ is the expected
+number of $j$-planes in $I_a$. All logarithms are to base $q$.
+
+\begin{theorem}\label{th:ratio}
+Let $0\le\gamma<1$ and assume
+$\dim\G_{R^*} E\ge(p-\gamma)\dim E$ for every $E\le D^*$.
+For every $g\ge D_0$ and $1\le j\le D_0$ we have
+\begin{equation}\label{eq:ratio}
+       M_g(j)\le q^{-g-(1-\gamma)j+O_p(1)}M_g(j-1).
+\end{equation}
+For $0\le j\le D_0$,
+\begin{equation}\label{eq:prob}
+       q^{-O_{p,\gamma}(1)} M_g(j)\le
+         \Pr(\dim I_a\ge j)\le M_g(j).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+ K=\ker\left((D^*)^p\xrightarrow{[R_1^*\ \cdots\ R_p^*]} C^*\right),
+ \qquad K_E=K\cap E^p,\qquad
+ \rho_E=\dim K_E=p\dim E-a_E\le\gamma\dim E.
+\]
+Thus any subspace of $K$ has dimension at most $\gamma$
+times the dimension of the sum of its coordinate images.
+
+For a $j$-plane $E$ choose a uniform hyperplane $B$ in $E$
+containing the last coordinate image of $K_E$. There are
+at least $q^{j-\rho_E-1}$ choices, since $\rho_E<j$.
+Then $\ell=a_E-a_B=p-\dim(K_E/K_B)\ge1$, since the image
+in $(E/B)^p$ has last coordinate zero.
+Assign mass $q^{-g a_E}$ to $E$ and distribute it by this rule.
+For fixed $B$, all contributions with $\ell\ge2$ in units of
+$q^{-g a_B}$ are at most
+\[
+ q^{D_0-j-2g-(1-\gamma)j+O(1)}
+       \le q^{-g-(1-\gamma)j+O(1)}.
+\]
+Indeed there are at most $4q^{D_0-j}$ possible lines $E/B$
+and each probability is at most $q^{-(1-\gamma)j+1}$.
+
+For $\ell=1$ the projected $K_E$ must be the full first
+$p-1$ copies of the line $E/B$. In $D^*/B$ let $Y$ be the
+sum of all lines so obtained for the fixed $B$, and $y=\dim Y$.
+The image of $K$ modulo $B^p$ contains $Y^{p-1}\oplus0$.
+Its preimage in $K$ has dimension $\rho_B+(p-1)y$ and
+coordinate span of dimension at most $j-1+y$. Consequently
+\[
+       y\le\frac{\gamma(j-1)-\rho_B}{p-1-\gamma}
+              \le\gamma j-\rho_E+O_p(1).
+\]
+The second inequality uses $p-1-\gamma\ge1$ and
+$\rho_E=\rho_B+p-1$. There are at most $q^y$ reverse choices.
+Their total contribution in the same units is at most
+$q^{y-g-j+\rho_E+1}$, proving \eqref{eq:ratio} after summation.
+
+Write $\gb uv$ for Gaussian coefficients. If $\dim I_a\ge j+1$,
+the ratio of its numbers of $j$-planes and $(j+1)$-planes is
+at most $q^{j+1}$. Hence the difference between $M_g(j)$ and
+the probability in \eqref{eq:prob} is at most $q^{j+1}M_g(j+1)$
+when $j<D_0$. Its ratio to $M_g(j)$ is at most
+$q^{-(1-\gamma)g+O_p(1)}$, less than $1/2$ for large $g$.
+At bounded $g$ the number of marks per success is bounded
+by $q^{O_{p,\gamma}(1)}$. For $j=D_0$ the mark is unique.
+\end{proof}
+
+\section{An extension below the first cutoff}
+Consider the arrows
+\[
+ A_i=\begin{pmatrix}R_i&0\\Z_i&S_i\end{pmatrix}:
+ C\oplus V\longrightarrow D\oplus W,\qquad A_i^0=R_i\oplus S_i .
+\]
+Use dimensions $c,n,D_0,W_0$ in this order, $n>0$. Suppose
+\begin{equation}\label{eq:assume}
+ \begin{gathered}
+ \dim\G_{R^*} E\ge(p-\tfrac12)\dim E,\qquad
+ \dim\G_S U\ge(p-\tfrac12)\dim U\qquad(E\le D^*,\ U\le V),\\
+                     D_0\le n/(p-\tfrac12).
+ \end{gathered}
+\end{equation}
+In particular $D_0\le0.4n$. The last condition holds
+automatically for $c=n$. Neither $c$ nor $W_0$ has an upper bound.
+
+For a tuple $P$ let $F_P(g,s)$ count ordered lists of length
+$g$ in its source whose images together span at most $s$
+dimensions. Include arbitrary dependent lists.
+Use $M$ for the square-zero module with arrows $A_i$, acting
+from $C\oplus V$ into $D\oplus W$ and by zero on $D\oplus W$,
+over $k[x_1,\ldots,x_p]/(x_1,\ldots,x_p)^2$. Use $M_0$ for
+the split module with arrows $A_i^0$. Write $S_{n,j}$ for the
+number of submodules of dimension $j$ generated by at most $n$
+elements and $L_{n,d}=\sum_{j\le d}q^{-n(d-j)}S_{n,j}$.
+
+\begin{theorem}\label{th:negative}
+Under \eqref{eq:assume}, for $0\le s\le D_0$ and
+$3n/5+D_0-s\le g\le n$,
+\begin{equation}\label{eq:lists}
+ F_A(g,s)\le q^{O_p(n)} F_R(g,s)\le q^{O_p(n)} F_{A^0}(g,s).
+\end{equation}
+Consequently for every $0\le d\le n+D_0$,
+\begin{equation}\label{eq:weighted}
+ S_{n,d}(M)\le L_{n,d}(M)\le q^{O_p(n)} L_{n,d}(M_0).
+\end{equation}
+Both estimates are uniform over $Z_i$ and the finite field.
+\end{theorem}
+For triples with $c=n$, $D_0=2n/5$ and $W_0=5n/2$ this
+joins the interval $1.4n\le d\le3.254n$ of
+\cite[Theorem 1.1]{mixed}. In particular at these dimensions
+there is no gap below $3.254n$. The proof of
+\cite{opposed} used a short interval on the lower side.
+
+\subsection*{Keep the first rank while centering}
+Normalize dimensions in the calculation by $n$, and logarithms
+by $n^2$. Put
+\[
+      u=g/n,\quad \lambda=D_0/n,\quad b=(D_0-s)/n,
+      \qquad \tau=(u+9/8)/p.
+\]
+Thus $0.6\le u\le1$ and $0\le b\le u-0.6$.
+For lists $a:k^g\to C$ and $f:k^g\to V$ write
+\[
+          P_Z(a,f)=\binom{R[a]}{Z[a]+S[f]}.
+\]
+Set $m=\lceil\tau n\rceil$. The list count is bounded by
+\begin{equation}\label{eq:moment}
+ \sum_{a:\dim I_a\ge bn}\sum_f q^{m(s-\rk P_Z(a,f))}
+     \ \le\
+ \sum_{a:\dim I_a\ge bn}\sum_f q^{m(s-\rk P_0(a,f))}.
+\end{equation}
+The condition on $a$ is necessary for a successful pair.
+For each such $a$ evaluate on $m$ independent uniform draws
+in $(k^g)^p$. For all fixed draws the equations in $f$ are
+affine with the same homogeneous part, giving the inequality.
+Rounding $m$ changes normalized estimates by $O_p(1/n)$.
+
+For the split moment put $t=\rk(f)/n$ and $U=\im f$.
+Let $H$ be the relation space of $S$ on $U^p$, with
+$h=\dim H/n$. The number of choices of $f$ at these
+labels, in normalized logarithms, is at most
+\begin{equation}\label{eq:H}
+          t(1+u-t)-h(1.5-2t+h)+O_p(1/n).
+\end{equation}
+Indeed the relation space on $V^p$ has dimension at most
+$n/2$. Specifying $H$ costs at most $h(0.5-h)$ up to the
+error, by $q^{i(j-i)}\le\gb ji\le4q^{i(j-i)}$.
+Its coordinate span has dimension at least $2hn$ by
+\eqref{eq:assume}, so requiring $U$ to contain it saves
+at least $2h(1-t)$ from the usual rank count.
+
+For fixed $f$ let $E$ be the annihilator in $D^*$ of
+$R[a](\ker S[f])$, with $\dim E=jn=(b+e)n$. Then
+$E$ contains $I_a$ and
+\[
+       0\le e\le\lambda-b,\qquad
+       \rk P_0(a,f)/n=pt-h+\lambda-j.
+\]
+Choose a $bn$-plane $B\le I_a$ inside $E$ at cost
+$be+O(1/n)$ in normalized logarithms. On $\ker f$ the
+values of $a$ annihilate $\G_{R^*} E$, and on a complement
+they annihilate $\G_{R^*} B$. Thus the number of such $a$
+for the given $E,B$ is at most
+\[
+        q^{cg-g a_E+tn(a_E-a_B)}\le q^{cg-g a_E+pten^2},
+\]
+where $a_E,a_B$ are ordinary dimensions. In particular no
+independence of $a$ and its annihilator is asserted.
+
+By \eqref{eq:prob}, $F_R(g,s)$ equals $q^{cg}M_g(bn)$
+up to a factor $q^{O_p(1)}$. Sum the last bound over $E$
+and apply \eqref{eq:H} and \eqref{eq:moment}. The logarithm
+of the ratio to $F_R(g,s)$ in units of $n^2$ is at most
+the maximum, up to $O_p(1/n)$, of
+\begin{equation}\label{eq:cost}
+  (pe-1/8)t-t^2+h(\tau-1.5+2t-h)-D,\qquad
+  D=\frac1{n^2}\log\frac{M_g(bn)}{M_g((b+e)n)}-(b+\tau)e .
+\end{equation}
+There are only polynomially many dimension labels.
+
+\subsection*{Use the ratio for short differences}
+We have $D\ge\max(D_1,D_2)-O_p(1/n)$ with
+\begin{align}
+ D_1&=e(u-b/2+e/4-\tau),\notag\\
+ D_2&=e((p-1/2)u-\lambda+b+e-\tau)-ub/2 .\label{eq:D}
+\end{align}
+For the first, multiply \eqref{eq:ratio} for the $en$
+steps. For the second, use expansion at $(b+e)n$ and
+the bound $a_B\le pbn$ at $bn$, counting all planes
+at both dimensions. We give the numerical details because
+the larger mark can have dimension up to $D_0$ even when
+$b$ is very small.
+
+Put $z=pe\le6/5$. Since $\tau\le17/24$, maximizing over
+$h\ge0$ gives an upper bound on the terms before $-D$ of
+\[
+       (z-1/8)t-t^2+(t-19/48)_+^2.
+\]
+For $t\in[0,u]$ this is at most
+\begin{equation}\label{eq:W}
+ W(z,u)=
+ \begin{cases}
+       (z-1/8)_+^2/4 & z\le11/12,\\
+       (z-11/12)u+(19/48)^2 & z\ge11/12.
+ \end{cases}
+\end{equation}
+Indeed beyond $19/48$ the dependence on $t$ is affine.
+We check $\max(D_1,D_2)\ge W(z,u)$.
+
+\paragraph{The large interval $0.32\le z\le1.2$.}
+One has
+\[
+ D_2=uz-e\tau-u\lambda/2+(u/2-e)(\lambda-e-b)
+       \ge u(49z/72-1/5)-\delta ,
+\]
+where $\delta=0$ through $z=0.9$ and $\delta=1/400$
+thereafter. Indeed $\tau/(pu)\le23/72$ and the loss at
+$e>u/2$ is at most $(e-0.3)(0.4-e)\le1/400$.
+Subtract \eqref{eq:W}. The coefficient of $u$ is
+positive in each range. At $u=3/5$ the difference is
+concave on each piece. Its endpoint minima on
+$[0.32,0.9]$, $[0.9,11/12]$ and $[11/12,1.2]$ exceed
+$0.001$, $0.09$ and $0.04$, respectively, using the
+larger $\delta$ on the last two intervals.
+
+\paragraph{Smaller $z$, four or more arrows.}
+In all cases $D_1\ge0$ since $u-b/2\ge(u+0.6)/2$.
+For $4\le p\le5$,
+$D_1\ge(0.6-1.725/4)z/5$, which exceeds or equals the
+first branch of \eqref{eq:W} through $z=0.32$ by checking
+the two endpoints. For $p\ge6$ it remains only to treat
+$1/8\le z\le0.32$. Here $e\le u/2$, $\lambda\le2/11$,
+and $\tau/(pu)\le 23/288$. Hence
+$D_2\ge(3/5)(0.92z-1/11)$, enough again at both endpoints.
+
+\paragraph{Smaller $z$, three arrows.}
+Here
+\[
+         D_1\ge e(1/40+b/6+e/4)
+\]
+by $u\ge0.6+b$. This covers $z\le0.24$ and also
+$z\le0.32$ if $b\ge9/40$. Indeed above $z=1/8$ the
+difference from $W$ is concave. At $z=0.24$ use
+$b=0$, giving $0.0036>0.00330625$. At $z=0.32$
+use $b=9/40$, giving $107/11250>0.00950625$.
+
+For $0.24\le z\le0.32$ and $0\le b\le9/40$ use $D_2$ with
+$\lambda$ increased to $2/5$. Subtract $W$. This is affine
+in $u$, so check $u=0.6+b$ and $u=1$. It is concave in
+$b$ at both endpoints and concave in $z$ with $b$ fixed,
+since $1/9<1/4$. The minimum over the eight corners exceeds
+$0.009$. This finishes the numerical verification and proves
+the first inequality in \eqref{eq:lists}. The second uses
+$f=0$.
+
+\section{Paying for all list sizes}
+For $d\le n$ the generator constraint is automatic on the
+submodules counted. At fixed dimension the ordinary count
+increases weakly on splitting. Indeed fixing the projection
+and intersection submodules leaves affine equations on the
+graph into the subobject modulo the intersection. They become
+homogeneous in the split case.
+
+Suppose $n\le d\le n+D_0$ and write $u_*=(d-D_0)/n\in[0.6,1]$.
+By \cite[Theorem 1.1]{lists} the logarithm of $L_{n,d}(M)$
+differs by at most $\log(4(n+1))$ from
+\[
+       \max_{0\le g\le n}\{(D_0+W_0-d)g+\log F_A(g,d-g)\}.
+\]
+Here $d\le\dim M$ and the bottom entries of each list
+are free. For $g\ge u_*n$ apply \eqref{eq:lists} directly,
+since $b=g/n-u_*\le g/n-0.6$.
+
+For $g=(u_*-x)n<u_*n$ compare with the split term at
+$g_*=u_*n$, which allows all first lists and $f=0$.
+In \eqref{eq:moment} use all first lists, the cutoff
+$D_0+xn$ and the order $m$ from $u=u_*$.
+The preceding proof at $b=0$ bounds this sum at $x=0$
+by $q^{cg_*+O_p(n)}$. To see the change for $x>0$, keep
+each $t,h,E$ in \eqref{eq:H}--\eqref{eq:cost}. After
+removing the free $cg$ from the logarithm the normalized
+upper estimate for that label increases by
+\[
+             x(\tau+a_E/n-t)+O_p(1/n)
+                \le x(\tau+p\lambda)+O_p(1/n).
+\]
+For this calculation keep the individual $q^{-g a_E}$
+until after comparison at $g_*$. All labels still satisfy
+the old bounds since $t\le g/n\le u_*$. The linear term of
+the weighted objective pays for this increase, since
+\[
+     (c+W_0)/n-u_*\ge(p-1/2)\lambda+p-3/2
+                                      \ge \tau+p\lambda
+\]
+by \eqref{eq:assume}. This proves \eqref{eq:weighted}.\qed
+
+\paragraph{Scope and replay.}
+The \href{checks/hyperplane_moments.py}{checks} include
+the deletion rule, its reverse costs and exact rational
+endpoint tests. The ratio theorem uses expansion on the
+adjoint of the first tuple. The lower comparison in
+\eqref{eq:lists} uses this tuple alone. When the cutoff is
+larger than $D_0$, the split count can have a strictly
+larger exponent from nonzero second lists.
+
+\begin{thebibliography}{9}
+\bibitem{mixed} Local algebras research program,
+\href{mixed-moments.pdf}{A product formula for the two ranks in a split moment}.
+\bibitem{opposed} Same program,
+\href{opposed-slopes.pdf}{Two losses in the first list and a weighted splitting theorem}.
+\bibitem{lists} Same program,
+\href{tuple-test.pdf}{A reversible test by ordered lists}.
+\end{thebibliography}
+\end{document}

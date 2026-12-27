@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Centering through two borders},pdfauthor={Jason Gray and Nick Etz; Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\Gamma}
+\newcommand{\A}{\mathcal A}
+\title{Centering through two borders}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare translated and centered rank counts when a large
+block admits a sharp count by elimination. The remaining rows
+and columns can have a small positive fraction of the size and
+can depend on common variables. We lift two factors of a free
+pivot through the borders and count the resulting bilinear
+system. At the center both the lifts and their supporting
+subspaces can lose uniqueness. We pay for the multiplicities
+using the actual rank released in each failure. Applied to
+tuples of arrows this gives a comparison at fixed projection
+and intersection, including on the side of the cutoff where
+the ordinary split lower bound vanishes.
+\end{abstract}
+
+\section{The extension principle}
+Work over $k=\F_q$ with fixed $p\ge3$ and logarithms to base $q$.
+Use bases and write matrices as tensors, identifying the row
+space with a space of column vectors by transpose.
+Consider a linear map
+\[
+       \Psi:(V\otimes C^*)\oplus D\ \longrightarrow\
+                         (W\oplus I)\otimes(Y\oplus J).
+\]
+Its upper left block is
+\[
+       \Psi(f,F)_{11}=\Phi(f)=\sum_{\nu=1}^p S_\nu f Q_\nu^t,
+        \qquad S_\nu:V\to W,\qquad Q_\nu:C^*\to Y .
+\]
+Thus $F\in D$ does not affect this block. Suppose
+\begin{equation}\label{cheap}
+              \rk\Psi(f,0)\le p\rk f .
+\end{equation}
+No bound on $\dim D$ is needed.
+Write $v=\dim V$, $c=\dim C$, $N=\max(c,v)>0$,
+$L=(c+v)/p$, $i=\dim I$, $n=\dim J$ and assume
+$\min(c,v)\ge\eta N$ for some fixed $\eta>0$.
+
+\begin{theorem}\label{border}
+Fix $\kappa>0,C_0\ge0$ and a shift $Z$. Assume that every
+$f$ occurring in a pair with $\rk(Z+\Psi(f,F))\le h$ admits a decomposition
+$f=f_0+g$ with
+\begin{equation}\label{decomp}
+ \rk g=w,\qquad \rk(Z_{11}+\Phi(f_0))=r,\qquad
+                   \rk(Z_{11}+\Phi(f))=r+pw ,
+\end{equation}
+in which, for each $w,r$, the number of possible $f_0$
+over \emph{all} $g$ is at most
+\begin{equation}\label{discount}
+                       q^{(L-\kappa N)r+C_0 N}.
+\end{equation}
+If $h+i+n\le\epsilon N$ for a sufficiently small fixed
+$\epsilon>0$, then
+\begin{equation}\label{bound}
+ \#\{(f,F):\rk(Z+\Psi(f,F))\le h\}
+       \le q^{O(N)}\#\{(f,F):\rk\Psi(f,F)\le h\}.
+\end{equation}
+The constants depend just on $p,\eta,\kappa,C_0$.
+\end{theorem}
+
+For example, under the hypotheses of \cite[Theorem 1.1]{piv},
+including its version for quotients, \eqref{decomp} and
+\eqref{discount} hold by (11) and (14) there. Add the anchor
+to the remainder to obtain $f_0$. A direct estimate on the
+number of $f$ without this information would lose control of
+the other three blocks.
+
+\paragraph{Two elementary rules.}
+For a finite-dimensional bilinear map $B(u,v)$ and a linear
+map $A(F)$ in an independent variable, the largest fiber of
+$B(u,v)+A(F)$ is over zero. Indeed, fix $v$ and use linearity
+in $u,F$. We will also use the following strengthening. Given
+a homogeneous system of these equations, imposing $m$ further
+scalar equations of the same form with right side zero
+reduces its size by at most $q^m$. Fix $v$ again. Linear
+conditions on either one of the two groups can be imposed
+at the same price by fixing the other. These rules hold with
+the three variables already restricted to linear spaces.
+In particular the bilinear groups need not be full matrix spaces.
+
+\section{Factoring the main block and lifting past the sides}
+Write a matrix as
+\[
+                       M=\begin{pmatrix} H&R\\ S&T\end{pmatrix}.
+\]
+Define $\Theta\le J$ to be the row space of $R$ after projecting
+columns modulo $\im H$. Define $\Xi\le I$ to be the column
+space of $S$ after projecting rows modulo $\row H$.
+Let $a=\dim\Theta,\ b=\dim\Xi$. Write $\pi$ for the
+projection dividing the low spaces $I,J$ by $\Xi,\Theta$
+respectively. Then
+\begin{equation}\label{sides}
+                     \rk M=a+b+\rk\pi M .
+\end{equation}
+To see this, eliminate an invertible corner of $H$. The two
+remaining side blocks border a zero rectangle. Eliminate
+their pivots, which delete exactly the directions $\Xi,\Theta$
+of the remaining corner. Projecting first has the same effect
+on that corner since elimination of the pivot of $H$ commutes
+with the two projections.
+
+Fix $w,r,f_0$ in \eqref{decomp}. Factor
+$Z_{11}+\Phi(f_0)=P Q^t$ through $r$ dimensions. Use all
+$|\GL_w(k)|$ presentations $g=U V_1^t$ through $w$
+dimensions, with $U,V_1$ having columns in $V,C^*$. Write
+\[
+ A(U)=[S_1U\ \cdots\ S_pU],\qquad
+ B(V_1)=[Q_1V_1\ \cdots\ Q_pV_1].
+\]
+For $M=Z+\Psi(f_0+g,F)$ the block
+$H=A(U)B(V_1)^t+P Q^t$ has rank $pw+r$. Both concatenated
+factors thus have full column rank.
+
+Take the actual $\Theta,\Xi$ above. There are unique lifts
+$X,Y_1,X_2,Y_2$ in $I/\Xi,J/\Theta,I/\Xi,J/\Theta$ with
+$pw,pw,r,r$ columns respectively, and a low corner $C_2$, such
+that
+\begin{equation}\label{lift}
+ \pi M=
+   \binom{A(U)}{X}\binom{B(V_1)}{Y_1}^{\!t}
+       +\binom{P}{X_2}\binom{Q}{Y_2}^{\!t}
+       +\begin{pmatrix}0&0\\0&C_2\end{pmatrix}.
+\end{equation}
+Indeed the projected side columns and rows belong to the
+image and row space of $H$, and the full ranks give uniqueness.
+Eliminating $H$ now shows that
+\[
+             \rk M=pw+r+a+b+l,\qquad l=\rk C_2.
+\]
+Specifying $X_2,Y_2,C_2$ costs at most $(i+n)(r+l)$
+in the logarithm by using a factorization of $C_2$.
+
+For fixed choices, move these terms and the shift and
+$\Psi(f_0,0)$ to the right. The equation is bilinear in
+$(U,X),(V_1,Y_1)$ plus a linear term in $F$. Dropping all rank
+and exact support conditions, use the two rules to bound the
+number by the number of solutions of
+\begin{equation}\label{system}
+        \pi\Psi(U V_1^t,F)
+              =\binom{A(U)}{X}\binom{B(V_1)}{Y_1}^{\!t}.
+\end{equation}
+The comparison is at given $\Theta,\Xi$. The right side of
+\eqref{system} can have rank much less than $pw$, and the
+two subspaces need no longer be intrinsic.
+
+\section{Recovering both marks}
+Use $E=k^{pw}$. At each step maintain the system \eqref{system}
+for the current $\Theta,\Xi$ with the linear constraints
+\begin{equation}\label{ker}
+           A(U)P'=XP'=0,\qquad B(V_1)Q'=Y_1Q'=0 ,
+\end{equation}
+where $P'\le E$, $Q'\le E^*$ start at zero. The two copies
+are paired by the matrices in the product.
+Partition the solutions as follows, always upper bounding
+the number in a branch by the indicated multiple of the
+number in a new homogeneous system.
+
+\paragraph{Enlarge a kernel.}
+If $\ker A(U)$ properly contains $P'$, choose one additional
+line modulo $P'$ in that kernel in at most $q^{pw}$ ways.
+Keep the resulting linear condition on $U$, drop the strict
+kernel condition and require $X$ also to kill the line.
+The new requirement costs at most $q^i$ in the count by
+fixing the other group in the homogeneous equations. Continue
+with $P'$ enlarged by the line. For the other kernel the
+same step costs at most $q^n$ apart from the line choices.
+
+\paragraph{Reduce a side space.}
+Suppose now both kernels in \eqref{ker} are exact. Then
+$\im Y_1^t\subseteq (Q')^\perp=\im B(V_1)^t$ and likewise
+for $X$. Take the actual centered matrix $M=\Psi(U V_1^t,F)$,
+now with $H=A(U)B(V_1)^t$. Its side spaces are contained in
+$\Theta,\Xi$ by \eqref{system}.
+If the first inclusion is strict, select a hyperplane
+$\Theta'<\Theta$ containing the actual side space.
+Lift $Y_1$ from $J/\Theta$ to $J/\Theta'$ so that the new
+upper right equation holds and the enlarged lift still
+annihilates $Q'$. This is possible because the new side column
+lies in $\im H$ and $A(U)$ maps $(Q')^\perp$ onto $\im H$.
+The former solution is recovered by reduction. All the
+equations with the new marks hold except possibly the new
+column of the low corner.
+
+Drop the exact conditions and impose this column of the
+homogeneous system at cost at most $q^i$. This step uses the
+bilinearity of the corner equation too. Continue with
+$\Theta'$ and the full system. Reducing $\Xi$ in the same way
+costs at most $q^n$ apart from the choice of hyperplane.
+At every step either a kernel grows or a side space shrinks.
+
+\paragraph{Terminal solutions.}
+The kernels are exact and the side spaces are the actual
+ones, now of dimensions $a',b'$. Write
+\[
+        k_0=\rk H=pw-d,\qquad \rk(U V_1^t)=w-\rho .
+\]
+The two stacked factors in \eqref{system} have the same kernels
+as their upper parts, so their product has rank $k_0$.
+Consequently
+\begin{equation}\label{release}
+ \rk M=k_0+a'+b',\qquad
+ d\ge\max(\dim P',\dim Q',p\rho),\qquad
+ \Delta:=h-\rk M\ge d+r+l+(a-a')+(b-b').
+\end{equation}
+Here $d\ge p\rho$ follows by applying the sum of products
+to $U V_1^t$. The last inequality uses the original bound
+$pw+r+a+b+l\le h$.
+
+When summing over the initial side spaces count a chain
+\emph{backwards} from the actual terminal spaces. Each
+extension has at most $q^n$ or $q^i$ choices. There is no
+separate cost for the initial Grassmannians. A branch has at
+most $2d+(a-a')+(b-b')$ steps. Thus the total logarithmic
+price for the chains, the kernel line choices, the order
+of steps and the imposed equations is
+$O((h+i+n+1)\Delta+N)$, allowing all dimensions.
+
+\section{Presentations and unused rank}
+For a given terminal centered parameter the high tensor $U V_1^t$
+and the other parameter $F$ are fixed. The last side spaces are
+intrinsic. Once $U,V_1$ are fixed so are $P',Q'$, and the two
+side equations leave at most $q^{(i+n)d}$ choices for $X,Y_1$
+by the high kernel dimensions.
+
+\begin{lemma}\label{present}
+The number of presentations of a fixed rank-$(w-\rho)$
+matrix as $U V_1^t$ through $w$ coordinates is at most
+$16(w+1)^2 q^{w^2+N\rho}$.
+\end{lemma}
+\begin{proof}
+Write $w-u,w-v_1$ for the ranks of the two factors. Then
+$u+v_1\ge\rho$. Their column spaces extend the prescribed
+supports by $\rho-u,\rho-v_1$ dimensions, totaling at most
+$\rho$. Choosing both costs at most $16q^{N\rho}$ by the
+Gaussian coefficient bound. On fixed spaces choose $U$
+in at most $q^{w(w-u)}$ ways. Solving for $V_1$ then leaves
+at most $q^{u(w-v_1)}$ choices since the difference of two
+maps $V_1^t$ has image in $\ker U$ and factors through the
+dual of its prescribed support.
+\end{proof}
+
+Divide by $|\GL_w(k)|\ge q^{w^2}/4$ from the original
+presentations. Combining the lemma, \eqref{discount}, the
+cost following \eqref{lift} and the recursive costs, we have
+bounded the contribution at fixed dimensions by the number
+of terminal centered parameters times
+\begin{equation}\label{bill}
+              q^{(L-\kappa N)r+N\rho+O((h+i+n+1)\Delta+N)} .
+\end{equation}
+
+For each such parameter add a tensor of rank
+$t=\lfloor\Delta/p\rfloor$ only in $V\otimes C^*$, with both
+supports disjoint from the corresponding supports of $U V_1^t$.
+This preserves success at cutoff $h$ by \eqref{cheap}.
+There are at least $q^{t(c+v-t)-O(1)}$ additions by counting
+the two supports and an isomorphism. Indeed, when the old
+and new dimensions sum to at most the ambient dimension, a
+uniform support of the new dimension is disjoint from the
+old one with probability at least $1/4$ by projection.
+The new high tensor has rank $w-\rho+t$, since its two
+supports are direct sums. In reverse both supports of the
+added tensor lie inside these known supports. Hence at most
+$q^{O((w+t)t+1)}$ additions give a specified result, and
+the other parameter has not changed.
+
+It follows that the terminal count times
+$q^{L\Delta-O(h\Delta+N)}$ is at most the full centered count.
+By \eqref{release}, $p\rho\le d$ and
+$L-N/p=\min(c,v)/p\ge\eta N/p$. Thus
+\[
+            L\Delta-(L-\kappa N)r-N\rho
+                    \ge\min(\kappa,\eta/p)N\Delta .
+\]
+Taking $\epsilon$ small absorbs \eqref{bill} to within
+$q^{O(N)}$. The number of dimension labels is polynomial.
+This proves Theorem~\ref{border}.
+
+\section{Planes at and across a diagonal cutoff}
+Use fresh notation. Let $R_\nu:C\to D_1$, $S_\nu:V\to W$
+be $p$ arrows each. Write $R:C^p\to D_1$ for the row,
+assumed onto, and take $T:K=\ker R\hookrightarrow C^p$.
+Write $Q_\nu=T_\nu^*:C^*\to K^*$ for the adjoints of its
+components. Set $\G_R P=\sum R_\nu P$ and likewise for
+other tuples. Use
+\[
+ A_\nu=\begin{pmatrix}R_\nu&0\\Z_\nu&S_\nu\end{pmatrix},
+       \qquad A^0_\nu=R_\nu\oplus S_\nu,\qquad
+ H_A(t,s)=\#\{U\le C\oplus V:\dim U=t,\ \dim\G_A U\le s\}.
+\]
+Let $c=\dim C>0$, $v=\dim V$, $d=\dim D_1$, $N=\max(c,v)$,
+$L=(c+v)/p$ and $\mu=d/c$. Fix $\eta,\theta,\tau>0$ and
+$C_0\ge0$. Assume
+\begin{align}
+ \dim\G_R P&\ge\mu\dim P-C_0, &
+ \dim\G_S B&\ge(\mu+\tau)\dim B-C_0\label{gap}
+\end{align}
+on all subspaces, and for $M=S,Q$ assume
+\begin{align}
+ \dim\G_M U&\ge\alpha_M\dim U+p-\alpha_M
+                 &&(1\le\dim U\le\theta N),\label{affine}\\
+ c/L+\eta&\le\alpha_S\le p-\eta,\qquad
+ v/L+\eta\le\alpha_Q\le p-\eta .\label{prices}
+\end{align}
+
+\begin{theorem}\label{planes}
+For some $\epsilon>0$ depending only on the fixed data,
+at every $t\ge c-\epsilon N$ and $s\le d+\epsilon N$,
+\begin{equation}\label{H}
+                  H_A(t,s)\le q^{O(N)}H_{A^0}(t,s).
+\end{equation}
+This holds even separately at any prescribed projection onto $C$
+and intersection with $V$. In particular it holds on either side
+of $s=d$ and $s=d+p(t-c)$.
+For lists in the top, at this same range of $s$, the comparison
+holds at any list length and any fixed first list whose rank
+is at least $c-\epsilon N$.
+\end{theorem}
+
+\begin{proof}
+Fix projection $P$ of codimension $z$ and intersection $B$
+of dimension $l$, so $t=c-z+l$. The remaining allowance is
+\[
+ h=s-\dim\G_R P-\dim\G_S B
+             \le s-d-\mu(t-c)-\tau l+2C_0 .
+\]
+If $h<0$ neither side contributes. Otherwise $h,z,l=O(\epsilon N+1)$.
+Take $E=P^\perp\le C^*$. Its generated image in $K^*$ has
+annihilator $K\cap P^p$. In particular
+\begin{equation}\label{dual}
+ \dim\G_Q E=pz-d+\dim\G_R P\ge(p-\mu)z-C_0 .
+\end{equation}
+A top plane is given by a graph $f:P\to V/B$. Project the
+joint image onto $D_1$, then divide the remaining image by
+$\G_S B$. This gives the rank test at $h$ on the relation
+$K\cap P^p$ with tuple $S$ divided by $B,\G_S B$, and
+adjoint tuple $Q$ divided by $E,\G_Q E$. Its shift is induced
+by $\sum Z_\nu T_\nu$, zero on the split side.
+
+Enlarge $B$ to a minimizer $B'$ of
+$\dim\G_S B'-(\alpha_S-\eta/4)\dim B'$ among superspaces
+of dimension at most $\theta N$. Do the same for $E$ on
+the other side to get $E'$. By comparison with the original
+spaces and \eqref{affine},
+\[
+                \dim B'\le 4pl/\eta,\qquad
+                \dim E'\le 4pz/\eta .
+\]
+Take $\epsilon$ small and $N$ sufficiently large. The tuples
+after division by $B',E'$ have proportional expansion with
+slopes $\alpha_S-\eta/4,\alpha_Q-\eta/4$ through $\theta N/2$
+by minimality. The original tuples satisfy \eqref{affine}
+at these lower slopes too. The new sizes
+$v_1=v-\dim B', c_1=c-\dim E'$ retain \eqref{prices} with
+margin $\eta/2$, using $L_1=(v_1+c_1)/p$.
+All the local hypotheses of the quotient version of
+\cite[Theorem 1.1]{piv} therefore hold, with a sufficiently
+small fraction removed.
+
+For clarity, the global bounds on the new tuples may have
+lost $O(\epsilon N+1)$, which need not be bounded. All their
+high successes nevertheless lie in a single class in the proof
+of \cite[Proposition 4.1]{piv}. Indeed a rank-$u$ difference
+has high output rank at least
+\[
+          \tau u-2C_0-p(\dim B'+\dim E')
+\]
+by \eqref{gap}, \eqref{dual} and the rank inequality through
+$pu$ dimensions. That rank is at most $2h$, so every distance
+is within the local range. Use one minimizing anchor. The first
+pivot and the saving on the remainder of \cite[(11) and
+Proposition 4.1]{piv} use only the local hypotheses in this
+class. They give \eqref{decomp} and \eqref{discount} on the
+high block, using $L_1$ and $N_1=\max(c_1,v_1)$.
+
+In the graph after dividing by $B,E$ take the low spaces
+$B'/B,E'/E$ and their generated images for $I,J$.
+Choose complements. The upper left output uses just the high
+parameter and high tuples as above. All other parameter entries
+constitute $F$, and \eqref{cheap} follows from the $p$ products.
+Now $h+i+n=O(\epsilon N+1)$, so Theorem~\ref{border} proves
+the assertion. The bounded values of $N$ cost only a constant
+since at nonnegative $h$ the split graph includes the zero map.
+
+For a fixed first list, group by the combined span $U$.
+The number of lifts spanning each $U$ is independent of the
+graph, since the kernel of the first list has to map onto
+$B$ and the remaining values have arbitrary $B$ components.
+Here $t\ge\dim P$. This proves the list assertion.
+\end{proof}
+
+\section{Summing both projection variables before counting}
+Here are sharp absolute estimates in the same setting.
+Write $u=(s-d)/p$. Let $F_A(g,s)$ count all lists in $C\oplus V$
+of length $g$ whose joint image has dimension at most $s$.
+Use $F_A^{[\delta]}$ if the projection onto $C$ is required to
+have rank at least $c-\delta N$.
+
+\begin{prop}\label{absolute}
+For sufficiently small fixed $\delta>0$ and sufficiently small
+fixed $\epsilon>0$ depending also on $\delta$,
+\begin{align}
+ \log H_A(t,s)&\le t(c-t)+u(t+v-u)+O(N)
+              &&(t\ge c-\epsilon N,\ s\le d+\epsilon N),\label{Habs}\\
+ \log F_A^{[\delta]}(g,s)&\le cg+u(g+v-u)+O(N)
+              &&(|g-c|\le\epsilon N,\ s\le d+\epsilon N).\label{Fabs}
+\end{align}
+For $A^0$ these are equalities up to $O(N)$ when
+$u\ge\max(0,t-c)$ for planes and $u\ge0$ for lists.
+\end{prop}
+\begin{proof}
+For planes retain only $z,l$ as above. Use injections
+$x:k^l\to V$ with image $B$, surjections $y:C\to k^z$ with
+kernel $P$ and arbitrary lifts $f:C\to V$ of the graph. Each
+plane occurs
+\[
+        |\GL_l(k)|\,|\GL_z(k)|\,q^{zv+(c-z)l}
+\]
+times. Set $Z=\sum Z_\nu T_\nu$. Use the full parameter
+matrix from $C\oplus k^l$ to $V\oplus k^z$ and evaluate
+\begin{equation}\label{augment}
+ \begin{pmatrix} f&x\\y&0\end{pmatrix}
+ \quad\longmapsto\quad
+ \begin{pmatrix}
+ Z+\sum S_\nu f T_\nu &[S_1x\ \cdots\ S_px]\\
+ (yT_\nu)_\nu &0
+ \end{pmatrix}
+\end{equation}
+where the lower left entry is a column of maps.
+The rank on the right is
+$\dim\G_S B+\dim\G_Q E$ plus the rank on the restricted graph.
+This follows by eliminating the two rectangles meeting a zero
+corner. By \eqref{dual} the cutoff is exactly $p(z+u)$.
+
+This is a graph on $v+z,c+l$ dimensions. Enlarge $S$ by the
+tuple of $p$ coordinate inclusions on $k^z$ into $(k^z)^p$
+and $Q$ likewise on $k^l$. Dropping both rank requirements
+and allowing the lower right parameter to vary gives an
+upper bound. The two enlarged tuples retain \eqref{affine}
+by intersection and projection, since the added tuples have
+joint dimension $p$ times the input dimension. They retain
+\eqref{prices} with reduced margin and \eqref{gap}, \eqref{dual}
+give the two global lower bounds with complementary slopes
+$\mu+\tau/2,p-\mu-\tau/2$. We may reduce $\tau$ first so
+these slopes stay in a compact subset of $(0,p)$, using the
+full-space bound on $S$. If $p(z+u)<0$ this group is empty.
+Otherwise the cutoff is small enough for
+\cite[Theorem 1.1]{piv}. Subtracting the multiplicities gives,
+to within $O(N)$,
+\[
+    (z+u)(c+v+l-u)-z^2-l^2-zv-(c-z)l
+                = t(c-t)+u(t+v-u).
+\]
+Sum over the dimensions. In this argument $z,l$ are small by
+\eqref{gap} as before.
+
+For lists let $P$ be the image of the first list.
+For given $P$ there are at most $q^{(c-z)g}$ first lists.
+Choose a section and a basis of the kernel of each first
+list, now of dimension $l=g-c+z$. The second list gives a
+map $P\to V$, extended to $f$ in $q^{zv}$ ways, and
+an arbitrary map $x:k^l\to V$ on the kernel. The same
+\eqref{augment} applies with no rank requirement on $x$.
+Only $|\GL_z(k)|$ and $q^{zv}$ must be canceled. Thus we get
+\[
+   (z+u)(c+v+l-u)-z^2-zv+(c-z)g
+                    =cg+u(g+v-u).
+\]
+Here $z\le\delta N$ and $l\le(\delta+\epsilon)N$.
+
+For the split lower bounds put $j=\lfloor u\rfloor$.
+For planes take projection to $V$ of dimension $j$ and
+intersection with $C$ of dimension $t-j$. These are feasible
+under the stated condition when the range is small enough.
+Choose the two subspaces and an arbitrary graph from the
+projection to the quotient of $C$ by the intersection.
+The logarithmic count is $j(v-j)+t(c-t+j)+O(1)$. For lists
+take any first list of maximal rank and any second list of
+rank $j$. Both constructions have joint image dimension at
+most $d+pj$. Rounding costs $O(N)$.
+\end{proof}
+
+\paragraph{Where the relative count adds information.}
+Take $p=3$ and $c=v$, $d=2c/5$, $\dim W=5c/2$, choosing
+multiples of ten. Suppose $R^*$ and $S$ both expand every
+top subspace by at least $5/2$, using the adjoints of the
+individual arrows of $R$. Such tuples exist in unbounded
+dimensions over any fixed field. For a uniform triple of
+dimensions $m,5m/2$ the expected number of pairs of planes
+of sizes $t,\lfloor5t/2\rfloor$, with the first mapping to
+the second, is at most
+\[
+            16q^{t(m-t)-(3t-5t/2)(5m/2-5t/2)}
+                      =16q^{-t(m-t)/4}\qquad(0<t<m).
+\]
+Sum over $t$ and use full row rank with probability tending to
+one. The hypothesis on $R^*$ gives $\dim\G_R P\ge(2/5)\dim P$
+by taking annihilators, and $R$ is onto. Thus $Q$ expands by
+at least $13/5$ by \eqref{dual}. Both $Q,S$ satisfy
+\eqref{affine} with slope two.
+
+Choose $a$ small and positive compared to $c$, and an $a$-plane
+$U\le D_1^*$. For $P=(\G_{R^*}U)^\perp$ and $B=0$ there
+is a split plane at $s=d-a$ and $t=\dim P\ge c-3a$.
+This has $u<0$. In the other direction choose an $a$-plane
+of relations in $\ker(S:V^3\to W)$, let $B$ be its
+coordinate span and use $P=C$. At $s=d+\dim\G_S B$ we have
+a split example with $u\le\dim B-a/3<t-c$. Both choices
+can be made in the range of Theorem~\ref{planes} with $a$
+a fixed positive fraction of $c$. The constructions giving
+equality in Proposition~\ref{absolute} do not cover these
+points.
+
+\paragraph{Checks.}
+The \href{checks/border_counts.py}{factor replay}
+tests the presentations and both mark operations on binary systems.
+The \href{checks/border_planes.py}{plane and list replay}
+compares the augmented test with direct ranks.
+The comparison for arbitrary slopes and all cutoffs remains open.
+
+\begin{thebibliography}{9}
+\bibitem{piv} Local algebras research program,
+\href{two-pivots.pdf}{Two eliminations for a small rank cutoff}.
+\end{thebibliography}
+\end{document}
