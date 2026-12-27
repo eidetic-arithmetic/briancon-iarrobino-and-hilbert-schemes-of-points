@@ -1,0 +1,44 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Band
+Checking Sandwich
+Checking Flags
+Checking Assignment
+Checking Frames
+Checking Support
+Checking Lower
+Checking Aggregate
+Checking Limits
+Checking Squeeze
+Checking Line
+Checking Dimension
+Checking Chart
+Checking Jets
+Checking Standard
+Checking Relations
+Checking GeometricLower
+Checking Monomial
+Checking Transfer
+Checking Audit
+'HilbertQuarter.Sandwich.interval' does not depend on any axioms
+'HilbertQuarter.Sandwich.upper_stable' does not depend on any axioms
+'HilbertQuarter.Band.band_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Flags.two_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Flags.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Assignment.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Assignment.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Frames.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Support.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Aggregate.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Limits.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Lower.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Squeeze.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Line.eventually_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Chart.affine_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Jets.half_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Standard.lower_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Relations.kernel_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.GeometricLower.uniform_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Monomial.commute' depends on axioms: [propext]
+'HilbertQuarter.Monomial.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Monomial.punctual_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Transfer.uniform_both' depends on axioms: [propext, Classical.choice, Quot.sound]

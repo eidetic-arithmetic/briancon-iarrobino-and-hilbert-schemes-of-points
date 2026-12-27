@@ -105,3 +105,5 @@ Part of the Eidetic Arithmetic release program.
 
 
 - [Independent geometric quarter-coefficient audit (27 December 2026)](research-drafts/geometric-quarter-audit-2026-12-27/README.md): complete separate written reconstruction of Hilbert/Quot dimension and stability, with explicit verification and precedence boundaries.
+
+- [Standalone sharp Hilbert/Quot dimension and partial Lean package (27 December 2026)](research-drafts/sharp-hilbert-quot-2026-12-27/README.md): consolidated draft and exact verification sources, with scheme-level formalization explicitly outstanding.

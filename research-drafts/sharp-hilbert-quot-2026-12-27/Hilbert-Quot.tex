@@ -1,0 +1,795 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,pdfauthor={Jason Gray and Nick Etz},pdftitle={The asymptotic dimension of Hilbert and Quot schemes of points}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\title{The asymptotic dimension of Hilbert and Quot schemes of points}
+\author{Jason Gray \and Nick Etz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading coefficient of the dimension of the Hilbert scheme of $n$ points on a smooth variety of fixed dimension $r\ge3$. The punctual locus already attains the full asymptotic. For quotients of a bundle of rank $e=o(n)$ the answer is multiplied by $e^{2/r}$. The estimates are uniform in the characteristic. For bounded rank we prove that a general member of every asymptotically maximal family surjects onto the full jet module at one point, of length $(1-o(1))n$. We identify the replacement for this conclusion when the rank grows. The upper bound comes from interpolating monomial subquotients on two families of plane branches and optimizing a continuous assignment on the limiting boundary of a generic initial module.
+\end{abstract}
+
+\section{Introduction}
+How many parameters can a scheme of length $n$ carry at a single point? On a smooth $r$-fold a simple construction is to keep every monomial below some degree and to choose half of the next layer freely. If that layer has width $b$, this gives about $b^2/4$ parameters. It is less clear why relations spread across many degrees, including relations with long nonhomogeneous tails, should give no advantage at leading order.
+
+Brian\c con and Iarrobino \cite{BI} established the order of growth $n^{2-2/r}$ for fixed $r\ge3$ (see also \cite[Remark 12.3]{Poonen}). We show that the half-layer construction gives the exact leading coefficient. We also prove a converse in terms of the subscheme common to the low degrees of a general member.
+
+Throughout, dimensions are Krull dimensions over an algebraically closed field. All statements apply after extension to an algebraic closure. Let $X$ be a nonempty smooth quasi-projective variety of pure dimension $r\ge3$, $p\in X$ a closed point, and $E$ a vector bundle of rank $e\ge1$. Write $Q_n=\operatorname{Quot}^n_X(E)$ for the scheme of length $n$ quotients and $Q_{n,p}$ for the punctual locus at $p$. Set
+\[
+ m=r-1,\qquad \alpha=m/r,\qquad
+ L(v)=\frac{(r!v)^\alpha}{m!},\qquad k=(r!n/e)^{1/r}.
+\]
+\begin{theorem}[Dimension]\label{dim}
+For fixed $r$ as $n/e\to\infty$,
+\[
+ \dim Q_{n,p}\sim\dim Q_n\sim D_e(n)
+ :=\frac14 e^{2/r}L(n)^2
+ =\frac14\left(\frac{ek^m}{m!}\right)^2 .
+\]
+The relative error is uniform in the field, the variety, the point and the bundle.
+\end{theorem}
+For a line bundle the two schemes identify with the punctual and full Hilbert schemes. In particular
+\[
+ \dim\operatorname{Hilb}^n_p(X)\sim\dim\operatorname{Hilb}^n(X)
+ \sim\frac{(r!)^{2-2/r}}{4((r-1)!)^2}\, n^{2-2/r}.
+\]
+In dimension three the coefficient is $6^{4/3}/16$. For comparison, the upper bound obtained via tangent spaces in \cite[Corollary 4.4]{RS} is $3.64n^{4/3}$ for large $n$. Even the exact tangent dimension at the ideal $\mathfrak m^j$ is already asymptotic to four times our answer at the corresponding lengths. Indeed maps of its degree-$j$ generators into the degree-$(j-1)$ socle are unrestricted, and linear syzygies force the lower components to vanish. A homogeneous component of output degree below $j-1$ satisfies the linear relations already in the polynomial ring. Along every exchange of one variable the ratios of the images to their monomials therefore agree. The degree-$j$ monomials have greatest common divisor one, so this common ratio is a polynomial of negative degree and vanishes. For maximal tangent dimensions in three variables see \cite{MR}. For Quot schemes the commuting matrix description \cite{JS} retains a generating frame, an important restriction when $e=o(n)$.
+
+\begin{theorem}[Rigidity]\label{rigid}
+In the same limit let $Y_n\subset Q_n$ be irreducible locally closed of dimension $(1-o(1))D_e(n)$. A general member has a local summand $M$ at a point $x$ with $\ell(M)=(1-o(1))n$. Put $R=\widehat{\mathcal O}_{X,x}$, $\mathfrak m=\mathfrak m_xR$ and $A_s=R/\mathfrak m^s$. There are integers $s\sim k$ and $a\sim e$ for which
+\[
+ A_s^a\hookrightarrow M/\mathfrak m^s M .
+\]
+For bounded $e$ the kernel in $R^e$ lies in $\mathfrak m^sR^e$. In rank one the scheme contains the ordinary fat point $\operatorname{Spec} A_s$ of length $(1-o(1))n$.
+\end{theorem}
+Equivalently, the conclusion about the injection can be expressed entirely in terms of the Hilbert function. With $t=\lfloor k\rfloor$ we have
+\[
+ \sum_{i\ge0}\left|
+ \dim_K(\mathfrak m^i M/\mathfrak m^{i+1}M)
+ -e\binom{i+r-1}{r-1}{\bf1}_{i<t}\right|=o(n),
+\]
+where $K$ is the ground field. We prove the equivalence in Section~\ref{profile}. The point $x$ may move. When $e\to\infty$ even a single free quotient at a much smaller depth may fail to exist, as we show in Section~\ref{sharpness}.
+
+\subsection{Idea of the proof}
+A sparse list of relations and coordinate functionals confines the unknown kernel to a subquotient. One simultaneous degeneration replaces this subquotient by thin bands along the boundaries of monomial staircases. The task is to estimate all invariant subspaces in the sum of these bands, including those mixing the summands.
+
+We interpolate each piece on truncated curves. A common degeneration lets us distribute the curves between two coordinate planes. On either plane a flag calculation bounds the dimension by a sum of pairwise intersection multiplicities. Recording the flags also pays for the homomorphisms joining the two planes. The resulting quadratic bound is half the squared norm of a pair of tails. Its square root is subadditive, which allows the number of generators to grow.
+
+The two planes permit a choice at every regular boundary point. A continuous minimization shows that this choice saves the second factor of two, even when the local slopes vary. Equality forces the limiting staircase to be a simplex. Positive characteristic enters through a carry condition on Borel moves. The exceptional facets where the normal ordering can fail contribute zero at the leading scale.
+\paragraph{Sharpness at every length.}
+Set $N_j=\binom{j+r-1}{r}$ for $j\ge1$, zero otherwise, and $B_j=N_{j+1}-N_j$ for $j\ge0$. Take the largest $j\ge1$ with
+$n_j=eN_j-\lfloor eB_{j-1}/2\rfloor\le n$.
+Since $n_j=e j^r/r!+O_r(ej^{r-1}+1)$, $j\sim k$.
+In degree $j-1$ impose a variable $a=\lfloor eB_{j-1}/2\rfloor$ dimensional relation space in the hyperplane missing the coefficient of $z_r^{j-1}$ in position one. Kill every higher term except the next $n-n_j$ pure powers in that position, beginning in degree $j$. Multiplication preserves the relations. This is a flat Grassmannian family since the graded quotients are bundles, and restriction to degree $j-1$ recovers its parameter. Its dimension $a(eB_{j-1}-1-a)$ is asymptotic to $D_e(n)$. Thus imposing a depth bound of order $k$ in the upper estimate would need justification even near the optimum.
+
+\section{From a punctual family to a thin set of monomials}
+\label{sec:bands}
+
+Work over an algebraically closed field $K$. Put $R=K[z_1,\ldots,z_r]$,
+$\mathfrak m=(z_1,\ldots,z_r)$ and $F=R^e$. We include the case $e=1$
+throughout. Write $\mathcal I(U)$ for the finite disjoint union of the
+varieties of submodules of a finite dimensional module $U$, one for each
+dimension. These are closed in Grassmannians by the vanishing of the maps
+from the universal subbundle to the universal quotient induced by the
+generators. Two principles will be used repeatedly.
+\begin{enumerate}
+\item If $A\subset B\subset U$ are submodules,
+$\mathcal I(B/A)$ identifies with the closed conditions
+$A\subset W\subset B$ in $\mathcal I(U)$.
+\item For commuting actions on a vector bundle the same construction
+is projective over the base. Fiber dimension is upper semicontinuous.
+An invertible change among the acting variables preserves the entire
+submodule variety, even if it twists the module structure.
+\end{enumerate}
+In particular the arguments below concern dimensions over algebraically
+closed fields. Semicontinuity alone gives no corresponding inequality
+for counts over a fixed finite field.
+
+A length $n$ quotient supported at the origin is killed by
+$\mathfrak m^n$ by Nakayama's lemma applied to successive powers.
+Thus for dimension we can work inside $F/\mathfrak m^n F$. The closed
+condition of factoring through this truncation captures all the
+geometric points of the punctual locus. For initial terms give priority
+to lowest total degree, then to earlier basis position, then to
+lexicographically larger monomials with $z_1$ first. This finite
+order respects multiplication whenever the leading term survives.
+It can be represented by distinct integer scores
+$w\cdot\beta+c_j$ on $z^\beta e_j$, larger first, by taking a mixed
+radix encoding with a sufficiently large negative coefficient of
+total degree.
+
+For a kernel $I$ generic linear coordinates make the pivot submodule
+Borel fixed. Here is a direct justification that also covers small
+characteristic. First take the lowest homogeneous parts, so in each
+degree we have a subspace of forms with positions. For $g$ in a common
+dense open of $\mathrm{GL}_r$ the pivot sets of these transformed
+spaces are constant, by finitely many rank tests. In a single degree
+scale each term by $t^{-(w\cdot\beta+c_j)}$, writing $D_t$ for this
+operator. In a pivot basis normalized separately by the pivot powers
+the limit is the coordinate pivot space. For a shear $b$ adding an
+earlier variable to a later one,
+$D_t^{-1} b D_t$ is a shear tending to the identity, because each
+replacement strictly increases score. Hence
+$(D_t^{-1} b D_t)g$ remains in the open near zero and its normalized
+pivot bases have regular coefficients there. Taking limits in
+$bD_t g=D_t(D_t^{-1}bD_t)g$ proves invariance of the pivot space.
+The torus acts diagonally. Doing this degree by degree gives the
+claim, since taking lowest forms commutes with coordinate change.
+Allowing the inverse change costs at most $r^2$ dimensions. The
+complement of the pivots consists of monomial downsets $O_j$ of
+sizes $h_j$ with $\sum_j h_j=n$. In particular standard terms of
+degree below $s$ count the length modulo $\mathfrak m^s$.
+
+\subsection{The sparse records}
+For any order-convex $S\subset\mathbb N^r$ of finite cardinality, let $M(S)$ have basis $S$ with the variables acting by unit increments and giving zero on exit. Order convexity means every interval between comparable members lies in $S$. Thus any path of increments with endpoint in $S$ stays in $S$ and the actions commute.
+
+\begin{prop}[Sparse reduction]\label{sparse}
+For any nonempty constructible family $Y\subset Q_{n,p}$ there exist Borel staircases $O_j$ of sizes $h_j$ summing to $n$ and order-convex bands $S_j$ such that
+\[
+ \dim Y\le C_r ne\log^{2r}(2+n/e)+
+      \dim\mathcal I\left(\bigoplus_{j=1}^e M(S_j)\right).
+\]
+Each staircase is the standard set in its position for one common kernel in the family in suitable coordinates. Each nonempty band satisfies $\beta^-\in O_j$, $\beta^+\notin O_j$ for the grid below. Empty positions have empty bands.
+\end{prop}
+\begin{proof}
+Smoothness identifies the local truncation with the polynomial one by a regular system of parameters. We may take a largest stratum among the finitely many initial data just described.
+Fix the pivot sets. In position $j$ with $h=h_j>0$ start at zero
+and take steps
+$\max(1,\lfloor(1+a)/\log(2+h)\rfloor)$ from the current integer
+$a$, clipping the last step at $h$. There are
+$O(\log^2(2+h))$ points, by geometric growth once
+$a\ge 2\log(2+h)$. Use their Cartesian power as a grid. Write
+$\beta^-,\beta^+$ for the two coordinate roundings. In a zero
+position use just the origin.
+
+For each nonstandard grid term record the coefficients expressing it
+in the standard basis of $F/I$. Only later terms occur. Subtract the
+expression and generate $J_-\subset I$ by these lifts together with
+$\mathfrak m^n F$. Terms of degree at least $n$ need no record.
+Every standard term for $J_-$ in position $j$ has each exponent
+less than $h_j$ by the pure powers, and its lower rounding lies in
+$O_j$ by multiplication of the lifts. A zero position disappears
+entirely. Since $\lfloor\beta/2\rfloor\le\beta^-$ entrywise,
+$\dim F/J_-\le 2^r n$ and
+$\prod_i(1+\beta_i)\le 2^r h_j$ for every such term.
+
+For each standard grid term record on $F/J_-$ the functional reading
+its coefficient in $F/I$. Let $J_+/J_-$ consist of the vectors on
+which these functionals vanish after every monomial multiplication,
+including multiplication by one. This submodule contains $I/J_-$.
+No recorded standard term can be a pivot of $J_+$, because later
+terms cannot cancel its coefficient in reduction modulo $I$. Hence
+the difference $S_j$ between the standard sets of $J_-$ and $J_+$
+is order convex (it contains every interval between comparable
+members) and satisfies
+\[
+ \beta^-\in O_j,\qquad \beta^+\notin O_j\qquad(\beta\in S_j).
+\]
+Indeed an upper rounding in $O_j$ would still be standard for $J_+$
+and so would all its divisors. Within any compact box in the open
+orthant after rescaling by $h_j^{-1/r}$, the rounding errors are
+$o(1)$ as $h_j\to\infty$. A segment between the centers of the
+rounded unit cubes crosses the boundary of the union of the cubes
+of $O_j$. Thus the rescaled $S_j$ approach that boundary there.
+
+All records are regular on finite rank and pivot strata. One forms
+spans of monomial multiples, chooses quotient bases and computes
+kernels by elimination in the fixed truncation. Their parameter
+cost, including the coordinate change, is at most
+\[
+ O_r\left(1+n\sum_j\log^{2r}(2+h_j)\right)
+       =O_r\left(ne\log^{2r}(2+n/e)\right),
+\]
+using the concave majorant $\log^{2r}(C_r+x)$ for sufficiently
+large $C_r$. With records fixed the remaining kernel is specified
+by a submodule of $J_+/J_-$. Apply $D_t$ to both spaces in the
+truncation. The normalized pivot bases above extend each as a
+subbundle across zero, since the pivot minors are units. Inclusion
+and stability under variables extend by closedness. Their quotient
+is locally free, hence flat, with special fiber
+$\bigoplus_j M(S_j)$ where $M(S)$ has basis $S$ and multiplication
+by a variable is zero on leaving $S$. Away from zero the changes
+are simultaneous variable and position scalings. The two principles
+above and the fiber dimension theorem give the record cost plus
+$\dim\mathcal I(\bigoplus_j M(S_j))$ as an upper bound on each
+stratum, taking the largest band bound if the records vary.
+Flatness here is for the module family. Flatness of its submodule
+variety is neither assumed nor needed.
+\end{proof}
+
+\section{Interpolation on two families of branches}
+\label{sec:curves}
+
+One can cut each $S$ by a grid of coordinate intervals, then
+subdivide any pieces again. Conjugate the variable matrices by
+multiplying the basis vector of a term by $t$ to the power equal
+to the sum of its cell indices. Every edge crossing a cut vanishes
+in the limit and every internal edge remains. Iterate on the direct
+sum. We must bound submodules of the resulting sum, including
+submodules mixing its pieces.
+
+For each nonempty piece $T$ choose positive integer weights $w$,
+and set
+\[
+ H=1+\max_{\beta\in T}w\cdot\beta,\qquad
+ b(T,w)=\max_{0\le j<H}
+ \#\{\gamma\in T+\mathbb N^r:w\cdot\gamma=j\}.
+\]
+Take $b(T,w)$ copies of $K[s]/s^H$, with actions of $z_i$ given
+by arbitrary series of order at least $w_i$, independently in
+each copy. The monomial ideal generated by $T$, modulo its terms
+of weight at least $H$, embeds by evaluation for general such
+series. In each weight the coefficient of that order is the
+evaluation of the corresponding forms on the leading coefficients.
+The evaluation vectors span the full dual since distinct monomials
+are linearly independent as functions over an infinite field.
+Thus maximal rank is open dense simultaneously in all weights.
+Inspect the least weight to get injectivity. The quotient killing
+the remaining successors outside $T$ is $M(T)$ by order convexity.
+Counting just the weight slices of $T$ would miss successors
+needed for this embedding.
+
+For each copy let $d,b,h$ be the three smallest weights with
+multiplicity. Assign it to family $P$ with $a=h$ or family $Q$
+with $a=b$, requiring $\gcd(a,d)=1$. To justify sorting even
+when the coordinate orders differ, at each series order the
+allowed vector of coefficients runs through a coordinate subspace
+$U$. Choose one invertible $V$ such that every $VU$ projects
+isomorphically to its first $\dim U$ coordinates, possible by
+finitely many open conditions. Applying
+$\operatorname{diag}(1,t,\ldots,t^{r-1})V$ to all vectors makes
+each subspace tend to this prefix, since its graph matrix acquires
+strictly positive powers of $t$. Every point in the product of
+prefix spaces lifts by retaining its prefix coefficients. For
+$t\ne0$ this changes all variables in common. The generic
+submodule dimension in the original affine parameter space is
+therefore at most that at any chosen prefix specialization.
+The generic dimension open intersects the interpolation open.
+In particular we need no injectivity at the specialization.
+
+Use the first three variables in order $u,y,x$, setting the
+others to zero. Before truncation the actions on copy $i$ are
+\[
+ u=s_i^{d_i},\qquad
+ (x,y)=
+ \begin{cases}(c_i s_i^{a_i},0)&i\in P,\\
+ (0,c_i s_i^{a_i})&i\in Q.
+ \end{cases}
+\]
+Choose nonzero $c_i$ with distinct $c_i^{d_i}$ within each
+family at each repeated pair $(a_i,d_i)$. This requires only an
+infinite field, including when the power map is inseparable.
+
+\paragraph{One plane with flags.}
+For $P$ let $D=K[[x]]$, $F_x=K((x))$, $E_i=K[[s_i]]$ and
+$E=\bigoplus_{i\in P}E_i$. Consider $u$-stable $D$-lattices
+$L\subset E$ of bounded colength with a full $u$-stable flag on
+$L/xL$. 
+\begin{lemma}[Flagged lattices]\label{flag}
+The dimension of this parameter space is at most
+\[
+ \Delta_P+\sum_{i\in P} C(a_i,d_i),\qquad
+ \Delta_P=\sum_{i<j\in P}\min(a_i d_j,a_j d_i),\qquad
+ C(a,d)=
+ \begin{cases}0& d=1,\\(ad)^2+a^2&d>1.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For one branch of least lattice order $v$, multiplying an element
+of that order by $K[[s^a,s^d]]$ shows that the lattice contains
+$s^{v+ad}K[[s]]$, since the first $a$ multiples of $d$ exhaust
+the residues modulo $a$. Completion is harmless by finite
+colength. The remaining choices are bounded by a Grassmannian
+on $ad$ coordinates and a flag on $a$ coordinates. If $d=1$
+the lattice is $s^v K[[s]]$ and the single Jordan block gives a
+unique flag.
+
+For induction split off the first branch. Project $L$ onto it
+to get $A$ and intersect $L$ with the remaining sum to get $B$.
+The sequence splits over $D$ by freeness, so it remains exact
+modulo $x$ and the flag induces stable flags on $A/xA,B/xB$
+and a shuffle of their steps, with finitely many possibilities. More explicitly, the intersection of each flag step with $B/xB$ and its image in $A/xA$ have dimensions summing to the step number. Exactly one dimension grows at each step. Removing repetitions gives the two induced flags. Fix these data. After inverting $x$ write
+the two actions of $u$ as $T_A,T_B$. All extensions with the
+given flags are represented by maps
+$Z:A\otimes F_x\to B\otimes F_x$ via
+$(v,w)\mapsto(v,w+Zv)$ from $A\oplus B$ with its shuffled flag.
+Indeed lift a basis of $A$ adapted to its flag to vectors whose
+residues occur at the prescribed steps in $L/xL$. One may correct
+their exact projections by subtracting elements of $xL$.
+Two representatives differ precisely by the lattice $\Lambda$
+of integral maps $A\to B$ respecting the shuffled steps modulo
+$x$. Indeed the two graph maps differ by a shear on $A\oplus B$. This shear preserves the lattice exactly when its off-diagonal entry is integral. It preserves the flag precisely when every vector appearing at step $i$ has its added component in the part of $B/xB$ present by step $i$. These are entrywise conditions in $D$ or $xD$ in adapted bases. Conjugating the diagonal action by the graph map, the lower left block is the commutator below. Thus stability of the lattice and the flag together amounts to
+\[
+ \Phi(Z)=T_BZ-ZT_A\in\Lambda.
+\]
+Both terms preserve $\Lambda$ as operators on maps. On the
+fraction spaces the characteristic polynomial on branch $i$ is
+$X^{a_i}-c_i^{-d_i}x^{d_i}$ since the first $a_i$ powers of
+$u$ have distinct orders modulo $a_i$. Triangularizing over an
+algebraic closure gives the determinant of $\Phi$ up to sign
+as the product of differences of roots across the split, with
+multiplicities. Each difference has valuation the lesser of the
+two slopes $d_i/a_i$, also for equal slopes by coprimality and
+the distinct constants. Thus $\Phi$ is invertible and
+\[
+ \dim_K\Phi^{-1}\Lambda/\Lambda
+   =\operatorname{ord}_x\det\Phi
+   =\sum_{j\ne 1}\min(a_1d_j,a_jd_1)
+\]
+by elementary divisors. Containment in the ambient lattice can
+only decrease the count. All these fiber estimates are algebraic.
+A colength bound $v$ permits reduction modulo $x^{v+1}E$ to
+record the lattice and its flag, with projection and intersection
+computed on rank strata. For fixed data the finite dimensional
+space of representatives can be lifted linearly with bounded poles,
+and their graphs and flags are obtained by spans in finite
+quotients. This proves the induction, counting each pair once.
+\end{proof}
+
+\paragraph{Joining the planes.}
+Lift a submodule through the truncation kernels. Project to the
+first plane and intersect with the second to obtain lattices
+$L,L'$ as above, using $y$ on the second. On $L/xL,L'/yL'$
+the actions of $u$ are nilpotent since high powers take the
+ambient lattices into $xL,yL'$ respectively. Write $p_j,p'_j$
+for the numbers of blocks of size at least $j$. The full stable
+flag fiber has dimension $\sum_j\binom{p_j}{2}$ on the first
+side. Indeed stratify the first line in
+$\ker u\cap\operatorname{im} u^{j-1}$ outside
+$\operatorname{im}u^j$. Each nonempty stratum has dimension
+$p_j-1$ and quotienting decreases only $p_j$ by one, by ranks
+of powers. Induction proves the formula. Thus on fixed Jordan
+strata subtract these flag dimensions from the two flagged bounds.
+
+Each gluing determines a graph map from $L$ to the second ambient
+module modulo $L'$. It kills $xL$ and its image is killed by $y$,
+so it lies in
+$\operatorname{Hom}_{K[[u]]}(L/xL,y^{-1}L'/L')$, where the
+target identifies with $L'/yL'$ by multiplication by $y$.
+This adds at most $\sum_j p_jp'_j$ by cyclic decomposition.
+The net correction is bounded above by
+\[
+ \sum_j\left(p_jp'_j-\binom{p_j}{2}-\binom{p'_j}{2}\right)
+ =\tfrac12\sum_i a_i-\tfrac12\sum_j(p_j-p'_j)^2.
+\]
+Put $\ell_U(t)=\sum_{i\in U}d_i\mathbf 1_{[0,a_i/d_i]}(t)$
+for $U=P,Q$. Since
+$\|\ell_U\|_2^2/2=\Delta_U+\sum_{i\in U}a_i d_i/2$,
+we have proved
+\[
+ \dim\mathcal I\left(\bigoplus_j M(S_j)\right)
+ \le \tfrac12\|(\ell_P,\ell_Q)\|_2^2+\sum_i C(a_i,d_i).
+\]
+Define $b(S)$ as the infimum of the square root of this right
+side for a single set over all the allowed choices, and set
+$b(\varnothing)=0$. By the triangle inequality with separate
+orthogonal coordinates for the square roots of the errors, the
+bound for a sum is at most $(\sum_j b(S_j))^2$ after taking
+infima. In particular there is no error proportional to the
+truncation lengths, and even unbounded $a_i$ cost no extra term
+when $d_i=1$.
+\section{The continuous minimum and its equality case}
+
+Write $m=r-1$, $L(V)=(r!V)^{m/r}/m!$, $p=\lceil m/2\rceil$,
+$q=m-p$. Both groups are nonempty. Put $X=\sum_{i\le p}u_i$,
+$Y=\sum_{p<i\le m}u_i$. For measurable $D\subset[0,\infty)^m$
+and finite measurable $A\ge B\ge1$ on $D$ assume
+\[
+              \int_D(AX+BY)\,du\le mV<\infty .
+\]
+Then $|D|<\infty$ by splitting at $X+Y=1$. For measurable
+$0\le\theta\le1$ form the two tails
+\[
+  \ell(t)=\int_D
+  \big(\theta(u){\bf1}_{[0,A(u)]}(t),
+       (1-\theta(u)){\bf1}_{[0,B(u)]}(t)\big)\,du .
+\]
+Let $J$ be the infimum of their joint $L^2([0,\infty))$ norm.
+
+\begin{lemma}
+The minimum exists and $J\le L(V)/\sqrt2$. For $V>0$ equality
+holds precisely for $D=\{X+Y\le(r!V)^{1/r}\}$ and $A=B=1$,
+up to null sets.
+\end{lemma}
+\begin{proof}
+First take $A\le M$ with $M\ge1$. The unit order interval of
+assignments is weak-star compact in $L^\infty(D)$ and the tail map
+is continuous into weak $L^2([0,M])^2$ for that topology,
+by Fubini applied to each test pair. Indeed, pairing against $(f_1,f_2)$ gives a constant plus the integral of the assignment against
+$\int_0^{A(u)}f_1-\int_0^{B(u)}f_2$, a bounded function on the finite-measure set $D$. The order interval is weak-star closed by testing against all nonnegative $L^1$ functions. Banach--Alaoglu and weak lower semicontinuity therefore give a minimizer. If $J>0$,
+write $(f,g)=\ell/J$ for its unit direction and $F,G$ for the
+primitives from zero. Differentiating the squared norm towards
+any competing assignment gives the supporting linear functional
+$(f,g)$. Explicitly, if $\ell'$ is any competing pair then $\langle(f,g),\ell'-\ell\rangle\ge0$ by differentiation along the segment. The minimum of this linear functional is consequently $J$. For this linear problem one may take $\theta$ to be the indicator of $\{F(A)\le G(B)\}$, which yields
+\[
+                  J=\int_D\min(F(A),G(B))\,du.
+\]
+Both $f,g$ must be nonzero. They are nonnegative, decreasing in the
+weak sense and constant up to time one.
+
+For any such pair
+and $s_*=\min(F(M),G(M))$, let $a,b$ be the first inverses of
+$F,G$ up to $s_*$. They are convex, increasing and zero at zero.
+At $s=\min(F(A),G(B))$ one has $a(s)\le A$, $b(s)\le B$.
+Subtract the volume charge with any $\lambda>0$, then enlarge $D$
+to the entire orthant for the nonnegative supremum. Its integrand is
+\[
+ \sup_{0\le s\le s_*}\{s-\lambda Xa(s)-\lambda Yb(s)\}
+   =\int_0^{s_*}(1-\lambda Xa'(s)-\lambda Yb'(s))_+\,ds .
+\]
+Indeed the function being maximized starts at zero and has decreasing
+derivative. Work first up to any endpoint below $s_*$ and increase
+it to $s_*$, using continuity of the first inverses from the left.
+Integrating the right side in $u$ first gives
+\[
+ \int_D\min(F(A),G(B))\,du\le m\lambda V+
+ \frac{\lambda^{-m}}{r!}\int_0^{s_*}f(a(s))^p g(b(s))^q\,ds .
+\]
+In fact rescale the first $p$ coordinates by $\lambda a'(s)$ and
+the rest by $\lambda b'(s)$. The integral of $(1-\sum u_i)_+$
+is $1/r!$. Inverse differentiation is legitimate on each shorter
+interval where the original slopes are bounded below by a positive
+constant, and Tonelli allows the increasing limit.
+
+Write $x=\|f\|_2$, $y=\|g\|_2$, $f_0=\|f\|_\infty\le x$,
+$g_0=\|g\|_\infty\le y$. Integrating one factor by
+$ds=f(t)\,dt$ or $ds=g(t)\,dt$ bounds the last integral by
+\[
+ \min(f_0^{p-1}g_0^q x^2,f_0^p g_0^{q-1}y^2)
+ \le x^p y^q\min(x,y)\le 2^{-r/2}.
+\]
+For even $m$ use $xy\le1/2$ and $\min(x,y)\le1/\sqrt2$.
+For odd $m$ use $p=q+1$ and $\min(x,y)\le y$.
+For $V>0$ set $\lambda=1/(\sqrt2(r!V)^{1/r})$ to get the claim.
+Zero volume forces $D$ null.
+
+Truncate both slopes at increasing integers. A subsequence of the
+minimizers converges weak-star since $L^1(D)$ is separable.
+On each finite time interval the tails agree with the untruncated
+formula for large cutoffs at the same assignment. Weak lower
+semicontinuity thus supplies a finite competitor with the claimed
+bound. The full norm, a supremum of these restricted norms, also
+attains its minimum by compactness. For a nonzero minimum the
+supporting formula still holds. Variations on $\{A\le M\}$ have
+finite norm, so there the minimizer chooses a pointwise minimum
+of the linear functional almost everywhere. Exhaust $D$ and apply
+Tonelli. The preceding integral estimate applies on each such set
+with the same normalized full tails restricted to $[0,M]$, using
+their full norms for upper bounds. Let $M$ increase.
+
+Equality forces $x=y=1/\sqrt2$ and then both entries of the minimum
+involving $f_0,g_0$ must attain $2^{-r/2}$. Hence $f_0=x,g_0=y$
+even when $p=q=1$. The two unit-direction components therefore
+vanish beyond one and equal $1/\sqrt2$ up to one. Thus $|D|=L(V)$.
+Among sets of that measure the indicated simplex uniquely minimizes
+$\int_D(X+Y)$ up to null sets, since the integrand is strictly
+higher outside than inside its boundary. Its integral is $mV$,
+forcing $A=B=1$ almost everywhere. Conversely equal division on
+the simplex attains the minimum by the sum of the two tails.
+\end{proof}
+
+\section{Borel staircases with arbitrary characteristic}
+
+Let $O$ be a Borel staircase of size $h\to\infty$, $N=h^{1/r}$.
+Adjoin the complement of the open positive orthant to the union
+of closed cubes $(u+[0,1]^r)/N$ for $u\in O$. The result is a
+closed downset with boundary $y+H_N(y){\bf e}$ over
+$ {\bf e}^\perp$, where $ {\bf e}=(1,\ldots,1)$. Monotonicity makes
+$H_N$ one-Lipschitz in the sup norm and the cube comparison at the
+origin gives $0\le H_N(0)\le1$. Pass to local uniform convergence to
+$H$. The limiting downset in the open orthant has volume $V\le1$
+by Fatou, since away from the limiting graph membership converges.
+At differentiability points of the graph $\Gamma(y)=y+H(y){\bf e}$
+the sum-one outward normal is
+$\nu={\bf e}/r-\nabla H$, componentwise nonnegative. This is the
+gradient of the defining function
+$\phi(z)=z\cdot{\bf e}/r-H(\pi z)$ with $\pi$ orthogonal projection
+onto $ {\bf e}^\perp$.
+
+\begin{lemma}
+Almost everywhere on the graph in the open orthant, either
+$\nu_1\ge\cdots\ge\nu_r$ or $\nu$ is a coordinate vector.
+\end{lemma}
+\begin{proof}
+For $i<j$ and $0\le d\le u_i$, the transfer
+$u\mapsto u+d(e_j-e_i)$ preserves standardness whenever
+$\binom{u_j+d}{d}$ is nonzero in the field. Otherwise the Borel
+substitution $z_j\mapsto z_j+z_i$ in a nonstandard monomial
+would produce a standard term. In characteristic $P>0$ a carry-free
+addition to $u_j$ suffices by digitwise factorization of
+$(1+T)^{u_j+d}$ using Frobenius.
+
+At $w=\Gamma(y)>0$ choose $u\in O$ along the sequence with
+$u/N\to w$, using cubes meeting the approximating graph at $y$.
+For a sequence of arbitrarily small fixed $\delta>0$ below $w_i$,
+it suffices to realize permissible $d/N\to\delta$.
+The limit then contains $w+\delta(e_j-e_i)$ and differentiation
+of $\phi$ gives $\nu_i\ge\nu_j$. Pass to a subsequence in one
+of the following three regimes. In characteristic zero use rounding.
+For fixed $P>0$ take $P^a\le N<P^{a+1}$ with $P^a/N\to c>0$.
+Unless $w_j/c\in\mathbb Z[1/P]$, infinitely many fractional
+digits of $w_j/c$ are below $P-1$. For each sufficiently late such
+position $s$ use $d=P^{a-s}$. The floor of $u_j/P^{a-s}$ stabilizes
+since its limit before flooring is nonintegral. Its residue modulo
+$P$ is the selected digit, giving $\delta=cP^{-s}$.
+
+For $P\to\infty$ choose a power $Q$ with $Q/N\to c\in(0,\infty]$
+and $Q/(PN)\to0$. Take the largest power at most $N$ if its ratio
+has positive subsequential limit, otherwise the next power and pass
+to a further subsequence. Eventually $P$ divides $Q$. Round
+$\delta N$ down to a multiple of $Q/P$. For finite $c$ exclude
+$w_j\in c\mathbb Z$ and choose $\delta$ small enough to stay in
+one open interval between successive multiples of $c$. For infinite
+$c$ no exclusion is needed. Addition leaves the quotient upon
+division by $Q$ unchanged and uses only the digit at $Q/P$,
+hence has no carry. Explicitly, writing $u_j=bQ+c_0(Q/P)+v$ with $0\le v<Q/P$, the unchanged quotient says precisely $c_0+d/(Q/P)<P$.
+
+The excluded heights form a countable set. On each level of
+$\Gamma_j$, its differential vanishes almost everywhere there by
+the density theorem and differentiability. Its gradient on the
+parameter plane is $e_j-\nu$, giving the stated exception.
+\end{proof}
+
+The exception is genuine. The Frobenius powers
+$(z_1^{P^a},\ldots,z_r^{P^a})$ give cubes with unordered facet
+normals. Such facets will cost zero in the limit.
+
+Let $g(u)$ be the supremal last height, zero for empty fibers,
+over $u\in(0,\infty)^m$. It is finite by volume and monotonicity.
+Project the regular ordered part with all normal components strictly
+positive onto this base, obtaining $D$. At these points $\nu_r>0$,
+so the point is the unique upper endpoint and
+$-\partial_i g=\nu_i/\nu_r$. Indeed perturbing the proposed linear
+height by $\pm\epsilon$ times the horizontal increment's norm gives
+opposite signs of $\phi$, trapping the endpoint. Measurability
+follows by using the measurable height to select the point.
+Set $A=\nu_{m-1}/\nu_r$, $B=\nu_m/\nu_r$. Since $p\le m-1$,
+\[
+ \int_D(AX+BY)\le\int_D\sum_{i=1}^m u_i(-\partial_i g)
+ \le m\int g=mV .
+\]
+For the second inequality integrate along lines. A nonnegative
+decreasing integrable function $v$ satisfies
+$v(t)\ge\int_t^\infty -v'(s)\,ds$, so Tonelli gives the required
+bound even with jumps or singular variation.
+
+\section{Charging the boundary exactly once}
+
+Recall that $b(S)$ is the infimum of the square roots of the branch
+bounds $\|\ell_{\rm raw}\|_2^2/2+\sum_{d>1}C(a,d)$ over permitted
+subdivisions, weights and assignments. Here a branch adds
+$d{\bf1}_{[0,a/d]}$ to one raw component, $d$ the least weight,
+$a$ the third least for the first component or second least for
+the second.
+
+\begin{prop}[Boundary estimate]\label{mesh}
+Let $S$ range over the bands of Proposition~\ref{sparse} in positions of size $h\to\infty$. Put $N=h^{1/r}$. Along any subsequence with the graph convergence above, let $J$ be the minimum for its projected set $D$ and slopes $A,B$. Then
+\[
+                 \limsup b(S)/N^m\le J/\sqrt2\le L(V)/2 .
+\]
+\end{prop}
+\begin{proof}
+We use only the rounding consequences $\prod(1+\beta_i)\le C_r h$
+for $\beta\in S$ and closeness of $S/N$ to the limiting graph on
+compact interior boxes. All norm costs below divide the raw pair
+by $N^m$.
+
+\paragraph{Escape to infinity and the axes.}
+For a box with lattice sides $D_1\le\cdots\le D_r$ after relabelling,
+choose weights $\lceil D_r/D_i\rceil$. The weight range is at most
+$2rD_r$, so successors up to the cutoff extend each side by at
+most $2rD_i$. At fixed weight solve for the last coordinate. The
+resulting $O_r(\prod D_i/D_r)$ copies have $d=1$ and can use
+$a\le2D_r/D_{r-1}$. Thus the norm cost is at most
+$C_rN^{-m}\prod D_i/\sqrt{D_rD_{r-1}}$.
+In boxes $2^{j_i}N\le1+\beta_i<2^{j_i+1}N$ one may use sides
+comparable to $2^{j_i}N$, and $\sum j_i\le C_r$. For sorted indices
+the bound is $O_r(2^{\sum j_i-(j_r+j_{r-1})/2})$.
+The mean of the two largest exceeds the overall mean by at least
+$c_r(j_r-j_1)$, by compactness after fixing the extremes at zero
+and one and using $r\ge3$. Hence the bounds sum absolutely, with
+exponential decay in spread and negative sum against polynomially
+many choices for each. Keep the central product with
+$2^{-T}\le(1+\beta_i)/N<2^T$ undivided at this stage, refining
+only exterior cells dyadically. Their total norm tends uniformly
+to zero as $T$ increases.
+
+\paragraph{Choice of chart and mesh.}
+On a compact diagonal chart covering the central graph with an
+interior margin in the open orthant, retain disjoint compact sets
+$K_+,K_0$ of regular points with ordered positive normals and with
+a zero normal component respectively. Lose at most $\epsilon$
+in parameter measure. By Rademacher, Lusin, Egorov and inner
+regularity the normals may be taken continuous and the tangent
+estimates uniform. In particular for each fixed $C$ and $\eta>0$,
+for small enough $\delta$,
+\[
+      |\nu(P)\cdot(Q-P)|\le\eta\delta
+     \quad(P\in K_+\cup K_0,\ Q\text{ on the graph},\
+                                    |Q-P|\le C\delta).
+\]
+This follows by taking suprema of the differentiability remainders
+divided by distance on shrinking balls. Choose a Borel version of a
+minimizing $\theta$ and apply Lusin also to its pullback on $K_+$.
+The projection there is a continuous bijection onto its compact
+base $U$, hence $\theta$ is continuous on $U$. Also $g|_U$ is
+Lipschitz. Indeed nearby projected points give nearby graph points
+by compactness, and $\inf_{K_+}\nu_r>0$ allows the height error
+in the uniform differentiability estimate to be absorbed. For
+distant pairs use boundedness. Empty compact sets can be omitted.
+
+Use an offset grid of mesh $\delta$ in scaled coordinates, clipping
+its cells to the central box. Fix tags on the full grid independently of $N$, using the whole cube before clipping. For fixed mesh take $N$ large.
+Each occupied cell is $o_N(1)$ from the graph. Those within
+$\delta$ of either compact receive a tag $P$ there within
+$2\delta$, uniquely classified for sufficiently small mesh.
+There are $O_T(\delta^{-m})$ occupied cells and
+$O_r(\epsilon\delta^{-m})$ untagged ones. Indeed center parameter
+balls of radius $c_r\delta$ at the nearby graph representatives.
+Their overlap is bounded since the graph map is Lipschitz and a
+ball of radius $O_r(\delta)$ meets boundedly many full grid cubes.
+For untagged cells these balls miss both compact sets, taking $c_r$
+small. The box bound thus costs $O_r(\epsilon)$ on untagged cells.
+
+\paragraph{Zero components.}
+Choose $w_i=1+\lfloor\nu_i(P)/\eta\rfloor$ at a zero-component
+tag. The minimum is one and $W=\max w_i\asymp_r1/\eta$.
+The tangent estimate and graph proximity give a weight range
+$O_r(\delta N)$, so all successors considered are in a box with
+sides $O_r(\delta N)$. Solving for a largest weight leaves a
+congruence modulo $W$ with coefficient one. Thus at most
+$C_r(\delta N)^m/W+O_{r,\delta,\eta}(N^{m-1})$ copies suffice.
+Even using length $W$ for the indicator, the total normalized
+norm here is $O_T(\sqrt\eta)+o_N(1)$.
+
+\paragraph{Positive components.}
+Here constants may depend on the compact sets. Round the ordered
+slopes $\nu_i/\nu_r$, $i\le m$, upward to $w_i/d$ within $\eta$
+using a common prime $d>2/\eta$ and the next numerator strictly
+above $d$ and prime to $d$. Set $w_r=d$. This preserves weak order
+and allows either assignment. Tangency gives weight range at most
+$Cd\eta\delta N$, so scaled successors move at most $C\eta\delta$.
+For a full cell $I\times I'$ and tag $P=(v,g(v))$ write
+$L_P(u)=g(v)-\sum_{i\le m}(\nu_i/\nu_r)(u_i-v_i)$ and
+\[
+ E_P=\{u:\operatorname{dist}_\infty(u,I)\le C\eta\delta,\
+            \operatorname{dist}(L_P(u),I')\le C\eta\delta\}.
+\]
+Index tags with multiplicity by cells. All successor projections
+lie in $E_P$ after scaling, increasing $C$ if necessary.
+At fixed weight the first $m$ indices determine the last and
+satisfy one congruence of index $d$. Each full lattice block of
+side $d$ has $d^{m-1}$ solutions. Boundary blocks for the fixed
+polytope $NE_P$ cost $O_{d,\delta,\eta,K_+}(N^{m-1})$, uniformly
+in the residue, by covering its finitely many faces. Thus the number
+of copies times $d/N^m$ is at most $|E_P|+o_N(1)$.
+
+Every $E_P$ lies within $C\delta$ of $U$ and the overlap is bounded
+independently of $\eta,\delta$. Indeed tags above nearby base
+coordinates have heights within $C\delta$ by the Lipschitz estimate,
+leaving boundedly many possible cells. Thus the integral of the
+multiplicity off $U$ tends to zero by compactness. For
+$u\in E_P\cap U$ the graph point is within $C\delta$ of $P$, so
+uniform tangency puts it within $C\eta\delta$ of the cell.
+Multiplicity greater than one requires proximity within this
+distance to a full grid hyperplane. Averaging all $r$ offsets
+modulo $\delta$ makes that exceptional base measure at most
+$C\eta |U|$ for some offset. Clipping a full grid cube never creates
+two central cells. All mesh estimates preceding the lattice count
+are uniform in the offset, which is fixed before taking $N$ large.
+
+Assign the copies in fractions $\theta(v),1-\theta(v)$ rounded
+to integers with $o_N(1)$ total norm error at fixed mesh.
+On $U$ the integrand defining $\ell$ varies continuously in
+$L^2$, because the distance between two interval indicators is
+the square root of the endpoint difference in absolute value.
+Thus for $u\in E_P\cap U$ the rounded-slope tag integrand differs
+from the true one by $O(\sqrt\eta)+o_\delta(1)$. All are bounded
+in norm on these compacts. Weighting the tag integrands by $|E_P|$
+dominates the cost up to $o_N(1)$ by nonnegativity. Integrate the
+errors just estimated, using bounded overlap and adding any omitted
+nonnegative integrands on $D$. The positive contribution is at most
+$J+O(\sqrt\eta)+o_\delta(1)+o_N(1)$ in norm.
+
+Fix $T$, then the exceptional measure budget and compacts, then
+$\eta$, then the mesh and offset, and finally take $N$ large.
+The only $d>1$ occur on positive cells with fixed bounded weights
+and $O(N^m)$ copies, so the extra constants divided by $N^{2m}$
+vanish. Removing errors in reverse order proves the asserted bound.
+\end{proof}
+
+\paragraph{Consequence of saturation.}
+Subsequences give $b(S)\le L(h)/2+o(h^{m/r})$ uniformly.
+If $b(S)\ge(1-o(1))L(h)/2$, each convergent subsequence forces
+$V=1$ and equality in the continuous lemma. Put $R=(r!)^{1/r}$.
+The base is the simplex $\sum u_i\le R$ up to null sets, with
+$-\partial_m g=B=1$ almost everywhere there. On almost every line
+in direction $m$, monotonicity and integration to the far face give
+$g(u)\ge R-\sum u_i$ inside. This already accounts for volume one.
+Consequently the scaled staircases converge in measure to the
+$r$-simplex of radius $R$. Indeed they converge locally in measure
+by graph convergence and no volume escapes since the simplex has
+full volume. This works on a further subsequence of every subsequence.
+If a monomial of degree at most $(R-\epsilon)N$ were missing,
+the box above it of scaled side $\epsilon/(2r)$ would be missing
+up to its boundary by the downset property, contradicting convergence.
+Thus all degrees below $(1-o(1))(r!h)^{1/r}$ are full.
+\section{Passing to arbitrary frame rank}
+We now prove Theorem~\ref{dim}. Write $H=n/e$, $c=L(1)/2$, so $D_e(n)=c^2e^2H^{2\alpha}$. The relative record cost is
+$O_r(H^{1-2\alpha}\log^{2r}(2+H))=o(1)$.
+The scalar bound gives $\sum_j (b(S_j)-ch_j^\alpha)_+=o(eH^\alpha)$.
+Indeed above a fixed threshold the sum is at most
+$\epsilon\sum h_j^\alpha\le\epsilon eH^\alpha$ by concavity. Below it the cost is bounded per position by unit weights. Let $H$ tend to infinity first. Thus the punctual upper bound is
+\[
+ o(D_e(n))+\left(c\sum h_j^\alpha+o(eH^\alpha)\right)^2
+ \le (1+o(1))D_e(n).
+\]
+Each position can optimize its grid separately. There is no simultaneous convergence assumption on a growing list of graphs.
+
+\paragraph{Moving support.}
+For local lengths $v_i$ mark ordered distinct points. At each use the jets of order $v_i-1$ of $E$ along the diagonal of $X\times X$. These are vector bundles by smoothness, with local algebra actions. Relative Grassmannians of stable kernels give the punctual choices. The disjoint thickened graphs carry the direct sum quotient, flat of length $n$ over this parameter space. This covers the stratum on geometric points. Completion gives precisely the polynomial truncations used above. The points cost at most $rn$.
+For $v_i\le Ce$ use $r$ commuting nilpotent matrices and $e$ generating vectors on a fixed $v_i$-space. Evaluation gives a surjection on points, costing at most $rv_i^2+ev_i$. Together these supports cost $O_{r,C}(en)=o(D_e(n))$. For larger ones take $C$ large enough for the punctual bound with factor $1+\epsilon$. Since
+\[
+ \sum_i(v_i/n)^{2\alpha}\le(\max_i v_i/n)^{2\alpha-1},
+\]
+letting $\epsilon$ decrease proves the unrestricted bound and forces a largest support of length $v\sim n$ at near equality. The remaining supports cost $o(D_e(n))$, by the same split with fixed sufficiently large $C$.
+
+\section{Which fat point survives?}
+At the largest support put $H=v/e$ and $x_j=h_j/H$. On strata attaining the leading dimension both signs of the errors $b(S_j)-ch_j^\alpha$ sum separately in absolute value to $o(eH^\alpha)$ by the preceding estimates. Also
+\[
+ e^{-1}\sum_j [1+\alpha(x_j-1)-x_j^\alpha]=o(1).
+\]
+The summand is positive off one and grows linearly at infinity. Thus for all but $o(e)$ positions, simultaneously $h_j/H\to1$ and $b(S_j)/(ch_j^\alpha)\to1$ uniformly, by discarding violations at fixed tolerances and then decreasing the tolerances diagonally. Scalar rigidity gives all terms below some common $s\sim k$ in the remaining positions. Otherwise a sequence of offending positions contradicts the scalar conclusion.
+
+Read the module structure directly. The span of those positions over $A_s$ maps injectively to $M/\mathfrak m^sM$. Any nonzero relation there lifts to a relation with the same terms below $s$, and its first term would be standard. This uses the lowest-degree order. For bounded rank there are eventually no discarded positions and the injection is onto. In every rank the inverse image of this free copy in $M$ has colength $o(n)$ and maps onto the copy with kernel of length $o(n)$, since its free length is already asymptotic to $n$.
+
+At fixed relative tolerance the tests for a large support and for an injection of the required rank at depth $\lfloor(1-\epsilon)k\rfloor$ are constructible by marking points, taking ranks and projecting the incidence of module maps. The standard terms argument works at every smaller depth as well. If the bad locus had normalized dimension tending to one along a subsequence, repeat the bounds on that locus, taking a maximal stratum and records realizing its upper estimate. The good positions just obtained would give the injection there, a contradiction. A dense constructible subset of an irreducible family contains a dense open. Diagonalizing the tolerances proves Theorem~\ref{rigid}.
+
+\subsection{An intrinsic criterion}\label{profile}
+For any local quotient $M$ of $R^e$ of length at most $n$, the injection conclusion is equivalent to
+\[
+ \Delta_t:= eN_t-\ell(M/\mathfrak m^tM)=o(n).
+\]
+Indeed $eN_t\sim n$ and the sum of absolute differences in the introduction is exactly $\Delta_t+\ell(\mathfrak m^tM)$. Thus the Hilbert function criterion and the defect criterion coincide. Given an injection at $s\sim k$, it gives the required lower bound on the length at depth $t$ immediately if $s\le t$. If $s>t$, passing from the depth-$s$ quotient to depth $t$ costs at most $e(N_s-N_t)=o(n)$.
+
+Conversely use lowest-degree pivots through degree $t-1$, without a generic change of variables. Precisely $\Delta_t$ terms are pivots. If a position contains any pivot of degree below $s\le t$, its multiples give at least $N_{t-s+1}$ distinct pivots there. The remaining positions map freely into the depth-$s$ quotient by the preceding argument. Thus one obtains an injection of rank at least
+\[
+ e-\left\lfloor\Delta_t/N_{t-s+1}\right\rfloor .
+\]
+Choose $s=t-\lceil\eta k\rceil$ with $\eta\downarrow0$, $\eta k\to\infty$ and $\Delta_t/n=o(\eta^r)$. The loss is $o(e)$, as required. This argument works over the ground field with no assumption on its cardinality.
+
+\subsection{Failure of free quotients in growing rank}\label{sharpness}
+Let $e\to\infty$, $d\to\infty$, $d=o(k)$. Partition $e-1$ positions into $q=\lceil(e-1)/B_d\rceil=o(e)$ blocks. In each impose one relation $\sum z^{\beta_i}e_i$ with distinct monomials of degree $d$ within the block. The generated module is free of rank $q$ shifted by $d$, by disjointness and the domain property. Choose $j=\lfloor k-\sqrt{k}\rfloor$. Truncate those positions at $j+1$. The last layer has dimension
+$b=(e-1)B_j-qB_{j-d}\sim ek^m/m!$. Vary a $\lfloor b/2\rfloor$-plane there as further relations. The resulting length $w$ satisfies
+\[
+ w=(e-1)N_{j+1}-qN_{j+1-d}-\lfloor b/2\rfloor\sim n,
+ \qquad w\le(e-1)N_{j+1}\le n-N_d
+\]
+eventually, since $N_{j+1}\le k^r/r!$ and $N_d=o(k^r)$. In the last position keep all terms below $d$ and then successive pure $z_r$ powers to reach length $n-w$. This is a punctual Grassmannian of dimension $\lfloor b^2/4\rfloor\sim D_e(n)$. The module maps onto $A_d^e$. Yet every map to $A_{d+1}$ has zero residue on every generator, by independence in each block and the last relation $z_1^d$. Thus even one free quotient at depth $d+1$ can fail.
+
+\section*{Acknowledgments}
+The authors used OpenAI Codex for mathematical exploration, proof reconstruction, critical review and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BI} J. Brian\c con and A. Iarrobino,
+Dimension of the punctual Hilbert scheme,
+\emph{J. Algebra} \textbf{55} (1978), 536--544.
+\bibitem{JS} J. Jelisiejew and K. \v Sivi\'c,
+Components and singularities of Quot schemes and varieties of commuting matrices,
+\href{https://arxiv.org/abs/2106.13137}{arXiv:2106.13137}.
+\bibitem{MR} O. Mackenzie and F. Rezaee,
+A proof of the Brian\c con--Iarrobino conjecture in three dimensions,
+\href{https://arxiv.org/abs/2508.21717}{arXiv:2508.21717}.
+\bibitem{Poonen} B. Poonen, The moduli space of commutative algebras of finite rank,
+\href{https://arxiv.org/abs/math/0608491}{arXiv:math/0608491}.
+\bibitem{RS} R. Ramkumar and A. Sammartano,
+On the tangent space to the Hilbert scheme of points in $\mathbb P^3$,
+\href{https://arxiv.org/abs/1910.07662}{arXiv:1910.07662}.
+\end{thebibliography}
+\end{document}
