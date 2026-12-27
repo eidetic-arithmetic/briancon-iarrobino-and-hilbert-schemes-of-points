@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Splitting three arrows over one field},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\title{Splitting three arrows over one field\\
+\large From a triple of subspaces to a count of submodules}
+\author{Local algebras research program}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three radical arrows over a finite field we compare counts
+before and after splitting a filtration. If the three images in
+one factor of a two-step filtration are independent, the loss
+in the logarithm is at most three times its source dimension.
+Overlaps of dimension up to the square root of the ambient
+dimension still permit linear loss. The other factor is arbitrary.
+For independent images and one unit above minimum image
+dimension the sharp factor is $q^2+q+1$, regardless of size.
+The proof uses the elementary decomposition of three subspaces
+and an affine rank estimate sharp on a single block. For any
+number of arrows the cumulative plane comparison passes to
+generator and length cutoffs with the very same factor.
+\end{abstract}
+
+\section{The comparison}
+
+Let $k=\F_q$. For $r$ linear maps $A_i:V\to W$ write
+\[
+ H_A(t,s)=\#\{C\le V:\dim C=t,\ \dim\textstyle\sum_i A_iC\le s\}.
+\]
+A filtration consists of flags in $V,W$ respected by the arrows.
+Write $\operatorname{gr} A$ for the direct sum of the successive
+quotients. Put $N=\dim V+\dim W$. Work over $k$ throughout.
+For three arrows, predicting the logarithm of a weighted point
+count by geometric dimension can cost order $N^2$ even when the
+images span the bottom \cite{third}. Here we compare rational
+points directly.
+
+For a triple $A$ let $R_A$ be the kernel of
+$(v_i)\mapsto\sum_i A_iv_i$ on $V^3$. Put
+\[
+ d(P,Q)=\dim(P+Q)-\dim(P\cap Q),\qquad
+ G(u)=\gb{u}{\lfloor u/2\rfloor}.
+\]
+Thus $G(0)=G(1)=1$ and $G(3)=q^2+q+1$. Define $\delta(A)$
+as the minimum of $d(R_A,L_1\oplus L_2\oplus L_3)$ over subspaces
+$L_i\le V$ in their respective coordinates and over invertible
+changes of basis of the three arrows. With the given arrows, take
+$L_i=\ker A_i$ to see that
+\begin{equation}\label{eq:overlap}
+ \delta(A)\le \sum_i \dim A_iV-\dim\sum_i A_iV.
+\end{equation}
+In particular $\delta(A)=0$ precisely when in some arrow basis
+the three image spaces form a direct sum.
+
+\begin{theorem}\label{thm:main}
+For a two-step filtration of a triple, choose \emph{either} factor
+$B$ (subobject or quotient), with source of dimension $x$.
+Then for every $t,s$,
+\begin{equation}\label{eq:one}
+ H_A(t,s)\le G(3)^x\, G(32\delta(B))\,H_{\operatorname{gr} A}(t,s).
+\end{equation}
+The factor $G(3)$ is attained for $x=1$ and $\delta(B)=0$,
+in either position.
+In fact let $s_*$ be the minimum image dimension of a $t$-plane
+after splitting and $h=\max(0,s-s_*)$. Define
+$G_h(u)=\max_{0\le j\le\min(h,u)}\gb{u}{j}$.
+One can replace the factor in \eqref{eq:one} by
+\begin{equation}\label{eq:near}
+                 G(3)^{\min(x,h)}G_h(32\delta(B)).
+\end{equation}
+For an arbitrary flag with factors $B_j$ of source dimensions
+$x_j$, omit any one index $j_0$. The comparison holds with factor
+\[
+             \prod_{j\ne j_0}G(3)^{x_j}G(32\delta(B_j)).
+\]
+In particular the logarithmic loss is $O(N)$ whenever
+$\sum_{j\ne j_0}\delta(B_j)^2=O(N)$.
+\end{theorem}
+
+The Gaussian coefficient $\gb{u}{a}$ counts $a$-planes in $k^u$.
+Its maximum is $G(u)$ by successive ratios. We use
+$G(u)\le 4q^{u^2/4}$ by the product formula, and $G(3)\le q^3$.
+Zero defects contribute no extra factor.
+
+\paragraph{Submodule counts.}
+Let $E=V\oplus W$ be a module over
+$B_r=k[x_1,\ldots,x_r]/(x_1,\ldots,x_r)^2$ with actions given
+by $A_i$ on $V$ and zero on $W$. Let $S_{b,e}$ count submodules
+of dimension $e$ with at most $b$ generators. Put
+\[
+               L_{b,d}=\sum_{e\le d}q^{-b(d-e)}S_{b,e}.
+\]
+A module filtration induces flags on the bottom $W$ and on the
+quotient $V$ by intersection and projection. A linear section
+adapted to the flags gives the same description of the associated
+graded module, even if its common kernel has grown. One may
+initially take $W$ to be the common kernel.
+
+\begin{prop}\label{prop:price}
+For any $r$, suppose two systems $A,A'$ of the same sizes satisfy
+$H_A(t,s)\le c H_{A'}(t,s)$ for all $t,s$. For all nonnegative
+$b,d$, their modules satisfy
+\[
+          S_{b,d}(E)\le L_{b,d}(E)\le cL_{b,d}(E').
+\]
+Thus the uniform factors in Theorem~\ref{thm:main} apply.
+For two arrows both bounds of \cite[Corollary~1.2]{two}
+hold with factor $q^{25N}$.
+\end{prop}
+
+\section{Removing an affine term in pieces}
+
+For a two-step filtration use subscripts $1$ on the quotient
+and $2$ on the subobject. After choosing vector space splittings
+the arrows are
+\[
+       (v_1,v_2)\longmapsto
+       (A_{1i}v_1,\ Z_iv_1+A_{2i}v_2).
+\]
+Fix a projected plane $C_1\le V_1$ and intersection $C_2\le V_2$.
+The lifts are graphs of all $f:C_1\to V_2/C_2$. Write
+$D_j=\sum_i A_{ji}C_j$ and
+\[
+ K=\ker\big(C_1^r\longrightarrow D_1,\quad
+        (v_i)\longmapsto\textstyle\sum_i A_{1i}v_i\big).
+\]
+Let $T_i:K\to C_1$ be the coordinate maps and
+$S_i:V_2/C_2\to W_2/D_2$ the induced arrows. The combined image
+dimension of a lift equals
+\begin{equation}\label{eq:graph}
+ \dim D_1+\dim D_2+\rank\left(Z+\sum_i S_i f T_i\right),
+ \qquad Z=\sum_i (Z_i\bmod D_2)T_i .
+\end{equation}
+Indeed the projection of the combined image onto $W_1$ is $D_1$.
+Its intersection with $W_2$ contains $D_2$ and the remaining
+images come precisely from the relations $K$. Splitting removes
+$Z$. This is the graph computation in \cite[Section~3]{two},
+now with an arbitrary number of arrows and no surjectivity
+hypothesis.
+
+\begin{lemma}\label{lem:reset}
+Suppose $K=\bigoplus_j K_j$ and the spaces
+$\sum_i T_i K_j\le C_1$ form a direct sum as $j$ varies.
+At any rank cutoff the number of $f$ satisfying it with the
+affine term in \eqref{eq:graph} is at most
+$\prod_j G(\dim K_j)$ times the number after removing that term.
+The same assertion holds with the transposed problem, using
+$S_i^*$ in place of $T_i$.
+\end{lemma}
+
+\begin{proof}
+The graph map $f$ can be specified independently on these
+spaces, and its remaining values are free. Remove the affine
+term on one block at a time. Hold the other columns fixed and
+quotient the target by their span. The rank still allowed on
+the current block is the original cutoff minus the dimension
+of this span. Write $u$ for the width of the block. If the
+remaining allowance $\ell$ is negative or at least $u$, the
+two choices of center give the same count.
+
+Otherwise the quotient map must vanish on some
+$(u-\ell)$-plane of the block. For each specified plane the
+conditions on the variables are affine linear. They have at
+most as many solutions as with zero constant term. All those
+homogeneous solutions pass the rank test with the block reset.
+Taking the union over the $\gb{u}{\ell}$ planes proves the
+one-block bound. Sum over the fixed columns and repeat.
+Transposition preserves rank and allows $f^*$ to vary freely.
+\end{proof}
+
+\paragraph{Equality for three columns.}
+Take $V_1=k$, $W_1=0$, $V_2=W_2=F=\F_{q^3}$.
+For a basis $e_1,e_2,e_3$ of $F$ over $k$ use
+$A_{2i}v=e_i v$ and $Z_i(a)=e_i^q a$. A line contained in $V_2$
+has full image. Every other line has a unique generator $(1,v)$
+and its three images are the columns of
+\[
+                         x\longmapsto vx+x^q
+\]
+on $F$. This has rank at most two precisely when $v=-x^{q-1}$
+for some nonzero $x$. Two such $x$ give the same $v$ precisely
+when they span the same $k$-line. After splitting, only $v=0$
+qualifies. Thus $H_A(1,2)=q^2+q+1$ and
+$H_{\operatorname{gr} A}(1,2)=1$. Taking degree two in place
+of three gives $q+1$ versus one at cutoff one.
+
+\paragraph{Putting the small factor on the other side.}
+Suppose that both factors have surjective rows of arrows.
+Then so does $A$. For any number of arrows take the dual
+of the inclusion $R_A\hookrightarrow V^r$ as a new row of
+arrows $A^\sharp:(V^*)^r\to R_A^*$. For $x=\dim V$ and
+$y=\dim W$ one has exactly
+\[
+ H_{A^\sharp}(x-t,r(x-t)-y+s)=H_A(t,s).
+\]
+Indeed the annihilator of the image of $(C^\perp)^r$ inside
+$R_A$ is $R_A\cap C^r$, of dimension $rt-\dim\sum_i A_i C$.
+The kernels of the three rows for subobject, extension and
+quotient form a short exact sequence. Every relation in the
+quotient lifts by surjectivity on the subobject. Thus the new
+filtration has the two transformed factors in reverse order,
+and the same identity holds after splitting. In the preceding
+example the small quotient becomes a subobject with the three
+coordinate inclusions $k\to k^3$. The ratio $G(3)$ now occurs
+at $(t,s)=(3,8)$.
+
+\section{How much of a triple can be kept independent?}
+
+We need the elementary classification of three subspaces, including
+a quantitative observation when a small number of linear conditions
+or additional vectors are present.
+
+\begin{lemma}\label{lem:triple}
+Let $L_1,L_2,L_3\le X$. There is a direct sum decomposition of
+$X$ respecting all three subspaces, into lines with any of the
+eight membership patterns and planes on which the three
+subspaces are three distinct lines.
+\end{lemma}
+\begin{proof}
+Whenever a nonzero $v$ is outside the sum of the $L_i$ that
+do not contain it, take a functional equal to one on $v$
+and vanishing on this sum. The line of $v$ splits off along
+its kernel, preserving each $L_i$. Repeat. On a nonzero
+remainder the three subspaces span, no two meet nontrivially,
+and each lies in the sum of the other two. Indeed a failure
+of any of these properties supplies such a $v$. Thus each
+pair is complementary and the third space is the graph of an
+isomorphism. A basis and its image split off the required planes.
+\end{proof}
+
+\begin{lemma}\label{lem:perturb}
+Let $K\le X^3$ and $T=L_1\oplus L_2\oplus L_3$ be a coordinate
+triple. Write $H=K\cap T$, $a=\dim T/H$, $b=\dim K/H$.
+There is a decomposition of $X$ with the following properties.
+The projections onto its summands, applied in all three
+coordinates, preserve $K$. On all but one summand the part of
+$K$ has dimension at most three. On the exceptional summand
+it has dimension at most $32a+22b$.
+\end{lemma}
+
+\begin{proof}
+Group the pieces of Lemma~\ref{lem:triple} by type. Each group
+has ambient space $U\otimes M$, with $U$ a line or plane and
+$M$ the multiplicity space. The part of $T$ is $P\otimes M$ for
+a fixed $P\le U^3$. Write $d=\dim U$, $w=\dim P$.
+For a line of type $I\subseteq\{1,2,3\}$ one has $w=|I|$.
+For the plane type $w=3$. Choose a complement to $P$ in $U^3$.
+
+Write $H$ inside $T$ by $a$ linear equations. On this type
+their coefficients in a basis of $P$ give at most $wa$
+functionals on $M$. Choose $b$ vectors of $K$ that are a basis
+modulo $H$. Their projections onto the chosen complement give
+at most $(3d-w)b$ vectors of $M$.
+
+Split $M=M_0\oplus M_1$ so that all these vectors lie in $M_0$,
+all the functionals vanish on $M_1$, and
+\[
+                    \dim M_0\le wa+(3d-w)b .
+\]
+Indeed take the span of the vectors, add representatives of
+a basis modulo the sum of that span and the common kernel, and
+complete by vectors of the common kernel. On $M_1$ the entire
+part of $T$ lies in $H$. The chosen additional vectors have only
+$T$-components there, which may now be subtracted. Thus each
+basis vector of $M_1$ gives an independent ordinary block of
+$K$ of width $w$.
+
+Group all the $M_0$ parts together. All $a$ missing conditions
+are on this exceptional part of $T$, and all $b$ additional
+vectors can be taken there. Consequently its width in $K$
+is at most
+\[
+       \sum_{\text{types}} w\big(wa+(3d-w)b\big)-a+b
+                 =32a+22b .
+\]
+Indeed the sums of $w^2$ and $w(3d-w)$ are respectively
+$24+9$ and $12+9$ over the eight line types and the plane.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose the arrow basis witnessing the stated defect on the chosen
+factor. Apply that change of basis to all the arrows. This
+preserves the combined images of every plane. Orthogonal
+annihilators preserve $d$, and intersection with a fixed
+subspace cannot increase $d$ since the two quotients by the
+common intersection can only shrink.
+
+If the quotient is the chosen factor,
+$K=R_{A_1}\cap C_1^3$ in \eqref{eq:graph} has distance at most
+$\delta(A_1)$ from a coordinate triple in $C_1^3$. Apply
+Lemma~\ref{lem:perturb} inside $C_1$. The supports of its blocks
+on the three coordinates lie in independent summands of $C_1$.
+Lemma~\ref{lem:reset} applies with at most $\dim C_1$ ordinary
+blocks and one of width at most $32\delta(A_1)$.
+
+If the subobject is chosen, transpose the rank problem.
+The map
+\[
+       (W_2/D_2)^*\longrightarrow ((V_2/C_2)^*)^3,\qquad
+               \lambda\longmapsto (S_i^*\lambda)_i
+\]
+has image $R_{A_2}^{\perp}\cap(C_2^\perp)^3$. Indeed
+$R_{A_2}^{\perp}$ is the image of the dual of the full row of
+arrows, and all three pulled-back forms vanish on $C_2$
+precisely when the original form vanishes on $D_2$. The image
+therefore has distance at most $\delta(A_2)$ from a coordinate
+triple. Apply Lemma~\ref{lem:perturb} inside $C_2^\perp$ and
+lift its blocks along a linear section. The kernel can be
+divided into lines of zero support with cost one. The number
+of ordinary blocks with nonzero support is at most
+$\dim(V_2/C_2)$. This proves the same bound in the other order.
+
+Sum over the fixed intersections and projections of total
+dimension $t$ to obtain \eqref{eq:one}. For the flag, split
+off one end of the remaining interval at a time, leaving $j_0$
+until last. At each step include any previously detached direct
+summands in the other factor. Thus each cost is charged to
+just the layer being detached.
+\end{proof}
+
+\paragraph{The obstruction with four subspaces.}
+Let $U=\F_{q^n}$ and take the two coordinate spaces in
+$U\oplus U$, the diagonal, and the graph of multiplication
+by an element of degree $n$. A simultaneous projection
+preserving all four must be diagonal with the same operator
+in both positions. That operator commutes with the field,
+hence is multiplication by an idempotent in it. Only zero
+and the identity occur. Taking maps to the four separate
+quotients by these spaces gives independent arrow images
+but no decomposition of this kind into pieces of bounded size.
+This obstructs the proof method. The counting inequality
+with linear logarithmic loss may still hold.
+
+\section{Passing to the length cutoff without loss}
+
+\begin{proof}[Proof of Proposition~\ref{prop:price}]
+Fix a projected $t$-plane with image dimension $s$, and write
+$y=\dim W$. A submodule above it has bottom intersection
+of dimension $s+a$. Choose the intersection containing the
+images and then a graph into the bottom modulo the intersection.
+Its length is $t+s+a$ and its generator number is $t+a$ by
+reduction modulo the radical. Thus the contribution of this
+one plane to $L_{b,d}$ is
+\begin{equation}\label{eq:weight}
+ F_s=\sum_{a=0}^{m}
+       \gb{p}{a} q^{t(p-a)+b(t+s+a-d)}
+   =q^{tp+b(t+s-d)}\sum_{a=0}^{m}\gb{p}{a}q^{Ba},
+\end{equation}
+where $B=b-t$, $p=y-s$ and $m=\min(p,B,d-t-s)$.
+An empty sum is zero.
+
+We claim $F_{s-1}\ge F_s$ for $1\le s\le y$. Assume $m\ge0$.
+Replacing $s$ by $s-1$ multiplies the prefactor by $q^{-B}$
+and raises the summation limit to $\min(B,m+1)$. Use
+\[
+                \gb{p+1}{j}=\gb{p}{j-1}+q^j\gb{p}{j}.
+\]
+With $j=a+1$, the first term pays for every old $a<B$
+exactly. If $m=B$, the second term at $j=B$ pays for the
+remaining old $a=B$ exactly. Both contributions are present
+even when they use the same $j$.
+
+Put $F_{y+1}=0$ and sum by parts. At this fixed $t$ the
+contribution equals
+\[
+                 \sum_{s=0}^y H_A(t,s)(F_s-F_{s+1}).
+\]
+All coefficients are nonnegative and depend only on the sizes
+and budgets. The asserted comparison follows on summing over
+$t$. In the two-arrow case use \cite[Theorem~1.1]{two}.
+\end{proof}
+
+\section{One unit above the minimum}
+
+We prove the refinement \eqref{eq:near}. Consider independent
+blocks of columns, each varying in an affine space, with widths
+$u_j$. At rank cutoff $h\ge0$ the comparison with their centered
+versions costs at most the product of the $h$ largest numbers
+$G_h(u_j)$, using all of them if there are fewer. Linear
+parametrizations have constant multiplicities on each block,
+so it suffices to count matrices. The cost of resetting any
+one block is at most $G_h(u_j)$ by Lemma~\ref{lem:reset},
+since the allowance in the quotient is at most $h$.
+
+To see why only $h$ factors are needed, induct on $h$.
+If every affine block contains zero, the two families already
+agree. Otherwise choose a block $j$ that never vanishes. This
+settles $h=0$. For $h>0$ fix its value, of rank $v\ge1$.
+If $v\le h$, quotient by its image and apply the induction
+hypothesis to the other blocks at cutoff $h-v$. The projected
+affine spaces have the same projection multiplicities as their
+centered versions. We may therefore center all the other blocks
+at the cost of at most the $h-1$ largest remaining factors,
+uniformly in the fixed value. Sum over that value, then center
+block $j$ last. The product is at most the stated bound.
+
+In \eqref{eq:graph} the allowance on the graph term is
+$s-\dim D_1-\dim D_2\le h$, since the split lift $f=0$
+realizes $\dim D_1+\dim D_2$. A negative allowance contributes
+nothing. Apply the bound just proved in either orientation,
+allowing one exceptional factor and at most $\min(x,h)$
+ordinary factors. This proves \eqref{eq:near}.
+
+\paragraph{Sharpness at the first step.}
+Keep $V_1=k$, $W_1=0$, $W_2=F=\F_{q^3}$ and take $V_2=F^2$.
+The three images of $(a,v,w)$ are the values at a $k$-basis
+of $F$ of the linear map
+\[
+                     x\longmapsto ax^{q^2}+wx^q+vx.
+\]
+Splitting deletes the first term. For a nonzero pair $(v,w)$
+the last two terms have kernel of dimension at most one by
+the polynomial root bound. Thus at $t=1$ the split minimum
+is zero, and only the first coordinate line has image dimension
+at most one. In the original system a qualifying line must
+have a unique representative with $a=1$. Prescribe a kernel
+plane in $F$. Evaluation of $wx^q+vx$ on a basis of the
+plane is an injection $F^2\to F^2$ by the same root bound,
+hence a bijection. Exactly one pair cancels $x^{q^2}$ there.
+The kernel is precisely that plane, again by degree. The
+original count at cutoff one is therefore $G(3)$.
+Dualizing as in Section~2 gives equality at $(t,s)=(6,16)$
+with the small factor as subobject.
+
+\paragraph{What remains.}
+For a two-step split with superlinear loss both factors would
+have to have defects growing faster than $\sqrt N$ along
+any sequence where the loss divided by $N$ tends to infinity.
+More precisely, in some graph fiber neither the relations
+nor the transposed image can split into independent blocks
+with sum of squared widths $O(N)$. A large loss on one graph
+fiber would still have to survive the sum over the other fibers.
+
+\begin{thebibliography}{9}
+\bibitem{two}
+Local algebras research program,
+\emph{Two arrows with a length cutoff}, \texttt{two-arrows.tex}.
+\bibitem{third}
+Local algebras research program,
+\emph{The third arrow and the ground field}, \texttt{third-arrow.tex}.
+\end{thebibliography}
+\end{document}

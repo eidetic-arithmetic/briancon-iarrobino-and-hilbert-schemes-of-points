@@ -1,0 +1,13 @@
+Exact original source pin 6c7cd8f5062a844eb07237af95651f0bdde21db1
+Python 3 fresh standard-library in-memory replay of exact source and included checker modules (no filesystem transformations).
+Both original test programs exited 0:
+many_summands
+1020 cumulative restorations, 56 free borders, 20 two-sided
+584 flags, 338 distinct lifted and pure spans
+1,350,006 restricted maps, 279,464 tests requiring descent
+42,186 subimages, 157,428 distinct corrections within subimages
+tuple_test
+561 binary modules (137 with nonzero radical square), 16830 budgets and 2805 whole padded histograms
+2825 joint column spaces, 33900 ordinary incidence checks
+6385 two-mark expectation checks over all binary 2 by 2 cosets
+These finite checks are not a full mathematical proof audit or Lean replay.
