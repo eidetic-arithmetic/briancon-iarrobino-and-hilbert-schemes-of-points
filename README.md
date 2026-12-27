@@ -102,3 +102,6 @@ Part of the Eidetic Arithmetic release program.
 - [Weighted splitting and rank moments — continuation (27 December 2026)](research-drafts/morphism-and-projection-counts-2026-12-27/CONTINUATION-0642.md): five credited research drafts; sharp estimates under expansion hypotheses, not unrestricted deterministic splitting.
 
 - [Exact three-arrow reductions and local-injection obstruction — continuation (27 December 2026)](research-drafts/morphism-and-projection-counts-2026-12-27/CONTINUATION-0831.md): lossless reduction of all superlinear losses to one macroscopic imaginary subobject, and sharp failure of local-injection tests; unrestricted three-arrow comparison remains open.
+
+
+- [Independent geometric quarter-coefficient audit (27 December 2026)](research-drafts/geometric-quarter-audit-2026-12-27/README.md): complete separate written reconstruction of Hilbert/Quot dimension and stability, with explicit verification and precedence boundaries.
