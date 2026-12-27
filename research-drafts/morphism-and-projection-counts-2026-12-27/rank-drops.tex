@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\title{Recovering a rank drop from a failed splitting}
+\author{Local algebras research program}
+\date{26 December 2026}
+% Publication-credit-only addition; original author and acknowledgments retained.
+\AtBeginDocument{%
+  \AddToHookNext{shipout/foreground}{\put(0,-48){\makebox[\paperwidth][c]{\normalfont\sffamily\small Jason Gray and Nick Etz -- Eidetic Arithmetic research programme}}}%
+  \ifdefined\hypersetup\hypersetup{pdfauthor={Jason Gray and Nick Etz (Eidetic Arithmetic research programme); original acknowledgments retained in manuscript}}\fi
+}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large advantage from translating a matrix space forces a gap in
+the ranks carried by a restriction of that space. The restriction
+can be taken along almost every flag of almost every successful
+matrix, even after perturbing the flag. A single new column test forces a drop in the maximum rank
+that survives small changes. Allowing
+controlled error on a kernel test yields linear logarithmic loss
+for arbitrary extensions by modules admitting a path of approximate
+endomorphisms with bounded errors and steps. Conversely a quadratic
+loss forces large image overlaps and inseparable relations on
+every balanced cut of the same large space. We give quantitative tests over the
+counting field and apply them to splitting with a generator cap.
+\end{abstract}
+\section{A flag chosen by attainable rank}
+We first localize the maximum-rank test of
+\cite[Section 2]{adaptive} to the crossing edge, retaining its
+level and the probability of meeting it. Our main change in
+Section~\ref{s:error} is to let the centered witnesses violate
+the very equations used in counting them.
+Write $K,W$ for spaces over $\F_q$ of dimensions $n,m$ and
+$C\le\Hom(K,W)$. Put
+\[
+ B_h(Z)=\#\{A\in C:\rk(Z+A)\le h\},\qquad
+ C_U=\{A\in C:A U=0\},\quad
+ r(U)=\max_{A\in C_U}\rk A .
+\]
+All maxima are over the ground field. We allow the same multiplicity
+on every matrix, as when counting the parameters of a linear map.
+Take $0\le h\le\min(m,n)$ and $k=n-h$. For a success $A$ fix
+any $k$-plane in $\ker(Z+A)$, then draw a uniform complete flag
+inside that plane. The law used to choose the plane can depend
+arbitrarily on $A$. One may also start with a specified subfamily
+of the successes.
+
+\begin{lemma}\label{l:dense}
+In a linear space of matrices of maximum rank $r$, at least
+$q^{-r}$ of the uniform mass has rank $r$. The same holds for
+affine spaces.
+\end{lemma}
+\begin{proof}
+Take an $r$-minor nonzero at one member. In affine parameters it
+has degree at most $r$. Reduce by $x_i^q=x_i$ in each variable.
+The resulting polynomial is nonzero as a function and its degree
+has not increased. A nonzero reduced polynomial of degree $d$
+is nonzero on at least a fraction $q^{-d}$ of the inputs.
+Indeed take the leading coefficient in the last variable, of
+degree at most $d-a$ when that variable has degree $a$.
+Induct and use the univariate fraction $(q-a)/q\ge q^{-a}$.
+\end{proof}
+
+For $U<V$ consecutive in a flag and an integer $w\ge1$ put
+\[
+ D_w(U,V)= C_V+\langle A\in C_U:\rk A\le w\rangle .
+\]
+Write $r(D)$ for the maximum rank on a matrix space $D$.
+Suppose $r(0)>h$. On each flag there is a unique first edge
+$U<V$ with $r(U)>h\ge r(V)$, since $r$ decreases weakly and
+the last rank is at most $h$. Put $i=\dim U$.
+
+\begin{theorem}\label{t:edge}
+Fix $T\ge0$. Count successful matrices with weight the probability
+that their crossing edge satisfies at least one of
+\begin{equation}\label{e:tests}
+ i(h-r(V))\le T,\qquad iw\le T\quad\text{and}\quad
+ r(D_w(U,V))\ge h .
+\end{equation}
+Their total weight is at most
+\[
+                4k q^{m+h+T} B_h(0).
+\]
+The second test may use a different positive integer $w$ at each
+edge. In particular if $C_U$ is spanned by matrices of rank at
+most $w$ at all possible parents, the ratio is at most
+$4kq^{m+h+kw}$. One may transpose throughout.
+\end{theorem}
+\begin{proof}
+Use the flag averaging of \cite{adaptive}. At each parent admitting any edge in the test choose one such
+edge, irrespective of the shift. There is a subspace $D$ between
+$C_V$ and $C_U$ whose maximum rank $j$ satisfies
+$0\le h-j$ and $i(h-j)\le T$. For the first test take $C_V$.
+For the second, adjoin the indicated generators to $C_V$ one at a
+time. The maximum increases by at most $w$ at each step by rank
+subadditivity. Stop at equality or just before crossing.
+The codimension of $D$ in $C_U$ is at most $m$, by evaluating on
+one vector of $V\setminus U$. By Lemma~\ref{l:dense} at least
+$q^{-m-h}|C_U|$ centered matrices killing $U$ have rank $j$.
+
+At level $i$ each particular $U$ has probability at most
+$1/\gb{k}{i}$ for each success. Vanishing of $Z+A$ there costs
+at most $|C_U|$ choices. Charge these choices to the centered
+matrices just obtained. A centered matrix of rank $j$ receives
+charges through at most $\gb{n-j}{i}$ parents. The Gaussian bounds
+$q^{a(b-a)}\le\gb{b}{a}\le4q^{a(b-a)}$ give
+\[
+       \gb{n-j}{i}/\gb{k}{i}\le4q^{i(h-j)}\le4q^T .
+\]
+Sum over the $k$ possible levels. There is no sum over children
+and no need for compatibility of their chosen spaces $D$.
+\end{proof}
+
+\begin{corollary}\label{c:cliff}
+Suppose $k>0$ and $B_h(Z)>4k q^{m+h+T+u}B_h(0)$, $u>0$. For a uniform
+success and its flag, except on mass $q^{-u}$ we have $i>0$,
+$r(V)<h-T/i$ and, if $T\ge i$, with $w=\lfloor T/i\rfloor$,
+\[
+        r(D_w(U,V))<h,\qquad
+        1\le\dim C_U/D_w(U,V)\le m.
+\]
+In the latter case every matrix outside $D_w(U,V)$ in $C_U$ has rank greater than
+$w$, even after adding any member of $D_w(U,V)$. The quotient is
+detected by evaluation on one vector modulo the values of the small
+changes. The assertions hold simultaneously in both orientations
+with the sum of the two exceptional probabilities when the
+respective hypotheses hold.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{t:edge} and evaluate at any vector extending
+$U$ to $V$. The kernel of evaluation on $C_U$ is $C_V$.
+The small changes belong to $D_w$ by definition.
+\end{proof}
+
+\section{From a graph to a module}
+For any $p$ take maps $R_i:X_1\to Y_1$, $S_i:X_2\to Y_2$,
+$Z_i:X_1\to Y_2$ over $\F_q$. Take $M$ with arrows
+$(x,v)\mapsto(R_ix,Z_ix+S_iv)$ killing the bottom, and $M_0$
+with $Z_i=0$. Write $N=\dim M$, and
+$L_{b,d}=\sum_{e\le d}q^{-b(d-e)} S_{b,e}$ where $S_{b,e}$
+counts $e$-dimensional submodules generated by at most $b$ elements.
+For top projection $P\le X_1$ and intersection $J\le X_2$ put
+\[
+ K=\ker(R:P^p\to Y_1),\quad W=Y_2/S(J^p),\quad
+ C=\{S f^{\oplus p}|_K:f:P\to X_2/J\}\subseteq\Hom(K,W).
+\]
+Here $R,S$ are the combined rows, with the induced row understood
+on the quotient. The top plane is a graph modulo $J$. Its joint
+image dimension is
+$\dim R(P^p)+\dim S(J^p)+\rk(Z|_K+S f^{\oplus p}|_K)$
+by projecting to $Y_1$.
+\begin{corollary}\label{c:module}
+If in every such graph and at every nonautomatic cutoff some
+orientation satisfies the tests of Theorem~\ref{t:edge} on at
+least a fraction $q^{-O_p(N)}$ of the success and flag pairs
+with $T=O_p(N)$, then simultaneously for all budgets
+$L_{b,d}(M)\le q^{O_p(N)}L_{b,d}(M_0)$.
+It suffices that in either orientation every restriction $C_U$
+is generated by matrices of bounded rank. The latter test
+is independent of the cross maps.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{t:edge} compares cumulative top-plane counts at
+fixed dimension and image cutoff after summation over $P,J$.
+If $r(0)\le h$ all centered parameters pass. For a top $t$-plane
+of image size $s$, the price is
+\[
+ \sum_{0\le z\le\min(y-s,b-t,d-t-s)}
+ \gb{y-s}{z}q^{t(y-s-z)+b(t+s+z-d)},\qquad y=\dim Y_1+\dim Y_2 .
+\]
+Indeed choose the extra bottom and a graph to its quotient.
+The price decreases weakly in $s$ by the summation argument
+of \cite[Proposition 1.2]{blocks}. Summation by parts proves
+the assertion.
+\end{proof}
+\section{Allow an error on the marked space}\label{s:error}
+
+For a crossing edge $U<V$, fix any $A\in C_U$ with $\rk A>h$.
+Consider a sequence
+\begin{equation}\label{e:path}
+  0=A_0,A_1,\ldots,A_l=A\quad\text{in } C,\qquad
+  \rk(A_j-A_{j-1})\le a,\quad \rk(A_j|_U)\le c .
+\end{equation}
+Only one witness and one path are needed at a parent. Even the
+intermediate matrices need not lie in $C_U$. We take $a\ge1$ and
+$c\ge0$ integral. There is no charge for path length.
+
+\begin{theorem}\label{t:path}
+With $r(0)>h$, the sum over successes of the probability that
+their crossing admits \eqref{e:path} is at most
+\[
+          16 k q^{m+h+ka+nc} B_h(0).
+\]
+One may require just that $C_V+\langle A\rangle$ have maximum
+rank above $h$. The same bound compares two families of matrices
+in place of $Z+C$ and $C$ whenever, for each $U$, the first has
+at most $|C_U|$ members killing $U$, with multiplicities normalized
+alike. In this version the flags are taken in kernels of members
+of the first family.
+\end{theorem}
+\begin{proof}
+At each relevant parent choose one edge and path. The maximum
+ranks of $C_V+\langle A_j\rangle$ change by at most $a$ between
+successive steps, by retaining the same scalar and the same
+element of $C_V$. They start at most $h$ and end above it.
+Just before the first excess the maximum $b$ lies in $[h-a,h]$.
+This space has size at least $q^{-m}|C_U|$, and every matrix
+in it has rank at most $c$ on $U$. Lemma~\ref{l:dense} supplies
+at least $q^{-m-h}|C_U|$ centered matrices of rank $b$.
+
+Fix such a matrix. For $i=\dim U$ let $z=\min(i,c)$.
+Every candidate parent contains an $(i-z)$-plane in its kernel.
+Thus, relative to $\gb{k}{i}$, the multiplicity is at most
+\[
+ \frac{\gb{n-b}{i-z}\gb{n-i+z}{z}}{\gb{k}{i}}
+ \le16q^{(i-z)(h-b)+z(h+i-z)}\le16q^{ka+nc}.
+\]
+Here $h+i\le n$. Apply the same flag averaging as before.
+\end{proof}
+
+\paragraph{Why an exact restriction can be too severe.}
+Take an irreducible operator $T$ on an $s$-space $E$ and
+$C=\{[f, fT-Tf]: f\in\operatorname{End}(E)\}$. This uses
+just two shared terms. Killing the second copy of $E$ leaves
+the field $\F_q[T]$ in the first block, since a cyclic vector
+determines every commuting map. Killing one more nonzero vector
+from the first copy leaves zero. This is a drop of $s$, with
+no intermediate nonzero rank on the parent. In a cyclic basis,
+the coordinate projections $P_j$ onto the first $j$ positions
+have $\rk[P_j,T]\le2$ by the shift and last column formula.
+For any commuting $f$, the matrices with parameters $P_j f$
+give \eqref{e:path} with $a=c=2$. Thus the arbitrarily large
+drop itself is harmless. In particular a test imposing bounded
+generation at every exact restriction would exclude this case.
+
+\section{Moving the output in stages}\label{s:move}
+Let $S_i:D\to W$, $T_i:K\to X$ be arbitrary for $1\le i\le p$,
+and $\Phi f=\sum_i S_i f T_i$ for unrestricted $f:X\to D$.
+Suppose there are sequences $P_j\in\operatorname{End}(D)$,
+$Q_j\in\operatorname{End}(W)$ from zero to identity such that
+\begin{equation}\label{e:width}
+ \rk(P_j-P_{j-1})\le l,\qquad
+ \dim\sum_i\operatorname{im}(S_iP_j-Q_j S_i)\le c .
+\end{equation}
+Neither idempotence nor nesting is required.
+\begin{corollary}\label{c:move}
+For every $T_i$, shift and cutoff the ratio of the number of
+passing parameters to the centered number is at most
+\[
+ 16(n+1)q^{m+h+(n-h)pl+nc}\qquad (0\le h\le\min(m,n)).
+\]
+One may instead use \eqref{e:width} on the $T_i^*$ and transpose.
+\end{corollary}
+\begin{proof}
+For $A=\Phi f$ take $A_j=\Phi(P_j f)$. Each step has rank at
+most $pl$, and $A_j-Q_j A$ has image in the error space in
+\eqref{e:width}. Apply Theorem~\ref{t:path}, or use ratio at
+most one when all centered parameters pass.
+\end{proof}
+
+\begin{theorem}\label{t:lists}
+In the two-layer comparison of Section 2, assume only
+\eqref{e:width} for the subobject arrows $S_i:X_2\to Y_2$.
+Then at all budgets, all cross maps and arbitrary quotient arrows,
+\[
+            L_{b,d}(M)\le q^{O_p((1+l+c)N)}L_{b,d}(M_0).
+\]
+\end{theorem}
+\begin{proof}
+For a list of $g\le N$ top elements fix its quotient coordinates
+$x:\F_q^g\to X_1$. The combined image rank is the rank of the
+row $R x^{\oplus p}$ plus the rank on its kernel $K$ of
+$Z x^{\oplus p}+ S f^{\oplus p}$, where $f:\F_q^g\to X_2$
+is arbitrary. Thus Corollary~\ref{c:move} with $n\le pN$ compares
+the cumulative image counts for all such lists. Include dependent
+lists. This avoids replacing $S$ by a quotient depending on $J$,
+on which the operators in \eqref{e:width} might not descend.
+
+For completeness, write $F(g,s)$ for this list count at cutoff $s$.
+At length $e\le d$ and minimal generator number $g\le b$, put
+$s=e-g$. A top $t$-plane with exact image $s$ contributes
+$\gb{y-s}{g-t}q^{t(y-e+t)}\le4q^{g(y-e+t)}$ when feasible.
+At least $q^{gt}/4$ lists have this plane as image. Thus the
+contribution at $(e,g)$ is at most $16q^{g(y-e)}F(g,s)$.
+For the reverse bound in the split module, put $u=e-y$.
+Each $t\ge u$ in its list count is paid by the same nominal
+price at image $s$, also at smaller actual images by price
+monotonicity. For $t<u$, the scaled list contribution is at most
+$4q^{t(x_0-t)-g(u-t)}\le4q^{u(x_0-u)}$ where
+$x_0=\dim X_1+\dim X_2$ and $x_0,g\ge u$.
+Every $u$-plane pays at least one at the nominal price.
+Summing as in \cite[Section 2]{groups}, and using
+$q^{-b(d-e)} L_{b,e}\le L_{b,d}$, proves the result.
+\end{proof}
+
+\paragraph{An interior example.}
+On $s$ coordinates let the three subobject maps be $I,J,J^t$,
+with $J$ the forward shift with zero last column. The coordinate
+projections give $l=1,c\le2$. The triple is indecomposable in
+every dimension: any endomorphism uses the same map on both
+vertices and commutes with both shifts. It preserves $\ker J^t$
+and is scalar there, hence on all its successive translates by
+$J$. The slope is one. More generally any fixed number of band
+matrices of bounded bandwidth satisfies the test, in bases of
+one's choice. A bounded number of arbitrary rows or columns
+in each arrow can also be added since a change of rank $r$
+adds at most $2r$ to the error dimension per arrow.
+
+\section{Arbitrary local algebras}\label{s:local}
+Let $\Lambda$ be a unital local algebra of dimension $p$ with
+residue field $\F_q$. For a module $D$ use \eqref{e:width} with
+$S_i$ the actions of a basis and $P_j=Q_j$. In fact the two
+sequences can differ. We keep the common choice for simplicity.
+\begin{theorem}\label{t:local}
+For any filtration, if the graded module admits such a sequence
+then $L_{b,d}(M)\le q^{O_p((1+l+c)N)}L_{b,d}(M_0)$.
+One can exempt the first (quotient) factor, of arbitrary size
+and structure. In particular it suffices to have the same
+bounds on each of the other individual factors, independently
+of their number.
+\end{theorem}
+\begin{proof}
+For $b\ge N$ compare ordinary submodule counts at each length:
+fix intersection and projection and center the affine equations
+for the graph of a lift, then iterate. Suppose $b<N$.
+Use maps $\Lambda^b\to M$ given by lists of $b$ elements.
+Fix the list in the first quotient, with kernel $K\le\Lambda^b$.
+Its image dimension plus the rank of the lift restricted to
+$K$ gives the total length. The possible lifts are a fixed lift
+plus all lists in the remaining submodule. At each $U\le K$,
+requiring vanishing on $U$ gives at most as many solutions as
+for the split remaining factors with zero shift: solve in order
+from quotient to subobject, each successive affine system having
+the same homogeneous part as on its graded piece.
+On the split remaining factors the matrix on $K$ is $\sum S_i f T_i$
+with $T_i$ the coordinate projections using the basis of $\Lambda$.
+Use the last assertion of Theorem~\ref{t:path} with the paths
+of Corollary~\ref{c:move}. There are at most $pb$ columns.
+One can process direct summands one at a time in
+\eqref{e:width}, keeping the others at zero or identity.
+
+Finally each eligible $e$-submodule has between $q^{be}/4$
+and $q^{be}$ generating lists, by reduction modulo the radical
+and the product for full row rank. Sum up through $d$ and divide
+by $q^{bd}$. The zero module case is immediate.
+\end{proof}
+\section{Two obstructions on the same space}\label{s:pair}
+We now extract structure from failure with no condition on the
+diagonals. It involves the actual relations selected by a flag.
+Both inequalities below must hold on the same summand and for
+every balanced decomposition of it.
+
+In the setting of Corollary~\ref{c:move} take a crossing parent
+$U$ and any $f$ with $A=\Phi f\in C_U$ of rank above $h$.
+Write $T$ for the joint column, $S$ for the row, and put
+\[
+   F=f(X),\qquad H=f^{\oplus p}T(U)\le F^p\cap\ker S .
+\]
+On a direct summand $E$ of $F$, with specified complementary
+summand and corresponding projection $P_E$, put
+$H_E=P_E^{\oplus p}H\cap\ker S$ and $\Gamma(B)=S(B^p)$.
+The intersection after projection matters: a projected relation
+need no longer be a relation. For $E=B\oplus D$ put
+\begin{align*}
+ x(B,D)&=\dim(\Gamma(B)\cap\Gamma(D)),\\
+ z(B,D)&=\dim H_E-\dim(H_E\cap B^p)-\dim(H_E\cap D^p).
+\end{align*}
+The second number counts the relations that do not separate into
+the two parts. A cut is balanced if both parts have dimension at
+least $\dim E/3$.
+
+\begin{theorem}\label{t:pair}
+Let $L\ge1$ be integral and $c\ge0$. If the crossing has no
+path \eqref{e:path} with $a=pL$ and error $c$, then for
+\emph{each} such $f$ there is a summand $E$ of dimension $e>L$
+with specified complement such that for every balanced cut
+\begin{equation}\label{e:both}
+       \min(x(B,D),z(B,D))>\frac{ce}{3\dim F}.
+\end{equation}
+Alternatively one can replace the right side by
+$c/(1+\lceil\log_{3/2}(\dim F/L)\rceil)$, possibly at another
+summand. In particular $\dim F>L$.
+\end{theorem}
+\begin{proof}
+If $\dim F\le L$ take the single step $A$. Otherwise recursively
+split $F$ into balanced parts until dimension at most $L$,
+keeping all sibling spaces in the complement on descent.
+At each split choose a cut with the minimum in \eqref{e:both}
+at most the displayed threshold, if one exists. We show that
+completing the tree gives a path.
+
+Order the leaves from left to right. Take $A_j=\Phi(P f)$
+where $P$ projects onto the first $j$ leaves along the remaining
+ones. Each step costs at most $pL$. For a fixed proper prefix
+follow the path to the first omitted leaf, starting with all
+of $H$. On entry to $E$ the retained subspace of $H$ projects
+into $H_E$. This holds at the root. At the cut, impose that
+the projected tuple on the left child has zero output under
+$S$. This costs codimension at most $x$, since on $H_E$ the
+two child outputs are negatives. It also costs at most $z$,
+since both pure subspaces of $H_E$ are killed by this test.
+The right child now has zero output too, proving the entry
+condition for the next node. Each completed left sibling thus
+contributes zero on the final retained space. These siblings
+are precisely the selected prefix. Therefore the rank on $U$
+is at most the total codimension charged down this one path.
+The dimensions along it sum to at most $3\dim F$, and the
+number of internal nodes is at most
+$1+\lceil\log_{3/2}(\dim F/L)\rceil$. Either choice of thresholds
+keeps the total at most $c$. The full prefix has error zero.
+\end{proof}
+
+\begin{corollary}\label{c:failure}
+Fix $p$. If a sequence of weighted comparisons in Section 2
+loses $q^{\Omega(N^2)}$, then in some graph for each sufficiently
+large member there are, in \emph{both} orientations, spaces as
+above with $e=\Omega(N)$ and $\min(x,z)=\Omega(N)$ on every
+balanced cut. They can be found along the flags of the same
+successful matrix. The same conclusion on the subobject side
+holds for a graph of lists in Theorem~\ref{t:lists} and for
+the remaining factors in Theorem~\ref{t:local}.
+\end{corollary}
+\begin{proof}
+By the positive summations in Section 2 a graph at some cutoff
+has at least the asserted ratio. Take $L=c=\lfloor\epsilon N\rfloor$
+with $\epsilon>0$ small in terms of the loss coefficient and $p$.
+Theorem~\ref{t:path} shows that a uniform success and its flag
+admit the indicated path with probability $q^{-\Omega(N^2)}$
+at most. Transpose and use a union bound, drawing both flags
+given the success. Apply Theorem~\ref{t:pair} using $\dim F\le N$
+in these graphs. The list proofs likewise lose at most polynomial
+factors before the comparison of restricted matrices, so the same
+argument applies there in the original orientation.
+\end{proof}
+
+For a loss $q^{Nw}$ with $w\to\infty$ the same proof takes
+$L=c=\lfloor\epsilon w\rfloor$, giving $e> L$ and the two
+quantitative alternatives of Theorem~\ref{t:pair}. There is
+no assertion that this forces linear expansion on linear
+dimensions for a subquadratic loss.
+
+\section{A sharp limitation of the path test}\label{s:limit}
+The error permitted on one particular edge may have to be
+linear even for three arrows. We give a family where one can
+verify this without classifying any indecomposables.
+
+\begin{proposition}
+In arbitrarily large dimensions $s$ over each finite field
+there is a three-term graph with $n=3s,m=s$ and a crossing at
+$h=\lfloor s/2\rfloor$ for which every path \eqref{e:path}
+satisfies $\max(a,c)=\Omega(s)$. Nevertheless all translates
+of this graph compare at every cutoff with loss $q^{O(s)}$.
+\end{proposition}
+\begin{proof}
+Take three maps on an $s$-space $D$ with combined row $S$
+such that, for every $B\le D$ of dimension $b$,
+\[
+ \dim\Gamma(B)\ge b+\eta b(s-b)/s
+\]
+for a fixed $\eta>0$. To see existence, for $0<b<s$ count
+$b$-planes and bound the probability of rank at most
+$r=\lfloor b+\eta b(s-b)/s\rfloor$ on their cubes by choosing
+an $r$-plane containing the image. The exponent is at most
+$b(s-b)-(3b-r)(s-r)\le [1-(2-\eta)(1-\eta)]b(s-b)$
+up to a constant. Take $\eta=1/10$ and sum. The full row is
+onto with probability tending to one, as in
+\cite[Lemma 2.1]{planes}.
+
+Use $K=D^3$, $T$ the identity column, $\Phi f=S f^{\oplus3}$,
+$U=\ker S$ and enlarge $U$ by any one dimension to $V$.
+For $g$ of rank $t$ we have
+\begin{equation}\label{e:exp}
+ \rk(\Phi g|_U)\ge
+ \dim\Gamma(\ker g)+\dim\Gamma(\operatorname{im}g)-s
+ \ge 2\eta t(s-t)/s .
+\end{equation}
+Indeed $g^{\oplus3}U$ has dimension
+$3t-s+\dim\Gamma(\ker g)$ by counting the kernel on $U$,
+and the loss under $S$ there is at most
+$3t-\dim\Gamma(\operatorname{im}g)$. Thus a nonzero $g$
+killing the marked space in this test is invertible, giving
+full output rank. The identity attains it. No such output
+can kill $V$, so this is a crossing. It can occur in a flag
+for the zero shift and zero parameter, since $\dim V\le n-h$.
+
+Along any path to a high matrix the output rank goes from zero
+to $s$. If $a<s/4$, at the first rank at least $s/2$ it is
+less than $3s/4$. Since $t\le\rk\Phi g\le3t$, we have
+$s/6\le t<3s/4$, forcing $c\ge\eta s/12$ by \eqref{e:exp}.
+Conversely rank-one parameter steps always suffice with $c=s$.
+Finally the three output columns for each input basis vector
+form independent variable blocks after a permutation. Reset the
+shift one block at a time. Modulo the span of all other blocks
+one is testing three columns at a rank cutoff between zero and
+three. Mark a kernel of the required dimension and center the
+linear equations, costing at most $q^2+q+1$ per block by the
+Gaussian bound in dimension three. Thus the ratio is at most
+$(q^2+q+1)^s$.
+\end{proof}
+
+This example distinguishes a large drop on a prescribed edge
+from a large loss in the count. It leaves open whether a loss
+superlinear in the logarithm can occur for arbitrary diagonal
+triples. We next quantify how many such obstructions would have to
+coexist for the same shift.
+\section{How much of the obstruction has to persist?}\label{s:robust}
+
+Return to an arbitrary matrix space $C$. The following estimate
+allows the flag to leave the kernel and to depend on the instance.
+For two $i$-planes set $d(U,U')=i-\dim(U\cap U')$.
+
+\begin{theorem}\label{t:tube}
+Fix $r(0)>h$, $a\ge1$ and $c,t\ge0$ integral. For each success
+choose any $k$-plane in its kernel and draw a uniform flag
+$(U_i)_{i=0}^k$ there. Count that success with weight the
+probability that there exists a flag $(U'_i)_{i=0}^k$ in $K$
+with $d(U_i,U'_i)\le t$ at every level whose crossing admits
+\eqref{e:path} with steps $a$ and error $c$. The result is at most
+\[
+               16kq^{m+h+mt+ka+n(c+t)}B_h(0).
+\]
+The perturbed flag may be selected after seeing the whole
+original flag and the successful matrix. Its last space need
+not be killed by any successful matrix.
+\end{theorem}
+\begin{proof}
+For each possible original parent $U_i$ choose just one nearby
+parent $U'_i$ admitting a crossing edge and a path as stated,
+if any exist. The space $C_{U'_i}$ has dimension at least
+$\dim C_{U_i}-mt$, by imposing the extra vanishing conditions
+on a complement to the intersection. By Theorem~\ref{t:path}'s
+construction there are at least $q^{-m-h-mt}|C_{U_i}|$ centered
+witnesses in the rank band of width $a$. They have rank at most
+$c+t$ on the original parent. Apply the multiplicity estimate
+there. In particular we do not pay for the number of nearby
+flags at any level.
+\end{proof}
+
+\begin{corollary}\label{c:packing}
+Suppose $p$ is fixed and the weighted ratio in Section 2 is
+at least $q^{Nw}$ along a sequence with $w\to\infty$.
+There is a single graph and cutoff and a family of
+$q^{\Omega_p(Nw)}$ distinct shifted outputs of rank at most $h$
+with the following properties.
+\begin{enumerate}
+\item The difference of every two has rank greater than $h$.
+\item For each output one can specify a $k$-plane in its kernel
+and an $(m-h)$-plane in its left kernel. In each collection
+the mutual distances exceed $2t$ for $t=\lfloor\epsilon_p w\rfloor$
+and some fixed $\epsilon_p>0$.
+\item For every selected output, except on a fraction
+$q^{-\Omega_p(Nw)}$ of its pairs of flags in these planes,
+\emph{every} pair of flags within distance $t$ level by level
+has the obstruction of Theorem~\ref{t:pair} in both orientations,
+with $L=c=t$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use the graph with ratio at least $q^{Nw}$ from Section 2,
+canceling the common parameter multiplicity. In each orientation
+fix the planes arbitrarily, once per output. Theorem~\ref{t:tube}
+with $a=pt$, $c=t$, and its transpose show that for sufficiently
+small $\epsilon_p$ the exceptional probability in the joint draw
+of an output and flags is at most $q^{-Nw/2}$ for large $N$,
+since $n,m\le pN$. Discard at most a $q^{-Nw/4}$ fraction of
+outputs by Markov. The third conclusion follows on the remainder.
+
+Greedily select an output and discard those at rank distance
+at most $h$ from it, at most $B_h(0)$ choices since the shifts
+cancel. Also discard those whose specified right or left plane
+is within distance $2t$ of the selected one.
+For a fixed right plane the number of outputs killing it is
+at most $B_h(0)$ by centering, since every centered matrix
+killing it qualifies. The same holds on the left. An $i$-plane
+in an $s$-space has at most
+$\gb{i}{z}\gb{s-i+z}{z}\le16 q^{sz}$ neighbors within
+distance $z\le i$, by choosing an $(i-z)$-plane and extending;
+clip $z$ to $i$ when necessary. Thus each selection removes at
+most $(1+32q^{2t\max(m,n)})B_h(0)$ outputs. Decrease
+$\epsilon_p$ if needed. This proves the claimed family size.
+\end{proof}
+
+This conclusion concerns a single shift, including the common
+origin of all differences. A collection of examples obtained by
+changing the shift separately for each hard flag would not meet it.
+The newer coefficient tests \cite[Theorem 1.1]{coeff} also apply
+to this very graph. In either orientation their least slack must
+be $\Omega_p(\sqrt{Nw})$ by the bound $q^{O_p(n+\Delta^2)}$.
+This is an additional necessary condition on the same two tuples.
+\begin{thebibliography}{9}
+\bibitem{blocks} Local algebras research program,
+\emph{Splitting three arrows over one field}, graph-blocks.tex.
+\bibitem{adaptive} Same program, \emph{Choosing the kernel test along a
+flag}, adaptive-kernels.tex, Section 2.
+\bibitem{groups} Same program, grouped-arrows.tex, Section 2.
+\bibitem{planes} Same program, \emph{How many planes have a given joint image?}, random-planes.tex.
+\bibitem{coeff} Same program, coefficient-tests.tex, Sections 1--3.
+\end{thebibliography}
+\end{document}

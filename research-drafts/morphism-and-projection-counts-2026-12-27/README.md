@@ -1,5 +1,7 @@
 # Morphism dimensions, separated maps and joint projections — research drafts (27 December 2026 UTC)
 
+**08:31 UTC continuation:** [Exact three-arrow reductions and local-injection obstruction](CONTINUATION-0831.md). The unrestricted theorem remains open; see the exact residual live-plane estimate.
+
 **06:42 UTC continuation:** [Five further weighted splitting and rank-moment manuscripts](CONTINUATION-0642.md), including their exact finite checker sources and dependency links. The general arbitrary deterministic split remains open.
 
 **Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/e477e5ef536ff17b855ec69dd0a486d8461bc6ed/research-drafts/morphism-and-projection-counts-2026-12-27). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.

@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Splitting three arrows near the real roots},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hom}{Hom}
+\title{Splitting three arrows near the real roots\\
+\large A bounded modification and a flag estimate}
+\author{Local algebras research program}
+\date{26 December 2026}
+% Publication-credit-only addition; original author and acknowledgments retained.
+\AtBeginDocument{%
+  \AddToHookNext{shipout/foreground}{\put(0,-48){\makebox[\paperwidth][c]{\normalfont\sffamily\small Jason Gray and Nick Etz -- Eidetic Arithmetic research programme}}}%
+  \ifdefined\hypersetup\hypersetup{pdfauthor={Jason Gray and Nick Etz (Eidetic Arithmetic research programme); original acknowledgments retained in manuscript}}\fi
+}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a triple of linear maps over a finite field consider splitting
+an extension. One diagonal factor can be arbitrary. In the other,
+allow preprojective and preinjective summands of any sizes and
+multiplicities. If every remaining indecomposable has size
+$O(\sqrt N)$, the logarithm of the weighted submodule count
+drops by at most $O(N)$ at every generator and length cutoff.
+We also allow large summands near either boundary of the imaginary
+cone. A single vector in the bottom can break all large
+preinjectives at once. We control long flags by applying a
+near-full-rank estimate only when the first rectangular estimate fails.
+\end{abstract}
+
+\section{Two deterministic estimates}\label{sec:main}
+Work over $\F_q$. A triple $A$ consists of maps $A_i:X\to Y$,
+$1\le i\le3$. Write $\Gamma P=\sum_i A_iP$ for $P\le X$.
+Its dimensions are $(\dim X,\dim Y)$, its size their sum.
+The top $X$ and bottom $Y$ give a module $M=X\oplus Y$ over
+$\F_q[x_1,x_2,x_3]/(x_1,x_2,x_3)^2$ with arrows zero on $Y$.
+Put $N=\dim M$. Split a pair of compatible flags to get the
+graded module $M_0$. We order factors from quotient to subobject.
+A flag of submodules gives such a pair by projection and
+intersection as in \cite{blocks}. Use
+\begin{align*}
+ H_M(t,s)&=\#\{P\le X:\dim P=t,\ \dim\Gamma P\le s\},\\
+ L_{b,d}(M)&=\sum_{e\le d} q^{-b(d-e)}S_{b,e}(M),
+\end{align*}
+where $S_{b,e}$ counts $e$-dimensional submodules generated
+by at most $b$ elements. All cutoffs are nonnegative integers.
+Logarithms have base $q$ and constants are uniform in the field.
+
+\begin{theorem}\label{thm:flag}
+Distinguish any one graded factor. For the factors before it
+suppose $3\dim X_i-\dim\Gamma_i X_i\le w$ using their own
+top and joint image. For the factors after it suppose
+$\dim\Gamma_i X_i\le w$. Then
+\begin{align*}
+ H_M(t,s)&\le q^{O(N+w^2)}H_{M_0}(t,s),\\
+ L_{b,d}(M)&\le q^{O(N+w^2)}L_{b,d}(M_0).
+\end{align*}
+In particular it suffices that all but one factor have size
+$O(\sqrt N)$ for loss $q^{O(N)}$. In a two-step split it
+suffices that either factor be a direct sum of such small pieces.
+\end{theorem}
+
+For the next statement indecomposability means as a representation
+of the three-arrow Kronecker quiver over the counting field, using
+the two indicated spaces. Put
+\[
+           \lambda=(3+\sqrt5)/2,\qquad \theta=1/\lambda.
+\]
+Call the range $\theta a<b<\lambda a$ for dimensions $(a,b)$
+the imaginary cone. Use the term real for the nonzero
+indecomposables outside it.
+\begin{theorem}\label{thm:real}
+In a two-step split suppose one diagonal factor is a direct sum of
+\begin{enumerate}
+\item arbitrary real indecomposables,
+\item arbitrary triples of size at most $w$, and
+\item indecomposables inside the imaginary cone for which the
+sum of $\min(b-\theta a,a-\theta b)$ is at most a fixed $C$.
+\end{enumerate}
+Any of the three groups may be empty. At all cutoffs
+\[
+               S_{b,d}(M)\le L_{b,d}(M)
+                  \le q^{O_C(N+w^2)} L_{b,d}(M_0).
+\]
+Here the budget $b$ is independent of the dimensions of the
+summands. There is no condition on the opposite factor.
+\end{theorem}
+This includes a single indecomposable within a bounded number of
+dimensions of either boundary, from either side. The total
+dimensions of a decomposable triple cannot certify the summand
+hypothesis by their ratio alone.
+For example a large interior summand can be padded by trivial
+ones to achieve either exterior inequality.
+
+\section{Detaching one end at a time}\label{sec:peel}
+First project each bottom block onto the span of the diagonal
+images in that block, fixing that span. This only increases
+$H_M$ and leaves $H_{M_0}$ unchanged. Use $y$ for the total
+reduced bottom dimension. Every consecutive block subquotient
+now has surjective combined row by triangularity. This remains
+true in direct sum with any already detached factors.
+
+Detach a factor from an end of the remaining interval, keeping
+the distinguished factor inside. All previously detached factors
+are carried on the opposite side in this two-step split. Thus a
+quotient end is the quotient by the remaining lower factors
+together with all detached factors, and a subobject end is
+itself the subobject. This procedure ends at the given split.
+Ignore zero factors, so there are at most $N$ steps.
+
+At one detachment fix projection $P$ to the quotient and
+intersection $J$ with the subobject in the top. Let their
+dimensions be $a,l$, $a+l=t$, their respective image dimensions
+$r_1,r_2$ and the two bottom dimensions $y_1,y_2$. The remaining
+graph condition from \cite[Section 2]{blocks} is
+\begin{equation}\label{eq:graph}
+        \rk\left(Z+\sum S_i f T_i\right)\le h=s-r_1-r_2,
+       \qquad n=3a-r_1,\quad m=y_2-r_2 .
+\end{equation}
+Here $f$ is unrestricted from $P$ to the second top modulo
+$J$, the $T_i$ are the coordinates of the relation kernel of
+dimension $n$ on $P$, and the $S_i$ map to the second bottom
+modulo the images of $J$, of dimension $m$.
+The tuples $T_i$ and $S_i^*$ are jointly injective by the
+kernel inclusion and the surjective row property respectively.
+Only $h\ge0$ matters.
+
+For a quotient end put $u=3\dim X_i-\dim\Gamma_i X_i$, so
+$n\le u$. For a subobject end put $u=\dim\Gamma_i X_i$, so
+$m\le u$. In either case $u\le w$. If either graph dimension
+is zero the split condition is automatic on a contributing
+pair. If the larger is at least $18u$, removing $Z$ costs
+$q^{O(u)}$ by the rectangular case of
+\cite[Theorem 1.1]{few}. After summing these pairs we may
+enlarge to all planes satisfying the same rank cutoff in
+the resulting system, and continue detaching.
+
+For the other pairs both graph dimensions are at most $18w$.
+Use \cite[Theorem 1.1]{near} to remove $Z$ at cost $q^{O(w^2)}$.
+We will pay the entire remaining flag on this part of the
+count at one further cost $q^{O((w+1)^2)}$. The information
+to retain is the projection for a quotient end and the
+intersection for a subobject end.
+
+\subsection{A conditional rank estimate}\label{sec:condition}
+Let $Q$ denote that end, now a direct summand. Use $R$
+for the rest, including earlier detached blocks.
+For a quotient end retain $P$ of dimension $a$ and image
+dimension $r_1$, dropping all other conditions except the
+rank cutoff. A bound on the total rank in this class is
+\[
+                  v=\dim Y_R+r_1,\qquad v-s=m-h\le18w.
+\]
+For a subobject end retain $J$ of dimension $l$ and image
+dimension $r_2$ and use
+\[
+                  v=3(t-l)+r_2,\qquad v-s=n-h\le18w .
+\]
+These equalities use the original pair at the detachment.
+In each case the bound $v$ is determined by the retained data.
+The retained classes stay disjoint through the final split.
+If $v\le s$ the comparison is automatic, since all planes in
+the class pass. Otherwise put $k=v-s>0$.
+
+Through all remaining splittings the moment
+\begin{equation}\label{eq:moment}
+       \sum_{\text{planes in this class}}\gb{v-\dim\Gamma C}k
+\end{equation}
+can only increase. For a retained projection, always put $Q$
+on the quotient side of each subsequent split. The retained
+condition is determined by the projection in that step.
+In the new graph \eqref{eq:graph} we have $v-r_1'-r_2'\ge m'$
+since the quotient image is bounded by the bottom dimension
+outside $Q$ in that quotient plus $r_1$. For a retained
+intersection always put $Q$ on the subobject side instead.
+Then $v-r_1'-r_2'\ge n'$ since the subobject image is at most
+$r_2+3(l'-l)$ for intersection dimension $l'$ at that step.
+The unprimed data here refer to the original detachment.
+Transpose in the former case, and in both cases pad the
+graph domain by zero columns to dimension $v-r_1'-r_2'$.
+For each $k$-plane killed in this padded domain, the equations
+are affine linear and the split equations are homogeneous.
+Sum over marks and pairs to obtain \eqref{eq:moment}.
+
+
+\paragraph{Removing the extra marks at the end.}
+We give the details needed to apply the rank-one change of
+\cite[Section 2]{near} with these retained conditions. On the final
+split, for a retained projection parametrize the planes by
+injective maps
+\[
+         f:\F_q^t\longrightarrow P\oplus X_R
+           \quad\text{with surjective projection onto }P .
+\]
+Use the row of the resulting three arrows on the frame,
+with target $\Gamma_Q P\oplus Y_R$. For a retained intersection
+work modulo $J$ and $\Gamma_Q J$ and take
+\[
+         f:\F_q^{t-l}\longrightarrow X_R\oplus(X_Q/J)
+           \quad\text{with injective projection to }X_R .
+\]
+The rank of the resulting row is now the original rank minus
+$r_2$. Subtract $r_2$ from $s,v$ in this case.
+These are parametrizations with constant multiplicity
+at each fixed retained plane. Write $h_*$ for the adjusted
+cutoff and $C_j$ for the number of admissible frames of row
+rank $j$. The row has the form
+$\Phi f=\sum S_i f T_i$ with the three coordinate projections
+as $T_i$.
+
+The initial count in the class, multiplied by the same frame
+multiplicity, is bounded by the terminal moment. By the Gaussian
+bound and summing a geometric series this is at most
+\[
+       4\sum_{j\le h_*} C_j q^{k(h_*-j)}
+       \le8\max_{j\le h_*} C_j q^{(k+1)(h_*-j)} .
+\]
+We may assume the initial count positive and some admissible
+final rank above $h_*$, since otherwise the comparison is
+automatic. For a maximizing $j$ we claim
+$h_*-j=O(w+1)$.
+
+Here is the specific form of the change from \cite{near}.
+Put $L=3(k+1)+25$. When $h_*-j>21L$, for each $f$ at $j$
+one can choose a subspace $D_f$ of its input space of dimension
+$d_f\le7L$. For independent uniform $u$ in the frame target
+and $\alpha$ in the input dual annihilating $D_f$, at least
+one quarter of the pairs give a successful change
+$f'=f+u\alpha$ in that proof. Success has the following reverse
+bound. If changes are weighted by $q^{d_f}$, the incoming weight
+to a fixed $f'$ is at most $q^{a_*-L+6}$, where $a_*$ is
+the sum of frame input and target dimensions.
+Indeed these are the coefficient gap, escape and reverse
+bounds in \cite[Section 2]{near}, applied to the unrestricted
+row, whose maximum rank exceeds $h_*$. In the reverse bound a
+coefficient $z\in\F_q^3$ forces $\alpha$ to kill a space of
+dimension greater than $d_f+L-3$ determined by $f',z$.
+The estimates after choosing the maximizing $j$ there use
+no relation of $k$ to the matrix sizes, only the given tilt
+and the gap $h_*-j>21L$.
+
+Take $h_*-j>30(L+w+1)$ for a contradiction.
+For a retained projection the frame target exceeds the input
+in dimension by at least $(h_*-j)/3$, since extending the
+frame image to the entire target adds at most three dimensions
+per added vector and some frame exceeds the cutoff.
+Also every rank in this class lies between $r_1$ and
+$r_1+3(t-a)+w$, by \eqref{eq:graph} on $Q\oplus R$,
+since the relations on $P$ have dimension at most $w$.
+Thus $t-a>d_f+5$. Injectivity persists if $u$ is outside
+the frame image. Surjectivity onto $P$ persists if $\alpha$
+does not vanish on the kernel of the old projection to $P$,
+since that kernel can then be used to adjust every preimage.
+Each exception costs probability at most $q^{-5}$, even under
+the conditioning on $D_f$.
+
+For a retained intersection, every adjusted rank is at most
+$j+3(\dim X_R-t+l)+w$: extend the projected image to $X_R$
+and allow the entire remaining bottom of $Q$. Thus
+$\dim X_R-t+l>5$ since some rank exceeds $h_*$. The projection
+of $u$ to $X_R$ is outside the old projected image except with
+probability at most $q^{-5}$, which suffices for injectivity.
+In either case at least an eighth of all conditioned pairs
+give admissible successful changes. Each new rank $j'$ differs
+by at most three from $j$, so $j'\le h_*$ and
+$C_{j'}\le C_jq^{3(k+1)}$. Comparing the outgoing weight
+at least $C_j q^{a_*}/8$ with the incoming bound would imply
+$1\le56q^{3(k+1)+6-L}<1$. This proves the claim.
+
+It follows that the terminal moment is covered by the final
+count up to $q^{O((w+1)^2)}$, since $k\le18w$.
+This proves the required conditional comparison.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:flag}]
+At each detachment there is a continuing part at cost $q^{O(u)}$
+and at most one terminal estimate after summing the disjoint
+retained classes. The widths $u$ along the continuing path sum
+to at most $3N$. There are at most $N+1$ stopping positions
+and the quadratic loss occurs only once on each path.
+This proves the $H$ assertion for $N>0$. Dimension zero is
+immediate. Pass to $L$ by \cite[Proposition 1.2]{blocks}
+using the original bottom dimension. For a diagonal factor
+which is a direct sum of size at most $w$ pieces, refine
+its part of the flag by those summands. Each relevant
+width is then at most $3w$, and the final direct sum is
+unchanged.
+\end{proof}
+
+\section{Reflection and the real summands}\label{sec:reflection}
+Put $u_0=0,u_1=1,u_{i+1}=3u_i-u_{i-1}$, so
+$u_i=(\lambda^i-\lambda^{-i})/\sqrt5$.
+We recall elementary facts about the three-arrow representation.
+A subobject consists of a pair of subspaces respected by all
+three maps. A morphism is a pair of linear maps intertwining
+all three arrows. Every object is a direct sum of indecomposables
+by descent on dimension.
+
+For a triple of dimensions $(a,b)$ with injective joint column
+$X\to Y^3$, identify $X$ with its image. Reflection replaces
+the triple by the three coordinate inclusions of $Y$ followed
+by projection to $Y^3/X$, of dimensions $(b,3b-a)$.
+The new combined row is onto. The inverse operation for an onto
+row is to take its kernel with the three coordinate projections.
+These operations preserve morphisms in both directions.
+Indeed for a morphism the cube of the bottom map sends the old
+column space into the new one and induces the map on quotients.
+Conversely the cube of the source map of a morphism of rows
+sends kernel into kernel, giving the morphism before reflection.
+These operations are inverse up to the natural identifications.
+They preserve direct sums and indecomposability, since column
+injectivity and row surjectivity pass to direct summands.
+
+Start at $I_0$ of dimensions $(1,0)$ and take successive
+inverse reflections to get $I_i$ of dimensions $(u_{i+1},u_i)$.
+The iteration is possible because an indecomposable without
+surjective row is the simple $(0,1)$, by splitting off a
+complement of the row image. Likewise an indecomposable with
+noninjective column is $I_0$.
+Every indecomposable with $a>\lambda b$ is an $I_i$.
+Unless at $I_0$, reflection reduces the source dimension and
+preserves the inequality since
+$b-\lambda(3b-a)=\lambda(a-\lambda b)$.
+Transposition interchanges source and target dimensions, giving
+the other real family. These are the preinjectives and
+preprojectives in the indicated orientation.
+
+\begin{lemma}\label{lem:maps}
+The following statements hold over every finite field.
+\begin{enumerate}
+\item A nonzero map $I_j\to X$ with $X$ indecomposable
+requires $X\simeq I_i$ with $i\le j$. Every quotient of a sum
+of $I_j$ is a sum of such objects. Every nonzero map
+$I_j\to I_i$ is onto at both vertices, and
+\[
+       \dim\Hom(I_j,I_i)=
+           \begin{cases}u_{j-i+1}&j\ge i,\\0&j<i.\end{cases}
+\]
+\item An object $X$ of dimensions $(a,b)$ has no $I_j$
+summand if and only if every subobject of dimensions $(x,y)$
+has $y\ge\theta x$. In this case for $i\ge1$
+\[
+      \dim\Hom(X,I_i)=bu_i-au_{i-1}
+                      =(b-\theta a)u_i+a\lambda^{-i}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion reflect both objects until reaching an
+$I_0$. A map from $I_0$ can only land in the joint kernel,
+giving the assertion also in the base case.
+Every indecomposable summand of a quotient of a sum of $I_j$
+receives a nonzero map from some summand, so is of this form.
+In the image of a nonzero map to $I_i$, each summand is
+therefore some $I_h$ admitting an injection into $I_i$.
+It must have $h\ge i$ by the map condition and $h\le i$
+by dimensions. Thus the map is onto. Reflecting $i$ times
+for $j\ge i$ gives the first dimension formula since a map
+to $I_0$ is an arbitrary functional on the source.
+
+If $X$ has no $I_j$ summand it cannot receive a nonzero map
+from any $I_j$. Thus every indecomposable summand of every
+subobject has slope at least $\theta$ or source zero.
+The converse follows by taking a summand itself.
+Such an $X$ can be reflected repeatedly, still with no $I_j$
+summand, since a summand of this form after reflection would
+pull back to $I_{j+1}$. Reflect $i$ times and use the recurrence
+for the resulting source dimension together with
+$\theta u_i-u_{i-1}=\lambda^{-i}$.
+\end{proof}
+
+\paragraph{One vector for the whole sum.}
+Let $Q$ be a direct sum of arbitrary $I_j$ with total size
+at most $N$. Choose $i\ge1$ with
+$\lambda^i\asymp\sqrt N$ and sufficiently large leading
+constant. For $j\ge i$ we have
+$u_{j-i+1}\le C_0\lambda^{-i}(u_{j+1}+u_j)$ for an absolute
+$C_0$ by the explicit formula, so
+\[
+           \dim\Hom(Q,I_i)\le C_0N/\lambda^i<u_i
+\]
+where the constant is chosen so the upper bound itself
+is less than $u_i$. Every nonzero such map is onto on the
+bottom, since it is nonzero on some summand. A uniform vector
+in the bottom is killed by some nonzero map with probability
+at most $q^{\dim\Hom(Q,I_i)-u_i}<1$. Quotient by the span of
+a vector avoiding all these kernels. If there are no maps
+to avoid we need no change. The quotient is still a sum of
+$I_j$ and now has no map to $I_i$. Hence all its summands
+have $j<i$, so size $O(\sqrt N)$.
+In particular a separate modification for each large summand
+is unnecessary.
+
+\section{A bounded distance inside the cone}\label{sec:boundary}
+The one-vector argument used surjectivity for all nonzero maps.
+Near the boundary, many maps can have small images.
+We next bound just the maps that detect a smallest surviving
+quotient.
+
+\begin{lemma}\label{lem:bounded}
+Suppose $Q$ of dimensions $(a,b)$, $a+b\le N$, has no
+$I_j$ summand and $b-\theta a\le C$. There is a subspace of
+the bottom of dimension $O_C(1)$ such that quotienting by it
+leaves a direct sum of $I_j$ of sizes $O(\sqrt N)$.
+\end{lemma}
+\begin{proof}
+Assume $N\ge1$. Choose $i\ge1$ with $\lambda^i\asymp\sqrt N$.
+Draw $s$ independent uniform bottom vectors, allowing repetition,
+and let $Q'$ be the quotient by their span.
+By Lemma~\ref{lem:maps} the probability of a morphism
+$Q'\to I_i$ onto on the bottom is at most
+\begin{equation}\label{eq:onto}
+              q^{C u_i+a\lambda^{-i}-s u_i}.
+\end{equation}
+
+Consider the event that $Q'$ has a nonzero quotient with
+no $I_j$ summand and with bottom dimension at most $u_i$.
+If this happens take the least such dimension $r$ and
+a corresponding quotient $X$. We have $r\ge1$ and
+$\dim(\text{top of }X)\le\lambda r$.
+Take the least $j\ge1$ with $u_j\ge r$, so $r\le u_j\le3r$.
+There is a nonzero map $X\to I_j$ by the second Hom formula.
+If its image is proper, the image has no $I_h$ summand,
+since an injection $I_h\to I_j$ would be onto.
+By minimality of $r$, the bottom rank is therefore at least $r$,
+which holds also for an onto map. Composing gives a map
+$Q\to I_j$ of bottom rank at least $r$ killing the chosen vectors.
+
+\paragraph{A smaller space of tests.}
+There is an absolute $c>0$ such that every nonzero subobject
+of $X$ of dimensions $(x,y)$ has
+\[
+                   \gamma x-y<0,\qquad \gamma=\theta+c/r^2 .
+\]
+Indeed $y/x>\theta$ when $x>0$, since $\theta$ is irrational,
+and $x\le\lambda r$. The nonzero integral value of
+$y^2-3xy+x^2$ gives $|y/x-\theta|\gg1/x^2$
+for fractions within one of $\theta$ by factoring the quadratic.
+The cases $x=0$ or larger distance are immediate.
+
+In $Q$ choose a subobject $P$ maximizing
+$\gamma\dim(\text{top})-\dim(\text{bottom})$.
+All morphisms $Q\to X$ kill $P$. Otherwise the nonzero image
+of $P$ has strictly negative value and the kernel on $P$
+has larger value than $P$. Every subobject of $Q/P$ has
+nonpositive value, by lifting it to $Q$.
+In particular $Q/P$ has no $I_h$ summand. Its dimensions
+$(a',b')$ satisfy
+\[
+      (c/r^2)a'\le b'-\theta a'\le b-\theta a\le C
+\]
+by the subobject condition on $P$. Thus $a'\le Cr^2/c$ and
+\[
+              \dim\Hom(Q/P,I_j)
+                \le C u_j+(Cr^2/c)\lambda^{-j}\le C_1 r
+\]
+for a constant $C_1$ depending only on $C$. Both $j$ and $P$
+can be fixed from $Q,r$ before the random vectors are drawn.
+Every composite just constructed factors through $Q/P$.
+The probability for this $r$ is at most $q^{(C_1-s)r}$.
+
+Choose $s=O_C(1)$ sufficiently large that the sum of these
+bounds for $r\ge1$, plus \eqref{eq:onto}, is less than one.
+Here $a\lambda^{-i}=O(u_i)$. On the resulting good choice
+there is no nonzero map $Q'\to I_i$: a proper nonzero image
+would be a nonzero quotient with no $I_j$ summand and bottom
+dimension at most $u_i$. Decompose $Q'$ into indecomposables.
+By Lemma~\ref{lem:maps} both an $I_j$ with $j\ge i$ and any
+other kind of indecomposable would give a nonzero map to $I_i$.
+Only the claimed small summands remain.
+\end{proof}
+
+\section{Passing back through a change of bounded rank}\label{sec:perturb}
+\begin{lemma}\label{lem:perturb}
+If two triples of the same dimensions have joint image
+dimensions differing by at most $e\ge1$ on every top plane,
+their $L_{b,d}$ are within a factor $q^{O(eN)}$ of each
+other for $b\le N$.
+\end{lemma}
+\begin{proof}
+Assume $N>0$ and let $y$ be the bottom dimension.
+A $t$-plane of rank $r$ contributes for each
+$0\le z\le\min(y-r,b-t,d-t-r)$ the term
+\[
+             \gb{y-r}z q^{t(y-r-z)+b(t+r+z-d)}
+\]
+by choosing the bottom intersection and a lift.
+Choose a subplane of dimension $t'=(t-e)_+$.
+Price it in the other system at the nominal rank
+$r'=\min(y,r+e)$ if $t\ge e$, or $r'=0$ otherwise.
+Its actual rank is no larger. Set $z'=\min(z,y-r')$.
+Then $t'+r'+z'\le d$ and $t'+z'\le b$. All three indices
+changed by $O(e)$, using $r\le3t$ when $t<e$.
+Thus the two log terms differ by $O(eN)$ using Gaussian
+bounds. The entire price of the new plane covers its nominal
+term by \cite[Proposition 1.2 and proof]{blocks}.
+Each subplane has at most $4q^{eN}$ preimages at each
+original size. Sum over polynomially many sizes and interchange
+the systems.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real}]
+Apply the one-vector argument of Section~\ref{sec:reflection}
+to the whole preinjective part, and its transpose to the
+preprojective part. In group 3 collect the summands on which
+$b-\theta a$ is the smaller distance into one direct sum.
+Apply Lemma~\ref{lem:bounded} to this sum, and the transposed
+argument to the remaining summands of that group.
+A bottom quotient of dimension loss $s$ can be realized on
+the same spaces by projecting to a complement and restoring
+$s$ unused bottom dimensions. The joint row changes by rank
+at most $s$. For a transposed operation the joint column changes
+by rank at most $s$, hence the row by at most $3s$.
+These changes to the specified diagonal block modify the
+image dimension on every plane by $O_C(1)$, both before and
+after splitting, leaving the off-diagonal maps fixed.
+
+The modified diagonal factor is a direct sum of pieces of
+sizes $O(w+\sqrt N)$. Apply Theorem~\ref{thm:flag} and then
+Lemma~\ref{lem:perturb} on both sides for $b\le N$.
+For $b>N$ there is no generator restriction, and splitting
+increases the ordinary count at each length: at fixed
+intersection and projection as submodules the lift satisfies
+affine linear equations which become homogeneous after
+splitting. This finishes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{blocks} Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/graph-blocks.tex}
+{\emph{Splitting three arrows over one field}}, 2026.
+\bibitem{few} Same program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/few-terms.tex}
+{\emph{Two terms and a rectangular third term}}, 2026.
+\bibitem{near} Same program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/near-full.tex}
+{\emph{A comparison depending only on the rank deficit}}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,657 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={The third arrow and the ground field},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[3]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{#3}}
+\newcommand{\DL}{\mathcal D}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\End}{End}
+\title{The third arrow and the ground field\\
+\large When geometric dimension ceases to predict a weighted count}
+\author{Local algebras research program}
+\date{26 December 2026}
+% Publication-credit-only addition; original author and acknowledgments retained.
+\AtBeginDocument{%
+  \AddToHookNext{shipout/foreground}{\put(0,-48){\makebox[\paperwidth][c]{\normalfont\sffamily\small Jason Gray and Nick Etz -- Eidetic Arithmetic research programme}}}%
+  \ifdefined\hypersetup\hypersetup{pdfauthor={Jason Gray and Nick Etz (Eidetic Arithmetic research programme); original acknowledgments retained in manuscript}}\fi
+}
+\begin{document}
+\maketitle
+\begin{abstract}
+Count submodules with a generator budget and a length cutoff,
+charging the generator budget for each lost dimension in the
+logarithm. For radical square zero, geometric dimension predicts
+this count to linear error with two arrows. With three arrows
+the error can be quadratic, even without a trivial summand.
+Both orders are sharp at fixed field. One source of the gap is
+a pair of maps on a quadratic extension. After restriction of
+scalars, with high probability they expand all subspaces up to
+half dimension with coefficient arbitrarily close to
+$(3-\sqrt5)/2$. After extending back, a whole half of the
+space is invariant. To prove expansion we count both flags over
+the ground field and their spans over the extension.
+\end{abstract}
+
+\section{Two different comparisons}
+
+Fix $k=\F_q$ and $B_r=k[x_1,\ldots,x_r]/(x_1,\ldots,x_r)^2$.
+Let $M$ be a module of dimension $N$. Write $S_{b,e}$ for the
+number of submodules of dimension $e$ with at most $b$ generators
+and $D_{b,e}$ for the dimension of that locus over $\bar k$.
+For nonnegative integers $b,d$ put
+\begin{equation}\label{eq:two}
+ L_{b,d}=\sum_{e\le d}q^{-b(d-e)}S_{b,e},\qquad
+ \DL_{b,d}=\max_{e\le d}\{D_{b,e}-b(d-e)\}.
+\end{equation}
+An empty stratum has dimension $-\infty$. Both statistics
+include the zero module. These weights arise from the geometry
+of generating tuples \cite{span}.
+
+\begin{theorem}\label{thm:gap}
+For every $B_2$-module,
+\[
+              -10N\ \le\ \DL_{b,d}-\log_q L_{b,d}\ \le\ 22N .
+\]
+At each fixed $q$ the right side must have linear order along
+a sequence of examples. For $B_3$ there are sequences at each
+fixed $q$ with
+\[
+                 \DL_{b,d}-\log_q L_{b,d}=\Omega(N^2).
+\]
+One may require the images of the arrows to span the whole
+common kernel, so that no trivial direct summand is present.
+\end{theorem}
+
+The three-arrow examples work for every $r\ge3$ by making the
+remaining arrows zero. Quadratic order is the largest possible.
+Indeed if $d$ exceeds $N$ we may replace $d$ by $N$, removing
+the common term $-b(d-N)$ in both quantities. If $b\le N$
+the zero module bounds the remainder below by $-N^2$. If
+$b>N$ there is a submodule of each dimension by a composition
+series. The upper bounds follow from Grassmannians.
+
+The question whether $\log_q L_{b,d}$ can decrease by more
+than $O(N)$ on splitting a filtration over the \emph{same}
+finite field is distinct. For two arrows \cite[Corollary~1.2]{two}
+answers it. The three-arrow counterexample here changes fields
+and leaves that question open. The one-sided comparison for
+the unweighted count over all lengths in \cite[Section~2]{cap}
+is compatible with both results.
+
+\section{Two arrows and the missing dimension}
+
+Write a module as top $V$ and bottom $W$, the latter the
+common kernel, with $x=\dim V,\ y=\dim W,\ x+y=N$.
+A projected plane $C\le V$ of dimension $t$ has image sum
+of dimension $s$ in $W$. A submodule projecting to $C$
+has bottom intersection of dimension $s+a$ for some $a\ge0$.
+At fixed $C$ and $a$ we have
+\begin{equation}\label{eq:fib}
+ \begin{split}
+  e&=t+s+a,\qquad \mu=t+a,\qquad
+  G(t,s,a)=\gb{y-s}{a}{q}q^{t(y-s-a)},\\
+  F(t,s,a)&=(t+a)(y-s-a),\qquad q^F\le G\le 4q^F .
+ \end{split}
+\end{equation}
+Here $\mu$ is the generator number, $G$ the count and $F$ the
+fiber dimension. Choose the intersection modulo the images and
+then a graph into the remaining bottom, using the standard
+Gaussian bounds \cite[Section~6]{span}. The formulas hold for
+any number of arrows. We will use the following consequence
+of \cite[Section~7]{two}: whenever $s'\le s$ and $\mu\le b$,
+\begin{equation}\label{eq:move}
+ a'=a+\min(s-s',b-t-a),\qquad e'=t+s'+a'\le e,\qquad
+ G(t,s',a')\ge q^{b(e-e')}G(t,s,a).
+\end{equation}
+Indeed any new direction in the bottom first uses a spare
+generator. After that the two graph choices gain a factor
+$q^b$ per dimension. This numerical inequality requires only
+feasible sizes in \eqref{eq:fib}, even if no plane at height
+$s$ occurs for that $t$.
+
+\begin{proof}[Proof of the two-arrow inequalities]
+Let $D(t,s)$ be the geometric dimension of the projected planes
+of dimension $t$ with image dimension at most $s$. By
+\cite[Theorem~1.1]{two} their number is at most $q^{D(t,s)+5N}$.
+Take an admissible triple $t,s,a$. A largest stratum in this
+cumulative locus may have a smaller exact image size $s'$.
+Use \eqref{eq:move} in dimensions, or repeat its graph proof
+over $\bar k$. That gives
+\[
+                 D(t,s)+F(t,s,a)-b(d-e)\le\DL_{b,d}.
+\]
+The numerical count for this triple is therefore at most
+$4q^{\DL_{b,d}+5N}$. Sum over at most $(N+1)^3$ triples.
+For $N\ge1$ this gives the claimed $10N$. The zero space
+is immediate.
+
+Conversely choose $t,s,a$ realizing $\DL_{b,d}$ and write $D_0$
+for the dimension of the corresponding exact projected stratum.
+If $t=0$ the fiber count suffices. If $s+a=y$ then $F=0$
+and every rational $t$-plane with full bottom has length $t+y$.
+Here we must still check the generator budget, since a smaller
+image can increase $\mu$. We treat the full bottom separately
+only when $b\ge N$, in which case all these planes qualify and
+their number is at least $q^{D_0}$.
+
+For $t>0$ take hyperplanes in the given geometric planes.
+Their images have dimension at most $s$, and any hyperplane
+determines its original plane up to at most $x-t$ dimensions
+of choices. Thus
+\[
+                        D(t-1,s)\ge D_0-x .
+\]
+The generic nullity boundary of \cite[Theorem~1.1]{two} is
+$t-1-c$, where $c$ is the generic kernel dimension
+of the pencil. Since $s\ge t-c$, there are at least
+$q^{D_0-x-20N}$ rational $(t-1)$-planes with image at most $s$.
+
+When $s+a<y$, start the fiber calculation at $(t-1,s,a+1)$.
+Length and generator number are unchanged, and $F$ drops by
+$t+a\le N$. Apply \eqref{eq:move} at the actual image size
+of each plane. When $s+a=y$ and $b<N$, start instead at
+$(t-1,s,a)$, losing one dimension of length at cost $b<N$
+and no fiber dimension. Apply \eqref{eq:move} again. Distinct
+projections give disjoint families. The total loss is at most
+$22N$, including at the boundary.
+\end{proof}
+
+\paragraph{Sharpness.}
+Use the split module from \cite[Section~6]{span}. Its top is
+two copies of $k[z]/(p)$ for $p$ irreducible of degree $n\ge3$,
+its arrows are $1,T$ with $T$ multiplication by $z$ into a
+second copy of this top, and its bottom has dimension $34n$
+including trivial summands. Take $b=8n$, $d=9n+1$, $N=36n$.
+Writing $P=b(26n-1)$, the denominator calculation there gives
+\[
+                      \log_q L_{b,d}=P+n+O_q(1).
+\]
+Over the closure there are $n$ distinct eigenspaces of dimension
+two. Take a line in the first and quotient it out. In the
+quotient, a vector nonzero in each eigenspace has $n$ independent
+successive powers under $T$, starting at power zero. Its first
+$n-1$ terms span a plane of growth one, with zero invariant
+part. The start is unique up to a scalar for that plane by
+\cite[Lemma~3.1]{reg}. Pull back through the quotient. The
+chosen line is the entire invariant part and can be recovered.
+Thus the family at $t=n,s=n+1$ has dimension
+$1+(2n-1)-1=2n-1$. With $a=7n$ the fiber adds $P$ at length
+$d$, proving a gap of at least $n-O_q(1)$.
+
+\section{Expansion that disappears over a quadratic extension}
+
+Let $K=\F_{q^2}$, $V=K^m$ and view $V$ as a $2m$-dimensional
+$k$-space. Choose two independent uniform $K$-linear endomorphisms
+$T,S$. Set
+\[
+ \tau=\frac{3-\sqrt5}{2},\qquad
+ \phi=\frac{1+\sqrt5}{2},\qquad \rho=\frac1{2\phi},\qquad
+ \delta=\tfrac12-\tau>0 .
+\]
+The expansion coefficient of the pair over $k$ is the minimum
+of $(\dim(C+TC+SC)-\dim C)/\dim C$ over $k$-subspaces $C$ with
+$1\le\dim C\le m$.
+
+\begin{theorem}\label{thm:exp}
+For $1\le d\le m$ and $0\le u<\tau d$ integral, the probability
+that some $k$-plane of dimension $d$ has growth at most $u$ is
+\begin{equation}\label{eq:tail}
+ O\left(q^{-2\delta d(m-d)-(2-\tau)d(\tau d-u)/2}\right)
+\end{equation}
+with an absolute constant. In particular the coefficient is
+at least $\tau-\eta$ with probability tending to one for every
+fixed $\eta>0$. It is at least $\tau$ with probability tending
+to one along $m\{\tau m\}\to\infty$, where braces denote
+fractional part. Yet after extending scalars from $k$ to $K$
+there is always an invariant plane of dimension $m$.
+\end{theorem}
+
+The value $\tau$ is the two-operator uniform threshold over
+algebraically closed fields \cite[Theorem~1.1]{Reineke}.
+Jezernik and Reineke \cite[Theorems 3.3 and 3.4]{JR} give
+finite-field expansion results for unrestricted random matrices.
+Here the matrices have a prescribed quadratic field in their
+common centralizer. Their entries as $k$-matrices are highly
+dependent. Testing only $K$-subspaces misses most of the
+$k$-planes. The arithmetic qualification at $\tau$ matters.
+At $m=2F_{2j}$, with $F_i$ the Fibonacci numbers, the failure
+probability at $\tau$ stays bounded away from zero for fixed
+$q$, by \cite[Theorem~3.7]{JR} over $K$. A failing $K$-plane
+is still a failing $k$-plane, with both dimensions doubled.
+
+\subsection{Two counts of the same bad event}
+
+Fix $C\subset D$ of $k$-dimensions $d,d+u$ with $TC,SC\subseteq D$.
+We are bounding the probability that such a flag exists. For a
+$k$-space $U$ write $KU$ for its $K$-span and $U_0$ for its
+largest $K$-subspace. For any $\alpha\in K\setminus k$,
+\[
+ U_0=U\cap\alpha^{-1}U,\qquad
+                 \dim_K KU=\dim_k U-\dim_K U_0 .
+\]
+Indeed $K$ has basis $1,\alpha$. Put
+\[
+ a=\dim_K C_0,\quad l=\dim_K D_0-u,\quad z=m-d .
+\]
+Then $KC,KD$ have codimensions $z+a,z+l$ over $K$,
+$0\le a\le d/2$, $l\le a$ and $l\ge a-u$.
+The integer $l$ may be negative.
+
+The number of flags for given $d,u,a,l$ is at most
+\begin{equation}\label{eq:flag}
+ \gb{m}{a}{q^2}
+ \gb{2m-2a}{d-2a}{q}
+ \gb{z+a}{z+l}{q^2}
+ \gb{d-2l}{u}{q}.
+\end{equation}
+Choose $C_0$, then $C$ modulo it. Once $C$ has the required
+type, choose $KD$ above $KC$, then $D/C$ inside $KD/C$.
+For one operator the condition $TC\subseteq D$ costs
+\begin{align*}
+        2a(m-u-l)+(d-2a)(2m-d-u)
+        &=d(2m-d-u)-2a(z+l)
+\end{align*}
+linear conditions over $k$. The images of a $K$-basis of $C_0$
+must go into $D_0$. Complete that basis to a $K$-basis of $KC$
+by $d-2a$ vectors in $C$. Their images must go into $D$, and
+these conditions suffice since together with $C_0$ the added
+vectors span $C$ over $k$.
+
+Multiply \eqref{eq:flag} by the probability for both operators,
+and use the Gaussian bounds. The result is $O(q^F)$ with
+\begin{equation}\label{eq:exponentsF}
+ \begin{split}
+ F={}&-d^2+3du-u^2+2(-a^2+3al-l^2-ul)\\
+     &\hspace{18mm}-2z(d-2a+l).
+ \end{split}
+\end{equation}
+There is a second necessary event. The $K$-flag $KC\subset KD$
+must itself satisfy $T(KC),S(KC)\subseteq KD$. Count just
+these flags over $K$, forgetting all the possible refinements
+over $k$. The bound is $O(q^{2G})$ with
+\begin{equation}\label{eq:exponentsG}
+ \begin{split}
+ G&=(z+a)(d-a)+(a-l)(z+l)-2(d-a)(z+l)\\
+  &=a(d-a)-(2d-3a+l)l-z(d-2a+l).
+ \end{split}
+\end{equation}
+The probability for this type is bounded by the smaller of
+the two estimates. No independence of these events is needed.
+
+\subsection{Summing the two bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp}]
+Put $J=d-2a+l$, so $J\ge d-a-u\ge\delta d$. First let
+$l\ge0$. Define
+\[
+ H=-a^2+3al-l^2-\tau dl,\qquad
+ G_0=a(d-a)-(2d-3a+l)l,\qquad
+ B=(\tau d-u)((3-\tau)d-u-2l).
+\]
+Then $F=2H-B-2zJ$ and $G=G_0-zJ$ since
+$\tau^2-3\tau+1=0$. Also $u+2l\le d$ because
+$2\dim_K D_0\le d+u$. Thus $B\ge(2-\tau)d(\tau d-u)$.
+Taking the minimum of $F$ and the average of $F$ and $2G$
+gives
+\begin{equation}\label{eq:min}
+ \min(F,2G)\le
+ -2\delta zd-\tfrac12(2-\tau)d(\tau d-u)
+             +2\min\{H,(H+G_0)/2\}.
+\end{equation}
+
+We show that the last term sums at bounded cost in the exponent.
+For $0\le l\le\rho d$ evaluate at $a_*=\phi l$. There
+\[
+ H=G_0=-(2\phi-2)l(\rho d-l).
+\]
+For $a\ge a_*$ the derivative of $H$ in $a$ is nonpositive.
+For $a\le a_*$ the derivative of $H+G_0$ is
+$d-4a+6l\ge0$. Both $H$ and $(H+G_0)/2$ have quadratic term
+$-a^2$. Hence
+\[
+ \min\{H,(H+G_0)/2\}\le
+       -(2\phi-2)l(\rho d-l)-(a-\phi l)^2 .
+\]
+For $l\ge\rho d$ the derivative of $H+G_0$ is positive up to
+$a=d/2$, so
+\[
+                   (H+G_0)/2\le
+                   -l(l-\rho d)-(a-d/2)^2 .
+\]
+The sum of $q$ raised to twice these bounds over integral
+$a,l$ is uniformly bounded. The Gaussian sum in $a$ is bounded
+uniformly in its real center. On $[0,\rho d]$ the product
+$l(\rho d-l)$ is at least the squared distance to the nearer
+endpoint, and above $\rho d$ we use $(l-\rho d)^2$.
+
+If $l<0$, then $z\ge-l$. In \eqref{eq:exponentsF} use
+\[
+ \begin{split}
+  -a^2+3al-l^2-ul-zJ
+  &\le -\delta zd-a^2+al+l(d-u-\delta d)\\
+  &\le -\delta zd-a^2-|l|d/2 .
+ \end{split}
+\]
+The other part of $F$ equals
+$-(\tau d-u)((3-\tau)d-u)$, so this range also sums within
+\eqref{eq:tail}. This proves the tail bound.
+
+For all $d<m$, apply it with $u=\lfloor\tau d\rfloor$.
+The probabilities sum to $o(1)$ since $d(m-d)\ge m-1$.
+At $d=m$ use $\lfloor(\tau-\eta)m\rfloor$ for a fixed
+$0<\eta<\tau$, or $\lfloor\tau m\rfloor$ under the stated
+fractional-part condition. Finally $K\otimes_k K\simeq K\times K$,
+so $V\otimes_k K$ splits into two invariant $m$-planes.
+\end{proof}
+
+An especially simple failure of a geometric lower estimate now
+occurs at any image cutoff between $m$ and $m+\lfloor m/3\rfloor$
+for $m$-planes under the three arrows $(1,T,S)$. With probability
+tending to one, the rational locus is empty throughout this
+interval while the geometric locus is inhabited even at its
+left endpoint. The first arrow is invertible.
+
+\subsection{When the expected number of bad flags is enormous}
+
+The second count can reverse what one might expect from the
+first. Here is a family where the first count is sharp as an
+estimate of the mean and useless as a bound on existence.
+
+Write $C_Q=\prod_{i\ge1}(1-Q^{-i})^{-1}$ for a field size $Q$.
+\begin{prop}\label{prop:rare}
+For $m=d=42h$, $u=16h$, $a=19h$, $l=13h$, let $X$ count
+the flags of this type satisfying $TC,SC\subseteq D$. At fixed
+$q$ as $h\to\infty$,
+\[
+       \mathbb E X\sim C_q C_{q^2}^2 q^{2h^2},\qquad
+       \Pr(X>0)\sim C_{q^2}^2 q^{-166h^2}.
+\]
+Conditional on $X>0$, with probability tending to one all the
+flags have the same pair of $K$-spans.
+At precisely the same dimensions $m,d,u$, the type $a=l=0$
+passes the test on extension spans with probability one but
+occurs with probability $O(q^{-4h^2})$.
+\end{prop}
+\begin{proof}
+For the first type $D$ is a $K$-space of dimension $29h$ and
+$KC$ has dimension $23h$. Set $Q=q^2$ and let $Y$ count the
+$K$-flags $P\subset D$ of dimensions $23h,29h$ satisfying
+$TP,SP\subseteq D$. Then
+\[
+ \mathbb E Y=\gb{42h}{23h}{Q}\gb{19h}{6h}{Q}
+             Q^{-2(23h)(13h)}\sim C_Q^2 Q^{-83h^2}.
+\]
+Each such flag gives exactly the same number $M_h$ of flags
+counted by $X$, namely all $k$-planes of dimension $42h$ in
+$P$ with $K$-span $P$. Their core dimension is automatic.
+The exceptional planes lie in one of $O(Q^{23h})$ extension
+hyperplanes, with at most $4q^{84h^2}$ choices in each.
+Thus $M_h\sim C_q q^{168h^2}$. Since $X=M_h Y$, this proves
+the assertion on the mean.
+
+We show $\Pr(Y>0)\sim\mathbb E Y$ by bounding the chance of a
+second flag given the first. It is convenient to start with
+three independent uniform arrows between separate $K$-spaces
+of dimension $42h$. Require that they take a fixed $23h$-space
+$P$ into a fixed $29h$-space $D$. Conditional on this event,
+the first arrow is invertible with probability at least
+$C_Q^{-2}$. First ask for independent images of a basis of
+$P$ inside $D$, then complete the images to a basis in the
+target. Conditioning further on invertibility thus changes
+upper bounds by at most a constant. Identifying the two spaces
+by this arrow gives the model $(1,T,S)$. Its number of
+subrepresentations of the given dimensions is precisely $Y$.
+
+For a competing pair $P',D'$ put
+$i=\dim P'/(P'\cap P)$ and $j=\dim D'/(D'\cap D)$
+over $K$. Then $i\le19h$, $j\le13h$ and $i+j>0$.
+There are at most
+$O(Q^{i(42h-i)+j(42h-j)})$ pairs with these distances, by
+choosing intersection, projection and graph on each side.
+For each arrow the additional conditions cost
+$13hi+(23h-i)j$ dimensions. The $i$ new vectors must map
+into $D'$ and the common ones into $D\cap D'$. Thus the
+conditional probability is at most a constant times $Q$ raised to
+\[
+                  3hi-27hj-i^2-j^2+3ij .
+\]
+When $j\ge i/2$ this is an exponent at most
+$-21hj+5j^2/4\le-19hj/4$.
+
+When $j<i/2$, count only the images in the quotient by
+$(P,D)$. These must form a subrepresentation of dimensions
+$i,j$ for three independent uniform arrows of size
+$19h\to13h$. Their expected number is at most a constant
+times $Q$ raised to
+\[
+         i(19h-i)+j(13h-j)-3i(13h-j)
+               \le -13.5hi+i^2/4\le -35hi/4 .
+\]
+Summing gives $o(1)$ uniformly in the first pair. After
+conditioning on invertibility of the first arrow and summing
+over the first pair, we obtain
+$\mathbb E[Y\,\mathbf 1_{Y>1}]=o(\mathbb E Y)$. This proves
+the probability asymptotic and conditional uniqueness.
+For the other type both spans equal $V$ and the extension test
+imposes nothing. Equation~\eqref{eq:exponentsF} gives $F=-4h^2$.
+\end{proof}
+
+Since $16/42<\tau$, Theorem~\ref{thm:exp} also shows that the
+probability of \emph{any} bad flag at these dimensions tends
+to zero exponentially in $h^2$. The mean for just the first
+type tends to infinity at that same scale.
+
+\section{Turning expansion into a loss in the logarithm}
+
+The upper cutoff in \eqref{eq:two} allows every smaller length
+and every projection dimension. Emptiness at a single dimension
+would be insufficient. Here is a direct way to suppress the
+alternative projections. Take arrows $(1,T,S)$ as above with
+growth greater than $m/3$ on all $m$-planes. Add trivial bottom
+directions to make the bottom size $28m$. Take
+\[
+                    N=30m,\qquad b=12m,\qquad d=b+m .
+\]
+Over $K$ the invariant $m$-plane has image dimension $m$.
+Take $a=b-m$ in \eqref{eq:fib}. This yields
+$\DL_{b,d}\ge P=b(28m-b)$ at length $d$.
+
+For a rational projection of dimension $t=m+v$ write $s$ for
+its image dimension and $j=b-\mu$. We have $j\ge0$ and
+$j\ge s-m$ from the cutoff. If $v\ge0$ then $s\ge m+m/3$
+by restriction to an $m$-plane and $s\ge t$ by the first
+arrow. If $v<0$, complete to an $m$-plane. Each new vector
+adds at most three image dimensions, giving
+$s\ge m+m/3+3v$. After the weight, the exponent of the fiber
+in \eqref{eq:fib} is
+\[
+ F-b(d-e)=P+bv-j(28m-b+t-s+j)
+             \le P+bv-j(16m+v).
+\]
+For $v\ge0$ use $j\ge\max(v,m/3)$ to bound this by
+$P-4m^2/3$. For $v<0$ put $w=-v$. Use
+$12mw+15m(m/3-3w)_+\ge4m^2/3$. There are at most
+$4q^{m^2}$ projections at each dimension. Summing over
+the polynomially many sizes, we obtain
+\[
+           \log_q L_{b,d}\le P-m^2/3+O(\log(m+1)).
+\]
+In particular the geometric advantage survives the full sum
+over shorter lengths. We next remove the trivial summand.
+
+\section{A gap without a trivial summand}
+
+The following argument uses three random $K$-linear arrows on
+$K^m$ and a direct summand of copies of the free $B_3$-module.
+The extra summand lets each source vector supply three independent
+images. The cost of moving into this summand is decisive.
+We normalize dimensions by $m$ and logarithms by $m^2$ until
+the end of this section.
+
+\subsection{An estimate for all projection sizes at once}
+
+Let $P(c,z)$ be the normalized base-$q$ logarithm of the number
+of rational $c$-planes in the source of the three arrows on
+$K^m$ whose combined image has codimension $z$ in the target.
+Thus the actual dimensions of these planes and images are $cm$
+and $(2-z)m$ over $k$. Use $-\infty$ for zero count. We can
+choose the three arrows with the first invertible so that
+\begin{equation}\label{eq:profile}
+ P(c,z)\le c(2-c)+o(1),\qquad
+ P(c,z)+cz\le1-\tfrac13(c+z-1)^2+o(1)
+\end{equation}
+simultaneously for all $c,z$. All errors below are uniform in
+the dimensions. The first estimate just counts all planes.
+
+To prove the second, count pairs of a source plane $C$ and
+a plane $D$ of dimension $z$ in the dual target annihilating
+all three images. Identify the $k$-dual with the $K$-dual
+via the nondegenerate trace pairing. Write $A,B$ for the
+\emph{normalized $k$-dimensions} of the largest $K$-spaces
+in $C,D$ respectively. The logarithmic cost from counting
+$C$ is at most
+\[
+ A(1-A/2)+(c-A)(2-c)+o(1)
+          = c(2-c)-A(1-c)-A^2/2+o(1)
+\]
+by choosing its core and then the quotient. Use the same
+bound with $z,B$ on the other side.
+
+For one random arrow the equations have normalized codimension
+$cz-AB/2$. Indeed the $A/2$ extension-basis vectors of the
+core give two scalar tests per element of a $K$-basis of
+$KD$, of normalized size $z-B/2$. The other $c-A$ vectors
+extending that basis to the span of $C$ each give $z$ tests.
+These prescriptions concern independent images. For three
+arrows put $p=c+z$. The normalized logarithm of the expected
+pair count is therefore bounded above by
+\[
+ 2p-p^2-cz
+ -A(1-c)-B(1-z)-\tfrac12(A^2+B^2-3AB)+o(1).
+\]
+With $H=A+B$, use $Ac+Bz\le A^2+B^2+H(p-H)$ and
+$AB\le H^2/4$. The terms involving $A,B$ are at most
+\[
+                     H(p-1)-3H^2/8\le 2(p-1)^2/3.
+\]
+There are polynomially many choices of sizes. Each plane
+of exact image codimension $z$ gives its annihilator in this
+count. Markov's inequality with factor $q^m$ and a union bound
+give \eqref{eq:profile} with probability tending to one.
+The first arrow is invertible with probability bounded below
+independently of $m$, so we can also require this. In fact
+after normalizing it to the identity the other two arrows
+are still independent uniform matrices conditional on its
+value. Thus we may simultaneously impose the expansion
+of Theorem~\ref{thm:exp} with any fixed coefficient below $\tau$.
+
+\subsection{The role of a free summand}
+
+Put $\alpha=1/1024$ and take $m$ divisible by $1024$.
+Adjoin $\alpha m$ top directions mapping by the three
+coordinate inclusions to three distinct copies of this space
+in the bottom. Take generator budget $m$ and cutoff $2m$.
+The normalized top and bottom dimensions are $2+\alpha$ and
+$2+3\alpha$. The images span the bottom and the common kernel
+is precisely the bottom. In particular a nonzero trivial
+summand is impossible. Over $K$ the two conjugate summands
+of the original part each have source and target dimension
+one in our units. Project to one entire such source, take its
+image as intersection, and choose all graphs into the remaining
+bottom. In ordinary units this gives
+\begin{equation}\label{eq:lower}
+                        \DL_{m,2m}\ge(1+3\alpha)m^2 .
+\end{equation}
+
+For a rational projection let $c$ be the dimension of its
+intersection with the original source, $z$ the codimension
+of the image of that intersection in the original target,
+and $y$ its projected dimension in the added source. These
+are normalized sizes. Put $r=c+y$. The projection count
+has normalized logarithm at most
+\[
+            P(c,z)+y(2-c+\alpha-y)+o(1)
+\]
+by the Grassmannian in the added source and a graph into the
+original one modulo the intersection. Its combined image has
+dimension $w\ge 2-z+3y$ by projection to the added targets.
+If the normalized generator count is $v$, then
+\[
+          r\le v\le1,\qquad w+v\le2,\qquad z\ge v+3y .
+\]
+The weighted contribution from the fiber has exponent
+$v(2+3\alpha-w-v+r)-(2-v-w)$ up to $o(1)$ by
+\eqref{eq:fib}. Since $v\le1$, this is largest at $w=2-v$
+and thus at most $v(3\alpha+r)$. Subtracting the coefficient
+of $m^2$ in \eqref{eq:lower}, our total excess is at most
+\begin{equation}\label{eq:excess}
+      P(c,z)-1+cv+y(2-c+\alpha-y+v)-3\alpha(1-v)+o(1).
+\end{equation}
+
+Use the second bound in \eqref{eq:profile} and $z\ge v+3y$.
+We get an upper bound
+\begin{equation}\label{eq:second}
+ -\tfrac13(p-1)^2+y(2-4c+\alpha-y+v)-3\alpha(1-v)+o(1).
+\end{equation}
+We show a saving of at least $\alpha/8$ before the error terms.
+\begin{itemize}
+ \item If $|p-1|\ge 1/10$, use $y\le\alpha$ to get at most
+ $-1/300+(3+\alpha)\alpha$.
+ \item Otherwise $v\le p-c\le 1.1-c$. If $c\le0.45$ use
+ the first estimate in \eqref{eq:profile} in \eqref{eq:excess}.
+ This gives at most
+ $c(3.1-2c)-1+(3+\alpha)\alpha\le-0.01+(3+\alpha)\alpha$.
+ \item In the remaining case $c>0.45$ and $v\le0.65$.
+ Equation~\eqref{eq:second} gives at most
+ $\alpha(0.85+\alpha)-1.05\alpha$.
+\end{itemize}
+All three bounds are below $-\alpha/8$. Summing the polynomially
+many sizes contributes $o(1)$. Returning to ordinary units,
+for all sufficiently large such $m$ we obtain
+\[
+        \DL_{m,2m}-\log_q L_{m,2m}\ge
+              \frac{\alpha}{16}m^2,\qquad N=4(1+\alpha)m .
+\]
+This finishes Theorem~\ref{thm:gap}.
+
+\paragraph{The remaining obstruction.}
+For a fixed filtration over $k$, each rational projected plane
+has a rational associated graded plane with no larger image
+dimension. Consequently the empty rational loci in Section~3
+alone cannot disprove a comparison across a split. One must
+control, or exploit, how many planes can collapse to the
+same graded data. The calculation in Section~5 counts a whole
+family of possible refinements of a smaller incidence. A
+possible next step is to count the common image of the graph
+maps on relations before summing over all those refinements.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{JR}
+U.~Jezernik and M.~Reineke,
+\href{https://arxiv.org/html/2610.32394v1}{Optimality of finite
+field dimension expanders}, arXiv:2610.32394v1 (2026).
+\bibitem{Reineke}
+M.~Reineke, \href{https://arxiv.org/html/2202.07334v1}
+{Dimension expanders via quiver representations},
+arXiv:2202.07334v1 (2022).
+\bibitem{cap}
+Local algebras research program, \emph{Counting submodules with
+a bound on generators}, \texttt{capped.tex}.
+\bibitem{span}
+Local algebras research program, \emph{What a lost generator
+span must pay}, \texttt{span-loss.tex}.
+\bibitem{reg}
+Local algebras research program, \emph{Counting almost invariant
+spaces after splitting}, \texttt{growth-pencils.tex}.
+\bibitem{two}
+Local algebras research program, \emph{Two arrows with a length
+cutoff}, \texttt{two-arrows.tex}.
+\end{thebibliography}
+\end{document}
