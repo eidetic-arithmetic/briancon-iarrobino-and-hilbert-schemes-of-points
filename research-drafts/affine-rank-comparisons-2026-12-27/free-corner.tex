@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\hypersetup{pdftitle={Delete a free corner in an affine rank comparison},pdfauthor={Local algebras research program}}
+\title{Delete a free corner in an affine rank comparison\\
+\large Reduction to a trace annihilator with only scalar endomorphisms}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A free rectangular block can be eliminated even when the opposite
+block is nonzero. A weighted sum of linear sections controls the
+rank test. When a large kernel would make a section too expensive,
+conditional uniformity along one edge pays the excess.
+A nilpotent intertwiner on the trace annihilator supplies the
+required uniformity in both orientations. Together with the
+off-diagonal comparison this reduces the unrestricted matrix-space
+problem to spaces whose annihilators are bricks. A single nilpotent
+step at most doubles the number of products in a presentation.
+\end{abstract}
+
+\section{Removing a nilpotent pair}
+Let $\E\le\Hom(X,Y)$ over $\mathbb F_q$, with $n=\dim X$ and
+$m=\dim Y$. For an integer $h\ge0$ write $A_h(Z\,;\E)$ for the
+number of matrices of rank at most $h$ in $Z+\E$.
+Write $R(\E)$ for the largest ratio $A_h(Z\,;\E)/A_h(0\,;\E)$
+over all $Z,h$. Its trace annihilator is
+$\D=\{G:Y\to X:\tr(GM)=0\text{ for all }M\in\E\}$.
+
+\begin{theorem}\label{thm:nil}
+Suppose $P\in\operatorname{End}(X)$ and
+$Q\in\operatorname{End}(Y)$ are nilpotent, at least one is
+nonzero, and $PG=GQ$ for all $G\in\D$. Then there is a matrix
+space $\E'$ of total size $m+n-v$, for some $v\ge1$, such that
+\[
+ R(\E)\le1088(v+1)R(\E')\le 2^{12v}R(\E').
+\]
+The space $\E'$ is the projection onto a smaller rectangle of a
+linear section of $\E$, possibly after transposition. The constants
+do not depend on the Jordan lengths.
+\end{theorem}
+
+\section{Eliminating one corner}
+Decompose
+$X=X_0\oplus X_1$ and $Y=Y_0\oplus Y_1$ with
+$\dim X_0=u$, $\dim Y_0=v\ge1$, and write a matrix as
+\[
+ M=\begin{pmatrix}A&T\\B&C\end{pmatrix}.
+\]
+Make the following two assumptions.
+\begin{enumerate}
+\item Every matrix supported in $T$ lies in $\E$.
+\item For every $A$ there is an element of $\E$ with this $A$
+and $B=0$.
+\end{enumerate}
+Thus in a uniform matrix from any coset, $T$ is free even given
+$A,B,C$, and $A$ is uniform given $B$. No independence of $A$
+and $C$ is assumed.
+
+Fix $0\le h\le\min(m,n)$, $k=n-h$, $l=m-h$.
+For $0\le s\le\min(v,l)$, let $D$ run through fixed row
+bases for all $s$-planes in $Y_0^*$, and $L$ through all
+$s\times(m-v)$ matrices. Define
+\[
+ \E_{D,L}=\{[B\ C]:M\in\E,\ DA=LB\}.
+\]
+
+\begin{lemma}\label{lem:delete}
+Under assumption (1), if $k\ge u$, then
+\begin{equation}\label{eq:delete}
+ \frac{A_h(Z\,;\E)}{A_h(0\,;\E)}
+ \le 1088(v+1)\max_{s,D,L} R(\E_{D,L}).
+\end{equation}
+Under both assumptions the same bound holds when
+$l\le v$ and $k+v-u\ge l$.
+\end{lemma}
+
+\begin{proof}
+Use $r=\rk[B\ C]$, $b=\rk B$, $a=u-b$,
+$e=\rk(A|_{\ker B})$ and $z=a-e$. Let $p=p(A,B,C)$ be
+the conditional probability that $M$ has rank at most $h$.
+After projecting to $Y_1$ the remaining rank is that of
+$[A\ T]$ on $\ker[B\ C]$. This kernel meets $X_0$ in
+$\ker B$. Choose a complement there, which projects injectively
+to $X_1$. Hence $[A\ T]$ on that complement is uniform.
+Modulo $A(\ker B)$ its matrix has size $(v-e)\times(n-r-a)$.
+Consequently $p=0$ if $r+e>h$, and otherwise
+\begin{equation}\label{eq:conditional}
+ \tfrac14 q^{-(r+v-h)_+(k-z)_+}
+ \ \le\ p\ \le\ 4q^{-(r+v-h)_+(k-z)_+}.
+\end{equation}
+Indeed the probability that a uniform $c\times d$ matrix has
+rank at most $j\ge0$ is within these factors of
+$q^{-(c-j)_+(d-j)_+}$. In range, count $j$-dimensional
+image spaces with all maps into them for the upper bound, and
+surjections for the lower bound. This also gives both bounds
+for the exact rank in range.
+
+Consider the nonnegative weights
+\begin{equation}\label{eq:weights}
+ W_s={\bf1}_{r\le h-v+s}\, q^{-s(m-u-s+k)}
+       \sum_{D,L}{\bf1}_{DA=LB}.
+\end{equation}
+For each admissible $D$ the equation is soluble precisely when
+$D$ kills $A(\ker B)$, and then it has $q^{s(m-v-b)}$
+solutions in $L$. Thus the sum equals
+$\gb{v-e}{s}q^{s(m-v-b)}$. The weight vanishes unless
+$r\le h-v+s$ and $e\le v-s$. If both hold, then
+\begin{equation}\label{eq:bounds}
+             q^{-s(k-z)}\le W_s\le4q^{-s(k-z)}.
+\end{equation}
+For $p>0$ choose $s=(r+v-h)_+$, at most $l$ since
+$r\le m-v$. It is at most $v-e$ because $r+e\le h$.
+We get $p\le4\sum_s W_s$ by \eqref{eq:conditional}.
+Conversely, when $z\le k$, each $W_s\le16p$, since
+a positive weight forces $r+e\le h$ and $s\ge(r+v-h)_+$.
+This covers all matrices if $k\ge u$.
+
+For the other regime we only need to bound the weights in
+expectation at the center. Condition on $B$ and use assumption
+(2). The restriction of $A$ to $\ker B$ is uniform, so
+\[
+ \Pr(z\mid B)\le4q^{-z(v-a+z)}
+\]
+for every feasible $z$. Since $v-a+k\ge l\ge s$, we obtain
+\[
+ \mathbb E[W_s{\bf1}_{z>k}\mid B]
+ \le16\sum_{z>k} q^{-z(v-a+z)+s(z-k)}
+ \le16q^{-kl}\sum_{j\ge1}q^{-j^2}
+ \le16q^{-kl}.
+\]
+In the first sum one can restrict to feasible $z$. In the
+second, write $z=k+j$. To bound the actual probability below,
+take $e_0=\min(a,v-l)$ and $z_0=a-e_0\le k$.
+Since $z_0(v-e_0)=z_0 l$, the event $e=e_0$ has conditional
+probability at least $q^{-z_0l}/4$. On this event
+$r+e_0\le m-v+v-l=h$, so
+$p\ge q^{-l(k-z_0)}/4$ for every possible $C$. It follows that
+$\mathbb E[p\mid B]\ge q^{-kl}/16$.
+Together the two regimes give $\mathbb E_0 W_s\le272\mathbb E_0 p$.
+
+For each fixed $D,L$ the condition $DA=LB$ on $Z+\E$
+is either impossible or cuts out a translate of the corresponding
+linear section of $\E$. Projection to $[B\ C]$ gives a translate
+of $\E_{D,L}$ with the same constant multiplicity as at the
+center. The remaining test is rank at most $h-v+s$ in that
+projection. A negative cutoff contributes zero. Thus
+$\mathbb E_Z W_s\le(\max_{D,L}R(\E_{D,L}))\mathbb E_0 W_s$.
+Summing and using $p\le4\sum_s W_s$ gives \eqref{eq:delete}
+since there are at most $v+1$ choices of $s$.
+\end{proof}
+
+\section{The section and its presentation}
+\begin{proof}[Proof of Theorem~\ref{thm:nil}]
+Take the largest power for which $(P^j,Q^j)$ is nonzero,
+and replace the pair by that power. Both squares vanish and
+the intertwining relation is preserved. Thus
+\[
+ QF-FP\in\E\qquad(F:X\to Y),
+\]
+by cyclicity of trace. Let $X_0=\im P$ and $Y_0=\im Q$.
+Choosing $F$ zero on $X_0$ realizes every $T$ with the other
+blocks zero. On $X_0$ one has $(QF-FP)|_{X_0}=QF|_{X_0}$
+since $P^2=0$, so every $A$ occurs with $B=0$.
+The transposed problem has the corresponding pair $Q^*,P^*$
+and interchanges $u,v$ as well as $k,l$.
+
+If one of $u,v$ is zero arrange $u=0$, $v>0$, so $k\ge u$.
+Otherwise apply the first regime if possible in either
+orientation. This leaves $k<u$ and $l<v$. Orient so
+$n-u\ge m-v$, giving $k+v-u\ge l$. Now apply the second
+regime. A shift and cutoff realizing $R(\E)$ can be taken
+with $0\le h\le\min(m,n)$. Use Lemma~\ref{lem:delete} and
+choose a maximizing smaller space. Finally $1088(v+1)\le2^{12v}$
+for every integer $v\ge1$.
+\end{proof}
+
+\begin{lemma}\label{lem:explicit}
+Keep the square-zero pair and the orientation used in the proof.
+Let $\pi_i$ be the projection from $Y$ to $Y_i$, use inclusions
+implicitly, and put $H=D\pi_0-L\pi_1:Y\to\mathbb F_q^s$.
+Choose $J:\mathbb F_q^s\to Y_1$ with $DQJ=I_s$. Then
+\begin{equation}\label{eq:explicit}
+ \E_{D,L}=\{\pi_1M+JHMP:M\in\E\}.
+\end{equation}
+Thus if $\E=\{\sum_{i=1}^p S_i f T_i:f\in\Hom(U,V)\}$,
+the child uses the same free parameter and at most $2p$ terms.
+The correction has rank at most $s$.
+\end{lemma}
+\begin{proof}
+Since $Q$ kills $Y_0$ and maps $Y_1$ onto $Y_0$, the section
+$J$ exists. Let $F:X\to Y_1$ agree with $JHM$ on $X_0$ and
+vanish on $X_1$. Then $M'=M-QF+FP$ lies in $\E$. On $X_0$,
+$HM'=0$ since $P$ kills $X_0$ and $HQJ=I_s$. Thus this operation
+maps onto the section $DA=LB$, fixing every member of it.
+Projecting to $Y_1$ gives \eqref{eq:explicit}. Transposing a
+presentation just reverses the factors and transposes the free
+parameter.
+\end{proof}
+
+\paragraph{What happens to the annihilator?}
+For $G:Y_1\to X$, membership in $(\E_{D,L})^\perp$ means
+\[
+                G_0=G\pi_1+PGJH\in\D
+\]
+by \eqref{eq:explicit}. In fact the assignment $G\mapsto G_0$
+is a bijection onto $\{G_0\in\D:G_0(\ker D)=0\}$, with
+$\ker D\le Y_0$. Its inverse sends $G_0$ to
+$y\mapsto G_0(y+QJLy)$ on $Y_1$. Indeed $H(y+QJLy)=0$ there.
+Conversely if $G_0$ kills $\ker D$, then $G_0|_{Y_0}=G_0QJD$
+and for the specified inverse $PGJ=PG_0J=G_0QJ$ by
+intertwining and $Q^2=0$. Substitution gives the formula for
+$G_0$ on both summands.
+Also $PG\pi_1=PG_0=G_0Q=PGJDQ$.
+Thus the child still contains all maps $X/\ker P\to\ker(DQ|_{Y_1})$,
+embedded in $\Hom(X,Y_1)$, by trace duality. Its new free
+rectangle has width $u$ and height $m-v-s$. Neither need be
+large enough to continue the deletion at the new cutoff.
+
+\section{The surviving obstruction}\label{sec:brick}
+Call a space of maps $\D$ a brick if every pair satisfying
+$PG=GQ$ on all of $\D$ consists of the same ground-field
+scalar on both sides. Put
+\[
+ R_*(\E)=\max_{X'\le X,\,Y'\le Y}
+          R\big(\{M|_{X'}\bmod Y':M\in\E\}\big).
+\]
+For $t\ge0$ let $B(t)$ be the maximum of $1$ and the $R$ of all
+spaces of total size at most $t$ with brick trace annihilator,
+over the same field.
+
+\begin{cor}\label{cor:brick}
+For every matrix space,
+\[
+              R_*(\E)\le 2^{36(m+n)} \max\{q^{2\min(m,n)},B(m+n)\}.
+\]
+Consequently superlinear growth of the base-$q$ logarithm in
+the total size would already occur for brick annihilators.
+\end{cor}
+\begin{proof}
+First bound $R$ by induction on $m+n$. The result holds if
+one dimension vanishes or the annihilator is a brick. Otherwise
+take a nonscalar intertwining pair. If the minimal polynomial
+of $P\oplus Q$ has two or more distinct irreducible factors,
+all dual operators are block diagonal for the primary
+decomposition. By \cite[Theorem 1.1]{off} pass to one diagonal
+projection of strictly smaller total size at cost at most
+$2^{36}$. For a single factor of degree $d\ge2$, each
+$\im G$ is $P$-invariant with dimension divisible by $d$,
+as seen by its successive factors as a polynomial module.
+Thus $R\le72q^{2\min(m,n)}$ by \cite[Section 5]{off}.
+For a single linear factor subtract the common scalar to
+obtain a nonzero nilpotent pair. Apply Theorem~\ref{thm:nil}.
+The cost per unit decrease is at most $2^{36}$. The constant
+$72$ in a terminal step fits in the remaining allowance, since
+both dimensions are then positive. Finally apply this result
+to a restriction and quotient attaining $R_*$, whose two
+dimensions have only decreased.
+\end{proof}
+
+\paragraph{Relation to the splitting question.}
+For a two-step extension of $p$ arrows take $X$ to be the
+space of relations of the quotient arrows, $Y$ the target of
+the subobject arrows $S_i$, and $T_i$ the coordinate maps on
+$X$. For $\E$ as in Lemma~\ref{lem:explicit}, the ratio for
+ordered lists and for weighted submodule counts is at most
+$R_*(\E)$ at every budget by \cite[Corollary 6.1]{off}.
+Here $m+n$ is at most $p$ times the dimension of the module.
+In particular a superlinear loss would force brick examples
+for the matrix problem. The successive smaller spaces need
+not retain a presentation with a bounded number of products.
+A general proof for brick annihilators would suffice. A large
+ratio for a brick alone would still need to survive the sum
+over projections and intersections to yield a counterexample.
+
+\paragraph{Checks.}
+\href{checks/free_corner.py}{\texttt{checks/free\_corner.py}}
+computes the conditional rank laws and the weights exactly.
+It allows the worst possible bottom rank separately for each
+rank of $A|_{\ker B}$, and checks the section and its annihilator
+on small examples.
+
+\begin{thebibliography}{9}
+\bibitem{off} Local algebras research program,
+\href{off-diagonal.pdf}{Free off-diagonal blocks in an affine rank count}.
+\end{thebibliography}
+\end{document}

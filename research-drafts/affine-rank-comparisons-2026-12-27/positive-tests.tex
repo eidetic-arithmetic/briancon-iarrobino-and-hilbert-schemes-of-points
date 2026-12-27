@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={The least cost of positive Fourier tests for rank},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hom}{Hom}
+\title{The least cost of positive Fourier tests for rank\\
+\large A quadratic obstruction on stable three-arrow summands}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A nonnegative function on matrices with nonnegative Fourier transform
+has its largest average over translates of any linear subspace at
+the center. How cheaply can such a function majorize a rank ball?
+We determine the best dimension-only lower bound up to linear error
+in the logarithm. It applies even to functions that distinguish
+matrices of the same rank. For two stable triples of the same slope
+every such proof on the residual graphs can overcharge the entire
+split list count by a quadratic exponent, even allowing a different
+test for each projected list. The actual weighted comparison holds
+on these examples.
+\end{abstract}
+
+\section{A sharp dimension bound}\label{sec:cost}
+Put $k=\F_q$, $V=k^{m\times n}$, $1\le m\le n$, $0\le h\le m$.
+Let $P:V\to[0,\infty)$ have nonnegative Fourier transform, using
+the entrywise pairing and a nontrivial additive character $\psi$ of
+$k$. Equivalently $P$ is positive definite, with convention
+\[
+      P(M)=\sum_{T\in V} c_T\psi(\langle T,M\rangle),\qquad c_T\ge0 .
+\]
+For every linear $E:k^D\to V$ and every $Z\in V$,
+\[
+  \sum_{f\in k^D}P(Z+Ef)\ \le\ S(P,E):=\sum_{f\in k^D}P(Ef).
+\]
+Indeed summation retains only the frequencies annihilating
+$\im E$, and at the center every retained phase is one.
+We keep the parameter multiplicity even for a singular $E$.
+
+\begin{theorem}\label{thm:cost}
+Suppose $P(M)\ge1$ at rank $h$. Define
+\[
+  B=\max\left\{\frac{hD}{n},\ D-(m-h)(n-h)\right\}.
+\]
+Then $S(P,E)\ge q^{B-O(n)}$ for every $E$.
+For every choice of the dimensions and the field there exist
+$E$ and such a $P$, majorizing the entire rank-$\le h$ ball,
+with $S(P,E)\le 8 q^{B+n}$. The constants are absolute.
+\end{theorem}
+
+No invariance of $P$ under basis changes is assumed.
+Both the shape of $E$ and the test may vary with the field.
+One can also apply the lower bound to an injective parametrization
+of $\im E$ and multiply by $|\ker E|$.
+
+\begin{proof}
+Write $\overline P_j$ for the uniform mean on matrices of
+rank exactly $j$, and $Z_*$ for the mean on $V$.
+A uniform $a$ by $b$ matrix has probability of rank $r$
+between $q^{-(a-r)(b-r)}/4$ and $4q^{-(a-r)(b-r)}$
+for $0\le r\le\min(a,b)$. This follows by choosing the image
+and then a surjection, using
+$\prod_{i\ge1}(1-2^{-i})>1/4$.
+By nonnegativity and by the zero frequency,
+\begin{equation}\label{eq:basic}
+ S(P,E)\ge P(0),\qquad
+ S(P,E)\ge q^D Z_*\ge q^{D-(m-h)(n-h)}/4 .
+\end{equation}
+This suffices if $D\ge n(m-h)$ or $h=0$.
+
+\paragraph{Multiply two free matrices.}
+For each $j\ge0$ take independent uniform $L\in k^{m\times j}$,
+$R\in k^{j\times n}$ and set
+\[
+             U_j=\mathbb E P(LR)=\sum_T c_T q^{-j\rk T}.
+\]
+For the equality, average first in $R$ and then require
+$L^t T=0$. Thus $U_0=P(0)$ and $U_j$ is decreasing weakly
+and log-convex by Cauchy--Schwarz. For $j\le m$ the product
+has rank $j$ with probability at least $1/16$, and conditioned
+on any rank it is uniform there by invariance. In particular
+$\overline P_j\le16 U_j$ and $U_h\ge1/16$.
+Put
+\[
+      \alpha=\frac1h\log_q(U_0/U_h)\ge0 .
+\]
+If $\alpha>m-h-12$, the first bound of \eqref{eq:basic}
+suffices since $D/n\le m-h$. Otherwise put
+$H=m-\lceil\alpha\rceil-12\ge h$. Convexity gives
+\begin{equation}\label{eq:chords}
+ U_H\ge U_0 q^{-\alpha H},\qquad
+ U_{H-s}\le U_H q^{\alpha s}\quad(0\le s\le H).
+\end{equation}
+For the latter compare the secant slopes of $\log_q U$
+on $[0,h]$ and $[H-s,H]$. Both endpoints move weakly right.
+
+\paragraph{Where the average is supported.}
+For the product with intermediate dimension $H$,
+\[
+  \Pr(\rk(LR)=H-s)\le16(s+1)q^{-(m-H)s}.
+\]
+Indeed if $\rk L=H-a$ for $0\le a\le s$, the probability
+costs at least $a(m-H)$ in the exponent up to the factor four.
+The induced $(H-a)$ by $n$ uniform matrix has to lose $s-a$
+ranks, costing at least $(s-a)(m-H)$ with the same factor.
+By \eqref{eq:chords} the contribution from all $s\ge1$
+to $U_H$ is at most
+\[
+       256 U_H \sum_{s\ge1}(s+1)2^{-12s}<U_H/2 .
+\]
+It follows that $\overline P_H\ge U_H/2$, hence
+\[
+  Z_* \ge \tfrac18 q^{-(m-H)(n-H)} U_H
+      \ge \tfrac18 U_0 q^{-\alpha n-13n}.
+\]
+Combining \eqref{eq:basic} with $U_0\ge q^{\alpha h}/16$
+gives
+\[
+ S(P,E)\ge \tfrac1{128}
+  q^{\alpha h+\max(0,D-\alpha n)-13n}.
+\]
+The exponent before the error is at least $hD/n$, as required.
+
+\paragraph{Attainment to linear error.}
+Take $\ell=\min(\lceil D/n\rceil,m-h)$ and use
+\[
+        P(M)=\frac{\gb{m-\rk M}{\ell}}{\gb{m-h}{\ell}} .
+\]
+Here $\gb{a}{b}$ counts $b$-planes in $k^a$, with zero
+for $b>a$. This is a normalized sum of indicators of linear
+subspaces, one per $\ell$-plane in the left kernel. It has both
+positivity properties and majorizes the ball. Its mean on $V$
+is $P(0)q^{-n\ell}$. Choose the entries of the linear map $E$
+independently uniformly. Then
+\[
+   \mathbb E S(P,E)=P(0)\big(1+(q^D-1)q^{-n\ell}\big)
+            \le 8 q^{h\ell+(D-n\ell)_+}\le 8 q^{B+n}.
+\]
+We used $q^{b(a-b)}\le\gb{a}{b}\le4q^{b(a-b)}$ for $b\le a$.
+At least one map attains this bound.
+\end{proof}
+
+\section{A test may depend on the entire projected list}\label{sec:example}
+
+Let $R_i:X_1\to Y_1$ and $S_i:X_2\to Y_2$ be triples over $k$.
+For a $g$-list $a:k^g\to X_1$ write $R[a]=[R_1a\ R_2a\ R_3a]$,
+and use the same convention for $S$ and $Z_i:X_1\to Y_2$.
+For lists $a,b$ the joint matrix for an extension is
+\[
+                  \begin{pmatrix}R[a]\\ Z[a]+S[b]\end{pmatrix}.
+\]
+Fixing $a$ gives the exact rank
+\begin{equation}\label{eq:residual}
+    \rk R[a]+\rk\big(Z[a]|_{K_a}+E_a(b)\big),\qquad
+      K_a=\ker R[a],\qquad E_a(b)=S[b]|_{K_a}.
+\end{equation}
+This follows by projecting onto $Y_1$. Write $F_0(g,s)$
+for the number of pairs passing rank cutoff $s$ when $Z_i=0$.
+The weighted comparison concerns the modules with these arrows
+mapping the top into the bottom and vanishing there,
+over $k[x_1,x_2,x_3]/(x_1,x_2,x_3)^2$.
+Write $L_{b,d}$ for $\sum_{e\le d}q^{-b(d-e)}S_{b,e}$, where
+$S_{b,e}$ counts submodules of dimension $e$ generated by at most
+$b$ vectors. See \cite{lists} for how ordered lists detect this
+comparison.
+
+Call a triple of dimensions $(X,Y)$ stable if its joint row is onto
+and the joint image of every nonzero proper $t$-plane in its top
+has dimension strictly greater than $Yt/X$.
+
+\begin{theorem}\label{thm:gap}
+For every fixed finite field there are stable triples $R,S$
+of the same slope, of total dimension $N$ tending to infinity,
+and cutoffs $g,s$, with the following properties.
+\begin{enumerate}
+\item For every extension and every pair of budgets the weighted
+count is at most $q^{O(N)}$ times the split weighted count.
+\item Let $\mathcal A$ be the injective $a$ for which $R[a]$
+is onto. For each $a\in\mathcal A$, choose any nonnegative
+positive definite $P_a$ on $\Hom(K_a,Y_2)$ that is at least one
+at rank $s-\dim Y_1$. Then
+\[
+      \sum_{a\in\mathcal A}\sum_b P_a(E_a(b))
+           \ \ge\ q^{\Omega(N^2)} F_0(g,s).
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular one may choose the tests separately after seeing the
+factors, the shift and each $a$. A proof that pays for the translated
+balls by these positive majorants at the center still needs
+a saving of quadratic size. The conclusion includes arbitrary
+nonnegative combinations of subspace indicators majorizing each
+ball, with no restriction on the marked subspaces. It does not
+exclude tests that cover only the attained matrices or arguments
+that use cancellation.
+
+\subsection*{Dimensions and split first moment}\label{sec:ordinary}
+
+Let $u$ tend to infinity through multiples of $22$. In the rest
+of this section dimensions in formulas are measured in units of $u$
+and logarithmic exponents in units of $u^2$. Thus a displayed
+dimension $m$ stands for the actual dimension $mu$ and an
+exponent $w$ for $wu^2$ in counts. Use
+\[
+\begin{array}{c|cc}
+ &\text{top}&\text{bottom}\\ \hline
+ R & A=4753/22 & D_1=147\\
+ S & C=1261/11 & D_2=78\\ \hline
+ \text{total} & x=7275/22 & y=225
+\end{array}
+\qquad
+\begin{gathered}
+    g=100,\quad s=150,\\
+    k_0=3g-s=150,\quad p=y-s=75 .
+\end{gathered}
+\]
+Both ratios of top to bottom are $97/66$.
+
+\begin{lemma}\label{lem:first}
+For independent uniform triples in these dimensions,
+\[
+        u^{-2}\log_q\mathbb E F_0(g,s)
+          \le xg-k_0p+o(1)=Ag+2350/11+o(1).
+\]
+\end{lemma}
+\begin{proof}
+For fixed lists let $\dim(\ker a\cap\ker b)=z$ and
+$\dim\ker a=z+n$, $\dim\ker b=z+m$. Thus $m+n\le g-z$.
+Choosing the common kernel, then the individual maps of the
+required ranks on the quotient, costs at least
+\[
+ z(x-g+z)+n(A-g+z+n)+m(C-g+z+m)
+\]
+in the exponent relative to all lists, up to $o(1)$ throughout.
+For this upper estimate drop the disjointness condition after
+choosing the common kernel.
+
+Use a basis adapted to the two kernels and their intersection.
+For each pair with the specified dimensions there are $3m$
+uniform columns in the first bottom alone, $3n$ in the second
+alone, $3(g-z-m-n)$ uniform in the whole bottom, and $3z$
+zero. All random columns are independent. In fact the nonzero
+input basis images for each list are independent in its own
+top, and the arrows are independent. If the two private ranks are
+$d,e$, we need $d+e\le s$. Quotienting by the private images, the
+additional cost for these ranks and passing is at least
+\[
+ (D_1-d)(3m-d)+(D_2-e)(3n-e)
+             +p(k_0-3z-3m-3n+d+e)_+ .
+\]
+For $m\ge99$ the top cost already suffices since
+$99(C-1)=k_0p$ and $A,C>g$. Otherwise replace the positive part
+by its argument and drop $z(m+n)$. The total cost is at least
+\begin{align*}
+ k_0p+z(x-g-3p+z)&+\Delta(m,d;C,D_1)+\Delta(n,e;A,D_2),\\
+ \Delta(w,j;X,Y)&=w(X-g+w)+(Y-p-j)(3w-j).
+\end{align*}
+Here $x-g-3p=125/22>0$. Minimize at $0\le j\le\min(3w,Y)$.
+For $3w\le Y-p$ take $j=3w$, giving a nonnegative value.
+For $3w\ge Y+p$ take $j=Y$, giving
+$w(X-g+w)-p(3w-Y)$. For $(C,D_1)$ this decreases through
+$w=99$, where it vanishes. For $(A,D_2)$ its unrestricted
+minimum $pD_2-(3p+g-A)^2/4$ is positive. Between the thresholds
+take $j=(3w+Y-p)/2$. The resulting quadratic in $w$ is concave,
+so the endpoint checks suffice. There are polynomially many
+rank labels and all Gaussian factors are bounded as before.
+\end{proof}
+
+\subsection*{Simultaneous choice and the gap}
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+For one random triple with sizes $(X,Y)$ above, failure of strict
+expansion at top dimension $t$, $0<t<X$, costs a union bound
+over pairs of planes with bottom dimension $r\le Yt/X$.
+The expected count for each size is at most $16$ times $q$
+raised to $u^2$ times
+\[
+ t(X-t)+r(Y-r)-3t(Y-r)
+       \le t(X-t)\big(1+(Y/X)^2-3Y/X\big).
+\]
+The expression increases up to the indicated endpoint and the
+last coefficient is strictly negative. This gives exponentially
+small failure probability in $u$ even at the extreme dimensions.
+Full joint row rank holds with probability tending to one.
+By \cite[Theorem 1.1]{uniform} so does the weighted assertion for
+all extensions and budgets. Markov's inequality in
+Lemma~\ref{lem:first} therefore allows simultaneous stable choices
+with that assertion and
+\[
+            u^{-2}\log_q F_0(g,s)\le Ag+2350/11+o(1).
+\]
+
+For these choices, nearly every $a$ is injective since $A>g$.
+For any nonzero functional $\eta$ on $Y_1$, the forms $\eta R_i$
+have joint rank at least two. Indeed the simultaneous preimage
+of $\ker\eta$ has codimension at least $A/D_1=97/66$
+in actual dimensions by expansion. Thus the chance $R[a]$ fails
+to be onto is at most $q^{(147-200)u}$. In particular
+$u^{-2}\log_q|\mathcal A|=Ag+o(1)$.
+
+For each $a\in\mathcal A$ the residual problem
+\eqref{eq:residual} has
+\[
+       m=78,\qquad n=153,\qquad h=3,\qquad
+              D=Cg=126100/11 ,
+\]
+where the parameter dimension $D$ now has units $u^2$.
+By Theorem~\ref{thm:cost},
+\[
+ u^{-2}\log_q\sum_b P_a(E_a(b))
+   \ge \frac{126100}{561}-O(1/u)
+   =\frac{2350}{11}+\frac{6250}{561}-O(1/u) .
+\]
+This lower bound did not use the structure of $E_a$.
+Summing proves the claim since $N=(x+y)u$.
+\end{proof}
+
+The obstruction is to a particular direction of proof.
+The shift in \eqref{eq:residual} comes from the same three maps
+at every $a$. A separate majorant valid on the whole rank ball
+can forget this information. Also, positive definiteness alone
+only compares translates of the \emph{same} linear image. It
+does not compare the linear images of two different modules.
+
+\begin{thebibliography}{9}
+\bibitem{lists} Local algebras research program,
+\href{tuple-test.pdf}{A reversible test by ordered lists}.
+\bibitem{uniform} Same program,
+\href{uniform-triples.pdf}{Splitting random triples in every dimension}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Reserving input directions in a coupled graph},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\codim}{codim}
+\title{Reserving input directions in a coupled graph\\
+\large A quadratic price for a shortfall in the projections}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a shared variable $f$ in $\sum S_i f T_i$.
+Test the simultaneous projections of the input relations
+against the codimension of the output column. A shortage
+of $\Delta$ dimensions costs at most a quadratic term in
+$\Delta$ in addition to a linear term in the output sizes.
+The estimate controls the entire ordinary incidence, even
+with arbitrary shift in the rank test. In the application to
+long lists, the linear loss is independent of the list length.
+\end{abstract}
+
+\section{A directional test}\label{sec:test}
+Fix $p\ge2$ and $k=\F_q$. Take $K\le X^p$,
+$S_i:V\to Y$ for $1\le i\le p$, and set
+\[
+  n=\dim K,\quad m=\dim V,\quad y=\dim Y,\qquad
+  A:V\to Y^p,\quad u\mapsto(S_i u)_i .
+\]
+Assume $\sum S_i V=Y$. Write $R=(\im A)^\perp\le(Y^p)^*$,
+$\sigma=\dim R=py-\rk A$. For a coefficient space $W\le k^p$
+of dimension $j$ let $\rho_K(W)$ be the rank of
+$K\to X^j$ obtained by taking the $j$ coordinate combinations
+specified by a basis of $W$. This is a simultaneous rank.
+It can exceed the dimension of the sum of the individual images
+in $X$. For $H\le Y$ put
+\[
+      q_0(H)=\dim(R\cap(H^\perp)^p).
+\]
+For $f:X\to V$, with $T_i:K\to X$ the projections, let
+\[
+ G_f=\sum_i S_i f T_i,\qquad
+ F_Z(h)=\#\{f:\rk(Z+G_f)\le h\},\qquad
+ I(h)=\sum_{\dim H=h}\#\{f:\im G_f\subseteq H\}.
+\]
+
+\begin{theorem}\label{thm:main}
+For $0\le h\le\min(n,y)$ let
+\begin{equation}\label{eq:threshold}
+ B=\min\left\{\sigma,\ h+\max_{\dim H=h}q_0(H)\right\},\qquad
+ \Delta=\max\left(0,\ B-
+      \left\lfloor\min_{W\ne0}\frac{\rho_K(W)}{\dim W}\right\rfloor\right).
+\end{equation}
+Then for every $Z:K\to Y$,
+\[
+          F_Z(h)\le I(h)\le q^{O_p(m+y+\Delta^2)} F_0(h).
+\]
+The constants depend only on $p$. For larger $h$ the comparison
+between the two rank counts is automatic.
+\end{theorem}
+
+The first inequality follows by marking a containing $h$-plane
+and centering the equations at each plane. We prove the second.
+The simpler choice $B=\sigma$ also suffices. Even with
+$K$ containing no large product $D^p$ it can project with
+large rank in every set of coefficient directions.
+For instance take $X=k^p\otimes k^b$ and the subspace $K$ of
+tuples whose $p$ diagonal $k^b$ entries sum to zero. Then
+$\rho_K(W)=pb\dim W$ for every proper $W$ and
+$\dim K=(p^2-1)b$. Indeed each nonzero annihilating tuple
+of covectors has full coefficient support. If $D^p\le K$
+then $D=0$ by varying one entry at a time.
+
+\section{A common projection for many parameters}\label{sec:projection}
+
+First assume that the coordinate projections of $R$ span $Y^*$.
+We may suppose $h<y$, and write $t=y-h$.
+At cost $q^{Cm}$ we may assume a margin
+\begin{equation}\label{eq:margin}
+     \rho_K(W)\ge (B-\Delta+C)\dim W,\qquad C=20(p+1)^2 .
+\end{equation}
+Indeed enlarge $X$ by a $C$-space and $K$ by its entire $p$-fold
+power. Extension by zero preserves all old incidences. Successful
+parameters restrict to successes with at most $q^{Cm}$ choices
+lost. Use the old $\Delta$ throughout.
+
+For each $H$ write $V_H=A^{-1}(H^p)$ and $U=\sum S_i V_H$.
+Partition the parameters incident to $H$ into classes modulo
+$\Hom(X,V_H)$. For any representative $f_0$ put
+\[
+ L=U+G_{f_0}(K),\quad r=\dim L=h-v,\quad d=\dim V_H,\quad
+ c=\codim_{L^p} A(V_H),\quad q_0=q_0(H).
+\]
+Here $L$ is independent of the representative, $L\subseteq H$
+and $V_L=V_H$. In particular
+\begin{equation}\label{eq:defects}
+ \begin{split}
+ c&=pr-d+\dim\ker A,\quad q_0=p(y-h)+d-m,\quad
+                     \sigma=q_0+pv+c,\\
+ r&\le pc,\qquad \dim L/U\le c/p,\qquad
+             B\ge q_0+v+\min(c,r).
+ \end{split}
+\end{equation}
+Indeed the restriction of $R$ to $(L^*)^p$ is the annihilator
+of $A(V_H)$ there. Its coordinate projections span $L^*$.
+Also $A(V_H)\subseteq U^p$. Using the class label $L$ is
+important for the identity with $q_0$.
+
+\begin{lemma}\label{lem:projection}
+Suppose $z\ge0$ satisfies $z+\min(c,r)\le B-\Delta$.
+For a uniform linear $P:X\to k^z$, put
+$X_0=\ker P$, $K_0=K\cap X_0^p$. For at least half the $P$,
+\begin{align}
+ P^{\oplus p}(K)&=(k^z)^p,\qquad G_{f_0}(K_0)+U=L,
+                                                  \label{eq:onto}\\
+ \rho_{K_0}(W)&\ge (\dim W)\min(c,r)+C/2
+                      \qquad(0\ne W\le k^p).       \label{eq:retain}
+\end{align}
+For each such $P$, at least half the parameters in the class
+satisfy $G_f(K_0)=L$.
+\end{lemma}
+
+\begin{proof}
+Set $K'=\ker(K\xrightarrow{G_{f_0}}Y\to Y/U)$.
+It has codimension at most $\min(c,r)$ in $K$.
+For a nonzero tuple in $((k^z)^*)^p$ write $W$ for the column
+space of its $p$ by $z$ matrix, $j=\dim W$. In a basis of $W$
+its $j$ coordinate covectors are independent. Pulled back by
+uniform $P$ they are independent uniform samples in $X^*$.
+Thus the probability this tuple annihilates $P^{\oplus p}K'$
+is $q^{-\rho_{K'}(W)}$. There are at most $q^{jz}$ tuples
+at given $W$ and $\rho_{K'}(W)\ge jz+C$.
+Writing $M=4p q^{p^2/4}$ for an upper bound on the number
+of nonzero coefficient spaces, failure of surjectivity costs
+probability at most $M q^{-C}$. Surjectivity from $K'$ gives
+both statements of \eqref{eq:onto} by subtracting elements of
+$K'$.
+
+For fixed $W$ extend the basis of combinations to a basis of
+all combinations. In the remaining $p-j$ coordinates write $H_W$
+for the kernel of the first $j$ projections on $K$. Set
+$\delta_W=\rho_K(W)-j(B-\Delta+C)\ge0$. For any $a$-space $D$
+of remaining combinations,
+\[
+ \rho_{H_W}(D)=\rho_K(W+D)-\rho_K(W)
+                 \ge a(B-\Delta+C)-\delta_W .
+\]
+The same covector calculation bounds the expected size of the
+annihilator of $P^{\oplus(p-j)}H_W$ by
+$1+M q^{\delta_W}$. By Markov, simultaneously for all $W$
+the image has codimension at most $\delta_W+C/2$ except with
+probability at most $M(1+M)q^{-C/2}$. Under \eqref{eq:onto},
+\[
+ \rho_{K_0}(W)=\rho_K(W)-pz+\dim P^{\oplus(p-j)}H_W
+        \ge j(B-\Delta-z)+C/2 ,
+\]
+by subtracting kernel dimensions. This proves the projection
+claims with probability at least $1/2$.
+
+Finally take $f=f_0+b$ with $b:X\to V_H$ uniform. A nonzero
+$\eta\in L^*$ killing $U$ cannot kill $G_f(K_0)$ by
+\eqref{eq:onto}. Otherwise write $W$ for the image of
+$V_H\to k^p,\ u\mapsto(\eta S_i u)_i$, and $j=\dim W$.
+Again there are $j$ independent uniform covectors after
+composition with $b$. The probability $\eta$ kills $G_f(K_0)$
+is at most $q^{-\rho_{K_0}(W)}$. The number of candidates at
+fixed $W$ is at most
+\begin{equation}\label{eq:eta}
+                            q^{j\min(c,r)} .
+\end{equation}
+For $j=p$ use $r\le pc$ and the trivial $q^r$. For $j<p$
+project $A(V_H)$ to the $p-j$ combinations in $W^\perp$.
+The result has codimension at most $c$ in $L^{p-j}$.
+It is contained in the product of $p-j$ copies of a common
+coordinate span. Its annihilating functionals on $L$ thus
+number at most $q^{c/(p-j)}$, and we still have $q^r$.
+Now \eqref{eq:retain} gives failure probability at most
+$M q^{-C/2}<1/2$.
+\end{proof}
+
+\section{Two ways to restore the missing rank}\label{sec:restore}
+
+\subsection*{Enough coordinates to retain the label}
+Put $w=\lfloor v/p\rfloor$. First treat the cases in this table.
+\[
+\begin{array}{c|cc}
+\text{condition}&z&b=z-w\\\hline
+ v\ge2\Delta&w+q_0&q_0\\
+ v<2\Delta,\ q_0\ge\Delta&w+q_0-\Delta&q_0-\Delta
+\end{array}
+\]
+Since $v-w\ge v/2$, \eqref{eq:defects} gives
+$z+\min(c,r)\le B-\Delta$ in both cases. Group incidences by
+$r,d$. These determine $v,c,q_0,z$. Averaging in
+Lemma~\ref{lem:projection} gives \emph{one} $P$ for each
+group that retains at least a quarter of its incidences
+with \eqref{eq:onto} and $G_f(K_0)=L$.
+No enumeration of the classes or projections is needed.
+
+For this $P$ take $X=X_0\oplus D_1\oplus D_2$, with
+$\dim D_1=w$, $\dim D_2=b$, possible by \eqref{eq:onto}.
+A retained restriction $f|_{X_0}$ determines $L$.
+There are at most $\gb{y-r}{v}\le4q^{tv}$ possible $H$.
+At most $q^{zd}$ completions have image inside $L$,
+since differences on the $z$ remaining inputs must take
+values in $V_L$ by surjectivity of $P^{\oplus p}$ on $K$.
+
+Choose one such completion $f_*$. Add on $D_1$ any $w$ vectors
+independent modulo $V_L$. Since $\sum S_i V=Y$ we have
+$m-d\ge(y-r)/p\ge w$, giving at least $q^{mw}/4$ choices.
+Enlarge $L$ by all images of the added vectors to $L'$.
+Then $\dim L'\le r+pw\le h$ and $\dim V_{L'}\ge d+w$.
+On $D_2$ add arbitrary values in $V_{L'}$.
+Every resulting parameter passes, and it recovers the restriction
+and both changes since $f_*$ was fixed for that restriction.
+The logarithm of the number per restriction exceeds $zd$
+up to constants by at least
+\[
+ w(m-d+b)=pw t-w(q_0-b)\ \ge\ tv-(p-1)y-2\Delta^2 .
+\]
+Indeed $q_0-b$ can be positive only in the second case,
+where $w<2\Delta$. This pays the incidence for these groups.
+
+\subsection*{Small reserve and a small deficit}
+It remains that $v<2\Delta$ and $q_0<\Delta$. In a fixed class
+take uniform $f$ and now use all of $K$. For $L'=\im G_f$,
+the proof of \eqref{eq:eta}, without removing any coordinates,
+gives
+\[
+             \mathbb E q^{r-\dim L'}\le 1+M q^{p\Delta}.
+\]
+Indeed use \eqref{eq:margin} and $B\ge\min(c,r)$, and count
+the functionals vanishing on $L'$ in $L^*$. Thus on at least
+half the incidences, with $a=h-\dim L'$,
+\begin{equation}\label{eq:small}
+ a=O_p(1+\Delta),\qquad
+       e(L'):=\dim(R\cap((L')^\perp)^p)\le q_0+pa=O_p(1+\Delta),
+\end{equation}
+using $L'\le H$. For an actual output of this rank there are
+at most $4q^{ta}$ choices of $H$. It is enough to bound the
+number of these parameters times $q^{ta}$ by
+$q^{O_p(y+\Delta^2)}F_0(h)$. This is immediate if
+$t=O_p(1+\Delta)$ or $a<p$.
+
+Otherwise fix an initial $a$ and let $E_*$ be the upper bound
+on $e(L')$ in \eqref{eq:small} plus $p^2 a$.
+We may assume $t>E_*+p+2$. While the remaining deficit is
+at least $p$, make a change $f'=f+u\lambda$ with $u\in V$,
+$\lambda\in X^*$. Write $D=\ker G_f\le K$ and require
+\[
+        J=\lambda^{\oplus p}(D)\ne0,\qquad
+        S_1u,\ldots,S_pu\text{ independent modulo }L' .
+\]
+The first condition holds for at least half the functionals
+since $D\ne0$. At each step the old and new images intersect
+in codimension at most $p$ in each, so $e$ can increase by
+at most $p^2$ per step. Hence while using at most $a$ changes
+we have $e(L')\le E_*$. Every nonzero coefficient combination
+of the $S_i$ modulo $L'$ has rank at least $t-E_*$, since
+the column modulo $L'$ has codimension $e(L')$. A union bound
+leaves at least half the vectors $u$.
+
+The new kernel is exactly $D\cap\ker\lambda^{\oplus p}$ by
+independence modulo $L'$. Thus the rank increases by
+$j=\dim J$ between one and $p$. In reverse, at fixed $f'$ and
+$J$ every combination of the $S_i u$ indexed by $J$ lies in
+$\im G_{f'}$, by evaluating the change on $D$. This imposes at
+least $jt-E_*$ conditions on $u$ by the same column codimension
+bound at the \emph{new} image. Only an intersection estimate
+on successive images was used.
+
+For clarity, from any collection of current parameters of the same
+rank, some $j$ accounts for at least a fraction $1/(4p)$ of all
+choices of parameters and changes. Every distinct successor admits
+at most $M q^{m+\dim X-jt+E_*}$ descriptions, including the
+choice of $J$. We thus gain at least $jt-E_*-O_p(1)$ in the
+logarithm of the number of parameters. Iterate on that collection
+of successors until the remaining deficit is below $p$.
+There are at most $a$ steps, hence the gain is at least
+\[
+                  ta-(p-1)t-O_p((1+\Delta)^2).
+\]
+All final parameters pass. Summing over starting dimensions,
+over the preceding groups, and removing the margin by restriction
+costs $O_p(m+y)$ further in the logarithm. The zero-dimensional
+case is immediate.
+
+\paragraph{Why the image needs checking.}
+Over $\F_2$ take $p=2$, bases $x_1,x_2$ of $X$, $u_1,u_2$
+of $V$ and $e_1,e_2,e_3$ of $Y$. Take $K$ spanned by
+$(x_1,0),(x_2,x_1)$, with $A u_1=(e_1,e_2)$,
+$A u_2=(e_3,0)$. Change the input values $(0,u_2)$ to
+$(u_1,u_2)$. The new images $e_1,e_3+e_2$ span a plane
+missing the old line $\langle e_3\rangle$, although
+$e_1,e_2$ are independent modulo that line.
+
+\section{Restore the free rows}\label{sec:restore-free}
+We remove the assumption that the projections of $R$ span $Y^*$.
+Let $Y_e$ be the annihilator in $Y$ of that span, let $Y_c$
+be any complement, and set $D=\dim Y_e$, $u=\dim Y_c$.
+Then $Y_e^p\subseteq\im A$. Write
+$V=V_c\oplus V_e$ with $V_e$ mapping isomorphically to $Y_e^p$
+and $V_c=A^{-1}(Y_c^p)$. The arrows on $V_c$ satisfy the
+previous assumptions with the same $\sigma$. On $V_e$ a uniform
+parameter gives arbitrary uniform rows on $K$, since every map
+$K\to Y_e$ extends to $X^p\to Y_e$.
+
+Write $I_c,F_c$ for the centered incidence and rank counts
+for the first summand. Let $I',F'$ be the corresponding full
+counts divided by $|\Hom(X,V_e)|$. For the indices
+$0\le s\le u$, $0\le h-s\le D$ we have
+\begin{equation}\label{eq:restore}
+ \begin{split}
+ I'(h)&\le4\sum_s q^{-(n-h)(D-h+s)} I_c(s),\\
+ F'(h)&\ge\tfrac14 q^{-(n-h)(D-h+s)} F_c(s)\qquad\text{for each }s .
+ \end{split}
+\end{equation}
+Indeed the annihilator of an incident plane intersects $Y_c^*$
+in dimension $u-s$, and projects to $Y_e^*$ in dimension
+$j=D-h+s$. At fixed intersection the projection and graph
+have $\gb Dj q^{js}$ choices. Each imposes probability
+$q^{-nj}$ on the uniform rows once the intersection test passes.
+This proves the first bound. For the second, project the exterior
+rows modulo any $s$-plane containing the row span of the first
+output. The probability of rank exactly $h-s$ after this projection
+is at least the stated factor by the uniform matrix formula.
+
+The threshold in \eqref{eq:threshold} for $I_c(s)$ is at most
+$B$. Indeed extend any $s$-plane by an $(h-s)$-plane in the
+exterior. Its $q_0$ is unchanged. Thus the preceding estimate on
+the first summand applies with at most the original $\Delta$.
+There are at most $y+1$ terms in \eqref{eq:restore}.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Applications to lists}\label{sec:lists}
+Let $A_i:V\to Y$ respect flags, $B_i$ the graded arrows.
+For $C=A,B$ let $F_C(g,h)$ count lists $f:k^g\to V$ with
+$\dim\sum_i C_i\im f\le h$. Put $N=\dim V+\dim Y$.
+
+\begin{cor}\label{cor:lists}
+Take as active bottom the sum of the images of the $B_i$,
+of dimension $y$. Put $\tau=\rk(v\mapsto(B_i v)_i)$,
+$\sigma=py-\tau$. For all flags,
+\[
+         F_A(g,h)\le q^{O_p(N+(\sigma-g)_+^2)}F_B(g,h).
+\]
+For $h\le y$ one may replace $\sigma$ by the threshold
+\eqref{eq:threshold} computed on the active bottom.
+\end{cor}
+\begin{proof}
+Project onto the active bottom in adapted coordinates, only
+increasing the first count weakly. At $h>\min(pg,y)$ all split
+lists pass. Otherwise bound by the original incidence marking
+an $h$-plane containing all outputs. This increases weakly on
+splitting. To see it, at one cut fix the projected list
+and intersection and projection of the bottom plane.
+The graph of the plane and the remaining list entries are subject
+to affine linear equations. The split equations are their homogeneous
+parts. Iterate over the cuts. Now take $X=k^g$, $K=X^p$,
+$S_i=B_i$ in Theorem~\ref{thm:main}. Every coefficient projection
+has rank $g\dim W$.
+\end{proof}
+
+For a two-step flag one can also keep the projected list $a$
+fixed throughout. Write $Q_i$ for quotient arrows and $S_i$ for
+the subobject arrows into their active bottom. Project the subobject
+bottom onto that space as before. Write
+$l(W)=\dim\sum_{w\in W} Q_w\im a$, $Q_w=\sum_i w_i Q_i$.
+The remaining test is a graph at cutoff $h-l(k^p)$ on the
+kernel $K$ of $[Q_1a\ \cdots\ Q_pa]$. Negative cutoff means
+there is no contribution. For $j=\dim W>0$,
+\[
+       \rho_K(W)=jg-l(k^p)+l(W^\perp)
+\]
+by computing the kernel of those $j$ projections on the joint
+row kernel. Thus Theorem~\ref{thm:main} applies with shortage
+bounded by
+\[
+       \left(\sigma_S-g+
+              \left\lceil\max_{W\ne0}
+                    \frac{l(k^p)-l(W^\perp)}{\dim W}
+               \right\rceil\right)_+,\qquad
+           \sigma_S=p\dim\sum_i S_i V_S-\rk(v\mapsto(S_i v)_i),
+\]
+where $V_S$ is the subobject top. The ceiling term is at most the
+joint column rank of the quotient. A sharper threshold at the
+residual cutoff is again available.
+
+For modules with these arrows zero on the bottom, the ordered
+list test of \cite[Theorem 1.1]{lists} converts simultaneous
+linear logarithmic comparisons at every $g\le\min(b,N)$
+and every cutoff to the corresponding weighted submodule
+comparison for budget $b$. In particular these long-list
+bounds can be combined with the short-list estimates of
+\cite{groups}. Alone they leave the intermediate list lengths
+open when $\sigma$ is large.
+
+\begin{thebibliography}{9}
+\bibitem{lists} Local algebras research program,
+\href{tuple-test.pdf}{A reversible test by ordered lists}.
+\bibitem{groups} Same program,
+\href{grouped-arrows.pdf}{Splitting by groups of coefficient directions}.
+\end{thebibliography}
+\end{document}
