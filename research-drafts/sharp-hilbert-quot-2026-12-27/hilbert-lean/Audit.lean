@@ -1,3 +1,14 @@
+import LocalCharge
+import Simplex
+import QuotientDimension
+import Growth
+import Stability
+import Prices
+import ChartDimension
+import Commuting
+import Dual
+import Degeneration
+import Rigidity
 import Transfer
 import GeometricLower
 import Squeeze
@@ -33,3 +44,29 @@ open HilbertQuarter
 #print axioms Monomial.complete
 #print axioms Monomial.punctual_chains
 #print axioms Transfer.uniform_both
+#print axioms PolynomialMap.transport
+#print axioms MatrixChart.uniform_lower
+#print axioms Commuting.chain_iff
+#print axioms Degeneration.persists
+#print axioms Degeneration.hf_initial
+#print axioms Degeneration.growth_specializes
+#print axioms Rigidity.canonical
+#print axioms Rigidity.intrinsic
+#print axioms Rigidity.uniform_free
+#print axioms Dual.duality
+#print axioms Dual.approximate
+#print axioms ChartDimension.both
+#print axioms QuotientChart.equations_of_quotient
+#print axioms Congruence.classify
+#print axioms Congruence.back
+#print axioms Congruence.quotient_iff
+#print axioms Congruence.lower
+#print axioms Congruence.both
+#print axioms Growth.chain_independent
+#print axioms Growth.chain_le_special_growth
+#print axioms Prices.take_tickets_cut
+#print axioms Prices.plan_score
+#print axioms Stability.certificate_dimension_support
+#print axioms Simplex.simplex
+#print axioms Simplex.plan_charge
+#print axioms Simplex.volume_charge

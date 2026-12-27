@@ -34,5 +34,20 @@ check Relations Standard
 check GeometricLower Relations
 check Monomial GeometricLower
 check Transfer Monomial
-check Audit Band Sandwich Flags Assignment Squeeze Transfer
+check PolynomialMap Transfer
+check MatrixChart PolynomialMap
+check Commuting MatrixChart
+check Dual
+check Degeneration Line
+check Rigidity Monomial
+check ChartDimension Commuting Squeeze
+check QuotientChart Commuting
+check Congruence QuotientChart
+check QuotientDimension Congruence ChartDimension
+check Growth Chart Degeneration
+check Stability Limits
+check Prices Assignment Dual
+check Simplex Prices Frames Lower
+check LocalCharge Simplex
+check Audit Band Sandwich Flags Assignment Squeeze Commuting Dual Degeneration Rigidity ChartDimension QuotientDimension Growth Stability Prices Simplex LocalCharge
 

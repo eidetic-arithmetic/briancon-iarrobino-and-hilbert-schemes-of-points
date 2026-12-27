@@ -8,6 +8,40 @@
 
 From this directory run `bash verify.sh` with Lean 4.36.0 and its matching leanchecker. Only Std is imported. The script treats warnings as errors and replays each module in the kernel. It caches compiled modules and successful replay stamps under `.build/`. Remove that directory for a fresh build. The final audit prints the axiom dependencies of the named results. The standard logical axioms listed there are not mathematical hypotheses. The hypotheses carried by the declarations themselves matter equally.
 
+## Strongest current statements
+
+[Congruence.lower](QuotientDimension.lean) proves the uniform sharp lower bound below directly for polynomial-module quotient relations with designated monomial bases. The topology on each chart is defined by nonvanishing of polynomials in the coefficients of reduced terms. The argument works over fields admitting an injection from the naturals. Rank one is the ideal case.
+
+* [QuotientChart](QuotientChart.lean) recovers the multiplication equations from a linear map on finite formal sums, normalized on the chosen basis, whose kernel is stable under each variable.
+* [Congruence.classify and back](Congruence.lean) start from an equivalence relation compatible with linear combinations and variable shifts. Two lists defining the same formal sum are identified by testing against arbitrary functions on terms. Each class has a unique representative on the designated basis. The proof constructs the projection, recovers the entire relation as equality of normal forms, and proves the reverse identity. Punctuality means that all terms of sufficiently large degree are equivalent to zero.
+* [Congruence.quotient_iff](QuotientDimension.lean) transports strict chains both ways between these charts and the commuting matrix equations. The sharp two-sided result **Congruence.both still assumes ChartDimension.upperInput**. This field-valued construction leaves the scheme comparison open, including chart coverage and the comparison of chain dimensions with scheme dimension.
+
+[Growth.chain_independent](Growth.lean) produces $(k+1)^d$ independent polynomial functions of degree at most $kM$ from a strict chain of length $d$, with $M$ depending on the chain. Separators of adjacent closed sets supply the new powers. Irreducibility permits cancellation off the separator's zero set. The theorem chain_le_special_growth then bounds the chain length by the growth exponent on a special fiber. Its inputs include homogeneous presentations, constancy of the punctured Hilbert function, evaluation killing the relations and degree-preserving lifts. These inputs still need to be constructed for the geometric degeneration.
+
+[Stability.certificate_dimension_support](Stability.lean) shows that if the powered dimension is at least a fraction $a/b$ of the target, then one support in the supplied certificate carries at least the fraction $(a/b)((t-1)/t)^r$ of both volume and net contribution, with the same lower fraction for its own local powered inequality. This uses the tolerance condition $bt^r\le ak^r$ and the positivity hypotheses in the statement. The certificate is numerical. For rigidity its entries must describe the actual support of the family and its actual local records.
+
+### Discrete assignment
+
+[Prices](Prices.lean) replaces a step of height $a$ by $a$ copies of that height. A primitive cutoff becomes a prefix. Matching two lists in order gives the finite inverse-price sum and plan_score bounds its square for the two balanced parities. [Simplex](Simplex.lean) sums the positive part of a linear function on a right-endpoint grid. Successive one-dimensional power differences give the exact factorial denominator.
+
+[Simplex.volume_charge](LocalCharge.lean) combines these results. Write $m=p+q$ with $q\ge1$ and $p=q$ or $q+1$, and put $r=m+1$. In Lean the second group size is written as q+1. For a finite plan of energy $E$, take a common multiple $l$ of all positive heights, a scale $B$, and the grid $\{1,\ldots,n\}^m$. Write $X,Y$ for the two coordinate sums. For cutoff fields $A,D$ depending on $X,Y$, put
+$$
+ H=\sum [B\min(F(A),G(D))-l(XA+YD)]_+ .
+$$
+Then $2^r(r!l^m H)^2\le B^{2r} E^r$. The pointwise lemma local_charge bounds each excess by the same residual function of $X,Y$ independently of the cutoffs. The proof does not yet convert the volume of an arbitrary downset to the required mesh charge, close the linear hypothesis of Dual.approximate, or pass to the continuous limit.
+
+### Matrix and jet arguments
+
+[MatrixChart.uniform_lower](MatrixChart.lean) constructs the sharp lower chains in finite matrices. For a list of n standard terms the entries are the e generating vectors and r multiplication matrices. The equations impose commutation, evaluation of the designated terms at the coordinate basis and, for punctual points, eventual vanishing of monomials. [PolynomialMap.transport](PolynomialMap.lean) proves the chain transfer by polynomial maps with a left inverse. [Commuting.chain_iff](Commuting.lean) proves both directions, using the diamond property for monomial increments and the matrix commutators to prove independence of word order. These are explicit equations over a field. No Mathlib scheme comparison is claimed.
+
+[ChartDimension.both](ChartDimension.lean) works with maxima of strict chains in these matrix charts. It proves existence of maxima and the two sharp asymptotics **conditional on ChartDimension.upperInput** for the unrestricted matrix charts. It supplies the lower bound and the punctual inclusion internally. There is no unconditional proof of upperInput.
+
+[Degeneration](Degeneration.lean) proves rank specialization by polynomial persistence of row independence. The initial matrix retains all terms tied at the initial weight. The file proves the resulting degreewise Hilbert function inequality and polynomial growth transfer given a homogeneous presentation with known Hilbert function on the punctured line. The affine chain comparison in Growth applies once the necessary presentation and lift data are available.
+
+[Dual](Dual.lean) proves exact supporting-functional duality for finite lists of integer-weighted intervals against every rational refinement. Its approximation theorem uses descent under a uniform linear price bound. It does not establish that price bound from the volume constraint.
+
+[Rigidity](Rigidity.lean) proves existence and uniqueness of truncated normal representatives for linear relation spaces. For monomial-stable relations the defect counts pivots, and a pivot below depth s forces a full packet of pivots at depth t. In uniform_free the hypothesis is a relative defect at most $1/(q(2q)^r)$ at depth $t\ge r$. The conclusion loses at most $1/q$ of both depth and positions, with full containment when $e<q$. The defect estimate from the dimension of a general family remains to be proved.
+
 ## What has been proved
 
 * [Sandwich](Sandwich.lean) constructs the generated lower space and largest stable common kernel of the probes via all words in the operators. The interval characterization holds under the stated closure assumptions. It does not identify a parameter scheme or bound its dimension.
@@ -30,13 +64,13 @@ The field interface is Lean.Grind.Field with an injective sequence from the natu
 
 For every field with the specified injection, $m\ge2$ and positive integer $k$, there is a cutoff $C$ such that for all $e>0$, $n\ge Ce$, each of the two normal-form spaces admits a chart with a chain of length $d$ satisfying
 
-$
+$$
  d \ge D_e(n) \left(\frac{k}{k+1}\right)^{2m}.
-$
+$$
 
-The theorem uses the equivalent cleared integer powers. The coefficient coordinates run over all nonstandard monomials and each test polynomial uses finitely many coordinates. The multiplication equations enforce consistent normal forms. Punctuality imposes eventual vanishing in the degree. The next step is to identify these normal-form spaces with affine opens on the reduced Quot scheme, including agreement of the polynomial-open and induced Zariski topologies. No claim about a scheme in Mathlib follows yet. In particular the geometric upper-bound certificate remains open.
+The theorem uses the equivalent cleared integer powers. The coefficient coordinates run over all nonstandard monomials and each test polynomial uses finitely many coordinates. The multiplication equations enforce consistent normal forms. Punctuality imposes eventual vanishing in the degree. These spaces now have a polynomial comparison with normalized commuting matrices. The identification of these latter spaces with reduced scheme charts is outstanding. No claim about a scheme in Mathlib follows yet. In particular the geometric upper-bound certificate remains open.
 
-## The exact remaining interface
+## The original numerical interface
 
 Write $r=m+1$, $A=(r!)^{2m}$, $B=(4(m!)^2)^r$ and $R=A e^2 n^{2m}$. Thus $R/B=D_e(n)^r$. Given the three hypotheses of `Squeeze.simultaneous`, Lean proves that for each positive integer $k$ there is a cutoff $C$ such that for every positive rank $e$ and $n\ge Ce$,
 
@@ -50,9 +84,7 @@ The certificate asks for support lengths summing to $n$, each split among $e$ po
 
 ## Remaining work
 
-1. Define the geometric dimension functions and prove truncation, transfer the constructed chart chains, the support incidence bounds and the sparse record dimension estimate. Construct the simultaneous degeneration and prove its specialization inequality.
+1. Extend the field-valued quotient classification to geometric Quot charts and compare dimensions. Prove the support incidence and sparse record dimension estimates. Construct simultaneous degeneration and apply the specialization inequality to its homogeneous equations.
 2. Verify evaluation on truncated curves, common coordinate sorting, the lattice and flag parameter spaces, and the determinant valuation calculation. Instantiate the dimension inputs of the two-plane lemma.
 3. Formalize the real assignment minimum and its equality case, the varying-characteristic Borel limit, the dyadic tails and the mesh estimates. The highest priority is the scalar band estimate of Proposition 6.1 including uniformity and equality. Supply the certificate and instantiate the arithmetic squeeze.
-4. Formalize near equality for actual constructible families, the interior-simplex conclusion, the injection into the truncation, the intrinsic Hilbert-function criterion and the growing-rank counterexample. The numerical support loss alone does not imply geometric rigidity.
-
-
+4. Formalize near equality for actual constructible families, the interior-simplex conclusion, the link to the coefficient defect of Rigidity.uniform_free and the growing-rank counterexample. The numerical support loss alone does not imply geometric rigidity.

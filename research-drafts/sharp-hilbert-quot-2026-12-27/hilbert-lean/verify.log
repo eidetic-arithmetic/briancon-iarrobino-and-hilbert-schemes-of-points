@@ -18,6 +18,21 @@ Checking Relations
 Checking GeometricLower
 Checking Monomial
 Checking Transfer
+Checking PolynomialMap
+Checking MatrixChart
+Checking Commuting
+Checking Dual
+Checking Degeneration
+Checking Rigidity
+Checking ChartDimension
+Checking QuotientChart
+Checking Congruence
+Checking QuotientDimension
+Checking Growth
+Checking Stability
+Checking Prices
+Checking Simplex
+Checking LocalCharge
 Checking Audit
 'HilbertQuarter.Sandwich.interval' does not depend on any axioms
 'HilbertQuarter.Sandwich.upper_stable' does not depend on any axioms
@@ -42,3 +57,29 @@ Checking Audit
 'HilbertQuarter.Monomial.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Monomial.punctual_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Transfer.uniform_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.PolynomialMap.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MatrixChart.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Commuting.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Degeneration.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Degeneration.hf_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Degeneration.growth_specializes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Rigidity.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Rigidity.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Rigidity.uniform_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Dual.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Dual.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.ChartDimension.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotientChart.equations_of_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Congruence.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Congruence.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Congruence.quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Congruence.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Congruence.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Growth.chain_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Growth.chain_le_special_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Prices.take_tickets_cut' depends on axioms: [propext, Quot.sound]
+'HilbertQuarter.Prices.plan_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Stability.certificate_dimension_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Simplex.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Simplex.plan_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Simplex.volume_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
