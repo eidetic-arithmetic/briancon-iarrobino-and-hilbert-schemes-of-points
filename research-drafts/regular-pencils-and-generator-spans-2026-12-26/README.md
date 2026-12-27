@@ -1,5 +1,7 @@
 # Generator spans and regular pencils — research drafts, 26 December 2026 (UTC)
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/e477e5ef536ff17b855ec69dd0a486d8461bc6ed/research-drafts/regular-pencils-and-generator-spans-2026-12-26). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 This collection preserves two exact manuscripts and their original verification scripts, following the [fixed-field quarter](../fixed-field-quarter-2026-12-26/) and [threefold cap profile](../threefold-cap-and-determinants-2026-12-26/) collections. These are new research drafts, not a claim of independent peer review or Lean certification.
 
 ## Results and limits

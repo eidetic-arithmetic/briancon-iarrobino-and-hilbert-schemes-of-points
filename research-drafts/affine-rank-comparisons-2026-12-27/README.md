@@ -1,5 +1,7 @@
 # Affine rank comparisons and deterministic splitting — research drafts (27 December 2026)
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/e477e5ef536ff17b855ec69dd0a486d8461bc6ed/research-drafts/affine-rank-comparisons-2026-12-27). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 These seven research manuscripts continue the [reversible list tests](../reversible-list-tests-2026-12-27/README.md) and [deterministic splitting program](../deterministic-splitting-and-rank-drops-2026-12-26/README.md). The key new advance is an unrestricted choice of flags and cross maps under the two-rank density threshold, together with a structural reduction to brick annihilators. The arbitrary coupled three-arrow comparison remains open; the seven statements below have the hypotheses in their own sources. All are research drafts, not independently certified final theorems.
 
 ## Manuscripts

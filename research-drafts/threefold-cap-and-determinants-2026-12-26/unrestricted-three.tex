@@ -15,6 +15,11 @@
 \large A common determinant for all boundary pieces}
 \author{Local algebras research program}
 \date{December 2026}
+% Publication-credit-only addition; original author and acknowledgments retained.
+\AtBeginDocument{%
+  \AddToHookNext{shipout/foreground}{\put(0,-48){\makebox[\paperwidth][c]{\normalfont\sffamily\small Jason Gray and Nick Etz -- Eidetic Arithmetic research programme}}}%
+  \ifdefined\hypersetup\hypersetup{pdfauthor={Jason Gray and Nick Etz (Eidetic Arithmetic research programme); original acknowledgments retained in manuscript}}\fi
+}
 \begin{document}
 \maketitle
 \begin{abstract}

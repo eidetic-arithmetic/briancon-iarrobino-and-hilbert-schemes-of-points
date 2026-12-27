@@ -1,5 +1,7 @@
 # Local algebra counting and reconstruction — research drafts
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/e477e5ef536ff17b855ec69dd0a486d8461bc6ed/research-drafts/local-algebra-counting-2026-12-26). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 **Public draft release: 26 December 2026 (UTC).** Original research checkpoints: 25–26 December 2026 (UTC). Exact frozen source snapshot: `5d4b23dea4b188169d942820a78c306b69c1e422` of Jason1649/Math. The following files are verbatim research manuscripts, not a new edition of the published main paper and not a claim of complete independent verification or Lean formalization.
 
 ## Reading guide

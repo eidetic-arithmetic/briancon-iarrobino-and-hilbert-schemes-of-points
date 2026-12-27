@@ -1,5 +1,7 @@
 # Reversible list tests and per-summand boundary comparison — research drafts (27 December 2026 UTC)
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/e477e5ef536ff17b855ec69dd0a486d8461bc6ed/research-drafts/reversible-list-tests-2026-12-27). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 Exact source edition `6c7cd8f5062a844eb07237af95651f0bdde21db1` (2026-12-27 00:42:13 UTC) in Jason Gray's local-algebra research program. Continues [deterministic splitting and rank drops](../deterministic-splitting-and-rank-drops-2026-12-26/). The prior edition remains unchanged. All statements are supplied for review, not asserted as independently certified or fully formalized.
 
 ## New and updated manuscripts

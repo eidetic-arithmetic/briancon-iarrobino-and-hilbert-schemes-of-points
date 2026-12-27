@@ -1,5 +1,7 @@
 # The two orientations at the first mixed ternary cap
 
+**Publication research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic).
+
 ## Theorem
 
 Use the punctual setting and cost convention of [the cap theorem](unrestricted-three.tex#L32-L74). Write $R=k[[x,y,z]]$, $\mathfrak m=(x,y,z)$, $F=R^e$, $A=F/I$ of length $n$, $M=A^*$, $\Lambda=e(6n/e)^{2/3}/2$, $n/e\to\infty$. Fix

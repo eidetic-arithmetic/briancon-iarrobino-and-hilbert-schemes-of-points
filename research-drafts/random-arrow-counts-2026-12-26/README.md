@@ -1,5 +1,7 @@
 # Random arrow counts and splitting (26 December 2026)
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/e477e5ef536ff17b855ec69dd0a486d8461bc6ed/research-drafts/random-arrow-counts-2026-12-26). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 Two original draft manuscripts with finite check scripts and the exact previously public checker dependencies.
 
 * [How many planes have a given joint image?](random-planes.pdf) ([TeX](random-planes.tex)): for independent uniform p ≥ 3 arrows with target/source ratio in a compact interval between the roots of x²−px+1, the proposed high-probability result estimates the number of planes at every attained dimension and joint-image size to polynomial factors of the first moment. It includes a simultaneous expansion inequality and handles the full-column-rank boundary. It addresses random systems, not arbitrary representations.

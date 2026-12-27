@@ -1,5 +1,7 @@
 # Arithmetic Smith balance from projective lines
 
+**Publication research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic).
+
 This proves the missing fixed-field stability of the determinant count on the first mixed ternary interval. It also works at higher contact when enough lines are available.
 
 ## Theorem

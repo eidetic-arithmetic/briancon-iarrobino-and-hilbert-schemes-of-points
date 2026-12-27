@@ -1,5 +1,7 @@
 # Briançon–Iarrobino Theorem A: all-ideal Lean proof draft (26 December 2026)
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic).
+
 This source continuation contains the complete, independently replayed ideal-coordinate Lean proof of Part I, Theorem A, rather than the earlier framework interface that assumed the classical mathematical bridges. The endpoint is [`HilbertMax.theorem_A`](Lean/HilbertMax/BrianconIarrobino.lean), for all ideals in `MvPolynomial (Fin r) K`, over an algebraically closed field of arbitrary characteristic, with `r ≥ 3` and `k ≥ 1`.
 
 For length n = choose(k+r−1,r), it asserts the largest tangent dimension t = choose(k+r−2,r−1) × choose(k+r−1,r−1), equality precisely for kth powers of point ideals, attainment at each point, and strictly smaller tangent dimension per unit length at every positive smaller colength. The tangent dimension in the statement is the dimension of Hom_R(I,R/I), not a supplied upper-bound hypothesis.

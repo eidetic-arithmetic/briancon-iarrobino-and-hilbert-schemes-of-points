@@ -1,5 +1,7 @@
 # The two orientations on every open mixed interval
 
+**Publication research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic).
+
 This gives a full classification for the **ordinary / negligible-late-socle geometric problem**, in every dimension r≥3, at every open mixed interval below the constant part of the profile. It is also a reduction for the unrestricted and arithmetic problems to one test on degree-j relation spaces. The new point at j≥2 is a telescoping argument forcing an extremal endpoint even in the common-support orientation.
 
 Use the cap on type, the notation of contact.tex, and let

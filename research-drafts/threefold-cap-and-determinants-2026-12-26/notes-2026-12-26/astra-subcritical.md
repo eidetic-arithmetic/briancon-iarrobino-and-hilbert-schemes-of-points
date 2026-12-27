@@ -1,5 +1,7 @@
 # Deleting and adding a quotient of fixed shape at an ordinary cap optimizer
 
+**Publication research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic).
+
 This gives a classification on **every pure interval, in geometry and over every finite field**, without needing an arithmetic stability theorem for determinant contact. It also gives constraints on every mixed optimizer. I use the notation of contact.tex §§1,7. A fixed violation of a stated o-term along a maximizing sequence incurs a strict saving on the surface-squared scale, by the subsequence argument below.
 
 ## Statement

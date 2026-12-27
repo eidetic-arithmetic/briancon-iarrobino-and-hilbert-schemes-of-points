@@ -1,5 +1,7 @@
 # The Briançon–Iarrobino Conjecture, Hall Mass of Line-Separated Modules, and Hankel Moments of Gorenstein Hilbert Schemes
 
+**Current research-draft publication credit:** Jason Gray and Nick Etz (Eidetic Arithmetic research programme). The dated research-draft guides identify credit-only changes and retain historical source provenance. Previously published paper/tag sources remain unchanged.
+
 A 38-page paper and companion Lean 4.36.0 + Mathlib v4.36.0 library establishing three unconditional, sharp families of theorems on zero-dimensional ideals, finite-length modules, and Gorenstein schemes over polynomial and formal power series rings. It resolves the Briançon–Iarrobino conjecture on the maximal Zariski tangent space of $\operatorname{Hilb}^n(\mathbb{A}^r_{\Bbbk})$ in every dimension $r \ge 3$ and every characteristic, proves a sharp uniform-in-$q$ Hall mass bound and $L^2/4$ submodule count for line-separated modules over $\mathbb{F}_q[[x_1,\dots,x_r]]$, and determines the exact universal growth exponents and finite-field asymptotics (valid down to $\mathbb{F}_2$) of multivariate Hankel moment sequences and Gorenstein Hilbert schemes in every dimension $r \ge 1$. Every proof is unconditional and uses only classical commutative algebra, linear algebra, and combinatorics.
 
 Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
