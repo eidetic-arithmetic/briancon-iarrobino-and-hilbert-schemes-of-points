@@ -1,0 +1,905 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=0.91in,vmargin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={The middle nilpotent module in an affine rank comparison},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\title{The middle nilpotent module in an affine rank comparison\\
+\large Successive projections and common scalar actions}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare a translated rank ball with the centered ball by counting
+all the marked kernels at the center. A nilpotent intertwiner of the
+trace annihilator lets us pass to the projection from the kernel
+on one side to the cokernel on the other. To recover the ranks of
+two factors in a product we count flags in a middle module with
+arbitrary Jordan lengths. For repeated projections we keep the full
+cost of this count on branches that terminate. Two random rectangular
+blocks suffice on every continuing branch. The logarithmic loss is
+linear plus a contribution from dual maps on which all intertwiners
+act by the same scalar character. The test survives every restriction
+and quotient needed for weighted submodule counts.
+\end{abstract}
+
+\section{What remains after projection}\label{sec:statement}
+Take $k=\F_q$ and $\E\le\Hom(X,Y)$, where $n=\dim X\le m=\dim Y$
+after transposition if necessary. Let $\D\le\Hom(Y,X)$ be the
+annihilator for the trace pairing. Define the algebra
+\[
+ \A=\{(P,Q)\in\End X\times\End Y: PG=GQ\text{ for all }G\in\D\}.
+\]
+Equivalently, $QF-FP\in\E$ for all $F:X\to Y$. For any subfamily
+$\mathcal B\subseteq\A$ and assignment $c:\mathcal B\to k$, put
+\[
+ \D_c=\{G\in\D: PG=c(P,Q)G\ \ \forall (P,Q)\in\mathcal B\},
+ \quad R_c=\max_{G\in\D_c}\rk G,\quad
+ b(\mathcal B)=\max_c\min(\dim\D_c,R_c^2).
+\]
+If $\mathcal B=\A$ and $\D_c\ne0$, the assignment is necessarily
+a unital $k$-algebra homomorphism, by evaluating sums and products
+on any one nonzero $G\in\D_c$. In particular, if $\mathcal B$
+consists of nilpotent pairs, only the joint zero space matters.
+
+Write $A_h(Z;\E)$ for the number of matrices of rank at most
+$h$ in $Z+\E$. For $0\le h\le n$ put $k_0=n-h$ and define
+\[
+ N_{k_0}(\E)=\sum_{M\in\E}\gb{n-\rk M}{k_0},\qquad
+ I_h(\E)=\frac{N_{k_0}(\E)}{A_h(0;\E)} .
+\]
+The Gaussian coefficient counts subspaces, with value zero for
+impossible dimensions. For $0\le b\le a$ we use
+$q^{b(a-b)}\le\gb ab\le4q^{b(a-b)}$, from
+$\prod_{i\ge1}(1-q^{-i})>1/4$. Killing a fixed $k_0$-plane
+gives linear equations, so
+\begin{equation}\label{eq:incidence}
+        A_h(Z;\E)\le N_{k_0}(\E).
+\end{equation}
+
+\begin{theorem}\label{thm:whole}
+For every $\mathcal B\subseteq\A$, uniformly in the finite field,
+\[
+           I_h(\E)\le q^{O(m+n+b(\mathcal B))}.
+\]
+The same estimate holds, with the original parameters, for every
+space of restrictions to $X'\le X$ followed by projection modulo
+$Y'\le Y$, using its smaller side as domain. The constant is absolute.
+\end{theorem}
+
+In particular this is a test for the full weighted count
+(Corollary~\ref{cor:application}). An unrestricted number of pairs
+can be used, with no commutativity or stability condition on $\D$.
+The conclusion can fail with $b(\mathcal B)$ omitted
+\cite[Section 8]{zero}. That example does not have a presentation
+by a bounded number of shared products.
+
+We first give the estimate that permits a single projection.
+Suppose $P,Q$ are nilpotent, $(P,Q)\in\A$.
+Set $u=\rk P$, $v=\rk Q$, and let
+\[
+ C(M):\ker P\longrightarrow Y/\im Q
+\]
+be the restriction and projection of $M$. Set $d=h-u-v$.
+\begin{theorem}\label{thm:all}
+On each coset $\mathcal C$ of $\{QF-FP:F:X\to Y\}$, the
+rank $r$ of $C(M)$ is constant and
+\begin{equation}\label{eq:main}
+ \sum_{M\in\mathcal C}\gb{n-\rk M}{k_0}
+ \le q^{O(m+n)+k_0(d-r)_+}
+          \#\{M\in\mathcal C:\rk M\le h\}.
+\end{equation}
+In particular $h\le u+v$ gives a linear logarithmic loss on $\E$.
+\end{theorem}
+We prove this by counting ordered factorizations using the
+nilpotent module with matrix
+$\left(\begin{smallmatrix}Q&M\\0&P\end{smallmatrix}\right)$.
+Its rank is $u+v+r$, by projecting the image to $X$. This
+quantity determines whether the argument needs to pass to
+a smaller problem. Section~\ref{sec:continue} will sharpen
+\eqref{eq:main} when $r\le d$.
+
+\section{Submodules with two endpoint conditions}
+Use finite nilpotent $k[t]$-modules. Write $|A|=\dim_k A$,
+$A[t^j]=\ker(t^j|_A)$, $\operatorname{top} A=A/tA$,
+and $g(A)=\dim\operatorname{top} A=\dim A[t]$.
+Write $a_j$ for the number of cyclic summands of $A$ of length
+at least $j$, the column lengths of its partition. Thus
+\[
+ S_j(A)=t^{j-1}A[t^j]\subseteq A[t],\qquad
+ T_{<j}(A)=\im(A[t^{j-1}]\to\operatorname{top} A)
+\]
+have dimension $a_j$ and codimension $a_j$, respectively.
+Write $M_h(A)=\sum_j\min(h,a_j)$, the sum of the lengths
+of the $h$ longest cyclic summands, using zeros if needed.
+
+\begin{lemma}\label{lem:sub}
+Fix a submodule $B\subseteq A$, a quotient
+$\rho:\operatorname{top} A\twoheadrightarrow W$, and $h\ge0$. Put
+\[
+ p_j=\dim\im(S_j(A)\to A/B),\qquad
+ b_j=\dim W/\rho(T_{<j}(A)).
+\]
+Count submodules $K\subseteq A$ of column lengths $\kappa_j$
+such that $K\cap B=0$ and the image of $K$ in $W$ has
+codimension at most $h$. The necessary and sufficient conditions
+are
+\begin{equation}\label{eq:sub}
+        (b_j-h)_+\le\kappa_j\le p_j\quad(j\ge1).
+\end{equation}
+When feasible, the count is
+\[
+        q^{\sum_j \kappa_j(a_j-\kappa_j)+O(|A|)}.
+\]
+If in addition $\kappa_j\le(a_j-h)_+$ for all $j$, the same
+estimate holds with the extra requirement that $K$ be disjoint
+from some direct sum of the $h$ longest cyclic summands in a
+cyclic decomposition of $A$. In particular $M_h(A/K)\ge M_h(A)$
+for these choices.
+\end{lemma}
+
+\begin{proof}
+The upper bound on $\kappa_j$ follows by injecting $S_j(K)$
+modulo $B$. Only the $\kappa_j$ generators of length at least $j$
+can contribute to $W/\rho(T_{<j}(A))$, giving the lower bound.
+Fix a module of the required type and sample a uniform module
+map to $A$. Its cyclic generators of length $j$ have independent
+uniform images in $A[t^j]$. The total number of maps is
+$q^{\sum_j\kappa_j a_j}$. We show that the required events have
+probability at least $q^{-O(|A|)}$.
+
+Use cyclic coordinates. For each generator of length $j$,
+record the top of its image and also its image multiplied by
+$t^{j-1}$ in the socle. The top coordinates on blocks shorter
+than $j$ and the socle coordinates on blocks longer than $j$
+are free and independent. The remaining possibly nonzero
+coordinates are the same independent uniform vector in the
+block $E_j$ of dimension $a_j-a_{j+1}$ indexed by summands of
+length exactly $j$. Call the matrix of these shared coordinates
+the diagonal block. The two endpoint projections induce quotient
+maps on $E_j$, to spaces of dimensions $b_j-b_{j+1}$ and
+$p_j-p_{j+1}$, respectively, by taking the successive quotients
+of the projected flags.
+
+Require that every diagonal block and its two projections have
+maximum rank. Sample its columns one at a time, avoiding the
+preceding span in each projection while that projection is not
+yet full. These are at most two proper linear subspaces, each
+containing the preceding unprojected span. If neither requirement
+is active, impose full rank in $E_j$ while possible. Avoidance
+of two proper linear subspaces has probability at least $1/4$
+since the codimension of their intersection is at most the sum
+of their codimensions. This costs at most $4^{\kappa_1}$.
+
+Conditional on the diagonal blocks, first make the projected
+top have codimension at most $h$. Append $h$ independent uniformly sampled
+auxiliary columns of $W$ and ask for full row rank. In bases
+adapted to the projected flag, a length-$j$ generator has free
+coordinates in all top blocks of smaller lengths, zero coordinates
+in all larger lengths, and the prescribed projected diagonal
+block at $j$. These free coordinates are independent uniform
+because $T_{<j}(A)$ projects onto the earlier part of the flag.
+Consider the row blocks in descending order of length. Within
+each block take independent diagonal rows first and then rows
+with zero diagonal, by row operations. The latter rows have free
+coordinates on the $\kappa_{j+1}+h$ longer and auxiliary columns,
+of which the earlier row blocks occupy $b_{j+1}$ dimensions.
+The number needed there is
+\[
+      (b_j-b_{j+1}-\kappa_j+\kappa_{j+1})_+
+       \le\kappa_{j+1}+h-b_{j+1}
+\]
+by \eqref{eq:sub}. They succeed with probability at least $1/4$
+per block by the full rank probability. This proves the claimed
+top condition at cost $q^{O(|A|)}$.
+
+It remains to inject the socle modulo $B$, using the independent
+longer coordinates. If the extra requirement is present, also
+inject it modulo a sum of the longest $h$ summands. For $h=0$
+this adds no condition, and if $h\ge a_1$ it forces $K=0$.
+Otherwise let $l$ be the length of the $h$th longest summand.
+The longest sum contains all blocks of length $>l$ and a
+suitable part of $E_l$. There are no source generators longer
+than $l$, and the length-$l$ diagonal block has
+$\kappa_l\le a_l-h$ independent columns. Choose the part
+removed from $E_l$ so those columns stay independent in its
+quotient, of dimension $a_l-h$. This is possible by a change
+of basis among the equal-length summands. Thus for this second
+socle projection the dimensions at level $j$ are $(a_j-h)_+$
+and the projected diagonals also have maximum rank.
+
+Proceed in descending lengths. In a given group of columns
+choose a basis first independent after the diagonal projection
+modulo $B$, then extending to independent raw diagonal columns,
+then with raw diagonal zero. For the second socle projection
+all independent raw diagonal columns stay independent. For
+either projection, once the diagonal directions are exhausted,
+each remaining column must avoid the span of the earlier
+columns in that projection. Its free longer coordinates map
+onto the longer projected space. This gives a proper forbidden
+affine subspace, since for a projection with successive dimensions
+$w_j$ the number of these remaining columns is at most
+$w_{j+1}-\kappa_{j+1}$ by $\kappa_j\le w_j$, exactly as in
+the row argument. If both projections are active on a column,
+its raw diagonal is zero. Both forbidden spaces are then linear,
+so simultaneous avoidance has probability at least $1/4$.
+A single affine condition costs at most a factor two.
+These column changes preserve the uniform distribution of
+the free longer coordinates. This proves the probability
+estimate and injectivity, since every nonzero submodule
+meets the socle.
+
+Finally divide by the order of the source automorphism group,
+$q^{\sum_j\kappa_j^2+O(|A|)}$. Indeed its endomorphisms number
+$q^{\sum_j\kappa_j^2}$ and invertibility is equivalent to
+invertibility on the top, hence on each square diagonal block.
+For the last assertion, the longest sum embeds into $A/K$.
+The column lengths of any submodule are bounded by those of
+the ambient module by the inclusions of their $S_j$.
+\end{proof}
+
+\section{Two submodules attached to a product}
+Fix an extension of nilpotent modules
+\[
+             0\longrightarrow Y\longrightarrow A
+               \xrightarrow{\pi} X\longrightarrow0
+\]
+with actions $Q,P$ on $Y,X$. Thus $|A|=m+n$.
+Let $H=k^h$. We count triples consisting of a $k$-linear
+section $\sigma:X\to A$ and $k$-linear maps
+$U:H\to Y$, $V:X\to H$ such that
+\begin{equation}\label{eq:triple}
+                  t\sigma-\sigma P=UV.
+\end{equation}
+The right side is viewed in $Y\subseteq A$. Write
+\[
+ K=\sigma\Big(\bigcap_{i\ge0}\ker(VP^i)\Big),\qquad
+ T=k[t]\im U,\qquad L=\sigma X+T.
+\]
+These are submodules by \eqref{eq:triple}, with
+$K\subseteq L$, $K\cap Y=0$, $L+Y=A$ and $L\cap Y=T$.
+The map $V$ descends to $V_0:X_0\to H$ for
+$X_0=X/\pi K$. Its restriction to $X_0[t]$ is injective,
+since the displayed intersection is the largest invariant
+subspace of $\ker V$. Thus $g(X_0)\le h$.
+
+\begin{lemma}\label{lem:trip}
+For fixed $K$ disjoint from $Y$ the number of triples with
+this $K$ is at most $q^{h(|A|-|K|)}$.
+For a prescribed flag $K\subseteq L$ as above with
+$g(L/K)\le h$, the number with this flag is at least
+$q^{h(|L|-|K|)}/16$. A positive absolute fraction of the latter
+satisfy
+\[
+      \rk U\ge\min(h,|T|)-2,\qquad
+      \rk V\ge\min(h,|X_0|)-2.
+\]
+\end{lemma}
+\begin{proof}
+A section inducing this $K$ is prescribed on $\pi K$.
+It corresponds bijectively to a section on $X_0$ in $A/K$,
+since for each $x\in X$ a lift of its prescribed class modulo
+$K$ with image $x$ under $\pi$ is unique. In one direction
+we therefore count arbitrary $V_0$ injective on $X_0[t]$,
+at most $q^{h|X_0|}$ choices. For fixed $V_0$ the equation
+on $A/K$ for the section and $U$ is affine linear with
+surjective linear part
+\[
+ (F,U)\longmapsto QF-FP_0-UV_0,
+       \quad F:X_0\to Y,\quad U:H\to Y,
+\]
+where $P_0$ is the action on $X_0$. A trace annihilator of
+this part would be a module map $Y\to X_0$ with image in
+$\ker V_0$, necessarily zero. There are $q^{hm}$ solutions,
+giving the first bound.
+
+For a fixed flag replace $A/K$ by $L/K$ and $Y$ by $T$,
+requiring $U$ to generate $T$ as a module. Write $a=g(T)$,
+$b=g(X_0)$, and let $\partial:X_0[t]\to T/tT$ be the boundary
+obtained by lifting a vector and applying $t$.
+Taking tops gives $g(L/K)=a+b-\rk\partial$. In particular
+$a,b\le h$. There are at least $q^{h|T|}/4$ generating $U$
+by the full rank probability on the top. For each, count
+sections and $V_0$ along the cyclic chains of $X_0$ starting
+at the socle. At a vector in a chain, the image of its
+predecessor under the section is already known. The new lift
+is free up to a vector in $T$, and the new $V_0$ value is
+free in $H$. The equation on them has linear part
+$(y,w)\mapsto ty-Uw$ onto $T$, hence $q^h$ choices.
+On the socle the possible $V_0$ restrictions are uniform
+lifts of $\partial$ under $\bar U:H\to T/tT$. Such a lift
+is injective precisely when its restriction to
+$\ker\partial$ is, and the latter is a uniform map to
+$\ker\bar U$. The inequality
+$b-\rk\partial\le h-a$ gives probability at least $1/4$.
+The count is independent of the generating $U$, proving the
+second assertion.
+
+For the uniform triples the marginal $U$ is thus a uniform
+generating map. The marginal $V_0^*$ is likewise uniform
+generating for $X_0^*$ by applying the same argument to the
+dual extension of $T^*$ by $X_0^*$. Indeed the section
+corresponds to the dual of projection onto $T$ along its
+image, the two factors switch to $V_0^*,U^*$, and
+injectivity on the socle is dual to generation.
+An unrestricted uniform matrix misses maximum rank by at
+least three with probability at most $4q^{-9}$ by counting
+image spaces. Conditioning on generation costs at most
+a factor four. A union bound proves the simultaneous assertion.
+\end{proof}
+
+\section{The optimizing type}
+Apply Lemma~\ref{lem:sub} to the middle module $A$ with
+$B=Y$ and $W=\operatorname{top} X$. Retain its notation
+$a_j,p_j,b_j$. Set
+\[
+  d_j=a_j-b_j,\qquad \gamma_j=a_j-p_j-d_j,\qquad
+  \Delta_j=(a_j-h)_+,\qquad
+  e=(2h-M_h(A))_+.
+\]
+We need the distribution of $K$ only at a maximizing type.
+
+\begin{lemma}\label{lem:opt}
+Suppose there are column lengths $\kappa_j$ satisfying
+\eqref{eq:sub} and $\sum_j\kappa_j\le n-h$.
+Among them there is a maximizer of
+\[
+                \sum_j \kappa_j(a_j-h-\kappa_j)
+\]
+such that
+\begin{equation}\label{eq:opt}
+  \kappa_j\le\Delta_j\quad\text{for all }j,\qquad
+             \sum_j(\Delta_j-\kappa_j)\le m-h+e.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Without the sum constraint take $\kappa_j$ to be
+$\lceil\Delta_j/2\rceil$ clipped to
+$[(b_j-h)_+,p_j]$. Both endpoints and the target are
+nonincreasing, so this is a type. Its entries are at most
+$\Delta_j$. No optimizer with the sum constraint can
+have an entry exceeding $\Delta_j$, since replacing the
+sequence by its pointwise minimum with $\Delta$ then
+strictly improves the objective. If the unconstrained choice
+exceeds the sum limit, a constrained maximizer has sum $n-h$
+after breaking ties toward larger sums. Otherwise a coordinate
+below the unconstrained choice, the first such coordinate,
+could be increased without loss while retaining monotonicity.
+At sum $n-h$ the second bound in \eqref{eq:opt} follows from
+$\sum_j\Delta_j=m+n-M_h(A)$.
+
+It remains to consider the displayed clipped choice.
+Write
+\[
+ \mu=m-\sum_j d_j,\qquad \nu=n-\sum_j p_j,
+ \qquad \eta_j=h-\gamma_j .
+\]
+We claim $\mu\ge0$ and $\gamma_j\le\mu$ for all $j$.
+Indeed $d_j$ is the dimension of the image of $Y$ in
+$\operatorname{top} A$ modulo $T_{<j}(A)$, by the
+definition of $b_j$. In cyclic coordinates choose a direct
+summand $D$ whose top equals the image of $Y$ in
+$\operatorname{top} A$, with column lengths $d_j$.
+To see existence choose a basis of the top adapted simultaneously
+to its increasing flag $T_{<j}$ and that image. Each basis vector
+of length $j$ lifts to $A[t^j]$. These lifts give a cyclic
+decomposition by generation on the top and equality of dimensions.
+Projection $Y\to D$ is onto by the same top criterion, with
+kernel dimension $\mu$. It sends $Y\cap S_j(A)$ into
+$S_j(D)$, so $a_j-p_j\le d_j+\mu$. This proves the claim.
+Also $\eta_j\ge0$ by feasibility of \eqref{eq:sub}.
+
+Put $s_j=d_j-\Delta_j+\kappa_j$, which is nonnegative
+by the lower endpoint. Ignoring the upward rounding gives
+\begin{equation}\label{eq:split}
+ s_j\ge\min\{d_j,\eta_j,\max(0,(\eta_j+d_j-p_j)/2)\}.
+\end{equation}
+Indeed $\Delta_j=(d_j+p_j-\eta_j)_+$ and the lower
+endpoint equals $(p_j-\eta_j)_+$. Substitution gives equality
+before rounding. Our desired inequality is
+$\mu+\sum s_j\ge h-e$. If this fails, every $s_j<h-\mu\le\eta_j$.
+Then \eqref{eq:split} gives
+\[
+       2s_j\ge d_j-p_j+\min(\eta_j,p_j+d_j).
+\]
+This also holds for the zero tail. Summing, use
+$\min(\eta_j,p_j+d_j)=\min(h,a_j)-\gamma_j$ and
+$\sum\gamma_j=\mu+\nu$. Thus
+\[
+  2\big(\mu+\textstyle\sum s_j\big)\ge m-n+M_h(A)
+      \ge 2h-e,
+\]
+a contradiction.
+\end{proof}
+
+\section{Comparison of the two ranks}
+For any fixed extension as above we now show that the number
+of triples in \eqref{eq:triple} with $V$ onto is at most
+$q^{O(m+n)}$ times the number satisfying
+\begin{equation}\label{eq:good}
+            \rk V\ge h-2,\qquad \rk U\ge h-e-2 .
+\end{equation}
+If there are no such onto triples there is nothing to show.
+Otherwise every such triple has $|K|\le n-h$ and $g(X_0)\le h$.
+The latter is exactly the top condition in Lemma~\ref{lem:sub}.
+By that lemma and the upper bound in Lemma~\ref{lem:trip},
+the exponent for each type of $K$ is bounded by
+\[
+ h|A|+\sum_j \kappa_j(a_j-h-\kappa_j)+O(m+n).
+\]
+There are at most $2^{m+n}$ types, by counting compositions.
+
+Take the maximizing type in Lemma~\ref{lem:opt}. By
+Lemma~\ref{lem:sub} we may count
+$q^{\sum_j\kappa_j(a_j-\kappa_j)+O(m+n)}$ choices of $K$
+with $M_h(A/K)\ge M_h(A)$. For each, let $A'=A/K$ and
+let $a'_j$ be its column lengths. Set
+$\lambda_j=(a'_j-h)_+$. Then
+\[
+  \sum_j\lambda_j=|A'|-M_h(A')
+        \le\sum_j(\Delta_j-\kappa_j)\le m-h+e.
+\]
+Apply Lemma~\ref{lem:sub} to $(A')^*$ with the submodule
+$X_0^*$ and the full top as target. The type $\lambda$ is
+feasible. Its lower bound is equality for the full top, and
+quotienting by $X_0^*$ removes at most $g(X_0)\le h$
+dimensions of each socle subspace. Thus there are at least
+\[
+ q^{\sum_j\lambda_j(a'_j-\lambda_j)-O(m+n)}
+      =q^{h\sum_j\lambda_j-O(m+n)}
+\]
+choices of submodule of type $\lambda$ disjoint from $X_0^*$,
+with quotient generated by at most $h$ elements. Take their
+annihilators in $A'$ as $L/K$. Then $L+Y=A$, $g(L/K)\le h$
+and $|T|=m-\sum_j\lambda_j\ge h-e$. Hence
+Lemma~\ref{lem:trip} supplies at least
+$q^{h(|A'|-\sum_j\lambda_j)-O(m+n)}$ triples satisfying
+\eqref{eq:good} for each flag. The factors involving
+$\sum_j\lambda_j$ cancel, attaining the upper exponent
+up to $O(m+n)$, as claimed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+For each fixed $M:X\to Y$ use the middle module $A$ on $Y\oplus X$
+with matrix
+$\left(\begin{smallmatrix}Q&M\\0&P\end{smallmatrix}\right)$.
+Its sections have the form $x\mapsto(Fx,x)$ and their defects
+are $M+QF-FP$. Thus they run through the corresponding
+commutator coset with constant multiplicity. The just-proved
+comparison of triples is therefore a comparison of factorizations
+within that coset, with the same $e$ throughout. Moreover
+\[
+ e=(2h-M_h(A))_+\le(h-\rk(t|_A))_+
+       =(d-\rk C(M))_+.
+\]
+Indeed if $a_1<h$, the longest sum is all of $A$, of dimension
+at least $2h$. Otherwise its first layer has size $h$ and
+the remaining layers contribute at least
+$\min(h,\sum_{j>1}a_j)=\min(h,\rk(t|_A))$.
+
+A matrix of rank $s\le h$ has exactly
+$|\GL(H)|\gb{n-s}{k_0}$ factorizations with $V$ onto.
+Indeed choose its containing row $h$-plane and an ordered
+basis. With $\rk V=h-b$ the multiplicity is
+\[
+       \gb{n-s}{h-b-s}
+       \prod_{j=0}^{h-b-1}(q^h-q^j)q^{mb},
+\]
+by choosing the row space and then the free extension of $U$.
+On \eqref{eq:good} one has $b\le2$ and $s\ge h-e-4$.
+The total for a matrix is thus at most
+$|\GL(H)|q^{(n-h)e+O(m+n)}$ by the Gaussian bounds.
+Cancel $|\GL(H)|$ to obtain \eqref{eq:main}. The constancy
+of $C$ follows from $C(QF-FP)=0$.
+\end{proof}
+
+\section{Two random rectangles on the continuing branch}
+\label{sec:continue}
+The cost $q^{O(m+n)}$ would be excessive if paid on a long
+sequence of projections. The branch $r\le d$ admits a
+much sharper argument. We include in it a second kind of
+projection. In either case write $X=X_1\oplus X_2$,
+$Y=Y_1\oplus Y_2$ with $\dim X_2=u$, $\dim Y_2=v$.
+Write $C$ for the block from $X_1$ to $Y_1$. Take either
+\begin{enumerate}
+\item $X_1=\ker P$, $Y_2=\im Q$ for a nilpotent pair, and
+a uniform matrix in one coset of $\{QF-FP\}$, or
+\item an idempotent pair in $\A$ projecting onto $X_2,Y_2$,
+and a uniform matrix with both diagonal blocks fixed.
+\end{enumerate}
+In the second case all off-diagonal blocks are free in $\E$
+by the commutator condition. Both models are obtained by
+adding $QF-FP$ with $F$ uniform to a fixed matrix. Both
+$C$ and $r=\rk C$ are fixed within each coset.
+
+\begin{lemma}\label{lem:panels}
+If $r\le d$, every completion passes the cutoff, and for an
+absolute constant $C_0$,
+\[
+ \mathbb E\gb{n-\rk M}{k_0}\le C_0 q^{k_0(d-r)} .
+\]
+\end{lemma}
+\begin{proof}
+Deleting $u$ columns and $v$ rows gives $\rk M\le r+u+v$.
+After pivoting on $C$, two remaining blocks are
+\[
+  W:\ker C\to Y_2,\qquad B:X_2\to Y_1/\im C .
+\]
+Write $a=v-\rk W$, $b=u-\rk B$. Their ranks add as a
+lower bound, giving $\rk M\ge r+u+v-a-b$.
+
+For prescribed subspaces of dimensions $a,b$ in $Y_2^*,X_2$,
+respectively, impose that the first annihilate $W$ and the
+second be killed by $B$. The two systems alone have ranks
+$a(n-u-r)$ and $b(m-v-r)$ on $F$. Indeed $W$ varies by
+$QF|_{\ker C}$ and $B$ by $-FP|_{X_2}$ modulo $Y_2+\im C$,
+with $Q$ onto $Y_2$ and $P|_{X_2}$ injective. In the dual
+space $Y^*\otimes X$ the first system lies in $D_1\otimes X$
+for a fixed $a$-plane $D_1\le Y^*$, the second in
+$Y^*\otimes D_2$ for a fixed $b$-plane $D_2\le X$.
+Their intersection therefore has dimension at most $ab$.
+Summing over these two subspaces gives
+\[
+ \Pr(a,b)\le16 q^{-a(n-u-v-r)-b(m-u-v-r)-a^2-b^2+ab}.
+\]
+Here both linear coefficients in parentheses are at least $k_0$.
+The Gaussian upper bound costs at most
+$4q^{k_0(d-r+a+b)}$. The remaining double sum converges
+uniformly since $a^2+b^2-ab\ge(a^2+b^2)/2$.
+\end{proof}
+
+\paragraph{The idempotent branch that stops.}
+We need a statement about the full centered incidence even
+for a block too large for the off-diagonal entries alone.
+
+\begin{lemma}\label{lem:idempotent}
+Fix both diagonal blocks of a matrix with two row and column
+groups of sizes $m_i,n_i$, respectively. Write $j_i$ for the
+rank of block $i$. If
+\begin{equation}\label{eq:two}
+     j_i+(m-m_i)+(n-n_i)\ge h\qquad(i=1,2),
+\end{equation}
+then the $k_0$-plane incidence over all completions is at most
+$2^{24}$ times the number of completions of rank $h$.
+\end{lemma}
+\begin{proof}
+Use the factorizations $UV$ with $V$ onto and fix both
+products $U_iV_i$. We modify the optimization of
+\cite[Section 3]{diagonal}, retaining the actual $j_i$.
+Assume $j_i\le h$ or both counts vanish. Put $b_i=\rk V_i$,
+$a_i=\min(m_i,h-b_i+j_i)$. Maximize
+\[
+ \sum_i [hm_i-n_i j_i+b_i(n_i-m_i+h+j_i-b_i)]
+\]
+on $j_i\le b_i\le\min(h,n_i)$, $\sum b_i\ge h$, in integers,
+breaking ties by smaller sum. We claim $\sum a_i\ge h$.
+
+If $\sum b_i=h$, one has $b_i\le m-m_i+j_i$. Otherwise
+$b_l<h-(m-m_i)-j_i\le n_l$ for the other index $l$.
+Transferring one unit from $i$ to $l$ gains at least
+$m-n+j_i+j_l+2$ by substitution. Thus if one $a_i$ is
+$h-b_i+j_i$ and the other $m_l$, their sum is at least $h$.
+When both minima use the same alternative this is immediate.
+If $\sum b_i>h$, each $b_i$ is a nearest integer to
+$(h+n_i-m_i+j_i)/2$ clipped to its interval, rounding ties
+down. Unless $a_i=h$, this gives
+\[
+       2a_i\ge m_i-n_i+\min(m_i+n_i,h+j_i).
+\]
+Indeed $a_i=m_i$ suffices, the lower endpoint $b_i=j_i$
+also suffices, and otherwise rounding or clipping at the
+upper endpoint only increases $h-b_i+j_i$. The two minima
+on the right sum to at least $2h$ by \eqref{eq:two} and
+$m+n\ge2h$, proving the claim.
+
+Now apply the profile sum and simultaneous change of basis in
+\cite[Section 3]{diagonal}. If $G_*$ is the optimum, each block
+count with fixed $b_i$ is within a factor four of the corresponding
+power of $q$, by the factorization formula above. The loss
+in exponent at $b+\eta$ is at least
+$\sum_i(\eta_i^2-|\eta_i|)$ by pairing feasible unit transfers
+and taking remaining feasible single steps at the maximizer.
+Hence the upper count is at most $16^2 q^{G_*}$.
+At the maximizer, attaining the ranks $a_i$ in the two free
+extensions of $U_i$ has conditional probability at least $4^{-2}$.
+Independent changes of basis of $H$ in the two products make
+both joint ranks $h$ with probability at least $16^{-2}$
+by \cite[Lemma 2.1]{diagonal}, since each rank sum is at least
+$h$. This gives at least $256^{-2}q^{G_*}$ pairs with both
+ranks full. Divide by $|\GL(H)|$.
+\end{proof}
+
+\section{A projection that preserves the parameterization}
+\label{sec:iterate}
+
+\begin{lemma}\label{lem:recurse}
+Take either pair from Section~\ref{sec:continue}, with $u+v>0$.
+For an idempotent pair choose the larger block in combined
+row and column dimension as block one, exchanging the pair
+with its complement if needed. Then
+\begin{equation}\label{eq:recurse}
+ I_h(\E)\le\max\big\{q^{O(m+n)},\, C_0 I_d(C(\E))\big\},
+\end{equation}
+where we omit the second alternative for $d\le0$. Use the smaller
+side as domain in the projected incidence. Pullback identifies
+$C(\E)^\perp$ with $\{G\in\D:PG=0\}$, preserving ranks.
+\end{lemma}
+\begin{proof}
+Partition $\E$ into commutator cosets. If $r>d$, apply
+Theorem~\ref{thm:all} or Lemma~\ref{lem:idempotent}. In the
+idempotent case $j_1=r$ gives the first inequality in
+\eqref{eq:two}, and $m_1+n_1\ge (m+n)/2\ge h$ gives the second.
+Thus the first class of cosets costs $q^{O(m+n)}$ relative
+to its own ball count.
+
+On all remaining cosets Lemma~\ref{lem:panels} applies.
+Every projected matrix has equally many lifts. Since
+$l=\min(n-u,m-v)-d=\min(n-h+v,m-h+u)\ge k_0$,
+\[
+ q^{k_0(d-r)}\le\gb{l+d-r}l\qquad(0\le r\le d).
+\]
+All these lifts pass and the ball count on these cosets is the
+number of lifts per matrix times $A_d(0;C(\E))$. For $d=0$
+the weight is one. Taking the larger of the two costs gives
+\eqref{eq:recurse}. The dual of the projected space consists
+of the elements of $\D$ landing in $\ker P$ and killing $\im Q$,
+exactly as asserted by $PG=GQ$.
+\end{proof}
+
+In particular, if $\E=\{\sum_{i=1}^p S_i f T_i\}$ for one
+unrestricted linear map $f$, the smaller problem has the
+\emph{same} $p$ products with restricted $T_i$ and projected
+$S_i$. In contrast to taking a section \cite{corner}, no equations
+on $f$ have been added. The same holds for a whole sequence
+of projections, allowing transposes.
+
+\begin{lemma}\label{lem:tail}
+Put $R=\max_{G\in\D}\rk G$. Then
+\[
+ I_h(\E)\le q^{O(1+\min(\dim\D,R^2))}.
+\]
+If all dual ranks are divisible by an integer $a\ge2$, then
+$I_h(\E)\le q^{O(1+n)}$.
+\end{lemma}
+\begin{proof}
+For completeness use the adjacent incidence calculation of
+\cite[Section 4]{ranks}. Let $B_r$ count rank $r$ in $\D$ and
+$L_j=\sum_{r\le j}B_r\gb{n-r}{j-r}$. Counting dependencies
+of the equations for killing a $j$-plane gives
+$N_j=q^{\dim\E-mj}L_j$. Indeed the dependencies are the maps
+in $\D$ landing in the plane. Give centered matrices weights
+$\gb wj$ for $w=\dim\ker M$. For $j<n$ we have
+\begin{align}
+ \mathbb E_j(q^{w-j}-1)
+ &=(q^{j+1}-1)q^{-m}L_{j+1}/L_j \notag\\
+ &\le\frac q{q^2-1}+\frac q{q-1}\frac{B_j}{L_j}
+             +q^{j+1-m}\frac{B_{j+1}}{L_j}. \label{eq:adjacent}
+\end{align}
+The equality follows by taking the ratio of successive Gaussian
+coefficients. For the inequality, separate $r=j,j+1$ and use
+$(q^{n-j}-1)/(q^{j+1-r}-1)$ for the ratio at $r<j$.
+Since $L_j\ge q^{(n-j)j}$, if $R<j$ or $\dim\D\le(n-j)j-12$
+then the expectation is at most $3/4$. At least a quarter of
+the incidence has $w=j$, so $N_j\le4A_{n-j}(0;\E)$.
+For $j=n$ the count is one.
+
+Use this first at $j=k_0$. If the dimension test fails, the
+pointwise bound $4q^{hk_0}$ costs at most $4q^{\dim\D+12}$.
+For the rank bound, if $k_0\le R$ take $j=\min(n,R+1)$ and use
+\begin{equation}\label{eq:raise}
+  \gb w{k_0}\le4q^{k_0(j-k_0)}
+       \max\left(1,\gb wj\right)\qquad(w\ge k_0).
+\end{equation}
+For $w\le j$ this is immediate, and for $w>j$ use
+$k_0(w-j)\le j(w-j)$. After summing over the ball,
+$I_h\le20q^{(R+1)^2/4}$.
+
+For the divisibility assertion, we may assume $k_0<n$. Choose
+$j=k_0$ or $k_0+1$ so that $B_{j+1}=0$, using $j=n$ if necessary.
+When $j<n$, bound all old summands in the ratio in
+\eqref{eq:adjacent} by the ratio at $r=j$. This gives
+$\mathbb E_j(q^{w-j}-1)\le q/(q-1)\le2$.
+At least one third of the mass therefore has $w\le j+1$,
+so $N_j\le12q^j A_{n-j}(0;\E)$. Apply \eqref{eq:raise} again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:whole}]
+Begin with any indicated restriction and quotient, or with $\E$.
+The new dual pulls back to the original dual maps landing in
+the chosen domain and killing the space quotiented out. At
+each subsequent projection this description applies again.
+Transposition interchanges $(P,Q)$ with $(Q^*,P^*)$ and does
+not change the scalar equations or the ranks. We explain one
+step in the original orientation.
+
+Let $\D'$ be the surviving subspace of $\D$. On its image
+span $X_a=\sum_{G\in\D'}\im G$ and the quotient
+$Y_a=Y/\bigcap_{G\in\D'}\ker G$, every original pair in
+$\mathcal B$ induces operators $P_a,Q_a$. Indeed each image
+is $P$-invariant and each kernel $Q$-invariant. The current
+domain contains $X_a$, and the current target surjects onto
+$Y_a$. Extend the induced operators by zero using complements.
+They intertwine the current dual, and the actions on surviving
+$G$ are the original ones. This works separately for every
+pair, even when a projection was chosen from a different pair.
+
+If $\D'=0$ or each pair on $X_a,Y_a$ is a common scalar,
+then $\D'\subseteq\D_c$ for one assignment. Apply
+Lemma~\ref{lem:tail}. Otherwise select a pair whose combined
+operator on $X_a\oplus Y_a$ is nonscalar.
+\begin{itemize}
+\item If its minimal polynomial has more than one irreducible
+factor, use a polynomial in the pair projecting onto one primary
+component along the others. This idempotent pair and its
+complement are nonzero after extending the former by zero
+on unused directions. Apply Lemma~\ref{lem:recurse}.
+\item If the unique irreducible factor is linear, subtract the
+common eigenvalue on both active spaces. Extend by zero.
+This is a nonzero nilpotent pair. Apply Lemma~\ref{lem:recurse}.
+\item Otherwise all dual ranks are divisible by the degree
+of the unique irreducible factor, since the image of every
+surviving $G$ is an invariant space for $P_a$. Apply
+Lemma~\ref{lem:tail}.
+\end{itemize}
+Each continuing step strictly decreases the sum of the dimensions.
+It costs only $C_0$ and creates a single new problem. The
+$q^{O(m+n)}$ estimate on the other branch in \eqref{eq:recurse}
+is used at most once in any term of the resulting maximum.
+The total cost is as claimed.
+\end{proof}
+
+\paragraph{A shorter route when only the iteration is needed.}
+In the second alternative one could take a nonzero power of
+the nilpotent pair whose square vanishes. For a square-zero
+pair the factor bound of \cite[Lemma 2.1]{zero} gives
+\eqref{eq:main} directly on each coset, since the pair with
+second factor onto counts every marked kernel. Lemmas
+\ref{lem:panels} and \ref{lem:recurse} then suffice for
+Theorem~\ref{thm:whole}. The full middle-module argument gives
+the factor comparison for the original operators with their
+full ranks. It also supplies many choices of the two
+intermediate submodules, with control of their types.
+
+\paragraph{A consequence for the unresolved case.}
+Suppose that the logarithmic ratio on a sequence of translated
+balls grows faster than $m+n$. Apply the proof using \emph{all}
+intertwining pairs afresh after each projection. Continue whenever
+there is a pair nonscalar on the active spaces. Remove unused
+directions as well, by taking the projection pair onto the unused
+summands, or its complement, whenever some are present.
+The all-zero dual case terminates by Lemma~\ref{lem:tail}.
+The same cost analysis leaves projected matrix spaces with
+superlinear logarithmic \emph{incidence} excess and only common
+scalar intertwiners. Such an annihilator, viewed as a tuple of
+arrows, is called a brick. The incidence excess alone need not
+give a translated ball of comparable size. In particular this
+conclusion does not promote a bad individual mark to a failure
+of splitting.
+
+
+\section{A weighted comparison and a joint test}
+\label{sec:application}
+Let $A_i:A\to Y_1$ be quotient arrows and $S_i:B\to Y$ subobject
+arrows, $1\le i\le p$. They act from top to bottom and kill the
+bottom. Write $M$ for the extension with arbitrary cross maps
+$A\to Y$, $M_0$ for the split sum and $N_M=\dim M$. With
+$X=\ker[A_1\ \cdots\ A_p]$ and $T_i:X\to A$ its coordinate
+maps, use
+\[
+ \E=\left\{\sum_i S_i f T_i:f\in\Hom(A,B)\right\},\qquad
+ \D=\{G:Y\to X:\textstyle\sum_i T_i G S_i=0\}.
+\]
+Let $H_M(t,j)$ count top $t$-planes with joint image of dimension
+at most $j$, and $F_M(g,j)$ ordered $g$-tuples in the top
+whose span passes that same test. Write $S_{b,d}$ for the
+number of $d$-dimensional submodules generated by at most $b$
+elements, and $L_{b,d}=\sum_{i=0}^d q^{-b(d-i)}S_{b,i}$.
+
+\begin{cor}\label{cor:application}
+For all budgets, cutoffs and cross maps, each of $H,F,L$ on
+$M$ is at most
+\[
+             q^{O(pN_M+b(\A))}
+\]
+times its value on $M_0$. In particular the conclusion holds
+with linear logarithmic loss for fixed $p$ if for each
+$k$-character $c$ of $\A$ either $\dim\D_c=O(N_M)$
+or every map in $\D_c$ has rank $O(\sqrt{N_M})$.
+\end{cor}
+\begin{proof}
+For $H$ fix a projected plane $U\le A$ and intersection
+$V\le B$. The remaining graph parameter $U\to B/V$ varies
+freely. Its residual image matrix varies uniformly on a
+translate of $\E$ restricted to $X\cap U^p$ and projected
+modulo $\sum S_iV$. The cutoff decreases by
+$\dim\sum A_i U+\dim\sum S_i V$ and the shift vanishes upon
+splitting \cite[Section 2]{graph}. Apply Theorem~\ref{thm:whole}
+and \eqref{eq:incidence}, using $m+n\le pN_M$.
+The same uniform factor suffices for $F$ by weighting each
+plane by the number of lists spanning it, and for $L$ by
+\cite[Proposition 1.2]{graph}, as in
+\cite[Corollary 6.1]{diagonal}.
+\end{proof}
+
+\paragraph{Three products for which two pairs improve the test.}
+Fix $a\ge2$, use $a$-dimensional blocks and let $D:k^a\to k^a$
+have a one-dimensional kernel. Take $X=Y=k^{3a}$, $A=k^{4a}$,
+$B=k^{2a}$ and
+\begin{align*}
+ T_1x&=(-x_2,0,0,Dx_1), & S_1b&=(0,0,b_1),\\
+ T_2x&=(-x_3,0,0,0),    & S_2b&=(0,0,b_2),\\
+ T_3x&=(x_1,x_2,x_3,0), & S_3b&=(b_1,b_2,0).
+\end{align*}
+Use as $Y_1$ the quotient of $A^3$ by the image of the stacked
+$T_i$, with the three canonical arrows. The stack is injective
+so it identifies $X$ with the relation space. Direct substitution
+gives
+\[
+ \D=\left\{
+  G(U,V,W)=\begin{pmatrix}
+    U&V&W\\0&0&U\\0&0&V
+  \end{pmatrix} : U,V,W\in k^{a\times a},\ DW=0\right\}.
+\]
+Indeed block row one of $\sum T_iGS_i$ equates $G_{11}$ to
+$G_{23}$ and $G_{12}$ to $G_{33}$, the next two rows impose
+the four zeros, and the last gives $DG_{13}=0$.
+The algebra $\A$ is spanned by the identity and
+\[
+       (E_{12},E_{13}),\qquad (E_{13},E_{23}),
+\]
+where $E_{ij}$ are block units. To check this, write $PG=GQ$
+first for $W=0$. The first two columns, varying $U,V$ independently,
+give $P_{21}=P_{31}=Q_{31}=Q_{32}=Q_{12}=Q_{21}=0$
+and $P_{11}=Q_{11}=Q_{22}=\lambda I$.
+The bottom two entries of the last column give
+$P_{23}=P_{32}=0$, $P_{22}=P_{33}=Q_{33}=\mu I$.
+Its top entry gives $P_{12}=Q_{13}=\alpha I$,
+$P_{13}=Q_{23}=\beta I$. Here we used that $LU=UR$ for
+every square $U$ forces a common scalar. A nonzero $W$ forces
+$\lambda=\mu$, and these conditions suffice.
+
+Thus there is no nontrivial idempotent. For any single pair
+the scalar-space test leaves at least the maps with
+$\alpha U+\beta V=0$, of dimension at least $a^2+a$ and
+maximum rank at least $2a$ (use proportional multiples of
+the identity). The two displayed pairs together leave only
+$U=V=0$, of dimension $a$ and maximum rank one.
+In particular the dual has rank-one maps. The joint estimate
+gives $q^{O(N_M)}$ at all budgets.
+
+\paragraph{Finite checks.}
+\href{checks/middle_module.py}{\texttt{checks/middle\_module.py}}
+counts binary invariant subspaces and ordered factorizations two
+ways, directly and by flags in the middle module.
+\href{checks/middle_endpoints.py}{\texttt{checks/middle\_endpoints.py}}
+uses explicit sets of vectors for a separate check of the two
+endpoints, complementary cyclic summands and optimizing types.
+\href{checks/middle_projections.py}{\texttt{checks/middle\_projections.py}}
+checks the idempotent optimization, the two rectangular rank
+deficiencies and the algebra of the example.
+
+\begin{thebibliography}{9}
+\bibitem{zero} Local algebras research program,
+\href{square-zero.pdf}{Square-zero intertwiners in a weighted splitting problem}.
+\bibitem{diagonal} Same program,
+\href{off-diagonal.pdf}{Free off-diagonal blocks in an affine rank count}.
+\bibitem{corner} Same program,
+\href{free-corner.pdf}{Delete a free corner in an affine rank comparison}.
+\bibitem{ranks} Same program,
+\href{dual-ranks.pdf}{Which dual ranks can increase a submodule count?}
+\bibitem{graph} Same program,
+\href{graph-blocks.pdf}{Splitting three arrows over one field}.
+\end{thebibliography}
+\end{document}

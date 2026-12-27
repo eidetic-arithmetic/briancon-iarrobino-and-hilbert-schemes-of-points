@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Arbitrarily many successive nilpotent pairs with six products},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathbb F}
+\title{Arbitrarily many successive nilpotent pairs with six products}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a graph with six shared products for which the
+scalar-space test in \cite{middle} gives a linear logarithmic
+loss using all pairs together. Every individual nilpotent
+pair leaves a large kernel. After any such projection the
+same family reappears one dimension lower in the coefficient
+space. Even allowing fresh choices of pairs, reaching a small
+kernel by these individual projections can take arbitrarily
+many steps.
+\end{abstract}
+
+Let $k=\F_q$, take any prime $t\ge3$ and put
+$K=\F_{q^t}$, $a\ge t+1$, $H=k^a$ and $W=K^a$.
+Write $\tau:W\to H$ for coordinatewise field trace,
+$\iota:H\to W$ for inclusion, and $M_\alpha$ for
+multiplication by $\alpha\in K$. Fix a $k$-basis
+$\theta_1,\dots,\theta_t$ of $K$. On $W$ let $T$ be
+the matrix with entries $T_{1,j+1}=\theta_j$ for
+$1\le j\le t$ and all other entries zero. Use $E_{ij}$
+for elementary matrices on either $H$ or $W$.
+
+\section*{The family}
+For any nonzero $k$-subspace $L\le K$ of dimension $d$ put
+$H_L=L^a\subseteq W$ and $H_L^*=W/(L^\perp)^a$, identified
+by the trace pairing, where
+$L^\perp=\{z:\operatorname{Tr}_{K/k}(zL)=0\}$.
+For $A\in\operatorname{Mat}_a(L)$ define
+\[
+ G_A=
+ \begin{pmatrix}
+   \tau A & E_{21}\tau A T & 0\\
+   0      & A              & E_{31} A T\iota\\
+   0      & 0              & A\iota
+ \end{pmatrix}
+ : H_L^*\oplus W\oplus H\longrightarrow H\oplus W\oplus H_L .
+\]
+Here $A$ on $W$ is $K$-linear. The top left entry factors
+through the displayed quotient and the bottom right one lands
+in the displayed subspace. Write $\D_L=\{G_A\}$, of dimension
+$da^2$.
+
+\begin{theorem}
+The initial dual $\D_K$ is the kernel of a sum of six products.
+For every $2\le d\le t$, every pair $P,Q$ satisfying
+$P G_A=G_A Q$ for all $A\in\operatorname{Mat}_a(L)$ is a common
+$k$-scalar plus a pair with only its top right blocks nonzero,
+\[
+          P_{02}=\tau M_\gamma|_{H_L},\qquad
+          Q_{02}=M_\gamma\iota\pmod{(L^\perp)^a},
+          \qquad \gamma\in K/L^\perp .
+\]
+Every nonzero such radical pair has ranks $a,a$ and both
+squares zero. Its kernel in $\D_L$, after the core projection,
+is precisely $\D_{L'}$ for the hyperplane
+$L'=L\cap\gamma^\perp$.
+Moreover $\D_L$ has ranks $t+2,t+3$. For $2\le d\le t$ the simultaneous
+kernel on $\mathcal D_L$ of all the radical pairs is zero.
+\end{theorem}
+
+Consequently one can require an unbounded number of these
+steps even allowing new pairs on each successive core.
+In particular no primary decomposition, divisibility by
+a common integer greater than one, or single choice of pair
+makes the small-kernel parameters small on the displayed
+chain when $a/t\to\infty$. At a stage $d\ge2$ the residual
+kernel after a single pair has dimension $(d-1)a^2$ and
+maximum rank at least $ta$, while each ambient dimension
+is $(1+t+d)a$. One may take $a=t^2$ along the primes.
+This is a statement about the parameters in the reduction,
+not a claim of necessity for every possible proof of an
+affine comparison.
+
+\section*{Six products}
+In the initial spaces $X=H\oplus W\oplus W$, $Y=W\oplus W\oplus H$
+write $A$ for the middle block of an arbitrary $G:Y\to X$.
+For a field generator $\omega$ of $K/k$ impose
+\[
+ G-
+ \begin{pmatrix}
+ \tau A & E_{21}\tau A T&0\\
+ 0&M_\omega A M_\omega^{-1}&E_{31}A T\iota\\
+ 0&0&A\iota
+ \end{pmatrix}=0 .
+\]
+Each of the five displayed block insertions is a single product
+of $G$ with fixed left and right maps. The middle equation
+says exactly that $A$ is $K$-linear. Thus the kernel is
+$\D_K$. By the trace pairing, its annihilator is the image
+of six products in one unrestricted matrix variable, obtained
+by moving each factor across the trace. The identity term also makes the two stacked
+support requirements automatic in a graph realization.
+Successive core projections preserve the six-product bound.
+
+\section*{Computing all pairs}
+Use block indices $0,1,2$. Abbreviate $E_A=E_{21}\tau A T$,
+$F_A=E_{31} A T\iota$. Suppose $d\ge2$. Fix
+$0\ne\lambda_0\in L$. The set
+$\{M_{\lambda_0}^{-1}A:A\in\operatorname{Mat}_a(L)\}$
+generates $\operatorname{Mat}_a(K)$ as a $k$-algebra.
+Indeed it contains the elementary matrices and a scalar
+outside $k$, which generates $K$ by primality of $t$.
+
+The lower-left equation is
+$P_{20}\tau A=A\iota Q_{20}$. For a fixed input where
+$Q_{20}$ is nonzero, the right side ranges over $H_L$,
+of dimension $ad>a$, whereas the left side lies in the
+image of $P_{20}$ of dimension at most $a$. Thus both
+blocks vanish, since $\tau M_{\lambda_0}$ is onto from
+$H_L^*$ to $H$. The same argument next applies to
+$P_{10}\tau A=A Q_{10}$, because for nonzero $w\in W$
+the span of all $Aw$ has dimension at least $ad$.
+The remaining lower equation is $P_{21}A=A\iota Q_{21}$.
+View $P_{21}$ as mapping to $W$ via the inclusion of $H_L$.
+Evaluating at $M_{\lambda_0}$ and then at every $A$ shows
+that $\iota Q_{21}$ commutes with all $M_{\lambda_0}^{-1}A$.
+It is therefore a $K$-scalar, hence zero as its image
+lies in $\iota H$. Thus $P,Q$ are upper triangular.
+
+On the diagonal $P_{00}\tau A=\tau A Q_{00}$ forces
+$P_{00},Q_{00}$ to be a common $k$-scalar $s$. Indeed test
+on $A=\lambda E_{ij}$ for all $i,j$ and $\lambda\in L$.
+The coordinate functionals $w_j\mapsto\operatorname{Tr}(\lambda w_j)$
+separate $H_L^*$, and each elementary output direction can
+be used with each functional. The dual argument on $A\iota$
+gives a common scalar $r$ on the last blocks. The middle
+equation gives $P_{11}=Q_{11}=M_c$ for some $c\in K$, by
+the generation argument above.
+
+The next equations are
+\[
+ P_{01}A-\tau A Q_{01}=E_A M_{c-s},\qquad
+ P_{12} A\iota-A Q_{12}=M_{r-c}F_A.
+\]
+For $A=\lambda E_{11}$, $\lambda\in L$ nonzero, the
+left sides are supported in the first row or first column
+of their coordinate blocks. The first right side in row two,
+column two is the functional
+$w\mapsto\operatorname{Tr}(\lambda\theta_1(c-s)w)$, so
+$c=s$. The second right side in row three, column two
+forces $r=c$ in the same way. Now testing on all
+$A=\lambda E_{ij}$ gives
+\[
+ P_{01}=\tau M_\alpha,\quad
+ Q_{01}= M_\alpha\pmod{(L^\perp)^a},\qquad
+ P_{12}=M_\beta|_{H_L},\quad Q_{12}=M_\beta\iota
+\]
+for $\alpha,\beta\in K$. For example $P_{01}$ sends each
+coordinate of $W$ into the corresponding coordinate of $H$.
+Writing the functionals as traces with coefficients $\alpha_i$,
+we have
+$\operatorname{Tr}(\alpha_i\lambda w_j)
+ =\operatorname{Tr}(\lambda(Q_{01}w)_j)$ for every $i,j,w$ and
+$\lambda\in L$. The coefficients coincide by nondegeneracy at
+$\lambda_0$, and then all $\lambda$ give the asserted quotient
+map. The other two blocks follow by transposition.
+
+The top right equation is
+\[
+ P_{02}A\iota-\tau A Q_{02}
+       = E_A M_\beta\iota-\tau M_\alpha F_A.
+\]
+At $A=\lambda_0 E_{11}$ the left side is supported in the
+first row or column. In row two of the right side at columns
+$j+1$ we obtain $\operatorname{Tr}(\lambda_0\beta\theta_j)$,
+and in row three we obtain $-\operatorname{Tr}(\lambda_0\alpha\theta_j)$.
+All vanish, so $\alpha=\beta=0$. The equation that remains,
+tested on $\lambda E_{ij}$ as above, makes $P_{02}$ a common
+coordinate functional on $L$, and $Q_{02}$ its transpose.
+Such functionals are exactly the classes of $\gamma$ under
+the trace pairing in the statement.
+
+Conversely all the stated pairs work. For a radical pair
+the only possible nonzero block of $PG_A=G_A Q$ is the
+top right, the matrix of entrywise traces against $\gamma$.
+This proves the kernel statement. In the new ambient spaces
+$\ker P=H\oplus W\oplus H_{L'}$ and
+$Y/\im Q=H_{L'}^*\oplus W\oplus H$, so the identification
+is the ordinary core projection, with no unused directions.
+The image span is the full output and the common kernel
+is zero at every stage, as seen directly on
+$A=\lambda I$ and all $\lambda\in L$. Taking $A=\lambda E_{22}$
+and $A=\lambda E_{21}+\mu E_{22}$ with $\lambda,\mu\in L$
+independent gives the ranks $t+2$ and $t+3$. In these tests
+both off-diagonal blocks vanish, the middle block has
+$k$-rank $t$, the first has rank one, and the last has
+rank one and two, respectively.
+
+\section*{Applying the comparison}
+A common nonzero scalar space for the family of radical pairs
+would require a scalar action by each of them. Squaring shows that
+every scalar must be zero. Since their joint kernel is zero,
+\cite[Theorem 1.1 and Corollary 8.1]{middle} give the affine
+comparison on every rectangular projection and the weighted
+comparison on the corresponding two-step systems with only
+linear logarithmic loss. This is compatible with the unbounded
+number of steps because the large cost in the iterative proof
+is incurred only when the process stops.
+
+\href{checks/many_pairs.py}{\texttt{checks/many\_pairs.py}}
+checks the dimension of the pair space by binary linear
+equations at extension degrees three and five, with degree
+two as an additional small test.
+\begin{thebibliography}{1}
+\bibitem{middle}
+Local algebras research program, \emph{The middle nilpotent
+module in an affine rank comparison},
+\href{middle-module.pdf}{\texttt{middle-module.pdf}}.
+\end{thebibliography}
+\end{document}

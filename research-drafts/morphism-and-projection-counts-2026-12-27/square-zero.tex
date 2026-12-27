@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=0.91in,vmargin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Square-zero intertwiners in a weighted splitting problem},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathbb F}
+\title{Square-zero intertwiners in a weighted splitting problem\\
+\large The loss depends on the kernel on the trace annihilator}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose every map in the trace annihilator intertwines the same
+two square-zero operators. Up to the sum of their ranks we get a
+linear logarithmic loss for every shift. Above that cutoff it
+suffices to control the subspace killed by the operators. This
+condition survives every restriction and quotient, giving an
+all-budget bound on the weighted submodule count. The proof
+centers one factor of a product. We then adjust the sizes of
+six subspaces to recover both ranks, even over the binary field.
+A family with three products has a quadratic-dimensional
+annihilator, zero kernel for this test and dual maps of odd rank.
+\end{abstract}
+
+\section{Two bounds}
+
+Let $\E\le\Hom(X,Y)$ over $k=\F_q$, $n=\dim X$, $m=\dim Y$.
+Use $A_h(Z;\E)$ for the number of matrices of rank at most $h$
+in $Z+\E$. Suppose $P\in\operatorname{End}(X)$ and
+$Q\in\operatorname{End}(Y)$ have square zero and
+\[
+               QF-FP\in\E\quad\text{for all }F:X\to Y.
+\]
+Equivalently, $PG=GQ$ for every $G$ in the trace annihilator of
+$\E$. Put $u=\rk P$, $v=\rk Q$.
+\begin{theorem}\label{thm:ordered}
+For $0\le h\le\min(m,n)$ and all shifts $Z$,
+\[
+ A_h(Z;\E)
+ \le q^{O(m+n)+(\min(m,n)-h)(h-u-v)_+}\,A_h(0;\E).
+\]
+In particular the logarithmic loss is linear for $h\le u+v$.
+This covers every cutoff when $u+v\ge\min(m,n)$. The estimate
+uses no further hypotheses on $\E$.
+\end{theorem}
+
+Write $\D$ for the trace annihilator, and put
+\begin{equation}\label{eq:kernel}
+ \D_0=\{G\in\D:PG=0\},\qquad
+ b_0=\dim\D_0,\qquad R_0=\max_{G\in\D_0}\rk G.
+\end{equation}
+For $X'\le X$, $Y'\le Y$ let $\E[X',Y']$ be the space of
+restrictions to $X'$ followed by projection modulo $Y'$.
+Put $R_*(\E)$ equal to the largest ratio of an affine ball count
+to the corresponding centered count on any $\E[X',Y']$,
+over all shifts and all nonnegative integer cutoffs.
+
+\begin{theorem}\label{thm:kernel}
+For all such spaces,
+\[
+             R_*(\E)\le q^{O(m+n+b_0)} .
+\]
+If $\E=\{\sum_{i=1}^p S_i f T_i:f\in\Hom(A,B)\}$ for fixed
+$T_i:X\to A$, $S_i:B\to Y$, then
+\[
+             R_*(\E)\le q^{O_p(m+n+\min(b_0,R_0^2))}.
+\]
+The constants are uniform in the field and the other dimensions.
+\end{theorem}
+
+This gives a direct test even with a large coupled space of
+equations on the diagonal blocks. A different reduction in
+\cite{corner} removes any nilpotent pair by passing to a projected
+linear section. Its cost is small, but the new problem may itself
+be hard. Here we pay directly for the kernel in \eqref{eq:kernel}.
+
+\section{Two factors}
+Transpose if necessary so $m\ge n$. In Jordan bases split
+$X$ into parts of sizes $u,x,u$ and $Y$ into parts of sizes
+$v,y,v$ with $P,Q$ sending the last parts identically to the
+first and killing the others. For a block matrix $M$ set
+\[
+  N=\begin{pmatrix}M_{21}&M_{22}\\M_{31}&M_{32}\end{pmatrix},
+  \qquad Z_*=M_{11}+M_{33}.
+\]
+The image of $F\mapsto QF-FP$ consists of all matrices with
+$N=0$, $Z_*=0$, by block multiplication. Thus conditions
+$M\in Z+\E$ depend only on $N,Z_*$.
+
+Take $H=k^h$ and factor $M=UV$ through $H$. Count all pairs
+with $V$ onto. Each matrix of rank $t\le h$ has
+$|\operatorname{GL}(H)|\gb{n-t}{h-t}$ such pairs, by choosing the
+row space of $V$ containing the rows of $M$. For each fixed
+$V$ the conditions on $U$ compare by linearity at $Z=0$.
+The next lemma will prevent excessive multiplicity at the center.
+\begin{lemma}\label{lem:pairs}
+Fix $N,Z_*$, and let $r=\rk N$. Up to a factor
+$q^{O(m+n)}$, the number of pairs having these data and $V$
+onto is at most the number of pairs having the same data and
+both ranks at least
+\[
+         h-(h-u-v-r)_+-5.
+\]
+More precisely, on the right $\rk V\ge h-4$,
+$\rk U\ge h-(h-u-v-r)_+-5$.
+\end{lemma}
+\begin{proof}[Deduction of Theorem~\ref{thm:ordered}]
+For a product of rank $t$, the number of pairs with
+$\rk V=h-a$ is
+\[
+  \gb{n-t}{h-a-t}\prod_{j=0}^{h-a-1}(q^h-q^j)q^{ma}.
+\]
+For pairs on the right of Lemma~\ref{lem:pairs}, $a\le4$ and
+$t\ge h-(h-u-v-r)_+-9$. Hence the displayed count summed
+over admissible $a$ is at most
+$|\operatorname{GL}(H)|q^{O(m+n)+(n-h)(h-u-v-r)_+}$.
+Apply the lemma for each pair of data at the center after
+comparing the counts with $V$ onto. Divide by
+$|\operatorname{GL}(H)|$ and use $r\ge0$.
+\end{proof}
+
+\section{The data of a factorization}
+Write $V=[R\ T\ W]$, $U=[A^t\ B^t\ S^t]^t$ using transpose
+notation, and set $V_0=[R\ T]$, $U_0=[B^t\ S^t]^t$. Then
+\[
+       N=U_0V_0,\qquad Z_*=AR+SW.
+\]
+Let $f$ be the rank of the restriction of $N$ to the first
+$u$ columns, $g$ the rank of its last $v$ rows. Write
+\[
+  a=u-f,\quad b=v-g,\quad X'=x-r+f,\quad Y'=y-r+g.
+\]
+The intersection $A_0$ of $\ker N$ with the first $u$ columns
+has dimension $a$ and codimension $X'$ in $\ker N$. Projection on the
+last $v$ rows gives a quotient $B_0$ of $\operatorname{coker}N$
+of dimension $b$ with kernel dimension $Y'$. Let
+$Z_0:A_0\to B_0$ be induced by $Z_*$ and let $z=\rk Z_0$.
+In the next three sections we prove Lemma~\ref{lem:pairs}.
+We may assume $r\le h$, since otherwise there are no pairs.
+
+Choose $K=\ker V_0\le\ker N$ of codimension $\beta$ there,
+and $J_0=\im U_0/\im N\le\operatorname{coker}N$ of dimension
+$\alpha$. This requires $w=h-r-\alpha-\beta\ge0$.
+Write $K_0=K\cap A_0$, of codimension $i$ in $A_0$, and
+$D_0\le B_0$ for the image of $J_0$, of dimension $j$.
+The equation $Z_*=AR+SW$ is soluble precisely when
+$Z_0 K_0\le D_0$, since $K_0=\ker R$ and
+$\im S$ is the preimage of $D_0$ in the last $v$ rows.
+Set $c=\rk(Z_0|_{K_0})$, $d=\rk(Z_0\bmod D_0)$.
+
+The complete numerical conditions on these subspaces and
+factorizations are the following. All numbers are integers.
+\begin{equation}\label{eq:box}
+\begin{gathered}
+ 0\le I\le X',\quad 0\le J\le Y',\quad
+ 0\le C\le a-z,\quad 0\le D\le b-z,\qquad
+ c,d,L\ge0,\quad c+d+L=z,\\
+ i=z-c+C,\quad j=z-d+D,\quad
+ \beta=I+i,\quad\alpha=J+j,\quad w=h-r-\alpha-\beta\ge0 .
+\end{gathered}
+\end{equation}
+Here $C$ is the codimension of $K_0\cap\ker Z_0$ in
+$\ker Z_0$, $D$ is the dimension of the image of $D_0$ modulo
+$\im Z_0$, and $L=\dim(D_0\cap\im Z_0)-c$.
+
+For such a profile the number of pairs, with no joint rank
+conditions, lies within absolute constant factors of $q^{F_0+F}$,
+where $F_0$ depends only on the fixed data and dimensions, and
+\begin{align}
+ F={}&(h-r)(\beta+\alpha)-\beta\alpha+
+          \beta(X'-I)+\alpha(Y'-J)\notag\\
+  &+i(a-b-i+j)+j(b-a-j)
+  -(a-i-c)(z-c)-(z-d)(b-j)+Ld .\label{eq:exponent}
+\end{align}
+Indeed the choices for $K_0,D_0$ number
+\[
+ \gb{a-z}{a-i-c}\gb zc q^{c(i+c-z)}
+ \quad\text{and then}\quad
+ \gb{z-c}{L}\gb{b-z}{j-z+d}q^{d(j-z+d)} .
+\]
+Use the intersection and projection relative to $\ker Z_0$ and
+$\im Z_0$, respectively. Their extensions to $K,J_0$ number
+$\gb{X'}I q^{(X'-I)i}$ and $\gb{Y'}Jq^{j(Y'-J)}$.
+An injection from the quotient by $K$ into $H$ gives $V_0$,
+at exponent $h(r+\beta)$. The map $U_0$ is prescribed on its image,
+with free extensions to $\im U_0$ required to be onto modulo
+$\im N$, at exponent $(h-r-\beta)(r+\alpha)$.
+Finally $\rk R=f+i$, $\rk S=g+j$, and the equation for
+$A,W$ has exponent
+\[
+ h(u+v)-v(f+i)-u(g+j)+(f+i)(g+j)
+\]
+by the dimension of the sum of the two images. This gives
+\eqref{eq:exponent} by addition, using the Gaussian bounds and
+the full rank probability at least $1/4$. The constant term is
+$F_0=h(2r+u+v)-r^2-vf-ug+fg$.
+
+\section{Joint ranks}
+If $V$ is onto, we necessarily have
+\begin{equation}\label{eq:V}
+            \alpha+w\le u,\qquad j\le f+i+c.
+\end{equation}
+For $U$ to be injective the analogous requirements are
+$\beta+w\le v$ and $i\le g+j+d$. Put $e=(h-u-v-r)_+$.
+We will instead impose
+\begin{equation}\label{eq:U}
+            \beta+w\le v+e,\qquad i\le g+j+d+e+1 .
+\end{equation}
+To verify the requirements for $U$, consider $A$ on
+$\ker U_0$ of dimension $\beta+w$. This kernel meets
+$\im R$ in $R(A_0)$ of dimension $i$. There the value of
+$A$ modulo $\im S$ is prescribed of rank $d$. Its components
+in $\im S$ are free, and $A$ on a complement in $\ker U_0$ is
+entirely free. The assertions for $V$ follow by transposition,
+which interchanges $i,j$, $c,d$, $u,v$, $f,g$ and
+$\alpha,\beta$.
+
+For uniform solutions $A,W$, each marginal is uniform among
+the possibilities just described by linearity. The first
+free part gives rank at least $\min(i,g+j+d)-2$ except with
+probability at most $4q^{-9}$. Indeed the remaining rank after
+the prescribed part is the rank of a uniform $(g+j)\times(i-d)$
+matrix. The complement, modulo the image already obtained,
+gives total rank on $\ker U_0$ at least
+\[
+            \min(v,\beta+w-(i-g-j-d)_+)-4
+\]
+with one further such exception. Here a uniform rectangular
+matrix misses its maximum rank by at least three with probability
+at most $4q^{-9}$, by counting subspaces containing its image.
+Under \eqref{eq:U} this gives $\rk U\ge h-e-5$.
+Under \eqref{eq:V} the transposed argument gives $\rk V\ge h-4$.
+The union bound over the four exceptions gives a positive absolute
+fraction satisfying both conclusions.
+
+\section{Improving the profile}
+It remains to pass from any profile satisfying \eqref{eq:box}
+and \eqref{eq:V} to one also satisfying \eqref{eq:U} at a cost
+of at most $O(h)$ in $F$. The directions below adjust boundedly
+many variables by bounded amounts. As $F$ is a quadratic with
+absolute quadratic coefficients, a nonnegative directional
+derivative suffices for a loss at most an absolute constant
+per move. We use at most $2h$ moves.
+
+For single increments in $I,J,C,D$ the derivatives are
+\[
+ p=w+X'-I,\quad q'=w+Y'-J,\quad
+ s=w+X'+a-b-C+j,\quad t=w+Y'+b-a-D+i .
+\]
+For a transfer of one unit from $c$ to $L$ the derivative is
+$s-(a-z-C+L)$, and from $d$ to $L$ it is $t-(b-z-D+L)$.
+These follow immediately from \eqref{eq:exponent}.
+Use the identities
+\begin{align*}
+ s+t &=2w+X'+Y'+z+L,\\
+ t-s &=m-n+f-g+i-j+C-D,\\
+ t-p &=m-n+u-v+\beta-D,\\
+ q'-s &=m-n+u-v+C-\alpha.
+\end{align*}
+
+\paragraph{First repair the bound on $\beta+w$.}
+While $\beta+w>v+e$, increase $\alpha$ by one.
+Then $\alpha<u$ before the move and $\alpha<h-r-v\le Y'+b$.
+If $w>0$ and $J<Y'$, increase $J$, with derivative $q'\ge0$.
+
+If $j=b$, we now have $J<Y'$ and $w=0$.
+When $I>0$ transfer one unit from $I$ to $J$. Its derivative is
+\[
+ q'-p=Y'-X'+\beta-\alpha-i+j
+ \ge u+1-\alpha,
+\]
+using $Y'-X'\ge2(u-v)+g-f$, $i\le u-f$, $j=v-g$ and
+$\beta>v$. If $I=0$ then $i=\beta>v$ and $d=0$ since
+$j=b$. Increase $J$. Make room by transferring one unit from
+$L$ to $c$ if $L>0$, and otherwise by decreasing $C$
+(in that case $C=i$). The derivatives are respectively
+$q'-s+a-z-C+L=m-n+u-v+a-c-\alpha$ and
+$q'-s=m-n+u-v+i-\alpha$, both positive since $a-c\ge i>v$.
+There is slack in the second condition in \eqref{eq:V}
+since $i>v\ge j$.
+
+It remains that $j<b$. If $I=w=0$, then $i=\beta>v$.
+For $d>0$ move one unit from $d$ to $c$. The derivative is
+$m-n+u-v+i-j>0$. If $d=0$, move one unit from $C$ to $D$.
+Here $C\ge1$ since $i>v\ge z$, and $D<b-z$. The derivative
+$t-s$ is positive since $i-j>g$ and $C-D=i-j+c>0$.
+Both moves respect \eqref{eq:V} since $i\ge j+2$ beforehand.
+
+In the remaining case increase $j$ by increasing $D$ when
+$D<b-z$, and otherwise by transferring one unit from $d$ to
+$L$ (then $d=b-j>0$). The derivative is at least $t-L$.
+If $j=f+i+c$, increase $C$ as well. This is possible since
+$j=z+f+C<u$ means $C<a-z$. Use $w$ first for the required
+one or two units of room, decreasing $I$ to provide any remainder.
+There is room since $I+w>0$, and when two units are needed
+$i\le j<b\le v$ gives $I+w\ge2$.
+These moves respect \eqref{eq:V}. For one unit, when using
+$w$ we have
+\[
+ t-L\ge w+m-n+u-v+\beta-D-L>u-j\ge0
+\]
+by $p\ge w$, $\beta+w>v$ and $D+L\le j$.
+When decreasing $I$, use $w=0$ and $t-p-L>u-j$.
+For two units the derivative is at least
+$s+t-L-2p=Y'-X'+z+2I$ if $w=0$,
+which is positive by $I>v-i$, $i\le u-f$. If $w>0$
+it is at least $s+t-L-p=w+Y'+z+I\ge0$.
+This completes the first repair.
+
+\paragraph{Now repair the bound on $i$.}
+While $i>g+j+d+e+1$, we have $C-D>g+c+1$,
+$C\ge2$, and $D<b-z$. Indeed equality in the last bound
+would give $j+d=b$, contradicting $i\le\beta+w\le v+e$.
+In particular $t-s>0$, hence $t\ge0$ by $s+t\ge0$.
+Increase $D$ by one, using $w$ if available. If $w=0$
+and $\alpha<u$ make room by decreasing $C$, with derivative
+$t-s>0$. Otherwise $w=0$, $\alpha=u$ and $J=u-j>0$.
+Decrease $J$, giving derivative
+$t-q'=b-a-D+i+J=v-g+f-D+i-j>0$.
+All these changes respect \eqref{eq:V} since $i\ge j+2$
+before the step. They preserve the first bound in \eqref{eq:U}
+and strictly decrease $i-j-d$.
+
+The first repair increases $\alpha$ at every step and the
+second takes at most $h$ steps since $i\le h$. This proves
+the claimed cost. There are only polynomially many profiles
+in $m+n$, each counting pairs within absolute factors by
+\eqref{eq:exponent}. Use a largest profile subject to
+\eqref{eq:V}, repair it, and apply the simultaneous rank bound
+above. This proves Lemma~\ref{lem:pairs} and the theorem.
+
+\section{What the two operators kill}\label{sec:kernel}
+\begin{proof}[Proof of Theorem~\ref{thm:kernel}]
+First consider the original dimensions $n\le m$, transposing
+if necessary. The transpose replaces $P,Q$ by $Q^*,P^*$,
+and preserves both quantities in \eqref{eq:kernel} since
+$PG=GQ$. Take $u+v<h<n$ by Theorem~\ref{thm:ordered}.
+Use $k=n-h$ for the deficit in this proof and let $B_j$ count rank-$j$ elements in $\D$.
+For every $G\in\D$, $\im G$ is $P$-invariant. The restriction
+of a square-zero operator has rank at most half its dimension.
+Hence $\rk PG\le(\rk G)/2$. Also $PG$ factors from $Y/\ker Q$
+to $\im P$ and has $q^{b_0}$ possible preimages if it occurs.
+By the rectangular rank-ball estimate,
+\[
+    B_j\le4 q^{b_0+(u+v)j/2}.
+\]
+This deliberately drops the negative quadratic term in the exponent.
+
+Use the one-rank comparison \cite[Theorem 2.1]{dual} with parameters
+$b=\delta=0$ and price $k$. In its notation it suffices for factor
+$40$ that $T\le2^{-12}\mathcal P$, where
+\[
+ T=B_k+q^{k-m}B_{k+1},\qquad
+ \mathcal P=q^{hk}+\sum_{j<k}B_j q^{h(k-j)} .
+\]
+Since $u+v\le h-1$ and $m-k\ge h$, we have
+\[
+ T\le 8q^{b_0+(h-1)k/2}.
+\]
+If $hk\ge2b_0+30$, the first term of $\mathcal P$ suffices.
+Otherwise marking a $k$-plane in the kernel costs at most
+$\gb nk\le4q^{hk}$, since every shift obeys each marked
+linear system at most as often as the center. This proves the
+first bound on the original space.
+
+If $k\ge2R_0+15$, the second term of $\mathcal P$ is at least
+$q^{b_0+h(k-R_0)}$. The gain over the exponent in $T$ is
+\[
+       h(k/2-R_0)+k/2\ge15
+\]
+since $h\ge1$. This proves the same test. If $k<2R_0+15$
+and a presentation with $p$ products is given, the near-full
+rank estimate \cite[Theorem 1.1]{near} bounds the ratio by
+$q^{O_p((R_0+1)^2)}$. Multiplicity from the free parameter is
+constant. Combine the estimates.
+
+\paragraph{Passing through an arbitrary cut.}
+The new annihilator for $\E[X',Y']$ pulls back to
+\[
+ \D'=\{G\in\D:\im G\subseteq X',\ Y'\subseteq\ker G\}
+\]
+with unchanged ranks. The spaces $X',Y'$ themselves need not
+be invariant. Instead take $I=\sum_{G\in\D'}\im G$ and
+$J=\bigcap_{G\in\D'}\ker G$. Intertwining makes $I$ invariant
+under $P$ and $J$ invariant under $Q$. On $X'$ use $P|_I$
+extended by zero on a complement. On $Y/Y'$ lift the induced
+operator on $Y/J$ to a complementary summand of $J/Y'$, using
+zero on $J/Y'$. Both squares vanish. On every pulled-back $G$
+the two new products correspond to $PG=GQ$, so the new kernel
+is exactly $\D'\cap\D_0$. Both its dimension and its maximum
+rank are bounded by the old ones. Input restriction and output
+projection preserve the number of products. This proves both
+assertions uniformly, including zero dimensions where the ratio
+is one.
+\end{proof}
+
+\section{Weighted counts and a triple}\label{sec:weighted}
+Let $A_i:A\to Y_1$ be quotient arrows and $S_i:B\to Y$ subobject
+arrows, $1\le i\le p$. They act from top to bottom and kill the
+bottom. Write $M$ for the extension with arbitrary cross maps
+$A\to Y$, $M_0$ for the split sum and $N_M=\dim M$.
+Use $X=\ker[A_1\ \cdots\ A_p]$ and $T_i:X\to A$ its coordinate
+maps. For the graph space in Theorem~\ref{thm:kernel},
+\[
+                 \D=\{G:Y\to X:\textstyle\sum_i T_i G S_i=0\}.
+\]
+
+\begin{cor}\label{cor:weighted}
+Suppose $P^2=Q^2=0$ and $PG=GQ$ for all $G\in\D$.
+Take $b_0,R_0$ from \eqref{eq:kernel}. For either joint image
+cutoff count, on planes of any fixed dimension or on lists of
+any given length, the ratio to the split count is bounded by
+$q^{O_p(N_M+\min(b_0,R_0^2))}$ in the sense of a multiplicative
+inequality. For all generator budgets $b$ and length cutoffs $d$,
+\[
+ S_{b,d}(M)\le L_{b,d}(M)
+       \le q^{O_p(N_M+\min(b_0,R_0^2))} L_{b,d}(M_0),
+ \qquad L_{b,d}=\sum_{j\le d}q^{-b(d-j)}S_{b,j},
+\]
+where $S_{b,j}$ counts $j$-dimensional submodules generated
+by at most $b$ elements.
+\end{cor}
+\begin{proof}
+The common comparison factor $R_*(\E)$ suffices by
+\cite[Corollary 6.1]{off}. Also $m+n\le pN_M$.
+\end{proof}
+
+\paragraph{A coupled three-term family.}
+Use square blocks of order $a\ge2$. Choose nonscalar matrices
+$R,T$ with $R^2=0$. Take $X=Y=A=B=k^{2a}$, where here $k$
+again denotes the ground field, and use
+\[
+ P=Q=\begin{pmatrix}0&I\\0&0\end{pmatrix},\qquad
+ U=\begin{pmatrix}R&I\\0&0\end{pmatrix},\qquad
+ V=\begin{pmatrix}0&T\\I&0\end{pmatrix}.
+\]
+Choose $(T_1,T_2,T_3)=(I,-U,-P^t)$,
+$(S_1,S_2,S_3)=(I,V,P)$. The stacked $T_i$ are injective.
+The quotient row is the quotient of $A^3$ by their joint
+image, with arrows induced by the three inclusions. Then
+\[
+ \D=\ker(G\mapsto G-UGV-P^tGP)
+     =\left\{G(C)=\begin{pmatrix} C&RCT\\0&C\end{pmatrix}: C\in k^{a\times a}\right\}.
+\]
+The bottom row of the equation gives the zero and the second
+copy of $C$. The upper right gives $RCT$, and the upper left
+uses $R^2=0$. Hence $\dim\D=a^2$ but $\D_0=0$.
+There are rank-three members. Take $C=x\lambda$ with $Rx$
+independent of $x$ and $\lambda T$ independent of $\lambda$.
+Such vectors exist for nonscalar operators. Restrict the second
+block column to $\ker\lambda$ and use the two diagonal pivots.
+
+In fact the only intertwining pairs are the same linear
+combination of $I$ and $P$ on both spaces. To see this, compare
+the lower left blocks in $P'G(C)=G(C)Q'$ for all $C$.
+Both lower left blocks of $P',Q'$ are the same scalar $cI$.
+The upper left equation then expresses $cRCT$ as a sum $LC+CH$.
+Modulo scalar matrices on both sides in the tensor product
+description of operators on $a$-square matrices this is impossible
+unless $c=0$, since $R,T$ are both nonscalar. Each diagonal
+pair must now be the same scalar on its two sides. The upper
+right equation, by the same tensor argument, equates the two
+scalars and then forces the upper right blocks to be a common
+scalar matrix. In particular the dual has neither a nontrivial
+block decomposition nor a common rank divisor greater than one,
+since $G(C)$ has rank two for
+any rank-one $C$ with $\im C\subseteq\ker R$.
+
+\section{Why control on the kernel matters}\label{sec:limits}
+Here are two warnings for general matrix spaces. Neither represents
+a counterexample with a bounded number of shared products.
+
+\paragraph{The full ratio in a brick.}
+On $F=\mathbb F_{q^n}$ take the $\mathbb F_q$-linear maps
+\[
+     \mathcal C_r=\{x\mapsto\textstyle\sum_{j=0}^{r-1} c_j x^{q^j}:
+                          c_j\in F\},\qquad 1\le r\le n-2.
+\]
+Set $h=n-r$. By the polynomial root bound the only centered
+success is zero. For $Z(x)=x^{q^r}$ the count is exactly $\gb nr$.
+Indeed evaluation of $\mathcal C_r$ on any ground-field basis of
+an $r$-plane is an injective $F$-linear map on the coefficient
+vectors by the same root bound. The dimensions on both sides
+are $r$ over $F$, so there is a unique translate member killing
+the plane. Its kernel is exactly that plane. This attains the
+trivial kernel-marking bound.
+
+The trace annihilator is a brick. For any intertwining pair,
+$QF'-F'P\in\mathcal C_r$ for all ground-field linear maps $F'$.
+For rank-one $F'$ this expression has rank at most two, so must
+vanish. By linearity it vanishes for every $F'$, forcing the same
+scalar on both sides. This explains why the general reduction in
+\cite[Corollary 4.1]{corner} must be accompanied by information
+about which smaller spaces arise.
+
+\paragraph{A nilpotent pair with an expensive kernel.}
+Take $a$ a positive multiple of eight. In Theorem~\ref{thm:ordered}
+let $m=n=8a$, $u=v=a$ and use the same Jordan coordinates as in
+Section 2. Over the degree-$a$ field extension put
+$\mathcal C=\mathcal C_{3a/8+1}$. In ground-field bases take
+\[
+   \E=\left\{\begin{pmatrix} A&B&C\\0&0&D\\L&0&-A\end{pmatrix}:
+     L\in\mathcal C,\quad A,B,C,D\ \text{arbitrary}\right\}.
+\]
+It contains every $QF'-F'P$. The projection onto the middle
+square is zero. Nevertheless the logarithm of the ratio at
+$h=5a/2$ can be at least $a^2/8+O(a)$.
+
+Indeed there are $\gb a{a/2}\ge q^{a^2/4}$ monic linearized
+polynomials of $q$-degree $a/2$ with kernel of dimension $a/2$.
+Fix the coefficients from index $3a/8+1$ through $a/2-1$
+by pigeonholing, leaving at least $q^{a^2/8+a}$ such maps
+in one translate of $\mathcal C$. Shift just the $L$ block.
+Every completion of each such map passes, by deleting the first
+$a$ rows and the last $a$ columns.
+
+At the center all completions with $L=0$ pass. Every other
+$L$ has rank at least $5a/8$. The full matrix has rank at least
+$\rk L+\rk B+\rk D$ by restricting to the first two column
+groups and then projecting onto the middle rows. Thus the sum
+of the two deficiencies of $B,D$ from rank $a$ must be at
+least $a/8$. For independent uniform $B,D$ the probability is
+at most $16(a/8+1)q^{-5a^2/8}$ by the rectangular rank-ball
+bound summed over splittings of this deficiency. Multiplication
+by $|\mathcal C|=q^{3a^2/8+a}$ gives $o(1)$, proving the claim.
+
+The obstruction to using either growing family for the splitting
+question is visible on a rectangle. Every rectangular projection
+of a space given by $p$ products in one unrestricted parameter
+is spanned by maps of rank at most $p$, by using rank-one
+parameters. The indicated spaces of linearized polynomials have
+no such nonzero maps when their minimum rank exceeds $p$. In the first family
+one may take $r=\lfloor n/2\rfloor$.
+
+\paragraph{Checks.}
+\href{checks/square_zero.py}{\texttt{checks/square\_zero.py}}
+checks the profile counts and moves by integer arithmetic,
+the example with three products over small fields and the
+monic interpolation count over binary fields.
+
+\begin{thebibliography}{9}
+\bibitem{corner} Local algebras research program,
+\href{free-corner.pdf}{Delete a free corner in an affine rank comparison}.
+\bibitem{off} Same program,
+\href{off-diagonal.pdf}{Free off-diagonal blocks in an affine rank count}.
+\bibitem{dual} Same program,
+\href{dual-ranks.pdf}{Which dual ranks can increase a submodule count?}
+\bibitem{near} Same program,
+\href{near-full.pdf}{A comparison depending only on the rank deficit}.
+\end{thebibliography}
+\end{document}

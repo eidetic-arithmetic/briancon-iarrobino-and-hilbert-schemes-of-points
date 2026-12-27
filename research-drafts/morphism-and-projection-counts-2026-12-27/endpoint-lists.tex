@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Two lower bounds from the whole split list count},pdfauthor={Local algebras research program}}
+\newtheorem{prop}{Proposition}
+\title{Two lower bounds from the whole split list count}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each collection of graph parameters on the translated side,
+we give two competing populations of split lists. Their weighted
+average in the logarithm rules out an explicit range of possible
+counterexamples, even when the translated graph by itself gives
+an unfavorable comparison. We apply the bound to a restricted
+field-linear map with arbitrary scalar parameters.
+\end{abstract}
+
+\section{Two competing populations}
+Work over $k=\mathbb F_q$ and use ground-field dimensions.
+Write $R_i:X_1\to Y_1$, $S_i:X_2\to Y_2$ for the two
+diagonal systems of $p$ arrows and $Z_i:X_1\to Y_2$ for arbitrary
+cross terms. Write $a=\dim X_1$, $N=\dim X_1+\dim X_2+\dim Y_1+
+\dim Y_2$. Fix output cutoff $s$ and list length $g$.
+Consider any collection $\mathcal P$ of pairs $C\le X_1,D\le X_2$
+with common data
+\[
+\begin{gathered} c=\dim C,\quad b=\dim D,\quad v=\dim X_2-b,\\
+ r=\dim R(C),\quad e=\dim S(D),\quad
+ n=pc-r,\quad h=s-r-e.\end{gathered}
+\]
+Here $R(C)=\sum_i R_i C$ and similarly for $S(D)$. The
+graphs project to $C$ and intersect $X_2$ in $D$.
+Assume $g\ge c+b$, $n>0$, $0\le h\le n$. The graph parameters
+are maps $f:C\to X_2/D$ of dimension $cv$ in all. A passing
+graph contributes at most $q^{g(c+b)}$ lists spanning its plane.
+Let $F_0$ count all ordered lists of $g$ vectors of $X_1\oplus X_2$
+whose images together under the diagonal arrows span at most
+$s$ dimensions, allowing arbitrary dependences. This is the
+test in \cite[Theorem 1.1]{tuple}.
+
+\begin{prop}
+Put $l=(n-h)/p$, $j=h/p$. Then
+\[
+ F_0\ge |\mathcal P| q^{g(c+b)+G-O(N+g)},
+ \quad
+ G=\max\{cv-l(g+v+a-2c+l),\quad j(g+v-b-j)\}
+\]
+provided $j\le v$. In particular
+\begin{equation}\label{eq:general}
+ G\ge \frac{hcv}{n}+
+   \frac{(n-h)h}{p^2n}\big(r-p(a-c+b)\big).
+\end{equation}
+If $j>v$, every graph with the same projection and intersection
+passes after splitting.
+\end{prop}
+\begin{proof}
+Round $l$ up and $j$ down in the constructions, using the same
+letters for the rounded values until the final estimate. This changes
+the exponents by at most $O(N+g)$. For each pair choose a
+$(c-l)$-plane $C'\le C$ and any graph of a map $C'\to X_2/D$,
+including $D$ in its plane. The image has dimension at most
+$e+p(c-l)\le s$. The choices of plane give exponent
+$(c-l)(l+v)$ per pair, and lists spanning this plane give
+exponent $g(c+b-l)$. Each resulting list determines $C'$ and $D$,
+leaving at most $4q^{l(a-c)}$ options for $C$. This gives
+the first term.
+
+For the second choose any list into $C$ spanning $C$, any
+rank-$j$ list into $X_2/D$, and lift the latter list into $X_2$
+so its image contains $D$. A fraction at least $1/4$ of lifts
+suffice by surjectivity on the kernel, since $g-j\ge b$.
+The split image has dimension at most $r+e+pj\le s$.
+The list choices have exponent $g(c+b)+j(g+v-j)$. Each pair
+of lists determines $C$, and there are at most $4q^{jb}$ choices
+of $D$ in the second image. This proves the second term.
+Average the two terms with weights $h/n$ and $(n-h)/n$
+respectively for \eqref{eq:general}. If $j>v$, adding all
+possible graph outputs to $R(C)$ and $S(D)$ costs at most $pv$.
+\end{proof}
+
+Thus no superlinear gain is possible from graph strata whose
+passing graph population per pair is at most $q^{G+O(N+g)}$,
+including arbitrary subcollections of the passing graphs.
+There are only polynomially many dimension data. In particular,
+when $C=X_1,D=0$ this applies to any population of exponent at
+most
+\[
+           hcv/n+(n-h)hr/(p^2n).
+\]
+The extra summand is relevant even if one has no estimate for
+the centered ball in that same graph.
+
+\section{A scalar relation without degree bounds}
+Suppose $X_1=F^m$ for a finite extension $F/k$, $x=\dim X_1$,
+and $\ker [R_1\ \cdots\ R_p]=\{(\beta_i y)_i:y\in F^m\}$,
+$\beta_1=1$. Put $B=\langle\beta_1,\ldots,\beta_p\rangle_k$
+and use $BW$ for the span of all products.
+For $C=X_1,D=0$ one has $a=c=n=x$ and $r=(p-1)x$.
+As in \cite[Section 3]{scalar}, the transposed graph is a translated
+$F$-linear map $F^v\to F^m$ restricted to a $k$-space $X\le F^v$
+(possibly dropping shift-only columns for an upper bound).
+Group successes at cutoff $h$ by $t$, the $F$-dimension of
+the span of an arbitrarily selected $(\dim_k X-h)_+$-plane
+in the kernel. Choose an $F$-basis inside that plane and count
+it among all tuples in $X$. This bounds the number of
+successful graph parameters by
+\[
+                         4 q^{x(v-t)+ht}.
+\]
+It follows from \eqref{eq:general} that the entire contribution
+from
+\[
+                        v-t\le (p-1)h/p^2
+\]
+is bounded by $q^{O(N+g)}F_0$, with no restriction on the
+minimal polynomial relations among the $\beta_i$.
+\paragraph{A fixed arbitrary pair in the scalar system.}
+In the same setting, allow arbitrary $C,D$ and put
+$W=C^\perp$ in trace coordinates, so $n=x-\dim BW$.
+For this pair the transposed residual map is a translated
+$F$-linear map $F^v\to F^m$ restricted to a $k$-space $X$
+and then reduced modulo $BW$. Restrict away any shift-only
+columns as before. Choose the kernel plane once for the reduced map before summing
+over extensions of the graph. Thus all extensions of a graph use
+the same plane. Count an $F$-basis in a
+$(\dim_k X-h)_+$-plane of the kernel, grouping by its
+$F$-span dimension $t$. Each $F$-independent $t$-tuple
+prescribes $nt$ scalars of the map before restriction.
+Indeed if the chosen plane has dimension $u$, there are at least
+$q^{ut}/4$ such bases and at most $q^{(u+h)t}$ tuples in $X$.
+Before dividing by the lifting multiplicity this gives at most
+$4q^{xv-(n-h)t}$ parameters.
+The common lifting multiplicity $q^{(x-c)v}$ from extending
+graph parameters cancels. Hence this stratum has cardinality
+at most $4q^{cv-(n-h)t}$ for the pair.
+Applying \eqref{eq:general} shows that all contributions with
+\[
+                       nt\ge cv-\frac{h}{p^2}
+                                   (r-p(a-c+b))
+\]
+cost only $q^{O(N+g)}$ against the whole split denominator.
+\section{Equal square blocks at small residual rank}
+In the full-projection, zero-intersection case let $n=c=v=a$
+and suppose $\dim S(X_2)\le a$, with $p\ge2$. For
+$l'=\lceil(2a-h)/p\rceil$ every split pair of lists with
+first rank $a-l'$ passes regardless of the second list, since
+$p(a-l')+a\le(p-1)a+h$. For $g\ge a$ this gives
+\[
+      \log_q F_0\ge 2ag-l'(g-a+l')-O(1)
+      \ge ag+a^2-((2a-h)/p)^2-O(a).
+\]
+When $(p-1)h\le(p-2)a$, the right side is at least
+$ag+a^2-(a-h)^2-O(a)$. The last expression is the logarithm
+up to linear error of the full-projection graph contribution
+averaged over uniform shifts if $\dim Y_2=a$. The shifts are
+uniform on the residual $a$-square matrix, because the map on
+the row kernel extends to a map on $X_1^p$ and hence is realized
+by the cross terms. Each of the $q^{a^2}$ graphs passes with
+probability $q^{-(a-h)^2+O(1)}$ by Gaussian rank counting,
+and contributes $q^{ag+O(1)}$ spanning lists if it passes.
+Thus for this stratum to beat $F_0$ by a superlinear exponent
+it would have to beat its own average by a superlinear exponent. For $p\ge3$ this includes all $h=o(a)$.
+For $p=2$ the displayed condition requires $h=0$.
+
+\begin{thebibliography}{2}
+\bibitem{tuple}
+Local algebras research program, \emph{A reversible test by ordered lists},
+\href{tuple-test.pdf}{\texttt{tuple-test.pdf}}.
+\bibitem{scalar}
+Local algebras research program, \emph{Summing projection planes before centering},
+\href{scalar-hull.pdf}{\texttt{scalar-hull.pdf}}.
+\end{thebibliography}
+\end{document}

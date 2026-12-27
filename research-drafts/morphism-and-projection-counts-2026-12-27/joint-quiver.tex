@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={A comparison for quiver relations near field multiplication},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\title{A comparison for quiver relations near field multiplication}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A relation between arrows can often be represented, up to small
+errors, by a list of scalar multiplications. We allow different
+fields in different summands, a rectangular change of parameters
+and errors in a common space. We recover the span used in the
+scalar comparison by enlarging it when there are too many
+prescribed columns or when a random extension is unlikely to
+be injective. In the second case an evaluation codimension pays
+for the enlargement. The bound includes rational functions of
+one operator of arbitrary primary type, admitting noncommuting
+perturbations on every cyclic summand.
+\end{abstract}
+
+\section{The comparison}
+Over $k=\F_q$ take a two-step system of $p$ arrows
+\[
+  (x,y)\longmapsto (R_i x,Z_i x+S_i y),
+      \quad x\in X_1,\quad y\in X_2.
+\]
+Write $H_A(t,s)$ for the number of top $t$-planes whose joint
+image has dimension at most $s$. Splitting sets all $Z_i=0$
+and gives $A_0$. Write $K=\ker[R_1\ \dots\ R_p]$ and
+$T_i:K\to X_1$ for the coordinate projections. Use decompositions
+$K^*=\bigoplus_\nu Y_\nu$, $X_1^*=\bigoplus_\nu C_\nu$
+such that the maps $T_i^*$ are block diagonal. Write
+$R(C_1)=\sum_i R_i C_1$ and $S(D_2)=\sum_i S_i D_2$
+for joint images. This generalizes the scalar argument
+in \cite{scalar}.
+Put $d_\nu=\dim_k Y_\nu$.
+
+For each block one may take $a_\nu=d_\nu$. Alternatively, omit
+the index $\nu$ and suppose $Y$ is identified with the additive
+space of $F=\F_{q^d}$ and $L:C\to F^l$ is a linear map with $1\le l\le p$.
+Write $A_i:C\to F$ for the corresponding blocks of $T_i^*$.
+Assume that the rows $\alpha_i=(\alpha_{ij})_{1\le j\le l}$
+over $F$ form a $p$-by-$l$ matrix with first $l$ rows
+the identity, and
+\[
+   \im(A_i-\alpha_i L)\subseteq\Delta\le F,\qquad
+   \dim\Delta=e,\qquad
+   \dim\ker L+\codim\im L=a .
+\]
+No algebraic identities are required among the actual rows.
+Set $E=k(\alpha_{ij})$, $m=[E:k]$, $\B=\langle\alpha_{ij}\rangle_k$.
+With all subspace dimensions taken over $k$, put
+\[
+   \delta=\max_{0\le u\le m}
+       \left(u-\max\{\dim U:U\le E,\ \dim\B U\le u\}\right).
+\]
+For this block one may take $a_\nu=1+a+e+\delta$.
+\begin{theorem}\label{thm:quiver}
+Uniformly in the indicated choices and the entire other layer,
+\[
+ H_A(t,s)\le q^{O_p(\sum_\nu a_\nu d_\nu)} H_{A_0}(t,s).
+\]
+The same loss applies to the number of ordered lists of any
+length with joint image dimension at most $s$. It applies to
+the weighted submodule counts of \cite[Proposition 1.2]{graph}
+for every generator budget and length cutoff. All three
+conclusions also hold when the hypothesis on $K$ and its
+coordinate projections is imposed instead on the image of the
+stacked subobject adjoints and its coordinate projections.
+\end{theorem}
+
+The estimate permits different scalar fields, numbers of
+columns and coefficient systems in different blocks. Even the
+first $l$ rows of actual operators may have errors. There is
+no compatibility requirement on the linear dependencies among
+the scalars and among the operators. The key points are to keep
+track of the image on the kernel of the scalar model, and to
+enlarge a marked span when its independent columns leave no
+space for the errors.
+
+\section{A comparison with prescribed independent columns}
+Use a single structured block as above with $d>0$, and put
+$b=\dim\B\le pl$. For arbitrary finite-dimensional $D$
+and linear $Z:D\to F$, let $y_i,w_{a'}\in C$ designate
+ordinary and special parameters. The rank test on $D\oplus(k^p)^z$ is applied to
+\[
+     Z(v)+\sum_{i=1}^n\sum_{j=1}^p c_{ij}(v)A_j y_i
+              +\sum_{a'=1}^z\sum_{j=1}^p\tau_{a'j}A_j w_{a'},
+\]
+where the $c_{ij}$ are arbitrary $k$-linear forms on $D$.
+Here $1\le a'\le z$, $\tau$ denotes the input in $(k^p)^z$,
+and the $w_{a'}$ must be independent over $k$. The centered
+count uses the same test with $Z=0$.
+\begin{lemma}\label{lem:one}
+At every cutoff $j$ the number of parameters giving rank at
+most $j$ and satisfying the independence condition is at
+most $q^{O_p((1+a+e+\delta)d)}$ times the centered count.
+The bound is independent of $n,D,Z$.
+\end{lemma}
+
+Assume a success exists
+and the cutoff $j$ satisfies $0\le j<d$. We may take $a\le d$,
+since otherwise marking a target $j$-plane after fixing the
+$w_{a'}$ and projecting by their images costs $q^{O(d^2)}$.
+In particular $z\le\dim C\le(l+1)d$.
+
+Put $Q=\bigcap_i\ker(A_i-\alpha_i L)$ and
+\[
+ G=\{x\in F:e_i x\in L(Q)\text{ for all }1\le i\le l\},
+                   \qquad g=\codim G\le l(a+pe).
+\]
+Fix a $k$-linear lift $\theta:G^l\to Q$ through $L$.
+We first assume $[F:E]\le 1+l(a+pe)+e$.
+
+In the scalar model the ordinary domain has $ln$ coordinates
+$\sum_j c_{ij}(v)\alpha_{js}$. Compress by a
+$k$-basis change on all $ln$ scalar coordinates, obtaining
+$(P(v),0)$ with $P:D\to\B^{n_0}$ and $n_0$ minimal.
+Equivalently, collect all coefficient vectors in $k^{ln}$ using
+a basis of $\B$ and choose coordinates on their joint span.
+No nonzero $k$-coefficient linear form vanishes on $P(D)$.
+Write $\chi:C^n\to F^{n_0}$
+for the corresponding visible parameter map, obtained from
+$(Ly_i)_i$ using the inverse transpose change and projection
+to the first $n_0$ coordinates. The image contains $G^{n_0}$.
+In fact any such list lifts by putting zero on the remaining
+coordinates, undoing the change and using $\theta$ on every
+tuple. This lift has zero errors.
+
+By choosing full $E$-lines and one partial $E$-line in $F$,
+for any $0\le u\le d$ there exists $L_0\le F$ with
+$\dim L_0\ge u-\delta$ and $\dim\B L_0\le u$.
+
+\subsection*{Many visible coordinates}
+If $n_0>(2b+1)d$, fix the $w_{a'}$ and project by $\pi$ modulo
+the image on the last $z$ groups. Denote the resulting output
+dimension by $d'$, the remaining cutoff by $j'$, and the
+effective space of centered maps on $D$ by $\mathcal M$.
+Fibers have uniform size. We need only consider $0\le j'<d'$.
+Mark a $j'$-plane containing the image. On each plane the
+affine count is bounded by the centered count by linearity.
+At rank $r\le j'$ the centered multiplicity is at most
+$4q^{(d'-j')(j'-r)}$.
+
+For each $f\in\mathcal M$ of rank $r$, choose
+$w=\max(0,\lfloor(j'-r-g)/b\rfloor)$ vectors $u_i\in G$
+with the spaces $\pi\B u_i$ of dimension $b$ and in direct sum
+with one another and $\im f$. After $i<w$ choices, each
+forbidden inverse image under $\pi\beta$, $0\ne\beta\in\B$,
+has codimension at least $d'-r-bi-g\ge b$ inside $G$.
+There are only $q^b-1$ such spaces. The maps
+\[
+       f(v)+\sum_{i=1}^w \pi(\ell_i(P(v)) u_i),
+\]
+for arbitrary $k$-coefficient forms $\ell_i$ on the $n_0$
+coordinates, are $q^{n_0w}$ distinct maps of rank at most $j'$
+in $\mathcal M$. Membership uses the zero-error lift on $G^{n_0}$, and
+distinctness uses the direct sum and the definition of $P$.
+To recover $f$ guess the $u_i$ and the complement $\im f$
+to their indicated spaces in the sum of those spaces with
+the resulting image. This costs at most $q^{dw+rbw}$, and
+projection recovers $f$. The gain exponent
+$w(n_0-d-rb)\ge wbd$ pays the marked weight since
+$(d'-j')(j'-r)\le(wb+g+b)d$. Sum over ranks and fixed $w_{a'}$.
+
+\subsection*{Small visible dimension}
+Now $N=n_0+lz=O_p(d)$. Define
+\[
+ \rho:D\oplus(k^p)^z\longrightarrow
+ X=P(D)\oplus\D^z\subseteq \B^N,\qquad
+ (v,\tau)\longmapsto
+ \left(P(v),\Big(\sum_i \tau_{a'i}\alpha_{ij}\Big)_{a',j}\right),
+\]
+where $\D\subseteq\B^l$ is the span of the scalar rows.
+The functional $\phi:F^N\to F$ has coefficients
+$\chi(y)$ and $(Lw_{a'})_{a'}$. The actual variable map differs
+from $\phi\rho$ by a map into $\Delta$.
+
+Extend $Z$ by zero on the special groups.
+Group successes by $R$ of dimension $r_0$, the actual
+shifted image on $\ker\rho$. Since $R+\Delta=Z(\ker\rho)+\Delta$
+is fixed and $R$ has codimension at most $e$ in it, there
+are at most $q^{O((1+e)d)}$ choices of $R$.
+Put $R_0=R\cap\Delta$. Let $M_0$
+be the number of parameters in $\ker\chi$ mapping $\ker P$
+into $R_0$ in the homogeneous problem. At fixed scalar
+coefficients there are at most $q^{az}M_0$ lifts contributing
+to the upper count. Indeed each special tuple lifts in at
+most $q^a$ ways, and differences of ordinary lifts belong to
+$\ker\chi$ and take $\ker P$ into $R_0$.
+
+Put $j_0=\min(j-r_0,\dim X)$, $r=\dim X-j_0$.
+Begin with the $F$-span $H_0$ of an $r$-plane in the kernel
+modulo $R$ of the induced shifted map on $X$, and let
+$t_0=\dim_F H_0$. For enlarged spans $H$ generated by vectors
+in $X$, set
+\[
+  A_H=X\cap H,\qquad u=\dim A_H-r,\qquad M=u+r_0,
+\]
+\[
+ U_H=\{v\in k^z:e_i\otimes v\in H\ (1\le i\le l)\},
+                 \qquad b_H=\dim U_H .
+\]
+Here $e_i\otimes v$ has blocks $v_{a'}e_i$ in the last $z$
+groups and zero ordinary coordinates. We have $u\le j_0$,
+$M\le j$, and the shifted image of $\rho^{-1}(A_H)$ has
+dimension at most $M$ by the choice of the kernel plane.
+For $v\in U_H$ every actual row combination of
+$\sum_{a'} v_{a'}w_{a'}$ lies in this image. Thus $b_H\le a+l(M+e)$ since projected
+tuple values lie in the $l$th power of a space of dimension
+at most $M+e$ by the first $l$ scalar rows, while $\dim\ker L\le a$. At fixed $R,t_0,t,u,H$,
+where $t=\dim_F H$, the ordered basis count gives upper
+bound
+\begin{equation}\label{upper}
+                4q^{az} M_0 q^{d(N-t_0)+(M+e)t_0}.
+\end{equation}
+
+To see this, the original $r$-plane contains at least
+$q^{rt_0}/4$ ordered $F$-bases of its $F$-span. After $i$
+basis choices, its projection modulo their span has dimension
+at least $t_0-i$ over $k$ because it spans the remaining
+$F$-quotient. The required fraction is thus bounded below by
+$\prod_{i\ge1}(1-q^{-i})>1/4$.
+There are at most $q^{(r+u)t_0}$ candidate tuples in $A_H$,
+and each $F$-independent tuple prescribes $\phi$ on it modulo
+$R+\Delta$ by the shift on any fixed section of $\rho$. The resulting
+parameter bound is $q^{az} M_0 q^{d(N-t_0)+(r_0+e)t_0}$ per tuple.
+Dividing proves \eqref{upper} without needing to recover
+$H_0$.
+
+\section{Choosing the span}
+This step is needed because uniform extensions with coefficients
+in $G$ need not have uniform evaluation on a vector outside $H$.
+For an $F$-span $H$ define
+\[
+   B_H=\{y\in G^N:\phi_y|_H=0\},\qquad
+   k_H=d(N-t)-\dim B_H .
+\]
+Here $\phi_y$ denotes the scalar functional of coefficients $y$.
+Then $0\le k_H\le gN$. For $v\in X/A_H$, viewed inside
+$F^N/H$, define
+\[
+         c_H(v)=d-\dim\{\phi_y(v):y\in B_H\}.
+\]
+For $F$-independent classes $v_1,\ldots,v_s$, let $H'$ be
+the enlarged span obtained by adjoining them. Then
+\begin{equation}\label{drop}
+           k_H-k_{H'}\ge\sum_{i=1}^s c_H(v_i).
+\end{equation}
+Indeed $B_{H'}$ is the kernel of simultaneous evaluation on
+$B_H$, and the image dimension is at most the sum of those
+of the separate evaluations.
+
+Start at $H_0$ and stop immediately if $H=FX$. Otherwise
+apply the following two rules, in order of priority.
+\begin{enumerate}
+\item If $b_H>l(M-e-\delta-g-4)$, adjoin any vector of
+$X\setminus H$. These steps occur at most
+$O_p(1+a+e+\delta)$ times in all. To see this, $lM-b_H$
+is nondecreasing under every enlargement, starts at
+least $-a-le$, and stays constant at a one-direction step
+only when $u$ grows by at least $m$, as follows.
+For any enlargement $H\subseteq H'$ the map
+\[
+ U_{H'}/U_H\longrightarrow (A_{H'}/A_H)^l,\qquad
+ v\longmapsto (e_i\otimes v\bmod H)_i
+\]
+is injective. Equality of the dimensions implies that the
+image of $A_{H'}$ in $H'/H$ is stable under all entries of
+$\D$, since every combination using a row of $\D$ lies in
+$X$. Thus this nonzero image is an $E$-space. There are at most
+$d/m\le1+l(a+pe)+e$ such steps.
+\item Otherwise, if
+\[
+       \sum_{0\ne v\in X/A_H}q^{-(d-M+4-c_H(v))}>1/2 ,
+\]
+there exists $c\ge1$ such that at least
+$q^{d-M-2c}$ nonzero classes satisfy $c_H(v)=c$.
+In fact the $c=0$ contribution is at most $q^{-4}$ since
+$\dim X/A_H=j_0-u\le d-M$, and otherwise the sum would
+be bounded by $q^{-4}(1+\sum_{c\ge1}q^{-c})\le1/8$.
+Adjoin a maximal $F$-independent set of those classes, of
+size $s\ge1$. The new $A_{H'}$ contains lifts of all those
+classes, so $M'-M\ge d-M-2c$. In particular
+\[
+         (d-M')s\le 2cs\le2(k_H-k_{H'})
+\]
+by \eqref{drop}.
+\end{enumerate}
+Stop if neither rule applies. The process terminates because
+$\dim_F H$ increases. At the final span,
+\begin{equation}\label{cost}
+        (d-M)(t-t_0)=O_p((1+a+e+\delta)d).
+\end{equation}
+Indeed the first steps cost at most $d$ each, and the second
+ones telescope to at most $2gN$ since $M$ never decreases.
+
+\section{Centered lower bounds}
+Suppose first $H\ne FX$, so neither rule applies.
+Choose $L_0\le G$ of dimension at least $M-4-e-\delta-g$
+with $\dim \B L_0\le M-4-e$. This follows by first applying
+the defining growth bound on $F$ and then intersecting with
+$G$. Fix an $(M-4)$-plane $L_+$ containing $\B L_0+\Delta$,
+depending only on $M$. Change $k$-basis among the $z$ special
+positions to put $U_H$ in the first $b_H$ slots. This preserves
+$G^N$ and all evaluation dimensions used above.
+Take coordinate pivots on $H$ including those
+$l b_H$ special axes. Put coefficients in $L_0$ on the pivots
+and zero elsewhere. A fraction at least $1/4$ give independent
+first $b_H$ scalar tuples since $b_H\le l\dim L_0$.
+They send $A_H$ into $L_+$.
+
+Now add a uniform element of $B_H$. For each nonzero class
+$v\in X/A_H$ the probability to land in $L_+$ is at most
+$q^{-(d-M+4-c_H(v))}$ by its evaluation dimension.
+The failure of the second rule implies that at least half
+the extensions are injective modulo $L_+$ there. Hence all
+special scalar tuples are independent, as witnessed by
+$e_i\otimes v$ outside $H$ for any $v\notin U_H$ and
+a suitable $i$.
+Lift the special tuples via $\theta$, and the ordinary ones
+by the zero-error lift of $\chi$. Add any of the $M_0$
+hidden choices. They only contribute inside $\Delta$.
+The resulting rank is at most $M-4+j_0-u\le j$ and the
+parameters recover $H=F(X\cap\phi^{-1}L_+)$.
+The count is thus at least
+\[
+       M_0 q^{d(N-t)+Mt-O_p((1+a+e+\delta)d)}
+\]
+by multiplying the pivot count by $|B_H|=q^{d(N-t)-k_H}$
+and using $k_H\le gN$. These counts are disjoint across $H$
+at fixed remaining labels.
+
+If $H=FX$, maximize $\mu=\dim U_0$ over $U_0\le C$ whose
+actual row images together with $R_0$ span a space of
+dimension at most $M$, contained in an $M$-plane $L_+$.
+The given success implies $z\le\mu$, and
+$\mu\ge l(M-e-\delta-g)$ by taking $\theta(L_0^l)$ with
+$L_0\le G$ of dimension at least $M-e-\delta-g$ and
+$\dim\B L_0\le M-e$ when $M\ge e$. For $M<e$ the last
+bound on $\mu$ is automatic.
+The first $l$ rows give
+$U_0\subseteq L^{-1}((L_++\Delta)^l)$. Thus
+\[
+       L'=\{v\in L_+\cap G:\theta(e_i v)\in U_0
+                        \ (1\le i\le l)\}
+\]
+has dimension at least $M-g-l(a+l(M+e)-\mu)$.
+Each scalar coefficient maps $L'$ into $L_+$ because
+$\theta$ has zero errors. Choose $z$ independent actual
+tuples from $U_0$, and put values from $L'$ on the
+$t-lz$ ordinary coordinate pivots on $H$ completing the
+special axes. Set the other visible coordinates to zero.
+Add arbitrary perturbations in $B_H$, which vanish on
+all special axes. The visible ordinary parameters belong
+to $G^{n_0}$, and their canonical lifts have no errors.
+The perturbations have no effect since $X\subset H$.
+Distinct actual tuples remain distinct, and at fixed actual
+tuples the pivot restrictions distinguish the ordinary
+choices.
+
+Finally add hidden parameters among the $M_0$ taking a
+complement of $\ker P$ to zero. This costs a factor at most
+$q^{eb n_0}$ since hidden images lie in $\Delta$ and
+$\dim P(D)\le b n_0$. The total image lies in $L_+$.
+This gives at least
+\[
+ \tfrac14 q^{\mu z+(t-lz)\dim L'}q^{d(N-t)-k_H}M_0q^{-ebn_0}
+ \ge M_0 q^{d(N-t)+Mt-O_p((1+a+e+\delta)d)}.
+\]
+For both cases, the difference of the principal exponents in
+\eqref{upper} and the centered bound is
+$(d-M)(t-t_0)+et_0+az$, controlled by \eqref{cost}.
+The number of remaining labels, including $R$, is absorbed
+in the stated cost.
+
+\section{Removing the auxiliary assumption}
+The largest $E$-space inside $G$ has codimension at most
+$g$ over $E$, since every $k$-form is the trace of an $E$-form
+by the nondegeneracy of the field trace.
+Take an $E$-subspace $V$ of $G$
+of codimension at most $g+e$ over $E$ with $V\cap E\Delta=0$.
+Let $U$ be an $E$-complement containing $E\Delta$.
+We have a compatible direct sum
+\[
+      F=V\oplus U,\qquad
+      C=\theta(V^l)\oplus L^{-1}(U^l).
+\]
+Indeed $V^l\subseteq\im L$ and $L\theta$ is the identity
+there. On $V$ all rows are exact scalars, and on $U$
+the defect of $L$ is still $a$. Split $V$ into individual $E$-lines.
+Identify $U$ $E$-linearly with the field of the same size
+when $U\ne0$. When $U=0$ keep $\ker L$ as a summand with
+zero output, fixing its parameters throughout. The auxiliary
+assumption then holds on each nonzero output block since $\dim_E U\le g+e$.
+
+Center one output summand at a time. Fix the other components
+of all parameters and restrict the domain to the common kernel
+of those outputs with their current shifts. The rank already
+used is fixed. The remaining tuple condition is injectivity on
+the kernel $W\le k^z$ of the tuple map in all other components.
+After a $k$-basis change on the $z$ slots, take $W$ to consist
+of the first $z'$ positions, changing the special input slots by
+the inverse transpose on coefficient lists so that the pairing
+is preserved. The common kernel then contains
+the corresponding $(k^p)^{z'}$, since all shifts vanish there.
+It is a direct sum of these slots with a space contained in the
+remaining positions and $D$. Treat the latter space as the new
+ordinary domain, and the remaining tuple components as ordinary
+coefficients. Their dependence on the domain is by linear maps
+into $k^p$ as allowed in the lemma. Thus the comparison
+applies to the current summand. Its centered version sets
+exactly its own shift to zero in the full map.
+Summing and multiplying the bounds gives Lemma~\ref{lem:one}.
+
+\section{Returning to the arrows}
+\begin{proof}[Proof of Theorem~\ref{thm:quiver}]
+Fix the intersection $D_2\le X_2$ of a top plane with the
+subobject, and write $\dim X_1=a$, $\dim K=d$.
+The projection $C_1$ of the top plane onto $X_1$ has
+dimension $a-z=t-\dim D_2$. Put $W=C_1^\perp\le X_1^*$,
+$V=X_2/D_2$, $S(D_2)=\sum_i S_iD_2$, $Q=Y_2/S(D_2)$,
+where $Y_2$ is the subobject bottom. Use bars for the induced
+maps. Each graph $C_1\to V$ has $q^{z\dim V}$ extensions
+$f:X_1\to V$. Use all extensions and cancel this factor.
+The relation on $C_1^p$ is the annihilator of
+$B_W=\sum_i T_i^* W$ in $K$. Thus
+\[
+     \dim R(C_1)=p(a-z)-d+\dim B_W.
+\]
+After removing $S(D_2)$ the residual part on that relation is
+the restriction of $\sum_i (\bar S_i f+\bar Z_i)T_i$.
+By taking its transpose the whole rank test becomes
+\[
+ \dim\left(B_W+\im\sum_i T_i^*
+    (f^*\bar S_i^*+\bar Z_i^*)\right)
+       \le s-\dim S(D_2)-p(a-z)+d.
+\]
+The cutoff is independent of $W$.
+
+Sum over ordered bases $w_a$ of $W$, later canceling
+$|\operatorname{GL}_z(k)|$. This is a rank test on a map
+$Q^*\oplus(k^p)^z\to K^*$ with the last groups sent to the
+vectors $T_i^*w_a$. The variable columns of $f^*$ and the
+$w_a$ are independent parameters subject only to the tuple
+condition on the $w_a$. In a structured block their
+contributions on the ordinary domain have the form of
+Lemma~\ref{lem:one} since the $\bar S_i^*$ are fixed.
+The shift vanishes on all special groups.
+
+Center one summand $Y_\nu$ at a time just as in the last
+paragraph of the lemma, using the corresponding components
+in $C_\nu$ for the tuple condition. For an unstructured
+summand fix also its special coefficients. Project away
+their image and mark a target plane at the remaining cutoff.
+Each containment test is affine linear in its ordinary
+parameters and the centered multiplicity is at most
+$4q^{d_\nu^2}$ by the Gaussian bound. A zero-dimensional
+output costs nothing. The weighted sum of the indicated
+exponents gives the theorem after summing over $D_2,z$.
+List counts follow by grouping by the span, and weighted
+counts by summation by parts for the decreasing bottom
+completion weight at fixed top dimension
+\cite[Proposition 1.2]{graph}.
+\end{proof}
+
+For the dual statement first project the two bottoms onto
+their diagonal joint images. This can only increase the
+shifted count and leaves the centered count unchanged.
+For a surjective row with top $X$ and relation $K$, dual
+arrows $X^*\to K^*$ send the annihilator of a $t$-plane to
+a joint image of dimension $\dim K-pt$ plus the original
+output dimension. This follows from the formula for $B_W$
+above. The row-kernel construction followed by duality
+reverses the layers, and the new quotient relation is the
+stacked image of the original subobject adjoints. This proves
+the stated duality.
+
+\section{Examples}
+Let $J$ be cyclic on a $d$-space. Take $C=F^l$ and $L$ the identity.
+Suppose $A_i$ has entries $A_{ij}=b_{ij}(J)$,
+where the $b_{ij}\in k(t)$ have common denominator $g$ with
+$g(J)$ invertible, their numerators and $g$ have degree at
+most $D$, and their first $l$ rows form the identity.
+If $d\le D$ use the unstructured estimate. Otherwise identify
+the space in a cyclic basis with $F$ in a power basis of a
+generator $\theta$ of $F/k$. Multiplication $C_0$ by $\theta$
+differs from $J$ by a map with image in some line $kw$.
+Taking $\alpha_{ij}=b_{ij}(\theta)$, all errors have image in
+\[
+        g(C_0)^{-1}\langle w,C_0 w,\ldots,C_0^{D-1}w\rangle_k .
+\]
+Indeed for $b=a/g$ multiply the difference by $g(C_0)$ and
+use $(g(C_0)-g(J))b(J)+a(J)-a(C_0)$, telescoping powers.
+If some $b_{ij}$ is nonconstant,
+one may choose $\theta$ with $b_{ij}(\theta)$ generating $F/k$
+for $d>4(D+1)$, since membership in a proper subfield excludes
+at most $D\sum_{s=1}^{\lfloor d/2\rfloor}q^s$ choices
+and $g$ excludes at most $D$ more. In smaller dimensions
+the unstructured estimate suffices. For $E=F$ use
+$U=g(C_0)\langle 1,\theta,\ldots,\theta^{u-D-1}\rangle_k$
+with an empty span taken to be zero. Thus $\delta\le D$.
+When all coefficients are constant $\delta=0$ directly.
+
+Decomposing an arbitrary operator into cyclic summands
+therefore costs $q^{O_p((1+D)d)}$ in total, independent of
+its primary factors and multiplicities. The same bound holds
+under additional perturbations of rank $O_p(1+D)$ per entry
+inside each summand. For example, in a single block take
+$l=1$, $p=3$ and actual coefficients
+$I,J,J^2+E_{1d}$, where $Je_i=e_{i+1}$ for $i<d$ and
+$Je_d=0$. For $d\ge2$ the latter two coefficients do not
+commute, and the comparison still costs $q^{O(d)}$.
+Likewise bounded-rank perturbations of singular Kronecker
+blocks cost only $q^{O_p(d)}$ per block. For the pair of projections
+$k^{d+1}\to k^d$ onto the first and last $d$ coordinates,
+take $L$ to be the first projection. The other row differs by
+rank one from a nilpotent shift applied to $L$. For the pair
+of inclusions $k^{d-1}\to k^d$ take $L$ to be the first
+inclusion, so the other is a shift applied to $L$. In both
+cases the shift differs from a field generator in a cyclic
+basis by rank at most one. Extra rows given by bounded-degree
+rational functions of this shift applied to $L$ are allowed,
+as in the preceding example.
+
+\paragraph{Replays.}
+\href{checks/joint_quiver.py}{\texttt{checks/joint\_quiver.py}}
+checks the cancellation in the cut and selected upper and lower
+counts over small binary spaces.
+\href{checks/joint_quotients.py}{\texttt{checks/joint\_quotients.py}}
+checks the evaluation codimensions. In the last example $d=22$,
+$G$ has codimension three, and at the initial span the only
+available extension of zero with its coordinates in $G$ is zero.
+This illustrates the reason for the second enlargement rule.
+
+\begin{thebibliography}{2}
+\bibitem{scalar} Local algebras research program,
+\emph{Summing projection planes before centering},
+\href{scalar-hull.pdf}{\texttt{scalar-hull.pdf}}.
+\bibitem{graph} Local algebras research program,
+\emph{Splitting three arrows over one field},
+\href{graph-blocks.pdf}{\texttt{graph-blocks.pdf}}.
+\end{thebibliography}
+\end{document}

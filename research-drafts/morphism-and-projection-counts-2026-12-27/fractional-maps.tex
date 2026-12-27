@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Which slopes allow the sharp bound on a space of morphisms?},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\size}[1]{|#1|}
+\title{Which slopes allow the sharp bound on a space of morphisms?}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For representations of a quiver of parallel arrows we bound
+the dimension of a space of morphisms by the dimension at the
+second vertex of the target times a defect of the source.
+We determine the optimal global multiplier at every positive
+real slope. Between one and two the unit multiplier works
+precisely at the slopes $1+1/b$. For a local target hypothesis
+we prove a rounded version which gives the exact coefficient
+after taking enough copies. One optimization finds a source
+whose small subrepresentations must all be copies of it.
+A second optimization forces splitting in a bounded range of
+dimensions. Both make it possible to choose a single vector
+at the second vertex over the given finite field.
+\end{abstract}
+
+\section{Statements}
+
+Let $k=\F_q$. A tuple $P$ consists of $p$ linear maps
+$P_i:E_P\to D_P$, called arrows. Write $e(P)=\dim E_P$,
+$d(P)=\dim D_P$, $|P|=e(P)+d(P)$ and
+$\Gamma_P(U)=\sum_i P_iU$. A morphism to $T$ is a pair
+$Y:E_P\to E_T$, $X:D_P\to D_T$ with $T_iY=XP_i$ for all $i$.
+Put $h(P)=\dim\Hom(P,T)$ and $c=d(T)$.
+
+A subrepresentation is a pair of subspaces $(U,B)$ with
+$\Gamma_P(U)\subseteq B$. Use componentwise intersections,
+sums, quotients and kernels. At slope $\lambda>0$ put
+\[
+ \delta(P)=d(P)-\lambda e(P),\qquad
+ \Delta(P)=\delta(P)-\min_{U\le E_P}(\dim\Gamma_P(U)-\lambda\dim U).
+\]
+The defect $\delta$ is additive on exact sequences and modular
+on subrepresentations. Call $P$ weak if every subrepresentation
+has nonnegative defect and strict if every nonzero one has
+positive defect. Strictness through $s$ requires this just on
+subrepresentations of top dimension at most $s$. The smallest
+possible bottom at given $U$ suffices for these tests, with
+positive defect automatic for nonzero bottom alone.
+
+\begin{theorem}[Global optimum]\label{global}
+For globally strict $T$, the best multiplier over all finite
+fields, tuples and arrow numbers in
+\[
+                    h(P)\le L_\lambda\,\Delta(P)c
+\]
+is
+\[
+ L_\lambda=\max\left(1,\quad
+   \sup_{\substack{e,d\ge1\ {\rm integers}\\d>\lambda e}}
+               \frac1{d(d-\lambda e)}\right).
+\]
+If this is infinite there is no finite multiplier.
+For $\Delta(P)=0$ the space of maps vanishes in all cases.
+Unit multiplier holds for any particular strict $T$ provided
+the numerical condition in Theorem~\ref{local} below holds on
+all its nonzero subrepresentations.
+\end{theorem}
+
+\begin{theorem}[Local bound]\label{local}
+Fix an integer $a\ge1$. Suppose $T$ is strict through $a e(P)$
+and that each of its subrepresentations with $1\le e\le a e(P)$,
+bottom dimension $d$, satisfies
+\begin{equation}\label{arith}
+                d(d-\lambda e)\ge\gcd(e,d).
+\end{equation}
+Then
+\[
+           h(P)\le c\min_{1\le j\le a}
+                          \frac{\lceil j\Delta(P)\rceil}{j}.
+\]
+In particular for $\lambda$ rational of reduced denominator
+$b$ take $a=b$ to obtain $h(P)\le\Delta(P)c$. Only bottom
+dimensions $d<b$ need the extra check \eqref{arith}.
+\end{theorem}
+
+For the last assertion $\gcd(e,d)$ divides $b(d-\lambda e)$,
+which is positive. Thus the extra test has bounded size at
+each fixed rational slope. For strict $T$ through a smaller
+range one can still use the rounding bound or the estimate
+of Section~\ref{sec:approx}. These results extend the integer
+and half-integer comparisons of \cite{quot}. They can be used
+on either of the two supports of a dual matrix.
+
+\begin{cor}\label{c:slopes}
+For $1<\lambda<2$, $L_\lambda=1$ precisely for
+$\lambda=1+1/b$ with an integer $b\ge2$. At these slopes
+\eqref{arith} is automatic. At every other slope in this
+interval two arrows suffice to violate the unit bound.
+\end{cor}
+\begin{proof}
+At $\lambda=1+1/b$ put $u=bd-(b+1)e>0$.
+If $u<b$, then $e\ge b-u$ by congruence, so $d\ge b-u+1$
+and $ud\ge u(b-u+1)\ge b$. For $u\ge b$ this is immediate.
+Thus $d(d-\lambda e)\ge1$. Applying this after dividing both
+dimensions by their greatest common divisor proves \eqref{arith}.
+
+Otherwise set $l=\lfloor1/(\lambda-1)\rfloor$. Use as both
+source and target the tuple $P_l$ of two inclusions
+$k^l\to k^{l+1}$ on consecutive positions, or equivalently
+$f\mapsto f,xf$ on polynomials of degree less than $l$.
+Every nonzero $u$-space generates at least $u+1$ dimensions
+by the leading term of a polynomial of largest degree.
+Thus $P_l$ is strict since $\lambda<1+1/l$.
+But $\lambda>1+1/(l+1)$ gives
+$(l+1)(1-(\lambda-1)l)<1$, less than the contribution of
+the identity.
+\end{proof}
+
+At $\lambda=1+1/b$, the pairs $P_j,P_{b-1}$ attain equality
+for all $1\le j\le b-1$. Indeed the equations force multiplication
+by a polynomial of degree at most $b-1-j$, by successive use
+of the overlaps. This gives $h=b-j$. The range in the local
+theorem can matter even for a one-dimensional source top.
+The target $P_m$ for $m>b$ is strict through $b-1$, yet the
+space from $P_1$ has dimension $m>(1-1/b)(m+1)$.
+
+\section{Optimizing a ratio with a global target}
+
+We give the proof over the ground field. For $U\le P$ now
+denoting a subrepresentation, restriction gives
+\begin{equation}\label{subadd}
+                h(P)\le h(U)+h(P/U).
+\end{equation}
+The largest subrepresentation minimizing the defect exists
+by modularity. All morphisms to a target strict through
+$e(P)$ vanish on it, since its image has defect at most zero
+by subtracting the defect of the kernel there. Its quotient
+is strict and has defect $\Delta(P)$. Thus we can start with
+a strict source, allowing zero as a trivial case. In particular
+a weak tuple can always be reduced to a strict quotient without
+changing its defect or its space of maps.
+
+Call a nonzero strict tuple $P$ critical if every proper nonzero
+subrepresentation has defect strictly greater than $\delta(P)$.
+Every nonzero morphism from it to a target strict through
+$e(P)$ is injective at both vertices by the kernel argument.
+Thus $L=\End(P)$ is a division ring. Its $k$-dimension $l$
+divides both dimensions of $P$, whose vertices are left
+$L$-spaces. In particular whenever \eqref{arith} holds for
+$P$ we have
+\begin{equation}\label{enough}
+                       \delta(P)d(P)\ge l .
+\end{equation}
+The same holds for a critical tuple with zero top, a single
+bottom line.
+
+Suppose now $T$ globally strict. We may assume $c>0$.
+Maximize $h(P)/\delta(P)$ over nonzero strict sources.
+The maximum $\rho$ exists. For a noncritical source choose a
+proper nonzero subrepresentation of least defect among
+nonzero subrepresentations. Its quotient is weak. By
+\eqref{subadd} and strict reduction some smaller strict
+source has at least as large a ratio. Any critical source contributing
+nontrivially embeds in $T$, leaving only finitely many
+isomorphism classes. The bottom line gives ratio $c$.
+
+Suppose $\rho>c$ and take a maximizing $P$ of least total
+dimension, hence critical. Put $\delta=\delta(P)$,
+$d=d(P)$, $L=\End(P)$, $l=\dim_k L$.
+Evaluation on a nonzero bottom vector is injective on the
+morphism space, so $\delta<1$. For every $j\le d/l$ choose
+$w$ at the bottom of $P^j$ with left $L$-independent components.
+
+\begin{lemma}\label{global-vector}
+Any subrepresentation $U$ of $P^j$ containing $w$ and having
+weak quotient is all of $P^j$.
+\end{lemma}
+\begin{proof}
+Subrepresentations of a strict tuple are strict and direct
+sums of strict tuples are strict by intersection and projection.
+By maximality and strict reduction,
+\[
+       j h(P)\le h(U)+h(P^j/U)\le\rho j\delta=jh(P).
+\]
+Thus $U$ is optimal. In it take a subrepresentation $B$ of
+least nonzero defect, choosing least total dimension in a tie.
+It is critical and optimal by the same inequalities, since
+$U/B$ is weak. Any nonzero coordinate projection from $B$
+to $P$ is injective, hence an isomorphism by the minimal size
+of $P$. Composing that projection on $U$ with the inverse
+splits off $B$. The complement remains optimal if nonzero.
+Repeating, $U$ is a direct sum of $s$ copies of $P$.
+The components of $w$ lie in the left $L$-span of $s$ vectors,
+by the matrix of the embedding. Hence $s\ge j$, as required.
+\end{proof}
+
+Take $j=d/l$. If $j\delta\ge1$, quotient $P^j$ by the
+bottom line $kw$. The result is weak. Otherwise a
+minimum-defect subrepresentation containing $w$ would have
+defect less than one and weak quotient, contradicting
+Lemma~\ref{global-vector}. The new tuple has defect
+$j\delta-1$, and its map space has dimension at least
+$jh(P)-c>\rho(j\delta-1)$ by evaluation on $w$,
+a contradiction. Thus $j\delta<1$, so \eqref{enough} fails.
+Moreover a map from $P^j$ to $T$ killing $w$ has kernel with
+strict quotient and must vanish by the lemma. Hence
+$jh(P)\le c$ and
+\[
+       \rho/c\le \frac{l}{d\delta}
+             \le\frac{1}{(d/l)(d/l-\lambda e(P)/l)} .
+\]
+This gives the upper bound in Theorem~\ref{global}, including
+the sufficient test for a particular target, because $P$
+embeds into $T$.
+
+For sharpness take all elementary maps $k^e\to k^d$ as the
+tuple on both sides. Every nonzero top subspace generates
+the whole bottom, so $d>\lambda e$ suffices for strictness.
+The identity gives the indicated lower bound. The factor
+one is always necessary by the bottom line. In fact for any
+pair $d\ge e>0$ at most $\lceil d/e\rceil+1$ arrows suffice.
+Partition $[0,ed]$ into $e$ source intervals of length $d$
+and $d$ target intervals of length $e$. Join each pair with
+positive overlap and assign that length as its weight. In order
+along the segment the two indices are nondecreasing. Incident
+edges at every vertex are consecutive and there are at most
+$\lceil\max(d/e,e/d)\rceil+1$ of them. For $d\ge e$ color the
+edges cyclically with $\lceil d/e\rceil+1$ colors. Each color
+gives an increasing matching and hence a partial permutation
+arrow. In an echelon basis of a $u$-plane every matched leading
+position gives the corresponding leading position of an image.
+The distinct target positions number at least $du/e$ since
+each receives weight at most $e$. This proves strictness
+using the claimed number of arrows for $d\ge e$, in particular
+throughout $\lambda\ge1$.\qed
+
+\section{Optimizing endomorphisms with a local target}
+
+We prove the rounding assertion first for $a=1$. Set $r=e(P)$.
+Among strict counterexamples $X$ of top dimension at most $r$
+minimize $\lceil\delta(X)\rceil$, then $|X|$, then maximize
+$\dim\End(X)$. This is possible over the finite field since
+the last choice now has bounded dimensions.
+
+\begin{lemma}\label{split}
+Every subrepresentation $U\le X$ with weak quotient $V=X/U$
+has strict quotient and splits off.
+\end{lemma}
+\begin{proof}
+Replace $X$ by the direct sum of $U$ and the strict reduction
+of $V$. Its defect is unchanged and the dimension of the map
+space to $T$ cannot decrease by \eqref{subadd}. Minimal size
+forces $V$ already strict. For a nonsplit sequence,
+\[
+\begin{aligned}
+ \dim\End X
+    &\le \dim\Hom(X,U)+\dim\Hom(X,V) \\
+    &< \dim\End U+\dim\Hom(V,U)+\dim\Hom(U,V)+\dim\End V.
+\end{aligned}
+\]
+Indeed the restriction $\Hom(X,U)\to\End U$ misses the
+identity. The last sum is $\dim\End(U\oplus V)$, contradicting
+the final optimization.
+\end{proof}
+
+Every indecomposable summand of $X$ is critical. Otherwise
+take a proper nonzero minimizer among its nonzero
+subrepresentations. Its quotient there is weak, as is its
+quotient in $X$. Lemma~\ref{split} supplies a retraction,
+which restricts to a retraction on the summand.
+Also every summand admits a nonzero map to $T$, since
+deleting a summand with no such map contradicts the first
+two optimizations. Thus each indecomposable embeds in $T$.
+
+Group the summands as $P_i^{m_i}$, with pairwise nonisomorphic
+types ordered by increasing total dimension, breaking ties
+arbitrarily. By criticality morphisms between distinct types
+can only go from earlier to later types. Put
+$\delta_i=\delta(P_i)$, $d_i=d(P_i)$, $L_i=\End(P_i)$,
+$l_i=\dim_k L_i$. Each satisfies $\delta_i d_i\ge l_i$
+by \eqref{arith}, and the global theorem with multiplier one
+applies with target $P_i$ since all its subrepresentations
+embed in the tested range of $T$.
+
+Select successive individual summands until the total defect
+first reaches at least one, or take all if $\delta(X)<1$.
+Let $r_i$ be the counts selected. Construct a bottom vector
+$w$ with zero components outside the selection. At the $i$-th
+selected type, suppose the earlier components are given and
+let $B_i$ be the span at the bottom of $P_i$ of all images
+of those earlier components under all morphisms to $P_i$.
+This is a left $L_i$-space and
+\[
+ \dim B_i\le\sum_{j<i}r_j\dim\Hom(P_j,P_i)
+         \le d_i\sum_{j<i} r_j\delta_j.
+\]
+By the stopping rule
+\[
+ d_i-\dim B_i>(r_i-1)\delta_i d_i\ge (r_i-1)l_i .
+\]
+Thus choose $r_i$ new components left independent modulo $B_i$.
+
+Any direct summand containing $w$ has defect at least
+$\sum_i r_i\delta_i$. Indeed take a projection $F$ onto it.
+In the equation $(1-F)w=0$ the earlier contributions at
+type $i$ land in $B_i$. The diagonal block $F_{ii}$ is
+therefore the identity on the selected coordinate columns.
+The image of $F$ has dimensions at each vertex equal to the
+sum of the dimensions of the diagonal images. Filter by the
+suffixes of the ordered types, which are preserved by $F$.
+For an idempotent the intersection of its image with a suffix
+is its image on that suffix. Each diagonal block is itself
+idempotent, hence has image isomorphic to a sum of at least
+$r_i$ copies by linear algebra over $L_i$. This proves the
+assertion. For $\delta(X)<1$ the only such summand is $X$.
+
+If $\delta(X)\ge1$, quotient by $kw$ at the bottom. It is
+a weak quotient since a subrepresentation of least defect
+containing $w$ has weak quotient in $X$ and so splits by
+Lemma~\ref{split}. The ceiling of the defect drops by one,
+and the loss in map dimension is at most $c$. Strict
+reduction contradicts minimality, including the case of
+defect zero which allows only the zero map.
+If $\delta(X)<1$, any map killing $w$ has a kernel with
+strict quotient. It splits and contains $w$, hence is the
+whole tuple. Evaluation at $w$ gives $h(X)\le c$,
+also a contradiction.
+
+For arbitrary $P$, reduce by its minimum-defect subrepresentation
+and apply the rounded bound to $j$ copies of the resulting
+strict source for each $1\le j\le a$. Their top dimension is
+within the tested range and the defect is $j\Delta(P)$.
+This proves Theorem~\ref{local}.\qed
+
+\section{Two variations for counting}\label{sec:approx}
+
+\paragraph{A window with no test on the smallest spaces.}
+Suppose $\lambda=m/b$ in lowest terms satisfies
+$d(d-\lambda e)\ge1$ for all integers $d>\lambda e$, $e\ge1$.
+Suppose $P$ generates its bottom, $r=e(P)$, and $T$ expands
+strictly only at dimensions $\ell+1$ through $br$, with
+$0\le\ell<br$. Take the largest dimension $u\le\ell$ of
+a minimizer of the defect among subrepresentations of $T$
+of top size at most $\ell$, and choose such a minimizer $J$.
+Put $h_0=\lceil u/b\rceil$. Then
+\[
+            h(P)\le ru+c(\Delta(P)+\lambda h_0).
+\]
+Indeed $T/J$ is strict through $br-u$ by lifting and using
+the window above $\ell$. Passing to this quotient loses at
+most $ru$ dimensions, as maps into $J$ are determined by their
+top maps. For maps into $T/J$ restrict the source top to an
+arbitrary codimension-$h_0$ space while keeping its entire
+bottom. This loses nothing, since the bottom map determines the
+top map by strictness on lines. Apply Theorem~\ref{local} to
+the restriction, whose $\Delta$ increases by at most $\lambda h_0$.
+The numerical hypothesis implies \eqref{arith} by division by
+the greatest common divisor. If the window extends through
+$br+\ell$, the same proof takes $h_0=0$.
+
+\paragraph{An additive error controlled by short sources.}
+For some applications it is preferable to retain all slopes
+and allow a small linear error per vertex. In particular
+a small critical source may exist but have few embeddings.
+
+\begin{prop}\label{approx}
+Fix $P,T$ and $\lambda>0$, and let $M\ge1$ be integral.
+Suppose every nonzero image of any subrepresentation of $P$
+under a morphism $P\to T$ has positive defect.
+Suppose also that for every critical $B$ of defect less than
+one, with $1\le e(B)\le M$, that is isomorphic to such an image,
+\[
+                     \dim\Hom(B,T)\le\omega c
+\]
+for some $\omega\ge0$. Then
+\[
+        h(P)\le c\left(\Delta(P)+(\omega+1/M)e(P)\right).
+\]
+One may take $\omega=0$ if all the indicated nonzero images
+with top dimension through $M$ have defect at least one.
+\end{prop}
+\begin{proof}
+Reduce by a minimum-defect subrepresentation. This preserves
+the hypothesis on images since quotient maps lift to maps
+on the original source, with subrepresentations in the quotient
+also lifting. Work on a strict source. If all nonzero
+subrepresentations have defect at least one, quotient by any
+bottom line, losing at most $c$ dimensions of maps. The result
+is weak and the defect has dropped by one.
+
+Otherwise take a subrepresentation $B$ of minimal positive
+defect, breaking ties by least size. It is critical and the
+quotient is weak. Every nonzero restriction of a morphism to
+$B$ is injective by the image hypothesis and criticality.
+Thus the restriction space costs at most $c$ by evaluation on
+a single nonzero bottom vector. If the top size is at most $M$
+it costs at most $\omega c$ by hypothesis, including the case
+where all restrictions vanish. The top size is positive since
+$\delta(B)<1$. Maps vanishing on $B$ factor through the weak
+quotient, whose defect has only decreased. Continue after
+strict reduction. There are at most $e(P)$ short removals,
+at most $e(P)/M$ long ones and at most $\Delta(P)$ unit drops.
+This proves the claim.
+\end{proof}
+
+In particular \eqref{arith} is unnecessary for an estimate with
+small additive error. The source may be a subspace of relations
+with coordinate projections as arrows. The only target images
+then tested are those occurring in the homogeneous equations
+on that relation space.
+
+\paragraph{Replay.}
+\href{checks/fractional_maps.py}{\texttt{checks/fractional\_maps.py}}
+checks the local inequalities against binary systems of linear
+equations at a range of slopes, including ones below one,
+and verifies equality and failure on the two-arrow tuples.
+\href{checks/fractional_windows.py}{\texttt{checks/fractional\_windows.py}}
+uses independent equations on all binary pairs of arrows with
+both vertex dimensions at most two, including the window test.
+
+\begin{thebibliography}{1}
+\bibitem{quot} Local algebras research program,
+\emph{Quotients for counting morphisms and the ranks of affine graph maps},
+\href{hom-quotients.pdf}{the integer and half-integer cases}.
+\end{thebibliography}
+\end{document}

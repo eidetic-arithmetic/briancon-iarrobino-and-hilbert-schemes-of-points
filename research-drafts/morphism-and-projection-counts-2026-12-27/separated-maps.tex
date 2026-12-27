@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Separated approximate morphisms and a common matrix test},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\title{Separated approximate morphisms and a common matrix test}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For sums of products of the same variable we ask how many
+low-rank successes can be far apart in that variable.
+Two global dimension bounds with additive defects, and a
+stronger one on a fixed interval of dimension ratios on just
+one side, give a logarithmic packing bound with arbitrarily
+small leading coefficient. We keep the original target to
+bound a kernel and project it to certify that a short record
+distinguishes maps. The same test controls a cokernel on the
+source. A failure of the packing conclusion forces long flags
+with almost prescribed joint dimensions after slope cuts.
+Stable three-arrow examples show that even strong tests in
+every dimension up to a fixed size can miss this obstruction.
+\end{abstract}
+
+\section{A packing theorem}
+Over $k=\F_q$ take arbitrary tuples $T_i:K\to C$ and $S_i:V\to W$,
+$1\le i\le p$, and let $\dim C,\dim V\le N$.
+Use $\Gamma_S(B)=\sum_i S_i B$ and similarly for other tuples.
+Let $S:V^p\to W$ be the row and $T:K\to C^p$ the column.
+For the parameter $f:C\to V$ put
+\[
+                  \Phi(f)=S f^{\oplus p} T .
+\]
+A shift $Z:K\to W$ is arbitrary. Distances are ranks of
+differences of parameters over the ground field.
+
+\begin{theorem}\label{thm:packing}
+Fix $p$, $0<\mu<p$, $0<\theta<1$, $\gamma,\delta>0$,
+$C_0\ge0$ and $0\le l<h\le1$ with $l<\theta$.
+There exists $\epsilon>0$ such that the following holds
+for $0\le b\le\epsilon N$. Write $B_0=b+1$. Assume
+\begin{align}
+ \dim\Gamma_{T^*}(A)&\ge(p-\mu)\dim A-C_0 B_0
+                                   &&(A\le C^*),\label{source}\\
+ \dim\Gamma_S(B)&\ge\mu\dim B-C_0 B_0
+                                   &&(B\le V),\label{target}\\
+ \dim\Gamma_S(B)&\ge(\mu+\gamma)\dim B
+                 &&(lN\le\dim B\le hN).\label{window}
+\end{align}
+If $\mathcal F$ is a set of maps with
+\[
+ \rk(Z+\Phi(f))\le b,\qquad
+ \rk(f-f')\ge\theta N\quad(f\ne f'\text{ in }\mathcal F),
+\]
+then
+\begin{equation}\label{pack}
+                  \log_q|\mathcal F|\le\delta bN+O(N).
+\end{equation}
+The constants depend only on the fixed parameters and can be
+chosen uniformly in $\mu$ in a compact subinterval of $(0,p)$.
+The transposed assertion holds as well.
+\end{theorem}
+
+Thus along a sequence with $b\to\infty$ and $b/N\to0$,
+the logarithmic cost of keeping one representative per
+well-separated class is $o(bN)$. The hypothesis permits
+nontrivial kernels of $\Phi$. At bounded $b$ the bound is
+linear in $N$.
+
+\paragraph{Use two targets.}
+Decrease $\gamma$ to have $\mu+\gamma<p$. Minimize
+$\dim\Gamma_S(B)-(\mu+\gamma/2)\dim B$ through dimension
+$hN$, using zero if the minimum is zero.
+By \eqref{window} a minimizer $B_*$ has dimension at most
+$lN$. Write $\pi:V\to V/B_*$, and $\bar S$ for the induced
+tuple with bottom $W/\Gamma_S(B_*)$. By applying minimality
+to the inverse image, $\bar S$ expands by at least $\mu+\gamma/2$
+through dimension $(h-l)N$. We can replace \eqref{window}
+by the existence of such a $B_*$.
+Keep $S$ for all global estimates. The quotient need not
+satisfy \eqref{target} with the required error.
+
+\section{A restriction controlling all differences}
+
+Replace $K$ by $\im T$ using a fixed section and restrict $Z$
+accordingly. This preserves $\Gamma_{T^*}$ in dimension and
+can only make the rank test easier. Drop unused directions of
+$W$ by projecting onto $\Gamma_S(V)$. Write $R:C^p\to D$
+for the quotient with kernel $K$, and set
+\[
+ e(U)=\dim\Gamma_R(U)-\mu\dim U-(\dim D-\mu\dim C)+C_0 B_0 .
+\]
+Taking $A=U^\perp$ in \eqref{source} gives $e(U)\ge0$ since
+$\dim\Gamma_{T^*}(A)=\dim K-\dim(K\cap U^p)$.
+
+In a current subfamily with at least two members use every
+difference $F$ of two members. By the output bound and a
+section of $R$ we may write
+\begin{equation}\label{approx}
+          S F^{\oplus p}=G_F R+E_F,\qquad \rk E_F\le2b .
+\end{equation}
+For $U\le C$, $U_F=U\cap\ker F$ we have
+\begin{equation}\label{drop}
+ \dim\Gamma_S(FU)
+ \le \dim\Gamma_R(U)-\dim\Gamma_R(U_F)+4b .
+\end{equation}
+Indeed $G_F\Gamma_R(U_F)\subseteq\im E_F$, and the error in
+\eqref{approx} costs at most another $2b$.
+Hence $e(U_F)\le e(U)+(4+C_0)B_0$ by \eqref{target}.
+
+Fix $0<d<\min(\theta-l,h-l)$. If $v=\rk(\pi F|_U)<dN$,
+apply the same argument after projecting \eqref{approx}.
+Writing $U'=U\cap\ker\pi F$, we obtain
+\[
+ (\mu+\gamma/2)v\le\dim\Gamma_{\bar S}(\pi FU)
+    \le\dim\Gamma_R(U)-\dim\Gamma_R(U')+4b
+    \le\mu v+e(U)+4b .
+\]
+Call $U$ detectable if some difference has projected rank
+$\rk(\pi F|_U)\ge dN$. Start with $C$, which is detectable
+since $\dim B_*\le lN$. As long as such a difference exists
+for which $U_F$ remains detectable, replace $U$ by $U_F$.
+Use the exact kernel for this intersection.
+There are at most $1/d$ steps and the defects encountered
+are $O(B_0)$. At the final $U$ call a difference substantial
+if its projected rank there is at least $dN$. For every such $F$
+the space $U_F$ is undetectable and $e(U_F)=O(B_0)$. Applying
+the projected estimate again yields a fixed integer $K_0\ge1$
+such that, with $\kappa=K_0 B_0$,
+\begin{equation}\label{small}
+ \rk(\pi G|_{U_F})\le\kappa\quad\text{for every difference }G,
+ \qquad \rk(\pi G|_U)\le\kappa\quad\text{if }G\text{ is not substantial}.
+\end{equation}
+
+Nonsubstantial difference defines an equivalence relation for
+$2\kappa<dN$. Choose one representative per class, subtract
+the same representative from all of them and restrict to $U$,
+obtaining a set $\G$ of the same cardinality as the set of
+classes. Fix a substantial difference $F_*$ restricted to $U$.
+If a subspace $L\le U$ has $\dim\pi F_* L>\kappa$, the
+restrictions of all members of $\G$ to $L$ are distinct by
+\eqref{small}. This criterion persists after scalar extension
+because kernels and ranks of ground-field maps extend.
+
+Use $R_U:U^p\to D_U=\Gamma_R(U)$ and $T_U$ its kernel inclusion.
+For all $g\in\G$ and all $A\le U$,
+\begin{equation}\label{reduced}
+ \rk Sg^{\oplus p}T_U,\ \rk S F_*^{\oplus p}T_U\le2b,\qquad
+ \dim D_U-\dim\Gamma_R(A)\le\mu(\dim U-\dim A)+e(U).
+\end{equation}
+The first assertions use the original rank bound on differences,
+and the last follows from $e(A)\ge0$.
+
+\paragraph{Number of rounds.}
+Once the number of classes is bounded, keep one largest class
+and repeat with its own differences. On every previous $U$
+all surviving projected differences have rank at most $\kappa$.
+After $j$ rounds the rank on the sum of the previous spaces is
+at most $j\kappa$. Thus the next detectable space adds at least
+$dN-j\kappa$ dimensions. With $J_0=\lceil 2/d\rceil+1$
+take $\epsilon$ small and $N$ large enough that
+$J_0\kappa\le dN/2$. Fewer than $J_0$ rounds reach a
+singleton. It suffices to bound $\log_q|\G|$ in each round
+by $\delta bN/J_0+O(N)$. Bounded $N$ costs $O(N)$.
+
+\section{A short argument for a common block size}
+
+We use the uniform approximation theorem of \cite[Section 2]{comp}.
+Here is a direct argument with an explicit size and the error
+measured only in the source dimension. One new map at each
+step suffices to grow the subspace until a short product has
+large rank.
+
+\begin{lemma}\label{lem:size}
+Over an infinite field let $\A$ be a linear space of maps
+from an $n$-space to any finite-dimensional space. Suppose
+$\dim\A U\ge\dim U-e$ for all subspaces $U$, where $\A U$
+denotes the span of all images. For $0<\eta<1$ put
+\[
+ l=\lceil4/\eta\rceil,\quad h=l+2,\quad
+ D_\eta=h^{\,\lceil4h\,2^l/\eta\rceil+1}.
+\]
+For every positive multiple $d$ of $D_\eta$ some $d$ by $d$
+block matrix from $\A$ has nullity at most $d(e+\eta n)$.
+\end{lemma}
+
+\begin{proof}
+At any size $d$ the expanded space $\B=\Mat_d(\A)$ satisfies
+the bound with defect $de$, by using the span of the coordinate
+projections of the tested subspace. Let $Q\in\B$ have kernel
+$J$ of dimension $u>d(e+\eta n)$, let $\pi$ project to its
+cokernel and $P$ invert $Q$ on the image into a complement
+of $J$, killing a complementary space. Put $v=u-de$.
+
+Start at $U=J$, always retaining $J\subseteq U$. Restrict
+$\B$ to $U$ and project modulo $QU$. Some member $A$ has
+projected rank at least $v/2$. Indeed for a member of maximal
+projected rank $r$, its projected kernel maps under the entire
+projected space into its projected image. This follows from
+the linear coefficients of the $(r+1)$-minors on each line
+through the member, in rank normal form. Thus
+$\dim U-r-de\le\dim QU+r=\dim U-u+r$, as required.
+
+If $\rk(\pi A|_U)\ge v/4$, stop. Otherwise replace $U$ by
+$U+PAU$, increasing its dimension by at least $v/4$. Indeed
+the part of $AU$ in $\im Q$ modulo $QU$ has dimension at
+least $v/4$, and lifts injectively modulo $U$ under $P$.
+There are at most $l$ enlargements. At stopping, $U$ is the
+sum of at most $2^l$ images of $J$ by words in the selected
+$PA$ of length at most $l$. Thus some product
+\[
+         \pi A_s P A_{s-1}\cdots P A_1|_J,\qquad s\le l+1 ,
+\]
+has rank at least $v/(4\cdot 2^l)$.
+Use $h$ diagonal blocks $Q$ with the first $s$ subdiagonal
+blocks $A_1,\ldots,A_s$ and zeros elsewhere.
+Elimination on the chosen complements in the diagonal blocks
+leaves the displayed product up to sign from the first kernel
+to the $(s+1)$-st cokernel, by forward substitution.
+The new rank divided by the new size is therefore at least
+$\rk Q/d+\eta n/(4h\,2^l)$.
+Iterate starting at size one, replicating once the target is
+reached. Since normalized rank is at most $n$ the indicated
+size suffices.
+\end{proof}
+
+For a ground-field space of maps the bound on the defect
+persists over the algebraic closure. The largest minimizer
+of $\dim\A U-\dim U$ exists by submodularity and is invariant
+under Frobenius. Its unique reduced echelon matrix descends.
+Thus the lemma bounds generic nullity even over a finite
+ground field.
+
+\section{A test and its extra columns}
+
+Choose $A_0$ sufficiently large depending only on $p,\gamma,K_0$.
+Take $\sigma>0$ small, then a positive integer $c$ and
+$0<\eta<\min(1,\gamma/16)$, to be fixed in this order.
+Choose a rational $\mu'\in[\mu,\mu+\eta]$ with denominator
+at most $\lceil1/\eta\rceil$, writing $\mu'=m_1/m_2$.
+Take $a$ the least multiple of $m_2D_\eta$ at least $A_0 B_0$,
+$t=\mu'a$ and $s=\lceil\sigma a\rceil$.
+In particular $a=A_0 b+O(1)$, with the remainder allowed
+to depend on the fixed accuracy.
+
+Use an extension of degree $c$, of size $Q=q^c$. All dimensions
+in the following test are over that extension, using scalar
+extension on spaces and arrows. Take $E,D_0,P_0$ to be the
+coordinate spaces over $\F_Q$ of dimensions $a,t,s$ respectively. For a tuple $H_i:E\to D_0$ and any row $M$
+write $Q_M(Y)=\sum_i M_i Y H_i$, with $Y$ mapping $D_0$ to
+the top of $M$. Put $\xi=(1+p)\eta+4p\,2^{-c}$. There exist
+$H_i$ and $\Delta_i:E\to P_0$ satisfying
+\begin{align}
+ \nu:=\dim\ker Q_S&\le\xi aN+a C_0 B_0,\label{nu}\\
+ \tau:=\dim\coker Q_{R_U}&\le\xi aN+a e(U),\label{tau}\\
+ \dim\Gamma_{(H^*,\Delta^*)}(B)
+   &>\beta\dim B
+   \quad(0<\dim B\le\kappa+s),\quad
+       \beta=p-\mu-\gamma/4 .\label{aug}
+\end{align}
+Here the tuple in \eqref{aug} acts from $D_0^*\oplus P_0^*$
+to $E^*$ by the rows $[H_i^*\ \Delta_i^*]$.
+
+At the base sizes $m_2,m_1$ the matrix space of maps $Q_S$
+consists of all $m_2$ by $m_1$ blocks independently in the
+span of the $S_i$. For a subspace of $V^{m_1}$ with coordinate
+span $B$, its joint image has dimension
+\[
+ m_2\dim\Gamma_S(B)
+     \ge m_1\dim B-m_2(C_0 B_0+\eta N).
+\]
+For the transpose of $Q_{R_U}$ take $m_1$ by $m_2$ blocks
+from the span of the adjoint arrows $R_{U,i}^*$.
+For a coordinate span $B\le D_U^*$ let $w=\dim\Gamma_{R_U^*}(B)$.
+Then $B$ annihilates $\Gamma_R(A)$ for
+$A=\Gamma_{R_U^*}(B)^\perp$ inside $U$. Equation~\eqref{reduced}
+gives $\dim B\le\mu w+e(U)$, so the joint image has dimension
+at least $m_2(\dim B-e(U))$.
+The larger systems are square block expansions of these two
+spaces, with a permutation of coordinates if necessary.
+Both domains have dimension at most $paN$. By Lemma~\ref{lem:size}
+and descent, \eqref{nu} and \eqref{tau} hold generically
+with $\xi$ replaced by $(p+1)\eta$.
+
+For each system choose a nonzero generic minor of maximal
+size $r\le paN$. On sampling the entries of $H_i$ uniformly
+and independently the rank loss is at most its order of
+vanishing, by row reduction at each point. The expected order
+is at most $r/Q$ by \cite[Lemma 3.1]{comp}. Indeed in the last
+variable of degree $j$, take at each prefix a Taylor coefficient
+of least order $v$ of the leading coefficient. That same Taylor
+coefficient of the whole polynomial has last-variable degree $j$,
+so the order at a completion is at most $v$ plus the root
+multiplicity. Induct and average. Thus \eqref{nu} and \eqref{tau}
+each have failure probability at most $1/4$.
+
+Independently sample the $\Delta_i$ as well. At dimension $u$
+the expected number of violations of \eqref{aug} is at most
+\[
+     16Q^{u[t+s-(p-\beta)a+((p-\beta)\beta-1)u]} .
+\]
+Indeed mark a $\lfloor\beta u\rfloor$-plane containing the
+images of a given $u$-plane. In the exponent
+$u(t+s-u)+j(a-j)-pu(a-j)$ replacing $j$ by $\beta u$ is an
+upper bound since we may ensure $\beta u\le a/2$ throughout.
+The bracket is at most $-\gamma a/8$ for $u\le\kappa+s$
+on increasing $A_0$ and decreasing $\sigma$, since
+$\mu'\le\mu+\gamma/16$ and $(\kappa+s)/a\le(K_0+1)/A_0+\sigma$.
+The sum is less than $1/2$ for sufficiently large $A_0$,
+so all three conditions can be met at once.
+
+The stronger local growth of $\bar S$ persists over the
+extension through $(h-l)N/c$. Indeed if
+$g(B)=\dim\Gamma_{\bar S}(B)-(\mu+\gamma/2)\dim B$ were negative,
+minimize $g$ on subspaces of such a $B$. Form the sum of the
+$c$ conjugates of that minimizer successively. At every addition
+the intersection has $g$ at least the minimum on the newly
+added space. Hence $g$ of the sum remains negative by
+submodularity. The sum descends, contradicting local growth
+on the ground field. Choose $\epsilon$ small and $N$ large
+so $\kappa+s\le(h-l)N/c$.
+
+It follows that any $u:D_0\oplus P_0\to V/B_*$ satisfying
+\begin{equation}\label{witness}
+             \sum_i \bar S_i u\binom{H_i}{\Delta_i}=0
+\end{equation}
+is zero or has rank greater than $\kappa+s$.
+Indeed at rank $0<v\le\kappa+s$, factor $u$ as a surjection
+followed by an injection through a $v$-space. On the intermediate
+$pv$-space in \eqref{witness} the two ranks are at least
+$(\mu+\gamma/2)v$ and greater than $\beta v$ respectively,
+with sum greater than $pv$. This is impossible.
+
+\section{Encoding the classes}
+For each $g\in\G$ choose a ground-field map $x:k^s\to U$
+with $\pi F_*x\ne0$, subject to the following conditions
+over the extension, writing $H,\Delta$ for the columns of arrows.
+We require
+\begin{equation}\label{seed}
+      Y^{\oplus p}H=x^{\oplus p}\Delta+T_U X,\qquad
+       Sg^{\oplus p}T_U X=S F_*^{\oplus p}T_U X=0 .
+\end{equation}
+First require $R_U x^{\oplus p}\Delta$ to lie in $\im Q_{R_U}$.
+Fix a linear section on that image to choose $Y$, then take
+the unique $X$ satisfying the first equation. These are linear
+functions of $x$ on the allowed space. By \eqref{reduced} all
+conditions together impose at most
+\[
+         c(\tau+4ab)\le c\xi aN+O(ca B_0)
+\]
+ground-field equations. Take $c$ large and $\eta$ small so
+$c\xi<\sigma d/4$. The number of equations is then smaller than
+$s\rk\pi F_*$ for small enough $\epsilon$ and large enough $N$,
+since $s\ge\sigma a$ and $\rk\pi F_*\ge dN$.
+Thus the required $x$ exists.
+
+Now $(\pi F_*Y,-\pi F_*x)$ is nonzero and satisfies
+\eqref{witness} by projecting \eqref{seed}. Thus
+$\rk\pi F_*Y>\kappa$. Record $x,gx$ over the ground field.
+These specify $Y$ and the equation
+$Q_S(gY)=S(gx)^{\oplus p}\Delta$, leaving at most $Q^\nu$
+choices for the additional record $gY$. Since $g$ is
+determined by its values on $\im Y$ by \eqref{small}, the record
+is injective. By \eqref{nu} the cost in ground-field scalars
+is bounded by
+\[
+             2sN+c\nu\le (2\sigma+c\xi)A_0 bN+O(b^2+N).
+\]
+After fixing $A_0$, take $\sigma$ small, $c$ sufficiently
+large, then $\eta$ small to ensure all preceding requirements
+and $(2\sigma+c\xi)A_0<\delta/(2J_0)$. Finally choose $\epsilon$
+small to absorb the quadratic remainder. All resulting constants,
+including the bound on $m_2D_\eta$, are uniform for the indicated
+$\mu$. The bounded number of rounds proves
+Theorem~\ref{thm:packing}.\qed
+
+\section{Necessary flags for arbitrary tuples}
+
+The theorem gives a restriction on any example with many
+well-separated successes, without prior expansion hypotheses.
+Take a sequence with $b\to\infty$, $b=o(N)$, distance at least
+$\theta N$ and $\log_q|\mathcal F|\ge\delta bN$ for fixed
+$\delta>0$. For any fixed $0<\mu<p$, let $A_0\le C^*$ and
+$V_0\le V$ be the smallest minimizers respectively of
+\[
+ \dim\Gamma_{T^*}(A)-(p-\mu)\dim A,\qquad
+ \dim\Gamma_S(B)-\mu\dim B .
+\]
+These exist by submodularity. Put $r=\dim A_0,\ v=\dim V_0$.
+
+\begin{prop}\label{prop:flags}
+For every fixed $\rho>0$, $0<l<h<\rho<1$ and $\zeta>0$, for
+all sufficiently large $N$ in the sequence, every $B\supseteq V_0$
+with $r+\dim B\le(\theta-\rho)N$ has an extension $B'\supset B$
+such that, writing $j=\dim B'-\dim B$,
+\[
+         lN\le j\le hN,\qquad
+         \dim\Gamma_S(B')-\dim\Gamma_S(B)<(\mu+\zeta)j .
+\]
+Consequently, whenever $r+v\le\theta N$, there is a flag
+$V_0\subset V_1\subset\cdots\subset V_{\lfloor\theta N\rfloor-r-v}$
+with
+\[
+   \dim V_j=v+j,\qquad
+   \dim\Gamma_S(V_j)=\dim\Gamma_S(V_0)+\mu j+o(N)
+\]
+uniformly in $j$. Both conclusions hold simultaneously on the
+other side starting at $A_0$ with $T^*$ and slope $p-\mu$.
+\end{prop}
+\begin{proof}
+Use the row $R$ as in Section 2. Restrict the source to
+$C_0=A_0^\perp$ with bottom $\Gamma_R(C_0)$, and project
+the target modulo $V_0,\Gamma_S(V_0)$. These operations
+preserve the rank upper bound by restriction to $K\cap C_0^p$
+and projection, and reduce distances by at most $r+v$.
+By the annihilator identity, $C_0$ minimizes
+$\dim\Gamma_R(U)-\mu\dim U$. Thus the restricted source
+satisfies \eqref{source} with zero defect by testing
+subspaces of $C_0$. The projected target satisfies
+\eqref{target} with zero defect by minimality of $V_0$.
+
+If the asserted extension failed for $B$, the incremental
+tuple modulo $B,\Gamma_S(B)$ would have the stronger growth
+at slope $\mu+\zeta$ in the window $[lN,hN]$. As in
+Section 1, quotient it by a further space of dimension at most
+$lN$ so it expands by $\mu+\zeta/2$ up to $(h-l)N$.
+For detection in the cut system we have thus discarded at most
+$\dim B-v+lN$ target dimensions, leaving at least
+$(\rho-l)N$ of the distance. The proof of Theorem~\ref{thm:packing}
+applies with this supplied quotient and with separation
+$\theta N-r-v$. Indeed one may take any fixed
+$0<d<\min(\rho-l,h-l)$ in Section 2 and all subsequent
+constants are uniform in $B$. Using $\delta/2$ there gives
+a contradiction.
+
+Take $l=\zeta=\eta$, $h=2\eta$, $\rho=3\eta$ for small
+fixed $\eta>0$ and repeat the extension while the remaining
+length is at least $3\eta N$. Fill all gaps and the final
+interval by arbitrary steps of dimension one. There is space
+since a difference of rank at least $\theta N$ requires
+$\dim V\ge\theta N$. At all indices minimality of $V_0$
+gives the lower bound. The upper error is $O_p(\eta N)$,
+since each one-dimensional step costs at most $p$.
+Let $\eta$ tend to zero by a diagonal choice.
+Project $W$ onto $\Gamma_S(V)$ and transpose the original
+graph with slope $p-\mu$ to obtain the other assertions.
+Taking annihilators, the flag from $A_0$ gives a decreasing
+flag $C_j$ inside $C_0$ of successive codimensions $j$ with
+$\dim\Gamma_R(C_0)-\dim\Gamma_R(C_j)=\mu j+o(N)$ by
+the same identity.
+\end{proof}
+
+\section{Strict stability alone can leave many separated parameters}
+
+Here is a limitation of the packing assertion. Let
+$U=k(\xi)=\F_{q^n}$, where $\xi$ has degree $n$, and let $A$
+be multiplication by $\xi$. Take $C=V=U^2$, $D=W=U^3$,
+$N=2n$, $R=S$ given by
+\[
+ S_1(x,y)=(x,y,0),\qquad S_2(x,y)=(0,x,y),\qquad
+ S_3(x,y)=(Ax,0,0).
+\]
+Use $T$ the inclusion of $\ker S$ of dimension $3n$.
+
+\begin{prop}
+Both $S$ and $T^*$ expand strictly at $3/2$ on every
+nonzero proper top space and $\dim\ker\Phi=n$. Yet for
+every fixed $0<\theta<1/2$ and $d\to\infty$ with $d=o(n)$,
+there are families at distance at least $\theta N$, at
+$Z=0$, $b=d$, with
+\[
+           \log_q|\mathcal F|\ge
+           ((1-2\theta)/2-o(1))bN .
+\]
+\end{prop}
+\begin{proof}
+For an $r$-plane $B\le U^2$ the first two arrows generate
+dimension
+\[
+ 2r-\dim\{z\in U:(0,z),(z,0)\in B\}\ge3r/2 .
+\]
+Equality requires $B=Q_0^2$ for a subspace $Q_0\le U$.
+The third arrow preserves equality only when $AQ_0\subseteq Q_0$,
+so $Q_0=0$ or $U$. The annihilator identity in Section 2
+gives the other strict bound. Initial spans of powers of $\xi$
+for $Q_0$ show that the proportional margin in \eqref{window}
+can fail. To see this in the window take $\dim Q_0$ a small
+fixed positive fraction of $n$.
+
+A kernel element $f$ is characterized by $G S_i=S_i f$ for
+some $G$ and all three $i$. The equality
+$S_1(0,z)=S_2(z,0)$ forces $f=\operatorname{diag}(F,F)$
+and then $G=\operatorname{diag}(F,F,F)$. The third arrow
+requires $AF=FA$, giving the $n$-dimensional space of field
+multiplications. For arbitrary $F$,
+\[
+       \rk\Phi(\operatorname{diag}(F,F))=\rk(AF-FA).
+\]
+Indeed the first two arrows already generate $W$, so the
+third entry of a relation is arbitrary.
+
+Let $L=\lfloor n/d\rfloor$ and
+$B=\langle\xi^{Lj}:0\le j<d\rangle_k$.
+The space $\mathcal H$ of $F$ with $\im(AF-FA)\subseteq B$
+has dimension at least $nd$ by counting equations.
+For rank $r<n$ its image $D_1=\im F$ satisfies
+$AD_1\subseteq D_1+B$. There are at most $4q^{dr}$ such
+$D_1$. Indeed with a basis injection $X:k^r\to D_1$ write
+$AX-XM=H'$ with $M\in\Mat_r(k)$ and $H':k^r\to B$.
+Each pair $M,H'$ gives at most one $X$, since a nonzero
+solution of the homogeneous system has nonzero proper invariant
+image. Divide by $|\operatorname{GL}_r(k)|$.
+
+For $t=\dim(D_1\cap B)$ one has $Lt\le r$. The spaces
+$B,AB,\ldots,A^{L-1}B$ sum directly by the power basis.
+Each $A^j(D_1\cap B)$ lies in $D_1+\sum_{i<j}A^i B$,
+so lifts to a $t$-space in $D_1$ modulo the earlier blocks.
+These lifts are independent by projection to the last occupied
+block. For fixed $D_1$ choose $F(1)$ and then the successive
+values $F(\xi^{j+1})\in D_1\cap(A F(\xi^j)+B)$, giving at most
+$q^{r+nt}$ choices. Thus the number of maps in $\mathcal H$
+of rank below $\theta n$ is at most $q^{(2\theta+o(1))nd}$.
+Greedy packing in $\mathcal H$ and doubling the distances on
+the diagonal parameters give the claim.
+\end{proof}
+
+This obstruction is already centered. In fact even the
+centered count can have a larger leading exponent than the
+one from all parameters of rank at most $\lfloor d/3\rfloor$.
+For every nonzero $d$-plane $B\le U$ the space $\mathcal H_B$
+of $F$ with $\im(AF-FA)\subseteq B$ has dimension exactly $nd$.
+Indeed the trace annihilator of the commutator image is the
+$n$-dimensional centralizer of $A$. Its restriction to $B$
+is injective as a map of spaces of operators since every
+nonzero member is invertible. Thus $\Hom(U,B)$ is cut by
+$n$ independent equations, and the commutator kernel restores
+$n$ dimensions. For $2\le d<n$ the proper subspaces of $B$
+are covered by fewer than $q^d$ hyperplanes, each giving
+$q^{(d-1)n}$ parameters. Summing the resulting exact-image
+counts over all $d$-planes gives at least
+$(1-q^{d-n})q^{2nd-d^2}$ centered successes.
+The low-parameter contribution has exponent at most
+$(d/3)(4n-d/3)+O(\log n)$.
+
+\section{Tests up to a fixed dimension can also miss the obstruction}
+
+\begin{prop}
+For every fixed finite field $k$ and positive integer $M$,
+there are sequences as in the preceding section with strict
+growth at $3/2$ on proper nonzero spaces for $S,T^*$, kernel
+dimension $O(N)$, and the following additional bounds for all
+spaces of dimension at most $M$:
+\[
+     S,T^*\text{ expand by at least }7/3,\qquad
+     S^*,T\text{ expand by at least }3/2 .
+\]
+For each $0<\theta<1/2$ there are separated families at
+$Z=0$, $b\to\infty$, $b=o(N)$, with logarithm at least
+$c_* bN$ for some $c_*>0$.
+\end{prop}
+
+\begin{proof}
+Over the algebraic closure take a sufficiently large fixed
+$m$ and a generic triple of dimensions $2m\to3m$. The
+conditions on $S,S^*$ hold on a nonempty open set. Indeed for
+dimensions $X\to Y$ the incidence of a bad $u$-plane with
+images in a $v$-plane has codimension at least
+\[
+            3u(Y-v)-u(X-u)-v(Y-v).
+\]
+This follows by choosing the two planes and imposing the
+linear equations, with closedness by projectivity.
+It is positive at $X=2m,Y=3m$, $v<7u/3$, $1\le u\le M$
+for $m$ sufficiently large by rounding, and likewise for
+$X=3m,Y=2m$, $v<3u/2$. For strict growth at $3/2$ the
+codimension for $X=2m,Y=3m$, $v\le3u/2$, $0<u<2m$
+is at least $5u(2m-u)/4$. The row is generically onto.
+Its kernel is a generic $3m$-plane, hence the same generic
+conditions hold for the tuple $T$ of coordinate projections
+and its adjoint. Indeed the image of a generic column
+$k^{3m}\to(k^{2m})^3$ over the algebraic closure is such a
+plane and the conditions are independent of its basis.
+
+The first two arrows can be fixed to the pair in the preceding
+section with $m$ in place of $n$. Their stabilizer under changes
+of basis on both vertices consists of a common invertible
+$m$ by $m$ block repeated on the diagonal, as in the kernel
+calculation. Thus their orbit has dimension
+$(2m)^2+(3m)^2-m^2=12m^2$, full in the space of pairs.
+It meets the open conditions on triples after allowing an
+arbitrary third arrow. Fix a third arrow $D$, a $3$ by $2$
+array of blocks, satisfying all the conditions.
+It is defined over some finite extension $k'/k$ of degree $e$.
+
+Let $E$ be the single-entry matrix in the first diagonal
+position of the top left block, and set $D(z)=D+zE$.
+All conditions persist outside finitely many $z$. The trace
+of the top left block, $c+z$, is invariant under the stabilizer
+of the pair. Take $U=\F_{q^{en}}$ with $n$ large and choose
+$\lambda$ of degree $en$ over $k$. Set $\xi=\lambda-c$, which
+has degree $n$ over $k'$. Use the triple with third arrow
+$D(\xi)$ on $U^{2m}\to U^{3m}$ by restriction to $k$.
+Its base change to the algebraic closure is a direct sum of
+the $en$ conjugates. For large $n$ each satisfies all the
+conditions and the conjugates are pairwise nonisomorphic by
+the invariant $\lambda$.
+
+The lower bounds on dimensions through $M$ persist on direct
+sums by projection and intersection, for all four tuples.
+Every top space of equality at slope $3/2$ for $S$ over the
+closure is a sum of summands. To see this, project onto the
+last summand and intersect with the earlier ones, using
+joint images on the bottom. Equality forces equality for both
+the projection and intersection, including equality of the
+bottom intersection with the joint image of the top intersection.
+The projection is zero or the whole last summand.
+Induct on the intersection. In the latter case the remaining
+graph defines a morphism to the sum of the unused previous
+summands. This is zero because a nonzero morphism between two
+of these stable summands would be an isomorphism by the strict
+kernel and image inequalities. Frobenius acts transitively,
+so over $k$ equality occurs only at zero and the whole space.
+The same strict bound for $T^*$ follows by annihilators.
+The endomorphisms over the closure are just one scalar per
+summand since every nonzero endomorphism of each summand is
+invertible and has an eigenvalue. By the linear equations and
+surjectivity of the row, $\dim_k\ker\Phi=en$.
+
+Take parameters $I_{2m}\otimes F$ with $F$ a $k'$-linear
+map on $U$. They commute with the constant blocks. The output
+rank over $k$ is $e$ times the $k'$-rank of the commutator
+with multiplication by $\xi$, by the same calculation with
+the first two arrows and the rank-one matrix $E$. Parameter
+distances multiply by $2me$. Use the spaced powers argument
+over $k'$ with $d\to\infty$, $d=o(n)$, $b=ed$, $N=2men$.
+It gives logarithm over $k$ at least
+\[
+           (1-2\theta-o(1))end
+           =\left(\frac{1-2\theta}{2me}-o(1)\right)bN .
+\]
+This proves the result.
+\end{proof}
+
+These examples limit the use of packing alone. They give
+no loss in the splitting comparison.
+
+\paragraph{Replay.}
+\href{checks/separated_maps.py}{\texttt{checks/separated\_maps.py}}
+checks the block rank gain, the witness condition, and the
+low-rank neighborhood estimate in small binary examples.
+
+\begin{thebibliography}{1}
+\bibitem{comp} Local algebras research program,
+\emph{Counting submodules by geometric dimension},
+\href{comparison.pdf}{uniform matrix substitutions and the grid bound}.
+\end{thebibliography}
+\end{document}

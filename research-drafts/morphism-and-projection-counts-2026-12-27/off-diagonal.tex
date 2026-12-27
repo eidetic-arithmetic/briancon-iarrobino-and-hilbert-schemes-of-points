@@ -1,0 +1,482 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\hypersetup{pdftitle={Free off-diagonal blocks in an affine rank count},pdfauthor={Local algebras research program}}
+\title{Free off-diagonal blocks in an affine rank count\\
+\large A reduction to a single diagonal projection}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare a rank ball in a translate of a matrix space with
+the same ball in the space itself. Suppose all off-diagonal
+blocks vary freely. If those blocks alone support the requested
+rank, the centered matrices of that exact rank suffice up to
+an absolute factor. The diagonal constraints can be arbitrarily
+coupled. Otherwise the comparison reduces to the projection
+onto a single diagonal block, again at an absolute cost.
+A condition on the trace annihilator gives the comparison
+simultaneously on all restrictions and quotients, hence also
+for the weighted submodule count at all budgets.
+\end{abstract}
+
+\section{The two alternatives}\label{sec:main}
+Over $k=\mathbb F_q$ take $X=\bigoplus X_i$ and
+$Y=\bigoplus Y_i$, of dimensions $n=\sum n_i$ and
+$m=\sum m_i$. Write $s_i=n_i+m_i$ and allow zero dimensions.
+Suppose $\E\le\Hom(X,Y)$ contains all off-diagonal blocks,
+meaning all maps whose diagonal blocks vanish. Equivalently
+its annihilator
+\[
+ \D=\{G:Y\to X:\tr(GP)=0\text{ for all }P\in\E\}
+\]
+is block diagonal. Let $\E_i$ be the projection of $\E$
+onto $\Hom(X_i,Y_i)$. Thus $(\E_i)^\perp$ consists of the
+elements of $\D$ supported \emph{only} on block $i$.
+Write $A_h(Z;\E)$ for the number of matrices of rank at most
+$h$ in $Z+\E$ and $A_h^=(Z;\E)$ for the count of exact rank
+$h$. Write $R(\E)=\max_{Z,h} A_h(Z;\E)/A_h(0;\E)$ over
+nonnegative integer cutoffs.
+
+\begin{theorem}\label{thm:main}
+Let $0\le h\le\min(m,n)$.
+\begin{enumerate}
+\item If every $s_i\le m+n-h$, then for every $Z$,
+\begin{equation}\label{eq:exact}
+                  A_h(Z;\E)\le 2^{36} A_h^=(0;\E).
+\end{equation}
+\item If some $s_i>m+n-h$, then for that $i$,
+\begin{equation}\label{eq:single}
+                  A_h(Z;\E)\le 2^{36} R(\E_i) A_h(0;\E).
+\end{equation}
+\end{enumerate}
+Consequently $R(\E)\le 2^{36}\max_i R(\E_i)$.
+\end{theorem}
+
+The size condition in the first assertion is necessary and
+sufficient for the off-diagonal space to contain a rank-$h$
+matrix. Necessity follows by deleting $m-m_i$ rows and $n-n_i$
+columns, leaving a zero block. Sufficiency follows from
+\eqref{eq:exact} applied to that space at $Z=0$.
+In particular it suffices for every rank that $s_i\le\max(m,n)$
+for all $i$. For square diagonal blocks this just says that
+none occupies more than half the rows. For another example take
+a square matrix with two unrestricted diagonal squares and any
+coupling between the other two rectangles. Swap the two column
+groups. The two new sizes $s_i$ equal $n$, so \eqref{eq:exact}
+holds at every rank regardless of how unequal the squares were.
+
+\section{A change of basis with two requirements}\label{sec:two}
+\begin{lemma}\label{lem:trans}
+Fix four subspaces $D,F,D',F'$ of an $h$-dimensional space $H$.
+A uniform $g\in\GL(H)$ has probability at least $1/16$ of
+simultaneously satisfying
+\[
+ \dim(D'+gD)=\min(h,\dim D'+\dim D),\qquad
+ \dim(F'+gF)=\min(h,\dim F'+\dim F).
+\]
+\end{lemma}
+\begin{proof}
+Take a basis of $D\cap F$, then complete separately in $D$ and
+$F$, in that order. Sample the images of these vectors successively
+outside the span $I$ of previous images, uniformly at each step.
+When adding a vector in $D$, avoid the span of $D'$ and previous
+$D$ images whenever that span is proper. Do likewise for $F$.
+
+Two proper subspaces of codimensions $x,y$ are simultaneously
+avoided by a uniform vector with probability at least
+$(1-q^{-x})(1-q^{-y})$, since their intersection has
+codimension at most $x+y$. At a common step with both requirements
+active, $I$ lies inside both forbidden spaces, so conditioning
+on avoiding $I$ improves this bound. For a single active
+requirement of codimension $x$, even if its space does not
+contain $I$, apply the same inequality with $I$ as the other
+space to get conditional probability at least $1-q^{-x}$.
+For each requirement its successive active codimensions decrease
+strictly. Hence the probability is at least
+$\prod_{j\ge1}(1-q^{-j})^2>1/16$.
+\end{proof}
+
+\section{Center one factor and recover both ranks}\label{sec:product}
+Assume the size condition of \eqref{eq:exact} and $h>0$.
+Merge groups whenever their combined size is at most $m+n-h$.
+This leaves at most three groups. Otherwise two disjoint
+pairs each exceed $(m+n)/2$ in size. The remaining
+off-diagonal blocks are still free. Use these groups as our
+$t\le3$ blocks and transpose if necessary to have $m\ge n$.
+
+Count pairs $U:H\to Y$, $V:X\to H$ with $\dim H=h$,
+$V$ surjective and $UV\in Z+\E$. Each matrix of rank
+at most $h$ has at least $|\GL(H)|$ such factorizations.
+Choose an $h$-plane containing its row space, take any ordered
+basis as the rows of $V$, then $U$ is determined. There are
+exactly $|\GL(H)|$ choices at rank $h$. At fixed $V$ the
+equations on $U$ are affine linear, so the pair count increases
+weakly upon setting $Z=0$. We will show that a fraction at
+least $2^{-12t}$ of the centered pairs have $U$ injective.
+
+Fix the actual tuple of diagonal products $P_i=U_i V_i$ occurring
+among centered pairs. There are no further equations on the
+blocks $U_i,V_i$. Temporarily drop joint surjectivity, retaining
+the necessary inequality $\sum b_i\ge h$ for $b_i=\rk V_i$.
+Let $j_i=\rk P_i$. In a single block, for
+$j_i\le b\le\min(n_i,h)$, the number of factorizations with
+$b_i=b$ is
+\[
+ \gb{n_i-j_i}{b-j_i}
+ \prod_{v=0}^{b-1}(q^h-q^v)\ q^{m_i(h-b)} .
+\]
+Indeed the row space of $V_i$ must contain that of $P_i$
+and $U_i$ is prescribed on $\im V_i$. This number lies between
+$q^{f_i(b)}/4$ and $4q^{f_i(b)}$, where
+\[
+ f_i(b)=hm_i-n_i j_i+b(n_i-m_i+h+j_i-b).
+\]
+Given $V_i$, a fraction at least $1/4$ of the choices of
+$U_i$ have maximum rank $a_i=\min(m_i,h-b_i+j_i)$, by the
+full rank probability for the free columns modulo $\im P_i$.
+
+\begin{lemma}\label{lem:opt}
+Choose an integer maximizer $(b_i)$ of $\sum f_i(b_i)$
+on the indicated intervals with $\sum b_i\ge h$, breaking
+ties by minimizing $\sum b_i$. Then $\sum a_i\ge h$.
+\end{lemma}
+\begin{proof}
+First suppose $\sum b_i=h$. We claim $b_i\le m-m_i+j_i$
+for every $i$. If this fails then
+\[
+ \sum_{l\ne i}b_l<h-(m-m_i)\le n-n_i .
+\]
+Thus some $l\ne i$ has $b_l<n_l$ and also $b_l<h$.
+Moving one unit from $i$ to $l$ gives an exponent gain
+\begin{align*}
+ & n_l-m_l+j_l-2b_l-(n_i-m_i+j_i-2b_i)-2\\
+ &\hspace{15mm}\ge 2m-s_i-s_l+j_i+j_l+2\ge2
+\end{align*}
+by $b_l\le n_l-1$, $b_i\ge m-m_i+j_i+1$ and $m\ge n$.
+This proves the claim. If two of the $a_i$ equal $h-b_i+j_i$,
+they already sum to at least $h$. If just one does, the
+total is $h-b_i+j_i+m-m_i\ge h$ by the claim. Otherwise
+it is $m$.
+
+Now let $\sum b_i>h$. Each $b_i$ is the nearest integer
+to $(h+n_i-m_i+j_i)/2$ clipped to its interval, rounding
+ties down. Indeed both single steps within the interval are
+feasible. Thus
+\[
+ a_i\ge u_i=\min\{m_i,h,\max(0,(h+m_i-n_i)/2)\}.
+\]
+To see this, before rounding the corresponding value of $a_i$
+is $\min\{m_i,h,\max(j_i,(h+m_i-n_i+j_i)/2)\}$.
+This is nondecreasing in $j_i$ and rounding $b_i$ down can
+only increase $a_i$. If any $u_i=h$ we are done. Otherwise
+$2u_i\ge m_i-n_i+\min(h,s_i)$ by separating $s_i\le h$ and
+$s_i>h$. Also $\sum_i\min(h,s_i)\ge2h$. With at least two
+large blocks this is immediate, with none use $m+n\ge2h$,
+and with just one use the size condition on that block.
+Hence $2\sum u_i\ge m-n+2h\ge2h$.
+\end{proof}
+
+\paragraph{Summing the profiles.}
+Write $G=\sum f_i(b_i)$ at this maximizer and
+$g_i=n_i-m_i+h+j_i-2b_i$. For any feasible $b+\eta$,
+\[
+ \sum_i f_i(b_i+\eta_i)-G
+ =\sum_i(g_i\eta_i-\eta_i^2)
+ \le\sum_i(|\eta_i|-\eta_i^2).
+\]
+Indeed for $\sum b_i>h$ every indicated signed unit step at
+$b$ is feasible and has linear gain at most one. At equality
+pair each negative unit with a positive one. Each such exchange
+is feasible at $b$ and has linear gain at most two. Each
+remaining increment has linear gain at most one.
+Since $\sum_{z\in\mathbb Z}q^{|z|-z^2}\le4$, the number of
+centered pairs for this tuple with $V$ surjective is at most
+$16^t q^G$.
+
+Conversely there are at least $16^{-t}q^G$ pairs on the chosen
+profile with all ranks $a_i,b_i$ as above, before imposing joint
+ranks. Act by independent uniform $g_i\in\GL(H)$ via
+\[
+ (U_i,V_i)\longmapsto(U_i g_i^{-1},g_iV_i).
+\]
+This preserves the finite set of pairs and all products $P_i$.
+At each step require the kernel of the new $U_i$ to meet the
+intersection of the preceding kernels minimally, and the image
+of the new $V_i$ to meet the sum of the preceding images
+minimally. Both subspaces move by the same $g_i$. By
+Lemma~\ref{lem:trans} each step succeeds with conditional
+probability at least $1/16$. By Lemma~\ref{lem:opt} success
+gives both full ranks. Thus at least $256^{-t}q^G$ pairs
+have both full ranks. Summing over all allowed tuples gives
+\eqref{eq:exact}, since $4096^t\le2^{36}$.
+
+\section{One dominant block}\label{sec:one}
+Group the exceptional block against all others and write the
+matrix as
+\[
+ \begin{pmatrix}A&X'\\Y'&B\end{pmatrix}
+\]
+with $A$ the exceptional block, $B$ of size $m'\times n'$,
+and $X',Y'$ independent uniform. Here $h>m'+n'$.
+The following estimate also works at equality.
+
+\begin{lemma}\label{lem:completion}
+If $h\ge m'+n'$ and $A,B$ are fixed, the probability of rank
+at most $h$ lies between $w(\rk A)/4$ and $128w(\rk A)$, where
+$w$ is the same probability with $B$ also uniform. The function
+$w$ is nonincreasing.
+\end{lemma}
+\begin{proof}
+Write $r=\rk A$, reduce $A$ to standard form and eliminate its
+pivots. The remaining rank is that of
+\[
+ \begin{pmatrix}0&X_0\\Y_0&B-Y_1 X_1\end{pmatrix}
+\]
+where the four random blocks are independent uniform and
+$Y_1 X_1$ factors through $k^r$. Condition on $X_0,Y_0$.
+Put $a=m'-\rk Y_0$, $b=n'-\rk X_0$. Eliminate these pivots.
+What remains is a test of rank at most
+$t=h-r-m'-n'+a+b$ on $B'-UV$, where $B'$ is a fixed
+$a\times b$ matrix and $U,V$ are independent uniform of sizes
+$a\times r,r\times b$. Indeed the two pivot operations just
+project the lower right block and restrict its domain.
+With $B$ uniform this test is on a uniform matrix.
+
+The cases $t<0$ and $t\ge\min(a,b)$ are immediate. Otherwise
+$\delta=a+b-t=r+m'+n'-h\le r$ exceeds $\max(a,b)$.
+With probability at least $1/4$ the matrix $U$ is onto, giving
+the uniform test exactly. If $\rk U=a-z$ instead, project
+the test onto its image, obtaining a necessary uniform test
+of size $(a-z)\times b$. For a uniform $a\times b$ matrix
+the probability of rank at most $t$ lies between
+$q^{-(a-t)(b-t)}/4$ and $4q^{-(a-t)(b-t)}$ by counting
+$t$-planes and surjections. Thus the projected test costs
+at most a factor $16q^{z(b-t)}$ over the uniform test,
+also when $t\ge a-z$. The rank of $U$ has probability
+at most $4q^{-z(r-a+z)}$. The total upper factor is at most
+\[
+ 64\sum_{z\ge0} q^{-z(r-\delta+z)}\le128 .
+\]
+Finally in the fully free completion, append columns and then
+rows. Each rank increment is zero or one with probabilities
+depending only on the preceding rank and dimensions. Starting
+from ordered ranks one can keep them ordered by coupling the
+steps when the ranks agree. This proves monotonicity.
+\end{proof}
+
+For every diagonal $A$ in the projection of a coset, the number of
+choices of $B$ is constant by linearity. Thus the proportion of
+low ranks is within the factors of Lemma~\ref{lem:completion}
+of the average of $w(\rk A)$ over that projected coset.
+Use the same statement at the center. Writing the nonnegative
+nonincreasing $w$ as a nonnegative sum of cutoff indicators
+gives \eqref{eq:single} with factor $512$ in place of $2^{36}$.
+This proves Theorem~\ref{thm:main}.
+
+\section{Restrictions and quotients}\label{sec:proj}
+For $X'\le X$ and $Y'\le Y$ let
+\[
+ \E[X',Y']=\{P|_{X'}\bmod Y':P\in\E\},\qquad
+ R_*(\E)=\max_{X',Y'}R(\E[X',Y']).
+\]
+\begin{cor}\label{cor:proj}
+For the same decomposition,
+\[
+             R_*(\E)\le 2^{36}\max_i R_*(\E_i).
+\]
+In particular if no nonzero element of $\D$ is supported on
+just one diagonal block, then $R_*(\E)\le2^{36}$.
+\end{cor}
+\begin{proof}
+The new dual pulls back to the elements of $\D$ landing in $X'$
+and killing $Y'$. Since they are block diagonal, these are
+exactly the conditions that each component land in
+$X_i'=X'\cap X_i$ and kill $Y_i'=\operatorname{pr}_i Y'$.
+The direct sum of the $X_i'$ lies in $X'$, and $Y/Y'$
+surjects onto the direct sum of the $Y_i/Y_i'$. Choose
+complements, putting unused directions in separate blocks
+on which the dual vanishes. In these coordinates the new
+dual is still block diagonal. Its part supported only on
+block $i$ is exactly the dual of $\E_i[X_i',Y_i']$.
+Apply Theorem~\ref{thm:main}. The empty spaces cause no
+difficulty, having ratio one.
+\end{proof}
+
+\subsection*{Ranks divisible by a common integer}
+If every rank in $\D$ is divisible by some fixed integer
+$d\ge2$, the same holds for the dual of every $\E[X',Y']$,
+since pullback preserves rank. Thus
+\begin{equation}\label{eq:div}
+                  R_*(\E)\le72q^{2\min(m,n)} .
+\end{equation}
+Indeed let $l$ be the smaller matrix dimension after projection
+and $0<h<l$. In the one-rank test of \cite[Theorem 2.1]{ranks}
+take its parameters $b=0$, $p=l-h$ and choose
+$\delta\in\{0,1\}$ so that $l-h+\delta+1$ is not a multiple
+of $d$. There are no dual matrices of this rank, giving the
+factor $72q^{(l-h)(\delta+1)}$. The other cutoffs are immediate.
+
+This also handles extension fields of varying degrees in
+different blocks. If the maps in $\D$ on each block are linear
+for a common extension field of degree $d_i\ge2$ on those two
+spaces, apply \eqref{eq:div} on the individual blocks and then
+Corollary~\ref{cor:proj}. The input restrictions and output
+quotients used in the comparison can be arbitrary $k$-spaces.
+The only blockwise requirement concerns dual elements supported
+entirely in that block. Thus one can also allow arbitrary other
+blocks of total size at most $D$ each, with factor at most
+\[
+               2^{36}\max(72q^{2\min(m,n)},q^{D^2/4})
+\]
+by the ambient count on those blocks.
+
+For example, suppose $P$ on $X$ and $Q$ on $Y$ satisfy
+$PG=GQ$ for every $G\in\D$. Take simultaneous primary
+decompositions by irreducible polynomials. All $G$ are block
+diagonal since they intertwine these polynomials in the operators.
+On each block the rank of $G$ is divisible by the degree of the
+irreducible polynomial, as its image is an invariant subspace
+with the same primary condition. So the preceding bound applies
+if the sum of the two generalized eigenspace dimensions for
+each eigenvalue in $k$ is at most $D$.
+
+\paragraph{A reduction for arbitrary matrix spaces.}
+In seeking a family with $\log R_*(\E)$ superlinear in $m+n$,
+one may require that every pair $P,Q$ intertwining all elements
+of $\D$ be a common $k$-scalar plus a nilpotent pair. Indeed if
+$P\oplus Q$ has at least two distinct irreducible factors in
+its minimal polynomial, pass by Corollary~\ref{cor:proj} to
+one diagonal projection and repeat. This costs at most $2^{36}$
+per strict decrease of $m+n$. If a sole irreducible factor
+has degree at least two use \eqref{eq:div}. The total overhead
+has logarithm $O(m+n)$, so superlinear growth must persist
+at the remaining spaces. This is a reduction for matrix spaces.
+The resulting projection need not have a prescribed presentation
+by a short sum of products.
+
+\paragraph{The order in the exponent can be necessary.}
+Let $X=Y=F=\mathbb F_{q^d}$, $d>1$, and let
+$\E$ consist of the $k$-linear maps
+$x\mapsto\sum_{j=1}^{d-1}c_j x^{q^j}$ with $c_j\in F$.
+Including $j=0$ gives unique coordinates by the polynomial
+root bound and dimensions. For a field generator $\alpha$
+the map $f\mapsto\alpha f-f\alpha$ multiplies coordinate $j$
+by $\alpha-\alpha^{q^j}$, so has image $\E$. Its trace dual
+annihilator consists of the maps commuting with $\alpha$,
+precisely the $F$-linear maps. Every $k$-linear map of rank
+one is $x\mapsto a\operatorname{Tr}_{F/k}(bx)$ for nonzero
+$a,b$. Its zeroth coordinate is $ab\ne0$. Consequently
+$A_1(0;\E)=1$, but
+\[
+               A_1(I;\E)=(q^d-1)/(q-1).
+\]
+Indeed $ab=1$ and the possible images distinguish the choices
+of $a$ modulo $k^\times$. This example concerns the affine
+rank comparison on one graph.
+
+\section{A single test for a two-step filtration}\label{sec:application}
+Let $A_i:X_1\to Y_1$ and $S_i:X_2\to Y_2$, $1\le i\le p$,
+be respectively quotient and subobject arrows. Allow arbitrary
+cross maps $Z_i:X_1\to Y_2$. Put
+\[
+ K=\ker[A_1\ \cdots\ A_p]\le X_1^p,\quad
+ T_i:K\to X_1\ \text{the projections},\qquad
+ \E=\left\{\sum_i S_i fT_i:f:X_1\to X_2\right\}.
+\]
+Its annihilator is
+$\D=\{G:Y_2\to K:\sum_i T_i G S_i=0\}$. Call the resulting
+module $M$ and its split version $M_0$. The arrows act only
+from the top to the bottom. Write $H_M(t,h)$ for the number
+of $t$-planes in the top with joint image dimension at most
+$h$, and $F_M(g,h)$ for the same test on the image of an
+ordered $g$-tuple in the top. Let $S_{b,d}(M)$ count
+$d$-dimensional submodules generated by at most $b$ elements
+and set $L_{b,d}(M)=\sum_{j\le d}q^{-b(d-j)}S_{b,j}(M)$.
+
+\begin{cor}\label{cor:all}
+Each of $H,F,L$ on $M$ is at most $R_*(\E)$ times its
+value on $M_0$, for all budgets. In particular a diagonal
+decomposition of $\D$ without any nonzero element supported on
+just one block gives the absolute factor $2^{36}$. A pair
+of intertwining operators with generalized eigenspaces over
+$k$ of combined dimension at most $D$ per eigenvalue gives
+a factor $q^{O_p(\dim M+D^2)}$.
+\end{cor}
+\begin{proof}
+For $H$ fix the projected plane $C\le X_1$ and intersection
+plane $B\le X_2$. The remaining choices are graphs of
+$f:C\to X_2/B$. By \cite[Section 2]{graph} the joint rank is
+$\dim\sum_i A_i C+\dim\sum_i S_i B$ plus the rank in a
+translate of $\E[K\cap C^p,\sum_i S_i B]$. Indeed any map
+on $C$ modulo $B$ lifts and extends, and the graph expression
+is independent of both choices. The graph parameters map
+uniformly to this translate and splitting removes its shift.
+Sum the uniform comparison. For $F$ weight by the number of
+tuples spanning the plane. For $L$ apply
+\cite[Proposition 1.2]{graph}. Finally $\dim K\le p\dim X_1$.
+\end{proof}
+
+\paragraph{A three-term family with coupled diagonal equations.}
+Let $K=X_1=X_2=Y_2=k^{2d}$ and use $d$-square blocks. Set
+\[
+\begin{array}{lll}
+ T_1=\begin{pmatrix}I&A\\0&0\end{pmatrix},&
+ T_2=\begin{pmatrix}0&C\\ I&0\end{pmatrix},&
+ T_3=\begin{pmatrix}0&D\\0&0\end{pmatrix},\\[2mm]
+ S_1=\begin{pmatrix}I&0\\ B&0\end{pmatrix},&
+ S_2=\begin{pmatrix}0&0\\ E&0\end{pmatrix},&
+ S_3=\begin{pmatrix}0&I\\ F&0\end{pmatrix}.
+\end{array}
+\]
+Take $D,E$ invertible and suppose
+$\Psi(H)=AHB+CHE+DHF$ is invertible as a linear operator.
+The stacked $T_i$ are injective, so take $Y_1$ to be their
+cokernel and the quotient arrows to be the three canonical
+maps into it. For $G=\left(\begin{smallmatrix}J&U\\V&H\end{smallmatrix}\right)$
+the off-diagonal blocks of $\sum T_i G S_i$ are $DV$ and $UE$.
+Thus $\D=\{\operatorname{diag}(-\Psi(H),H)\}$ and the
+absolute factor applies. For instance $C=D=E=I$, $F=0$
+and $A^2=0$ work for any $B$. The dual has dimension $d^2$
+and $\Psi$ need not preserve rank.
+
+\paragraph{A three-term family from a common extension field.}
+Over $F=k(\alpha)$ of degree at least two, take
+$K=X_1=F^u$, $X_2=Y_2=F^v$ and use
+\[
+       (T_1,T_2,T_3)=(I,\alpha I,C),\qquad
+       (S_1,S_2,S_3)=(\alpha I,-I,B),
+\]
+where $B,C$ are $F$-linear and $B$ is nilpotent. Use the
+cokernel as before. On the $j$th Frobenius coefficient of
+$k$-linear maps, the graph operator acts by
+\[
+       f_j\longmapsto(\alpha-\alpha^{q^j})f_j+B f_j C^{[q^j]},
+\]
+where the power in brackets is entrywise. This is invertible
+for every $0<j<[F:k]$ since its second term acts nilpotently.
+Thus $\E$ contains the image of $f\mapsto\alpha f-f\alpha$.
+Every element of $\D$ is $F$-linear. The logarithmic loss
+is linear even on arbitrary $k$-restrictions and quotients,
+without bounds on the degree or Jordan lengths.
+
+\begin{thebibliography}{9}
+\bibitem{ranks} Local algebras research program,
+\href{dual-ranks.pdf}{Which dual ranks can increase a submodule count?}
+\bibitem{graph} Same program,
+\href{graph-blocks.pdf}{Splitting three arrows over one field}.
+\end{thebibliography}
+\end{document}

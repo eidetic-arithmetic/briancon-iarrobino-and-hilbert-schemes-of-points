@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Quotients for counting morphisms and the ranks of affine graph maps},pdfauthor={Local algebras research program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\title{Quotients for counting morphisms and the ranks of affine graph maps}
+\author{Local algebras research program}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For tuples of arrows over a finite field we bound a space of
+morphisms by testing the map at the second vertex. The price
+is proportional to a difference of dimensions. We give both an
+integer and a half-integer version. Applied to the two supports
+of a dual matrix, this yields an ambient rank law with exponentially
+small relative error for every translate of certain sums of
+products, including triples with large overlap on both sides.
+A constant comparison needs expansion only on an interval
+of dimensions.
+\end{abstract}
+
+\section{A bound on a space of morphisms}
+Over $k=\F_q$ use tuples $A_i:E\to D$, $T_i:K\to C$,
+$1\le i\le p$. Write
+\[
+ r=\dim E,\qquad c=\dim D,\qquad
+ \Gamma_A(U)=\sum_i A_i U,\qquad
+ w_A(U)=\dim\Gamma_A(U)-\lambda\dim U .
+\]
+Use the same notation for $T$. We say that $T$ expands strictly
+at $\lambda$ through $l$ if $w_T(U)>0$ for every nonzero
+$U\le K$ of dimension at most $l$. The space $\Hom(A,T)$
+consists of pairs $Y:E\to K$, $X:D\to C$ with
+$T_iY=XA_i$ for all $i$.
+
+\begin{theorem}\label{thm:hom}
+Let $\lambda\ge1$ be an integer or half-integer and write
+$d$ for its reduced denominator. Suppose $T$ expands strictly
+at $\lambda$ through $dr$. Then
+\begin{equation}\label{bound}
+ \dim\Hom(A,T)\le
+   \left(c-\lambda r-\min_{U\le E} w_A(U)\right)\dim C .
+\end{equation}
+For integral $\lambda$ it suffices that $w_T$ be positive
+on the nonzero images of subspaces of $E$ under the top maps
+of morphisms.
+\end{theorem}
+
+The estimate can be sharp. For $\lambda=1$ take $r=1,c=2$ and
+two source arrows sending $1$ to the two basis vectors.
+Use as targets the identity and an operator with no ground-field
+eigenvalue. Every top map is possible and determines the
+bottom map. At $\lambda=3/2$ use the same source and a direct sum
+of copies of it as target. Again there is equality.
+This second example precludes arbitrary rational $\lambda$
+between $3/2$ and $2$, even with strict expansion in every dimension.
+
+\begin{proof}
+Split off a complement of $\Gamma_A(E)$, with the indicated
+free cost, to assume $A$ generates $D$.
+The function $w_A$ is submodular, since joint images respect
+sums and the image of an intersection lies in the intersection
+of the images. For a minimizer $U$ every morphism kills $U$
+and $\Gamma_A(U)$. Indeed for $U'=U\cap\ker Y$ one has
+\[
+ \dim\Gamma_T(YU)\le
+ \dim\Gamma_A(U)-\dim\Gamma_A(U')\le\lambda\dim YU .
+\]
+Thus we may pass to $E/U,D/\Gamma_A(U)$ for the largest
+minimizer. On the quotient the new difference function is
+$w_A(B)-w_A(U)$ on $B/U$, strictly positive for nonzero subspaces.
+This reduction accounts for the minimum in \eqref{bound}.
+We use induction on $r+c$, including the trivial $r=0$ case.
+
+Suppose first $w_A$ is strictly positive off zero and
+$c>\lceil\lambda r\rceil$. We can quotient $D$ by a line
+preserving $w_A\ge0$. For integers every line works.
+For half-integers with denominator two, avoid the images of
+the spaces of gap $1/2$. Two distinct maximal such spaces
+have zero intersection, since a nonzero intersection forces
+their sum to have gap at most $1/2$ by submodularity.
+All are proper. For each such space of dimension $u$ the
+ratio of the numbers of nonzero vectors in its image and itself
+is at most
+\[
+ \frac{q^{\lambda u+1/2}-1}{q^u-1}
+ \le 2q^{(\lambda-1)(r-1)+1/2}
+ \le q^{(\lambda-1)r+1}.
+\]
+Hence their images together contain at most
+$(q^r-1)q^{(\lambda-1)r+1}<q^c-1$ nonzero vectors.
+Choosing the line and specifying $X$ on it costs at most
+$\dim C$ dimensions. Differences factor through the quotient,
+so induction proves the desired bound. For integers the
+successive lines can also be chosen directly in a weakly
+expanding tuple by avoiding the joint image of the largest
+zero space of $w_A$. This gives a quotient of dimension
+$\lambda r$ preserving weak expansion whenever $w_A\ge0$.
+
+It remains to treat $w_A(E)=1/2$, with all nonzero spaces
+of positive gap. Every nonzero morphism is injective on
+both vertices. A nonzero top kernel would leave an image of
+gap at most zero by subtracting the gap of the kernel.
+A bottom kernel alone would reduce the gap by at least one.
+Fix a minimal nonzero $J\le E$ of gap $1/2$ and let $B=\Gamma_A(J)$.
+Every nonzero morphism gives an isomorphic copy of $(J,B)$,
+with no proper nonzero top space of gap $1/2$.
+Two such copies coinciding on the top have the same bottom.
+If their top spaces are different, they meet trivially there,
+by submodularity and minimality using strict expansion
+through $2r$. Their bottom spaces then also meet trivially,
+as a one-dimensional intersection would give a sum of gap
+at most zero.
+
+Every nonzero endomorphism of $(J,B)$ is invertible by
+the same kernel argument. Each such endomorphism generates
+a finite field over $k$ since there are no zero divisors.
+The degree divides both $\dim J$ and $\dim B$, which are
+coprime by $2\dim B-2\lambda\dim J=1$.
+Thus the endomorphisms are scalars.
+Choose independent $v,w\in B$ and use the linear map
+\[
+          \Hom(A,T)^2\longrightarrow C,\qquad
+      ((Y,X),(Y',X'))\longmapsto Xv+X'w.
+\]
+It is injective. Cancellation of two nonzero terms would
+force identical images of $(J,B)$ and hence proportional
+restrictions, contradicting independence of $v,w$.
+This gives the remaining factor $1/2$.
+\end{proof}
+
+\begin{cor}\label{cor:rel}
+Let $L:V^p\to W$ be a row, $\dim V=N$.
+If the coordinate projections of $\ker L$ expand strictly at
+$\lambda$ through $de$, the number of $u$-planes $B\le V$
+with $\dim\Gamma_L(B)=pu-e$ is at most
+\[
+                 16 q^{u(N-u)+e(pu-e)-\lambda Ne}.
+\]
+\end{cor}
+\begin{proof}
+For an injection $X:k^u\to V$ with such an image mark the
+$e$-plane $\ker L X^{\oplus p}$ in $(k^u)^p$. Its coordinate
+tuple to $k^u$ expands strictly at $\lambda$ on all nonzero
+subspaces by the injection into $\ker L$. Each possible $X$
+is the bottom of a morphism into the coordinate tuple of
+$\ker L$. Apply \eqref{bound}, allow at most $4q^{e(pu-e)}$
+choices of the plane and divide by
+$|\operatorname{GL}_u(k)|\ge q^{u^2}/4$.
+\end{proof}
+
+\section{The joint distribution of two supports}
+
+Let
+\[
+  \Phi(f)=\sum_{i=1}^p S_i f T_i,\qquad
+  T_i:K\to C,\quad f:C\to V,\quad S_i:V\to W .
+\]
+Put $\E=\im\Phi$ and let $\D$ be its trace annihilator,
+the space of $G:W\to K$ satisfying $\sum_i T_i G S_i=0$.
+Write $B_r$ for the number of its matrices of rank $r$,
+$H=\max(\dim C,\dim V)$, $n\le m$ for the two dimensions
+of $K,W$ in increasing order, and $N=\max(H,m)$.
+As in \cite{dual}, the comparison for cosets of $\E$ is
+identical to that for the unrestricted parameter $f$ because
+all multiplicities are the same.
+
+\begin{theorem}\label{thm:supp}
+Let $\lambda,\lambda'\ge1$ be integers or half-integers, with
+reduced denominators $d,d'$. Suppose $T$ and $S^*$ expand
+strictly at these respective slopes through $dr,d'r$ with
+$r\ge1$. If $\lambda+\lambda'\ge p$, then $B_r=0$.
+Otherwise, for $(p-1)r\le H$,
+\begin{equation}\label{Br}
+       B_r\le64(pr+1)^2
+        q^{(p-\lambda-\lambda')Hr+(p^2/4-1)r^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $E=k^r$ factor $G=XY^*$ with injections
+$X:E\to K$ and $Y:E^*\to W^*$. Each rank-$r$ matrix has
+$|\operatorname{GL}_r(k)|$ factorizations. The rows of the two maps
+\[
+     [T_i X]_i:E^p\to C,\qquad
+     [S_i^* Y]_i:(E^*)^p\to V^*
+\]
+span spaces $P\le(E^*)^p$ and $Q\le E^p$, respectively.
+The dual equation is $Q\subseteq P^\perp$.
+Writing $c=\dim P,\ c'=\dim Q$ gives
+$c>\lambda r,\ c'>\lambda' r$ and $v=pr-c-c'\ge0$.
+This proves the vanishing assertion. The number of pairs
+of spaces at these dimensions is bounded by
+\[
+ 16q^{c(pr-c)+c'v}\le16q^{p^2r^2/4+(p-1)rv}.
+\]
+
+At fixed $P$ the canonical quotient $E^p\to P^*$ gives a
+tuple $A$ of joint rank $c$. For every occurring $P$ this tuple
+expands strictly at $\lambda$ on all nonzero spaces, because
+the actual row factors through it by an injection into $C$,
+and $X$ is injective. The top map $X$ and the bottom injection
+give a morphism $A\to T$. Thus at most
+$q^{(c-\lambda r)\dim C}$ choices occur, by
+Theorem~\ref{thm:hom}. On the other side use the analogous
+quotient onto $Q^*$. The total cost of the assignments is at
+most $q^{((p-\lambda-\lambda')r-v)H}$. The $v$ terms combine
+to a nonpositive contribution. Divide by
+$|\operatorname{GL}_r(k)|$ and sum over $c,c'$.
+\end{proof}
+
+At $\lambda=\lambda'=1$, $p=3$, the hypothesis concerns only
+strict growth by one dimension. It allows an excess of nearly
+$r$ among the $3r$ intermediate dimensions after accounting
+for the two lower bounds. The proof charges this excess only
+once.
+
+\section{Uniform rank probabilities near full rank}
+
+\begin{theorem}\label{thm:law}
+Fix $p\ge3$, slopes as in Theorem~\ref{thm:supp} with
+$\lambda+\lambda'<p$, and $\epsilon>0$. Write $h=n-k_0$
+with $0\le k_0\le n$ and $J=k_0+\lceil\sqrt N\rceil$.
+Assume that $T,S^*$ expand strictly at their respective slopes
+through $dJ,d'J$ and
+\begin{equation}\label{range}
+     (p-1)J\le H,\qquad
+      n-(p-\lambda-\lambda')H-p^2 J/4\ge\epsilon N .
+\end{equation}
+Then for a uniform matrix $M$ in the full ambient matrix space
+and either comparison $\diamond$ in $\{=,\le\}$,
+\[
+ \#\{M'\in Z+\E:\rk M'\diamond h\}
+     =|\E|\Pr(\rk M\diamond h)(1+O_{p,\epsilon}(q^{-c_*N}))
+\]
+uniformly in every shift $Z$, for some $c_*>0$ depending only
+on $p,\epsilon$. In particular every translate meets the
+shell for sufficiently large $N$.
+\end{theorem}
+
+\begin{proof}
+Transpose if necessary so the input dimension is $n$. Let
+$v(M')=n-\rk M'$ and put
+\[
+ N_j(Z)=\sum_{M'\in Z+\E}\gb{v(M')}j,\qquad
+ M_j=|\E|q^{-mj}\gb n j .
+\]
+The latter is the corresponding ambient expectation times
+$|\E|$. For a fixed input $j$-plane, killing it is a linear
+test of codimension $mj$. Its orthogonal space consists of
+dual matrices with image in that plane. Expanding the indicator
+in additive characters and summing on the coset retains just
+the matrices in $\D$, with phases of absolute value one.
+Counting the planes containing a rank-$r$ image therefore gives
+\[
+ \left|\frac{N_j(Z)}{M_j}-1\right|
+ \le\sum_{1\le r\le j} B_r
+        \frac{\gb{n-r}{j-r}}{\gb n j}
+ \le 4\sum_{1\le r\le j} B_r q^{-r(n-j)} .
+\]
+By \eqref{Br} and \eqref{range} the exponent after including
+$B_r$ is at most $-\epsilon Nr$, apart from the polynomial factor,
+for $j\le J$. In particular all these relative errors are
+$O_{p,\epsilon}(q^{-\epsilon N/2})$.
+
+Use the exact expansion of the indicator on $v$ in the
+functions $\gb v j$ for $j\ge k_0$. With $t=j-k_0$ its
+coefficients are
+\[
+ a_j=\begin{cases}
+ (-1)^t q^{\binom t2}\gb j{k_0} & (v=k_0),\\
+ (-1)^t q^{\binom{t+1}2}\gb{j-1}{k_0-1} & (v\ge k_0,\ k_0>0).
+ \end{cases}
+\]
+These follow by subspace M\"obius inversion, summing the
+first formula over the allowed values for the second and
+using the Gaussian recurrence. The ball with $k_0=0$ is trivial.
+Both absolute coefficients are between
+$q^{k_0t+\binom t2}$ and four times that quantity. Hence
+\[
+       |a_j| M_j/M_{k_0}
+       \le16 q^{-(m-n+k_0)t-t(t+1)/2}.
+\]
+The sum through $j<J$ has exponentially small error in units
+of $M_{k_0}$. For $v<J$ it is already pointwise exact.
+For $v\ge J$ the absolute summand at $j$ is between one
+and sixteen times $q^{k_0t+\binom t2+j(v-j)}$.
+The exponent increases by $v-j-1$ from $j$ to $j+1$,
+so the absolute truncation error is bounded pointwise by
+$(16J+1)|a_J|\gb v J$. Summing in either model costs
+$O(N q^{-N/2})M_{k_0}$. Finally the ambient shell probability
+is at least $q^{-k_0(m-n+k_0)}/4$, by choosing the kernel
+and an injection on the quotient. Thus $M_{k_0}$ is at most
+sixteen times the ambient shell mass times $|\E|$.
+This proves the relative estimate.
+\end{proof}
+
+For instance let $p=3$, $\dim C=\dim V=N_0$,
+$\dim K=\dim W=3N_0/2$. For any fixed $\epsilon'>0$ it suffices
+that both tuples strictly expand at $1$ through
+$J=k_0+\lceil\sqrt{3N_0/2}\rceil$ and
+$J\le(2/9-\epsilon')N_0$. For uniform random entries in
+either tuple the expected number of violating $u$-planes
+is at most $16q^{u(-N_0/2+u)}$ by marking an image $u$-plane.
+No independence between the two tuples is required. Raising one local slope to $3/2$ changes the second
+numerical bound in \eqref{range} to $J\le (4/9-\epsilon')N_0$
+after rescaling the margin. Strict expansion through $2J$ on
+that side already forces $3J<N_0$ in this range.
+
+\section{A window for a constant comparison}
+
+Here is a two-moment test that applies to any matrix space
+$\E$, complementing \cite{dual}. Keep $1\le k_0\le n$.
+If
+\begin{equation}\label{two}
+       B_{k_0}+q^{k_0-m} B_{k_0+1}
+              \le 2^{-12}q^{k_0(n-k_0)},
+\end{equation}
+then every translate has fewer than four times as many
+matrices of rank at most $n-k_0$ as the center. Take missing
+terms to be zero. Indeed $N_{k_0}(0)$ bounds every shifted
+ball by positivity of the centered terms in the moment formula.
+The centered shell has size at least
+\[
+           N_{k_0}(0)-\gb{k_0+1}1 N_{k_0+1}(0)
+\]
+by taking the ratio of the two multiplicities on $v>k_0$.
+At a dual rank $r<k_0$, the ratio of the subtracted to the
+positive term is
+\[
+  \frac{q^{k_0+1}-1}{q-1}q^{-m}
+        \frac{q^{n-k_0}-1}{q^{k_0+1-r}-1}
+   \le \frac{q}{(q-1)(q^2-1)}\le\frac23 .
+\]
+The subtracted terms for $r=k_0,k_0+1$ together are at most
+$2|\E|q^{-mk_0}$ times the left side of \eqref{two}.
+The zero dual matrix alone gives
+$N_{k_0}(0)\ge|\E|q^{-mk_0+k_0(n-k_0)}$.
+This proves the test.
+
+\begin{cor}\label{cor:window}
+In the balanced triple dimensions above fix $\epsilon'>0$
+and take $1\le k_0$ with $k_0+1\le(2/9-\epsilon')N_0$.
+It suffices for the factor four comparison, for large $N_0$,
+that $T$ and $S^*$ expand strictly at $1$ on all planes
+of dimensions in $[\ell+1,k_0+1]$, with
+$0\le\ell\le\epsilon' k_0/4$ integral.
+\end{cor}
+\begin{proof}
+At $r=k_0,k_0+1$ count as in Theorem~\ref{thm:supp}.
+For an occurring $P$ the source $A$ inherits the window
+condition. A minimizer $U$ of $w_A$ has dimension $u\le\ell$.
+Quotient by $U$ and $\Gamma_A(U)$ to obtain a tuple with
+weak expansion at $1$. Further quotient its bottom to
+dimension $r-u$ retaining that property by the integral
+line construction of Theorem~\ref{thm:hom}.
+
+Specify the bottom map on the kernel of this composite
+bottom quotient at cost $(c-r+u)N_0$ scalars. For a difference
+of morphisms with these data let $v$ be its top rank.
+Its bottom map factors through the quotient and kills the
+joint image of the projection of the top kernel. This image
+has dimension at least $r-v-u$, hence the bottom map has
+rank at most $v$. The window condition on the target forces
+$v\le\ell$. Since the top map determines the bottom map by
+generation, the remaining cost is at most
+$\ell(r+3N_0/2)$ by factoring a difference through $k^\ell$.
+Repeating for $Q$ adds at most $6\ell N_0$ to the total
+exponent in \eqref{Br} at slopes $1,1$.
+
+Now $r(3N_0/2-r)-rN_0-5r^2/4\ge9\epsilon' r N_0/4$.
+This absorbs the extra cost and the polynomial factor with an
+exponential margin at both ranks. Since
+$(k_0+1)(m-k_0-1)+k_0-m\le k_0(m-k_0)$,
+condition \eqref{two} follows.
+\end{proof}
+
+\paragraph{Scope and replay.}
+These are local tests on a graph. In the plane comparison of
+\cite[Section 1]{dual}, restricting the source and projecting
+the target retains expansion of the two coordinate tuples on
+the relevant spaces, but changes the dimensions and the cutoff.
+Thus the range must be checked again. These results alone do
+not cover arbitrary weighted counts.
+\href{checks/hom_quotients.py}{\texttt{checks/hom\_quotients.py}}
+compares the morphism estimates with exact systems of binary
+linear equations and checks dual counts and moment inversion.
+
+\begin{thebibliography}{1}
+\bibitem{dual} Local algebras research program,
+\emph{Which dual ranks can increase a submodule count?},
+See \href{dual-ranks.pdf}{the proofs for arbitrary matrix spaces}.
+\end{thebibliography}
+\end{document}
