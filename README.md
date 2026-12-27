@@ -22,7 +22,7 @@ The maximal tangent dimension conjecture for $\operatorname{Hilb}^n(\mathbb{A}^r
 
 The proofs are completely unconditional and use only classical published results: standard initial-ideal flat degeneration, Galligo's theorem in characteristic zero, two-variable Koszul resolutions, Nakayama's lemma, Krull–Schmidt, elementary divisors over a discrete valuation ring, Macaulay's inverse-system duality, and elementary Galois descent over finite fields. No modern preprint is a logical dependency.
 
-**Lean status.** The Lean does not yet prove Theorems A–D and Corollary E. Their statements enter as `Prop` fields of `LocalAlgebraFramework` in `Hypotheses.lean`, so the Lean assumes them and checks only the supporting results listed below. A full Lean formalization of Theorems A–D and Corollary E is forthcoming.
+**Lean status.** The historical root library does not itself prove Theorems A–D and Corollary E: their statements enter as `Prop` fields of `LocalAlgebraFramework` in `Hypotheses.lean`. A separately released, independently replayed [all-ideal proof of Theorem A](research-drafts/all-ideal-lean-2026-12-26/README.md) now establishes the full statement in ideal coordinates for all ideals, in every stated dimension and characteristic, with only the three standard Lean axioms. The geometric tangent-space identification remains in the paper at that endpoint; Theorems B–D and Corollary E have separate verification scope. The supporting declarations below describe the historical root library, not the newer continuation.
 
 The Lean 4.36.0 + Mathlib v4.36.0 library (`Lean/BrianconIarrobinoHallMassHankel/`) verifies **67 audited declarations** using only standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`; see [AXIOM-AUDIT.txt](Lean/AXIOM-AUDIT.txt)):
 - **62 unconditional theorems** covering:
@@ -83,7 +83,7 @@ Part of the Eidetic Arithmetic release program.
 
 - [Graph translation: near-full thresholds and few-term profiles (26 December 2026)](research-drafts/graph-translation-2026-12-26/README.md): dated research drafts, exact sources and finite-check material, with verification boundaries preserved.
 
-- [All-ideal Briançon–Iarrobino Theorem A Lean proof draft (26 December 2026)](research-drafts/all-ideal-lean-2026-12-26/README.md): full proposed ideal-coordinate proof and exact transitive Lean source package, including the earlier profile inequality. The historical interface description above remains correct for the original library. Fresh independent replay of this continuation is pending.
+- [All-ideal Briançon–Iarrobino Theorem A Lean proof draft (26 December 2026)](research-drafts/all-ideal-lean-2026-12-26/README.md): complete ideal-coordinate proof and exact transitive Lean source package, including the earlier profile inequality. The source-integrity team's clean Lean 4.36.0 replay of all 43 reachable modules and the named three-standard-axiom endpoint are recorded in the guide. The historical interface description above remains correct for the original library; this does not extend the replay to Theorems B–D or Corollary E.
 
 - [Random arrow counts and splitting (26 December 2026)](research-drafts/random-arrow-counts-2026-12-26/README.md): two exact drafts on simultaneous random-plane image counts and extension comparison for independent triples of arbitrary relative dimensions. Verification is limited to source identities in this release.
 
