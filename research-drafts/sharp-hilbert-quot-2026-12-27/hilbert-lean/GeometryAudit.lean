@@ -1,7 +1,19 @@
 import AffineTestComparison
+import AffineFrameSections
+import AffineQuotientPullback
+import AffineSheafAnnihilatorSupport
+import FiniteParameterField
 import MeshFiniteChartClosure
+import MeshFiniteBlockSequence
+import MeshBlockChartFirstLayer
+import MeshFiniteChartFirstLayer
+import MeshFiniteFirstLayerSequence
 import PresentedQuotAffineSheaf
+import PresentedQuotAffineSupport
 import PresentedQuotientPrimaryOpen
+import PresentedQuotientSupportPrimaryOpen
+import PrimaryJetCRTIntertwining
+import PrimaryJetFromNormalizedPunctual
 import MeshFiniteBlockAlgebraicSequence
 import PresentedQuotAffineEquivalence
 import MeshFiniteBlockFamily
@@ -35,11 +47,27 @@ import QuotPrincipalTransitionRefinement
 import QuotSupportOpenRefinement
 import RelativeQuotAmbientRefinement
 import RelativeQuotRefinement
+import RelativeQuotFrameRefinement
+import RelativeQuotKernelGluing
+import RelativeQuotDescent
+import RelativeQuotQuasicoherentDescent
+import RelativeQuotOverlapGluing
+import RelativeQuotPrincipalCocycle
+import RelativeQuotTripleCover
+import RelativeQuotTripleGluing
+import RelativeQuotFramedAtlas
+import RelativeQuotFramedDimension
+import RelativeQuotFramedRigidity
+import RelativeQuotRestriction
+import RelativeQuotExtension
+import RelativeQuotQuasicoherentExtension
 import SmoothPrimaryJetDimension
 import SmoothPrimaryJetOpen
 import QuotPrincipalTransitionComposition
 import PrimaryJetPolynomialWitnesses
 import SmoothPresentedGenericRigidity
+import SmoothPresentedDenseOpenRigidity
+import SmoothPresentedClosedRigidity
 import SmoothPresentedHilbert
 import PresentedQuotPrincipalCutIso
 import RelativeQuotDimension
@@ -162,11 +190,35 @@ import BoxSparse
 import MovingSupport
 import FilteredPoint
 import SpecialFiber
+import RelativeQuotPushforwardRank
+import RelativeQuotAnnihilator
+import RelativeQuotAnnihilatorRestriction
+import RelativeQuotFiniteSupportDescent
 
 set_option format.width 160
 
 open HilbertQuarter
 
+#check QuotScheme.FramedModel.principalQuotIso_refine_actual
+#check QuotScheme.FramedModel.overlapIso
+#check QuotScheme.FramedModel.overlapIso_hom_principal
+#check QuotScheme.FramedModel.principalQuotIso_trans_actual
+#check QuotScheme.AmbientModel.commonOpens_three_eq_overlap
+#check QuotScheme.FramedModel.overlapIso_trans_on_triple
+#check QuotScheme.framedQuotGlueData
+#check QuotScheme.framed_quot_atlas_dimension_bounds
+#check QuotScheme.framedQuot_uniform_closed_primary_family
+#check QuotScheme.affineTest_principalSupport_factor_iff_annihilator
+#check AffineSheafQuotient.pullback_ofKernel
+#check RelativeQuotRestriction.exists_marked_quasicoherent_epi_extension
+#check RelativeQuotRestriction.gluedKernel_section_iff_local
+#check RelativeQuotRestriction.gluedMarkedQuotient_recovers
+#check RelativeQuotRestriction.gluedMarkedQuotient_isQuasicoherent
+#check QuotScheme.smooth_presented_uniform_closed_primary_family
+#check Mesh.finiteDepth_obstructed_chart
+#check Mesh.blockGraphChart_first_layer
+#check Mesh.finiteBlock_generic_chart_first_layer
+#check Mesh.finiteDepth_obstructed_chart_first_layer
 #check QuotScheme.all_fields_lower
 #check AffineSheafQuotient.kernelEquiv
 #check AffineSheafQuotient.same_iff_kernel_eq
@@ -736,6 +788,30 @@ open HilbertQuarter
 #print axioms QuotScheme.presentedCoordinateMatrix_natural
 #print axioms QuotScheme.AmbientModel.common_principal_mul
 #print axioms QuotScheme.FramedModel.principalQuotIso_refine
+#print axioms QuotScheme.FramedModel.overlapMatrix_refine
+#print axioms QuotScheme.FramedModel.principalQuotIso_refine_actual
+#print axioms QuotScheme.FramedModel.overlapIso
+#print axioms QuotScheme.FramedModel.overlapIso_hom_principal
+#print axioms QuotScheme.FramedModel.overlapMatrix_trans
+#print axioms QuotScheme.FramedModel.principalQuotIso_trans_actual
+#print axioms QuotScheme.FramedModel.overlapIso_principal_trans_ι
+#print axioms QuotScheme.AmbientModel.commonOpens_three_eq_overlap
+#print axioms QuotScheme.FramedModel.tripleOverlapMap_ι
+#print axioms QuotScheme.FramedModel.overlapIso_trans_on_triple
+#print axioms QuotScheme.framedQuotGlueData
+#print axioms QuotScheme.framed_quot_atlas_dimension_bounds
+#print axioms QuotScheme.framedQuot_uniform_closed_primary_family
+#print axioms RelativeQuotRestriction.isIso_restrictUnit_of_vanishes
+#print axioms RelativeQuotRestriction.markedQuotient_same_of_restrict_closed_images
+#print axioms RelativeQuotRestriction.exists_marked_epi_extension_closed_image
+#print axioms RelativeQuotRestriction.exists_marked_quasicoherent_epi_extension
+#print axioms RelativeQuotRestriction.markedAffineQuotient_vanishesOn_quotientSupport
+#print axioms RelativeQuotRestriction.isClosed_range_of_finite_relative_support
+#print axioms RelativeQuotRestriction.gluedKernel_section_iff_local
+#print axioms RelativeQuotRestriction.gluedMarkedQuotient_recovers
+#print axioms RelativeQuotRestriction.gluedMarkedQuotient_isQuasicoherent
+#print axioms SmoothJets.freeSectionsBasis_apply
+#print axioms SmoothJets.restrictAffineSections_natural
 #print axioms Box.extendedBlockRay_length
 #print axioms Box.blockFirstLayer_finrank_eq_of_compatible
 #print axioms Box.blockFirstLayer_free
@@ -749,15 +825,29 @@ open HilbertQuarter
 #print axioms QuotScheme.exists_polynomialKernel_descent
 #print axioms QuotScheme.exists_presentedAffineKernel
 #print axioms Mesh.finiteDepth_obstructed_family
+#print axioms Mesh.finiteDepth_obstructed_chart
+#print axioms Mesh.normalized_chart_first_layer
+#print axioms Mesh.blockGraphChart_first_layer
+#print axioms Mesh.finiteBlock_generic_chart_first_layer
+#print axioms Mesh.finiteDepth_obstructed_chart_first_layer
+#print axioms fractionField_algebraic_of_same_finite_trdeg
 #print axioms QuotScheme.exists_presentedAffineQuotient
 #print axioms QuotScheme.affinePresentedQuotientEquiv
 #print axioms QuotScheme.affinePresentedQuotientEquiv_natural
 #print axioms QuotScheme.presentedAffineSheafPoints
 #print axioms QuotScheme.affineSheafFamily_finite_annihilator_support
 #print axioms QuotScheme.presentedAffineSheafPoints_natural
+#print axioms AffineSheaves.tildePullback
+#print axioms AffineSheafQuotient.pullback_ofKernel
+#print axioms QuotScheme.affineTest_principalSupport_factor_iff_annihilator
 #print axioms isoOfAffineTestEquiv_over
 #print axioms Mesh.punctualChartClosure_dimension
 #print axioms QuotScheme.presented_primary_family_of_generic_certificate
+#print axioms QuotScheme.presented_primary_family_of_actual_support
+#print axioms QuotScheme.smooth_presented_uniform_primary_family
+#print axioms QuotScheme.smooth_presented_uniform_closed_primary_family
+#print axioms PrimaryCertificate.exists_intrinsicJet_of_normalizedPunctual
+#print axioms PrimaryCertificate.exists_crt_quotient_intertwining
 #print axioms PrimaryCertificate.polynomialSplit_eval
 #print axioms PrimaryCertificate.depthQuotientEquiv_larger
 #print axioms HilbertScheme.all_fields_lower
@@ -767,3 +857,28 @@ open HilbertQuarter
 #print axioms Plucker.invariant
 #print axioms Plucker.rank_recovery
 #print axioms Plucker.specialize
+
+#check RelativeQuotRestriction.restrictPushforward
+#check RelativeQuotRestriction.HasLocallyFreeRank
+#check RelativeQuotRestriction.freeOnOpensRange
+#check RelativeQuotRestriction.hasLocallyFreeRank_of_cover
+#check RelativeQuotRestriction.pushforward_hasLocallyFreeRank_of_localRank
+#check RelativeQuotRestriction.pushforward_hasLocallyFreeRank_of_cover
+#check RelativeQuotRestriction.annihilator_localized_eq_map
+#check RelativeQuotRestriction.annihilatorIdealSheaf
+#check RelativeQuotRestriction.annihilatorIdealSheaf_comap_openImmersion
+#check RelativeQuotRestriction.annihilatorIdealSheaf_congr
+#check RelativeQuotRestriction.support_isPullback_of_comap_eq_ker
+#check RelativeQuotRestriction.finite_subscheme_of_openCover
+#print axioms RelativeQuotRestriction.restrictPushforward
+#print axioms RelativeQuotRestriction.HasLocallyFreeRank
+#print axioms RelativeQuotRestriction.freeOnOpensRange
+#print axioms RelativeQuotRestriction.hasLocallyFreeRank_of_cover
+#print axioms RelativeQuotRestriction.pushforward_hasLocallyFreeRank_of_localRank
+#print axioms RelativeQuotRestriction.pushforward_hasLocallyFreeRank_of_cover
+#print axioms RelativeQuotRestriction.annihilator_localized_eq_map
+#print axioms RelativeQuotRestriction.annihilatorIdealSheaf
+#print axioms RelativeQuotRestriction.annihilatorIdealSheaf_comap_openImmersion
+#print axioms RelativeQuotRestriction.annihilatorIdealSheaf_congr
+#print axioms RelativeQuotRestriction.support_isPullback_of_comap_eq_ker
+#print axioms RelativeQuotRestriction.finite_subscheme_of_openCover

@@ -227,6 +227,39 @@ theorem presentedAffineSheafPoints_kernel
       Submodule.map (presentedVectorToTensor J) ((affinePresentedQuotientEquiv J) q).val :=
   (kernelEquiv 𝑀).apply_symm_apply _
 
+/-- Reduction to the actual affine ambient preserves surjectivity of
+multiplication by the marked polynomial. -/
+theorem presentedAffineSheafPoints_multiplication_surjective_iff
+    (q : AffinePresentedPoints (A := A) (e := e) (n := n) J) (r : Pol A m) :
+    Function.Surjective (quotientAction ((affinePresentedQuotientEquiv J) q).val r) ↔
+      Function.Surjective (fun u : (Fin e → 𝑆) ⧸
+        kernelEquiv 𝑀 (presentedAffineSheafPoints J q).val =>
+        presentedPolynomialToTensor J r • u) := by
+  rw [presentedAffineSheafPoints_kernel]
+  let w := affinePresentedQuotientEquiv J q
+  let W := w.val
+  let V := W.map (presentedVectorToTensor J)
+  let E := reduceQuotient J W ((relations_iff J W).mp w.property.1)
+  have hE (u : Target W) :
+      E (quotientAction W r u) = presentedPolynomialToTensor J r • E u := by
+    obtain ⟨x,rfl⟩ := W.mkQ_surjective u
+    change E (r • W.mkQ x) = _
+    rw [← map_smul]
+    change V.mkQ (presentedVectorToTensor J (r • x)) =
+      presentedPolynomialToTensor J r • V.mkQ (presentedVectorToTensor J x)
+    rw [LinearMap.map_smulₛₗ, map_smul]
+    rfl
+  change Function.Surjective (quotientAction W r) ↔ _
+  constructor
+  · intro h x
+    obtain ⟨y,hy⟩ := h (E.symm x)
+    exact ⟨E y,(hE y).symm.trans ((congrArg E hy).trans (E.apply_symm_apply x))⟩
+  · intro h x
+    obtain ⟨y,hy⟩ := h (E x)
+    refine ⟨E.symm y,E.injective ?_⟩
+    rw [hE, E.apply_symm_apply]
+    exact hy
+
 /-- The classification of marked quasi-coherent quotient sheaves on
 affine tests commutes with scalar extension of the marked relations. -/
 theorem presentedAffineSheafPoints_natural
