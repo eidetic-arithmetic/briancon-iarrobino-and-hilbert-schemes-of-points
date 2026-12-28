@@ -17,7 +17,9 @@ private theorem affineTest_natural_hom
     F A (u ≫ p) = u ≫ F B p := by
   simpa only [Spec.map_preimage] using h (Spec.preimage u) p
 
-private def affineTestMorphism
+/-- A transformation of affine test maps that commutes with precomposition
+induces a morphism of schemes. -/
+def affineTestMorphism
     (F : ∀ A : CommRingCat.{0}, (Spec A ⟶ X) → (Spec A ⟶ Y))
     (h : ∀ {A B : CommRingCat.{0}} (u : B ⟶ A) (p : Spec B ⟶ X),
       F A (Spec.map u ≫ p) = Spec.map u ≫ F B p) : X ⟶ Y :=
@@ -30,7 +32,9 @@ private def affineTestMorphism
     exact (affineTest_natural_hom F h a (U.f i)).symm.trans
       ((congrArg (F A) hab).trans (affineTest_natural_hom F h b (U.f j)))
 
-private theorem affineTestMorphism_apply
+/-- The induced scheme morphism acts on affine tests by the original
+transformation. -/
+theorem affineTestMorphism_apply
     (F : ∀ A : CommRingCat.{0}, (Spec A ⟶ X) → (Spec A ⟶ Y))
     (h : ∀ {A B : CommRingCat.{0}} (u : B ⟶ A) (p : Spec B ⟶ X),
       F A (Spec.map u ≫ p) = Spec.map u ≫ F B p)

@@ -92,9 +92,11 @@ MeshGraphLowerLayer
 MeshChartFirstLayer
 MeshBlockCoefficientMap
 MeshPolynomialCoefficientTensor
+MeshChartWordSpecialization
+MeshBlockRelationSpecialization
+FiniteParameterScheme
 MeshBlockChartFirstLayer
 MeshFiniteChartFirstLayer
-MeshFiniteFirstLayerSequence
 AffineQuotFiberBasis
 PresentedQuotRechart
 PresentedQuotBasisNeighborhood
@@ -105,6 +107,17 @@ PresentedQuotAffineReconstruction
 PrincipalBasisDescent
 PresentedQuotRankDescent
 PresentedQuotAffineEquivalence
+QuotGrassmannianKernels
+GrassmannianBaseChangeSpan
+QuotGrassmannianBaseChange
+QuotGrassmannian
+GrassmannianSocleFamily
+MeshMarkedTensorFamily
+FiniteProjectiveRankCompare
+MeshGrassmannianMarking
+MeshGrassmannianSchemeMap
+MeshFiniteGrassmannianFamily
+MeshFiniteFirstLayerSequence
 PresentedQuotPrincipalRepresented
 SmoothKernelDescent
 PresentedQuotientTensor
@@ -419,6 +432,24 @@ RelativeQuotPushforwardRank
 RelativeQuotAnnihilator
 RelativeQuotAnnihilatorRestriction
 RelativeQuotFiniteSupportDescent
+RelativeQuotAnnihilatorAffine
+RelativeQuotFiniteSections
+RelativeQuotAnnihilatorNeighborhood
+RelativeQuotAffineSupportExtension
+RelativeQuotAnnihilatorDescent
+RelativeQuotAffineRank
+RelativeQuotFamilyDescent
+RelativeQuotFramedBase
+RelativeQuotFramedCover
+RelativeQuotFramedAffineBaseChange
+RelativeQuotDescentUniqueness
+RelativeQuotSupportedAffineFamily
+RelativeQuotAffineFamilyConstruction
+PresentedQuotRelativeFamily
+RelativeQuotFramedPointFamily
+AffineSheafFramePullback
+RelativeQuotAffinePushforwardBaseChange
+RelativeQuotAffineRankConverse
 GeometryAudit
 HilbertQuarter.QuotScheme.FramedModel.principalQuotIso_refine_actual {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
   {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A B : QuotScheme.FramedModel N r e)
@@ -680,7 +711,12 @@ HilbertQuarter.Mesh.blockGraphChart_first_layer (K : Type) [Field K] {H M J B : 
         ∃ (hx : ChartPoints.Normal L n true (ChartPoints.ops L x_3) (ChartPoints.generators L x_3)),
           Parameters.count K x_3 = ↑(a * (b - a)) ∧
             ↑(a * (b - a)) ≤ ringKrullDim (ChartRing.Ring K L n true) ∧
-              Mesh.ChartFirstLayerConditions L (Fintype.equivFin J) hx (Fintype.card B)
+              Mesh.ChartFirstLayerConditions L (Fintype.equivFin J) hx (Fintype.card B) ∧
+                Mesh.FirstLayerOnClosure K J L hL x_3 hx (Fintype.card B) ∧
+                  Mesh.GraphParameterMap K
+                    (ChartRing.Ring K L n true ⧸
+                      RingHom.ker ((ChartPoints.points K F L hL true).symm ⟨x_3, hx⟩).toRingHom)
+                    (a * (b - a))
 HilbertQuarter.Mesh.finiteBlock_generic_chart_first_layer {K J B : Type} [Field K] [Fintype J] [DecidableEq J]
   [DecidableEq B] [Fintype B] {m d : ℕ} (block : J → B) (exponent : J → Monomial.Var m →₀ ℕ)
   (hd : ∀ (j : J), Finsupp.degree (exponent j) = d) (p₀ : J) (i i' : Monomial.Var m) (hi : i' ≠ i) (hd₀ : 0 < d)
@@ -3740,5 +3776,641 @@ HilbertQuarter.RelativeQuotRestriction.finite_subscheme_of_openCover.{u, u_1} {X
  Classical.choice,
  Quot.sound]
 'HilbertQuarter.RelativeQuotRestriction.finite_subscheme_of_openCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HilbertQuarter.RelativeQuotRestriction.finiteSections_restrict_openImmersion.{u} {X Y : AlgebraicGeometry.Scheme}
+  (j : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (M : X.Modules)
+  (hM : ∀ (U : ↑X.affineOpens), Module.Finite ↑(X.presheaf.obj (Opposite.op ↑U)) ↑(M.presheaf.obj (Opposite.op ↑U)))
+  (U : ↑Y.affineOpens) :
+  Module.Finite ↑(Y.presheaf.obj (Opposite.op ↑U)) ↑((M.restrict j).presheaf.obj (Opposite.op ↑U))
+HilbertQuarter.RelativeQuotRestriction.annihilatorIdealSheaf_eq_ker_Spec.{u} {R : CommRingCat}
+  (M : (AlgebraicGeometry.Spec R).Modules) [SheafOfModules.IsQuasicoherent M]
+  (hM :
+    ∀ (U : ↑(AlgebraicGeometry.Spec R).affineOpens),
+      Module.Finite ↑((AlgebraicGeometry.Spec R).presheaf.obj (Opposite.op ↑U)) ↑(M.presheaf.obj (Opposite.op ↑U))) :
+  RelativeQuotRestriction.annihilatorIdealSheaf M hM =
+    AlgebraicGeometry.Scheme.Hom.ker
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom (Ideal.Quotient.mk (Module.annihilator ↑R ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj M)))))
+HilbertQuarter.RelativeQuotRestriction.sections_surjective_of_quasicoherent_epi.{u} {X : AlgebraicGeometry.Scheme}
+  {M N : X.Modules} [SheafOfModules.IsQuasicoherent M] [SheafOfModules.IsQuasicoherent N] (f : M ⟶ N)
+  [CategoryTheory.Epi f] (U : ↑X.affineOpens) :
+  Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app f ↑U))
+HilbertQuarter.RelativeQuotRestriction.finiteSections_of_quasicoherent_epi.{u} {X : AlgebraicGeometry.Scheme}
+  {M N : X.Modules} [SheafOfModules.IsQuasicoherent M] [SheafOfModules.IsQuasicoherent N] (f : M ⟶ N)
+  [CategoryTheory.Epi f] (U : ↑X.affineOpens)
+  [Module.Finite ↑(X.presheaf.obj (Opposite.op ↑U)) ↑(M.presheaf.obj (Opposite.op ↑U))] :
+  Module.Finite ↑(X.presheaf.obj (Opposite.op ↑U)) ↑(N.presheaf.obj (Opposite.op ↑U))
+HilbertQuarter.RelativeQuotRestriction.annihilatorSupport_disjoint_of_vanishes.{u} {X : AlgebraicGeometry.Scheme}
+  (M : X.Modules) [SheafOfModules.IsQuasicoherent M]
+  (hM : ∀ (U : ↑X.affineOpens), Module.Finite ↑(X.presheaf.obj (Opposite.op ↑U)) ↑(M.presheaf.obj (Opposite.op ↑U)))
+  (W : X.Opens) (hzero : ∀ (U : ↑X.affineOpens), ↑U ≤ W → Subsingleton ↑(M.presheaf.obj (Opposite.op ↑U))) :
+  Disjoint ↑(RelativeQuotRestriction.annihilatorIdealSheaf M hM).support ↑W
+HilbertQuarter.RelativeQuotRestriction.subschemeIso_of_support_subset.{u} {X Y : AlgebraicGeometry.Scheme} (j : Y ⟶ X)
+  [AlgebraicGeometry.IsOpenImmersion j] (I : X.IdealSheafData)
+  (h : ↑I.support ⊆ ↑(AlgebraicGeometry.Scheme.Hom.opensRange j)) :
+  ∃ e,
+    CategoryTheory.CategoryStruct.comp e.hom I.subschemeι = CategoryTheory.CategoryStruct.comp (I.comap j).subschemeι j
+HilbertQuarter.RelativeQuotRestriction.tildeRestrictScalarsIso {R S : CommRingCat} (f : R ⟶ S) (M : ModuleCat ↑S) :
+  AlgebraicGeometry.tilde ((ModuleCat.restrictScalars (CommRingCat.Hom.hom f)).obj M) ≅
+    (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map f)).obj (AlgebraicGeometry.tilde M)
+HilbertQuarter.RelativeQuotRestriction.affineAnnihilatorPushforwardIso {R : CommRingCat} (M : ModuleCat ↑R) :
+  AlgebraicGeometry.tilde M ≅
+    (AlgebraicGeometry.Scheme.Modules.pushforward (RelativeQuotRestriction.annihilatorSupportι M)).obj
+      (AlgebraicGeometry.tilde (RelativeQuotRestriction.annihilatorSupportModule M))
+HilbertQuarter.RelativeQuotRestriction.affineQuasicoherentAnnihilatorPushforwardIso {R : CommRingCat}
+  (N : (AlgebraicGeometry.Spec R).Modules) [SheafOfModules.IsQuasicoherent N] :
+  N ≅
+    (AlgebraicGeometry.Scheme.Modules.pushforward
+          (RelativeQuotRestriction.annihilatorSupportι (AlgebraicGeometry.moduleSpecΓFunctor.obj N))).obj
+      (AlgebraicGeometry.tilde
+        (RelativeQuotRestriction.annihilatorSupportModule (AlgebraicGeometry.moduleSpecΓFunctor.obj N)))
+HilbertQuarter.RelativeQuotRestriction.exists_marked_affine_annihilator_extension {R : CommRingCat} (M : ModuleCat ↑R)
+  {A : Type} [CommRing A] [Algebra A ↑R] [Module A ↑M] [IsScalarTower A ↑R ↑M] [Module.Finite A ↑M]
+  [Algebra.FiniteType A ↑R] {X : AlgebraicGeometry.Scheme} (j : AlgebraicGeometry.Spec R ⟶ X)
+  [AlgebraicGeometry.IsOpenImmersion j] (f : X ⟶ AlgebraicGeometry.Spec ↧A) [AlgebraicGeometry.IsSeparated f]
+  (hj : CategoryTheory.CategoryStruct.comp j f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ↑R)))
+  {E : X.Modules} (p : E.restrict j ⟶ AlgebraicGeometry.tilde M) [CategoryTheory.Epi p] :
+  AlgebraicGeometry.IsClosedImmersion
+      (CategoryTheory.CategoryStruct.comp (RelativeQuotRestriction.annihilatorSupportι M) j) ∧
+    AlgebraicGeometry.IsFinite
+        (CategoryTheory.CategoryStruct.comp
+          (CategoryTheory.CategoryStruct.comp (RelativeQuotRestriction.annihilatorSupportι M) j) f) ∧
+      ∃ q,
+        CategoryTheory.Epi q ∧
+          ∃ e, CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map q) e.hom = p
+HilbertQuarter.RelativeQuotRestriction.finite_annihilator_of_baseCover.{u} {X T : AlgebraicGeometry.Scheme} (f : X ⟶ T)
+  {I : Type u} (U : I → T.Opens) (hcover : TopologicalSpace.IsOpenCover U) (M : X.Modules)
+  [SheafOfModules.IsQuasicoherent M]
+  (hM : ∀ (V : ↑X.affineOpens), Module.Finite ↑(X.presheaf.obj (Opposite.op ↑V)) ↑(M.presheaf.obj (Opposite.op ↑V)))
+  (hN :
+    ∀ (i : I) (V : ↑(↑((TopologicalSpace.Opens.map f.base).obj (U i))).affineOpens),
+      Module.Finite ↑((↑((TopologicalSpace.Opens.map f.base).obj (U i))).presheaf.obj (Opposite.op ↑V))
+        ↑((M.restrict ((TopologicalSpace.Opens.map f.base).obj (U i)).ι).presheaf.obj (Opposite.op ↑V)))
+  (hfin :
+    ∀ (i : I),
+      AlgebraicGeometry.IsFinite
+        (CategoryTheory.CategoryStruct.comp
+          (RelativeQuotRestriction.annihilatorIdealSheaf (M.restrict ((TopologicalSpace.Opens.map f.base).obj (U i)).ι)
+              ⋯).subschemeι
+          (f ∣_ U i))) :
+  AlgebraicGeometry.IsFinite
+    (CategoryTheory.CategoryStruct.comp (RelativeQuotRestriction.annihilatorIdealSheaf M hM).subschemeι f)
+HilbertQuarter.RelativeQuotRestriction.tilde_hasLocallyFreeRank {R : CommRingCat} (M : ModuleCat ↑R)
+  [Module.Finite ↑R ↑M] [Module.Projective ↑R ↑M] (n : ℕ)
+  (h :
+    ∀ (p : PrimeSpectrum ↑R),
+      Module.finrank p.asIdeal.ResidueField (TensorProduct (↑R) p.asIdeal.ResidueField ↑M) = n) :
+  RelativeQuotRestriction.HasLocallyFreeRank (AlgebraicGeometry.tilde M) n
+HilbertQuarter.RelativeQuotRestriction.IsRelativeQuotFamily.{u} {X T : AlgebraicGeometry.Scheme} (f : X ⟶ T)
+  (M : X.Modules) (n : ℕ) : Prop
+HilbertQuarter.RelativeQuotRestriction.gluedMarkedQuotient_isRelativeQuotFamily.{u} {X T : AlgebraicGeometry.Scheme}
+  (f : X ⟶ T) {I : Type u} (U : I → T.Opens) (hcover : TopologicalSpace.IsOpenCover U) {E : X.Modules}
+  [SheafOfModules.IsQuasicoherent E]
+  (hE : ∀ (V : ↑X.affineOpens), Module.Finite ↑(X.presheaf.obj (Opposite.op ↑V)) ↑(E.presheaf.obj (Opposite.op ↑V)))
+  (N : (i : I) → (↑((TopologicalSpace.Opens.map f.base).obj (U i))).Modules)
+  (p : (i : I) → E.restrict ((TopologicalSpace.Opens.map f.base).obj (U i)).ι ⟶ N i)
+  [∀ (i : I), CategoryTheory.Epi (p i)] (n : ℕ)
+  (hN : ∀ (i : I), RelativeQuotRestriction.IsRelativeQuotFamily (f ∣_ U i) (N i) n)
+  (hcompat :
+    ∀ (i j : I),
+      ∀ V ≤ (TopologicalSpace.Opens.map f.base).obj (U i),
+        V ≤ (TopologicalSpace.Opens.map f.base).obj (U j) →
+          ∀ (x : ↑(E.presheaf.obj (Opposite.op V))),
+            (CategoryTheory.ConcreteCategory.hom
+                    (AlgebraicGeometry.Scheme.Modules.Hom.app
+                      (RelativeQuotRestriction.adjointMarkedMap (fun k => (TopologicalSpace.Opens.map f.base).obj (U k))
+                        N p i)
+                      V))
+                  x =
+                0 ↔
+              (CategoryTheory.ConcreteCategory.hom
+                    (AlgebraicGeometry.Scheme.Modules.Hom.app
+                      (RelativeQuotRestriction.adjointMarkedMap (fun k => (TopologicalSpace.Opens.map f.base).obj (U k))
+                        N p j)
+                      V))
+                  x =
+                0) :
+  RelativeQuotRestriction.IsRelativeQuotFamily f
+    (RelativeQuotRestriction.gluedMarkedQuotient (fun i => (TopologicalSpace.Opens.map f.base).obj (U i)) N p) n
+'HilbertQuarter.RelativeQuotRestriction.finiteSections_restrict_openImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.annihilatorIdealSheaf_eq_ker_Spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.sections_surjective_of_quasicoherent_epi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.finiteSections_of_quasicoherent_epi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.annihilatorSupport_disjoint_of_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.subschemeIso_of_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.tildeRestrictScalarsIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.affineAnnihilatorPushforwardIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.affineQuasicoherentAnnihilatorPushforwardIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.exists_marked_affine_annihilator_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.finite_annihilator_of_baseCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.tilde_hasLocallyFreeRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.IsRelativeQuotFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.gluedMarkedQuotient_isRelativeQuotFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HilbertQuarter.QuotScheme.FramedModel.quotChartBase {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A : QuotScheme.FramedModel N r e) (n : ℕ) :
+  A.scheme ⟶ AffineTest.affine K
+HilbertQuarter.QuotScheme.FramedModel.overlapIso_hom_base {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A B : QuotScheme.FramedModel N r e) (n : ℕ) :
+  CategoryTheory.CategoryStruct.comp (A.overlapIso B n).hom
+      (CategoryTheory.CategoryStruct.comp (B.overlap A.toAmbientModel).ι (B.quotChartBase n)) =
+    CategoryTheory.CategoryStruct.comp (A.overlap B.toAmbientModel).ι (A.quotChartBase n)
+HilbertQuarter.QuotScheme.framedQuotBase {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (n : ℕ) :
+  (QuotScheme.framedQuotGlueData n).glued ⟶ AffineTest.affine K
+HilbertQuarter.QuotScheme.framedQuot_ι_base {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (n : ℕ) (A : QuotScheme.FramedModel N r e) :
+  CategoryTheory.CategoryStruct.comp ((QuotScheme.framedQuotGlueData n).ι A) (QuotScheme.framedQuotBase n) =
+    A.quotChartBase n
+HilbertQuarter.QuotScheme.framedQuot_cutPatch_ι_base {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (n : ℕ) (A : QuotScheme.FramedModel N r e)
+  (i : Overlap.Index A.a e n) :
+  CategoryTheory.CategoryStruct.comp ((QuotScheme.presentedConditions A.J).cutPatch i)
+      (CategoryTheory.CategoryStruct.comp ((QuotScheme.framedQuotGlueData n).ι A) (QuotScheme.framedQuotBase n)) =
+    AffineTest.spec (algebraMap K (QuotScheme.PresentedChart i A.J))
+HilbertQuarter.wholeSupportOpen_isOpenCover_of_finite_points.{u, v} {I : Type v} {X Z T : AlgebraicGeometry.Scheme}
+  (p : Z ⟶ T) [AlgebraicGeometry.IsFinite p] (a : Z ⟶ X) (U : I → X.Opens)
+  (hU : ∀ (F : Set ↥X), F.Finite → ∃ i, F ⊆ ↑(U i)) : TopologicalSpace.IsOpenCover fun i => wholeSupportOpen p a (U i)
+HilbertQuarter.QuotScheme.framedWholeSupport_isOpenCover.{u_1} {K A : Type} [Field K] [Infinite K] [CommRing A]
+  [Algebra K A] {σ : Type u_1} [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
+  {X Z T : AlgebraicGeometry.Scheme} [Nonempty ↥X] (f : X ⟶ AlgebraicGeometry.Proj 𝒜) [AlgebraicGeometry.IsImmersion f]
+  (q : X ⟶ AffineTest.affine K) {r : ℕ} [AlgebraicGeometry.SmoothOfRelativeDimension r q] (N : X.Modules)
+  [SheafOfModules.IsQuasicoherent N] (e : ℕ)
+  (hN :
+    ∀ (m : ℕ) (J : Ideal (PolyModule.Pol K m)) (i : AffineTest.affine (PolyModule.Pol K m ⧸ J) ⟶ X)
+      [inst : AlgebraicGeometry.IsOpenImmersion i],
+      let M := AlgebraicGeometry.moduleSpecΓFunctor.obj (N.restrict i);
+      Module.Finite (PolyModule.Pol K m ⧸ J) ↑M ∧
+        Module.Projective (PolyModule.Pol K m ⧸ J) ↑M ∧
+          ∀ (y : PrimeSpectrum (PolyModule.Pol K m ⧸ J)),
+            Module.finrank y.asIdeal.ResidueField (TensorProduct (PolyModule.Pol K m ⧸ J) y.asIdeal.ResidueField ↑M) =
+              e)
+  (hK : ∀ (c : K), (algebraMap K A) c ∈ 𝒜 0) (p : Z ⟶ T) [AlgebraicGeometry.IsFinite p] (a : Z ⟶ X) :
+  TopologicalSpace.IsOpenCover fun M => wholeSupportOpen p a (AlgebraicGeometry.Scheme.Hom.opensRange M.map)
+HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientIso {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A : QuotScheme.FramedModel N r e) (B : Type) [CommRing B]
+  [Algebra K B] :
+  CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.snd (AlgebraicGeometry.Spec.algebraMap K B) q) A.map ≅
+    AffineTest.affine (TensorProduct K B (PolyModule.Pol K A.a ⧸ A.J))
+HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientMap_over {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A : QuotScheme.FramedModel N r e) (B : Type) [CommRing B]
+  [Algebra K B] :
+  CategoryTheory.CategoryStruct.comp (A.baseChangeAmbientMap B)
+      (CategoryTheory.Limits.pullback.fst (AlgebraicGeometry.Spec.algebraMap K B) q) =
+    AlgebraicGeometry.Spec.algebraMap B (TensorProduct K B (PolyModule.Pol K A.a ⧸ A.J))
+HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbient_isPullback {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A : QuotScheme.FramedModel N r e) (B : Type) [CommRing B]
+  [Algebra K B] :
+  CategoryTheory.IsPullback (A.baseChangeAmbientMap B) (A.baseChangeAmbientRight B)
+    (CategoryTheory.Limits.pullback.snd (AlgebraicGeometry.Spec.algebraMap K B) q) A.map
+HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientFrame {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A : QuotScheme.FramedModel N r e) (B : Type) [CommRing B]
+  [Algebra K B] :
+  ((AlgebraicGeometry.Scheme.Modules.pullback
+              (CategoryTheory.Limits.pullback.snd (AlgebraicGeometry.Spec.algebraMap K B) q)).obj
+          N).restrict
+      (A.baseChangeAmbientMap B) ≅
+    SheafOfModules.free (Fin e)
+HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientTildeFrame {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A : QuotScheme.FramedModel N r e) (B : Type) [CommRing B]
+  [Algebra K B] :
+  ((AlgebraicGeometry.Scheme.Modules.pullback
+              (CategoryTheory.Limits.pullback.snd (AlgebraicGeometry.Spec.algebraMap K B) q)).obj
+          N).restrict
+      (A.baseChangeAmbientMap B) ≅
+    AlgebraicGeometry.tilde ↧(Fin e → TensorProduct K B (PolyModule.Pol K A.a ⧸ A.J))
+HilbertQuarter.RelativeQuotRestriction.markedQuotient_iso_of_sectionKernel_iff.{u} {X : AlgebraicGeometry.Scheme}
+  {E M N : X.Modules} (p : E ⟶ M) (q : E ⟶ N) [CategoryTheory.Epi p] [CategoryTheory.Epi q]
+  (h :
+    ∀ (U : X.Opens) (x : ↑(E.presheaf.obj (Opposite.op U))),
+      (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app p U)) x = 0 ↔
+        (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app q U)) x = 0) :
+  ∃ e, CategoryTheory.CategoryStruct.comp p e.hom = q
+HilbertQuarter.RelativeQuotRestriction.markedQuotient_iso_of_openCover.{u} {X : AlgebraicGeometry.Scheme} {I : Type u}
+  (U : I → X.Opens) (hcover : TopologicalSpace.IsOpenCover U) {E M N : X.Modules} (p : E ⟶ M) (q : E ⟶ N)
+  [CategoryTheory.Epi p] [CategoryTheory.Epi q]
+  (h :
+    ∀ (i : I),
+      ∃ e,
+        CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U i).ι).map p) e.hom =
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (U i).ι).map q) :
+  ∃ e, CategoryTheory.CategoryStruct.comp p e.hom = q
+HilbertQuarter.RelativeQuotRestriction.isRelativeQuotFamily_of_affine_restriction {A : Type} [CommRing A]
+  {R : CommRingCat} [Algebra A ↑R] [Algebra.FiniteType A ↑R] (V : ModuleCat ↑R) [Module A ↑V] [IsScalarTower A ↑R ↑V]
+  [Module.Finite A ↑V] [Module.Projective A ↑V] (n : ℕ)
+  (hrank :
+    ∀ (a : PrimeSpectrum A), Module.finrank a.asIdeal.ResidueField (TensorProduct A a.asIdeal.ResidueField ↑V) = n)
+  {X : AlgebraicGeometry.Scheme} (j : AlgebraicGeometry.Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+  (f : X ⟶ AlgebraicGeometry.Spec ↧A)
+  (hj : CategoryTheory.CategoryStruct.comp j f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ↑R)))
+  (M : X.Modules) [SheafOfModules.IsQuasicoherent M]
+  (hM : ∀ (W : ↑X.affineOpens), Module.Finite ↑(X.presheaf.obj (Opposite.op ↑W)) ↑(M.presheaf.obj (Opposite.op ↑W)))
+  (C : Set ↥X) (hC : IsClosed C) (hinside : C ⊆ ↑(AlgebraicGeometry.Scheme.Hom.opensRange j))
+  (hzero : RelativeQuotRestriction.VanishesOn M { carrier := Cᶜ, is_open' := ⋯ })
+  (e : M.restrict j ≅ AlgebraicGeometry.tilde V) : RelativeQuotRestriction.IsRelativeQuotFamily f M n
+HilbertQuarter.finiteType_fractionField_factors_away {K R S : Type} [Field K] [CommRing R] [CommRing S] [IsDomain S]
+  [Algebra K R] [Algebra K S] [Algebra.FiniteType K R] (f : R →ₐ[K] FractionRing S) :
+  ∃ a, a ≠ 0 ∧ ∃ g, RingHom.ker g.toRingHom = RingHom.ker f.toRingHom
+HilbertQuarter.finiteType_fractionField_dominant_closure {K R S : Type} [Field K] [CommRing R] [CommRing S] [IsDomain S]
+  [Algebra K R] [Algebra K S] [Algebra.FiniteType K R] (f : R →ₐ[K] FractionRing S) :
+  ∃ a, a ≠ 0 ∧ ∃ g, Function.Injective ⇑g ∧ DenseRange ⇑(AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom))
+HilbertQuarter.Mesh.chart_word_map {K A B : Type} [Field K] [CommRing A] [CommRing B] [Algebra K A] [Algebra K B]
+  {m e n : ℕ} (L : MatrixChart.Frame m e) [Finite (Jets.Col L)] (hL : ChartRing.Valid L n) (f : A →ₐ[K] B)
+  (x : MatrixChart.Cell L → A) (j : Fin e) (w : List (Monomial.Var m)) :
+  ⇑f ∘ ChartPoints.applyWord (ChartPoints.ops L x) (ChartPoints.generators L x j) w =
+    ChartPoints.applyWord (ChartPoints.ops L (⇑f ∘ x)) (ChartPoints.generators L (⇑f ∘ x) j) w
+HilbertQuarter.Mesh.fixedWordComparison_specializes {K A B N : Type} [Field K] [CommRing A] [CommRing B] [Algebra K A]
+  [Algebra K B] [AddCommGroup N] [Module K N] {m e n : ℕ} (L : MatrixChart.Frame m e) [Finite (Jets.Col L)]
+  (hL : ChartRing.Valid L n) (S : Monomial.Var m → Module.End K N) (g : Fin e → N) {G : Type} [CommRing G] [Algebra K G]
+  (j : A →ₐ[K] G) (hj : Function.Injective ⇑j) (f : A →ₐ[K] B) (x : MatrixChart.Cell L → A) {p : Bool}
+  (hn : ChartPoints.Normal L n p (ChartPoints.ops L (⇑j ∘ x)) (ChartPoints.generators L (⇑j ∘ x)))
+  (q : ChartPoints.Space L G →ₗ[G] TensorProduct K G N)
+  (hq :
+    ∀ (i : Monomial.Var m) (z : ChartPoints.Space L G),
+      q ((ChartPoints.ops L (⇑j ∘ x) i) z) = (LinearMap.baseChange G (S i)) (q z))
+  (hg : ∀ (l : Fin e), q (ChartPoints.generators L (⇑j ∘ x) l) = 1 ⊗ₜ[K] g l) :
+  ∃ Q,
+    (∀ (i : Monomial.Var m) (z : ChartPoints.Space L B),
+        Q ((ChartPoints.ops L (⇑f ∘ x) i) z) = (LinearMap.baseChange B (S i)) (Q z)) ∧
+      ∀ (l : Fin e), Q (ChartPoints.generators L (⇑f ∘ x) l) = 1 ⊗ₜ[K] g l
+HilbertQuarter.grassmannianMap_span {K H A B : Type} [Field K] [AddCommGroup H] [Module K H] [CommRing A] [Algebra K A]
+  [CommRing B] [Algebra K B] {q : ℕ} (φ : A →ₐ[K] B) (N : Module.Grassmannian A (TensorProduct K A H) q) :
+  (Module.Grassmannian.map φ N).toSubmodule = Submodule.span B (⇑(LinearMap.rTensor H φ.toLinearMap) '' ↑N.toSubmodule)
+HilbertQuarter.QuotScheme.grassmannianKernelEquiv {K A : Type} [Field K] [CommRing A] [Algebra K A] {b q : ℕ} :
+  QuotScheme.GrassmannianPolynomialKernels K A b q ≃ Module.Grassmannian A (TensorProduct K A (Fin b → K)) q
+HilbertQuarter.QuotScheme.grassmannianEvaluate_extend {K A B : Type} [Field K] [CommRing A] [CommRing B] [Algebra K A]
+  [Algebra K B] {b q : ℕ} (j : A →ₐ[K] B) (W : PolyModule.Kernel A 0 b)
+  (V : Module.Grassmannian A (TensorProduct K A (Fin b → K)) q)
+  (hV : V.toSubmodule = Submodule.map QuotScheme.grassmannianEvaluate W) :
+  Submodule.map QuotScheme.grassmannianEvaluate (Change.extend j.toRingHom W) =
+    (Module.Grassmannian.map j V).toSubmodule
+HilbertQuarter.QuotScheme.grassmannianAffineEquiv {K A : Type} [Field K] [CommRing A] [Algebra K A] {b q : ℕ} :
+  QuotScheme.AffinePresentedPoints (QuotScheme.grassmannianIdeal K) ≃
+    Module.Grassmannian A (TensorProduct K A (Fin b → K)) q
+HilbertQuarter.QuotScheme.grassmannianAffineEquiv_toSubmodule {K A : Type} [Field K] [CommRing A] [Algebra K A]
+  {b q : ℕ} (p : QuotScheme.AffinePresentedPoints (QuotScheme.grassmannianIdeal K)) :
+  (QuotScheme.grassmannianAffineEquiv p).toSubmodule =
+    Submodule.map QuotScheme.grassmannianEvaluate
+      ↑((QuotScheme.affinePresentedQuotientEquiv (QuotScheme.grassmannianIdeal K)) p)
+HilbertQuarter.QuotScheme.grassmannianAffineEquiv_natural {K A : Type} [Field K] [CommRing A] [Algebra K A] {b q : ℕ}
+  {B : Type} [CommRing B] [Algebra K B] (j : A →ₐ[K] B)
+  (p : QuotScheme.AffinePresentedPoints (QuotScheme.grassmannianIdeal K)) :
+  QuotScheme.grassmannianAffineEquiv (QuotScheme.changeAffinePresentedPoint (QuotScheme.grassmannianIdeal K) j p) =
+    Module.Grassmannian.map j (QuotScheme.grassmannianAffineEquiv p)
+'HilbertQuarter.QuotScheme.FramedModel.quotChartBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.overlapIso_hom_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.framedQuotBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.framedQuot_ι_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.framedQuot_cutPatch_ι_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.wholeSupportOpen_isOpenCover_of_finite_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.framedWholeSupport_isOpenCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientMap_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbient_isPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.baseChangeAmbientTildeFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.markedQuotient_iso_of_sectionKernel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.markedQuotient_iso_of_openCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.isRelativeQuotFamily_of_affine_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.finiteType_fractionField_factors_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.finiteType_fractionField_dominant_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.chart_word_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.fixedWordComparison_specializes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.grassmannianMap_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.grassmannianKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.grassmannianEvaluate_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.grassmannianAffineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.grassmannianAffineEquiv_toSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.grassmannianAffineEquiv_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+HilbertQuarter.RelativeQuotRestriction.exists_marked_relativeQuotFamily_of_affine {A : Type} [CommRing A]
+  {R : CommRingCat} [Algebra A ↑R] [Algebra.FiniteType A ↑R] (V : ModuleCat ↑R) [Module A ↑V] [IsScalarTower A ↑R ↑V]
+  [Module.Finite A ↑V] [Module.Projective A ↑V] (n : ℕ)
+  (hrank :
+    ∀ (a : PrimeSpectrum A), Module.finrank a.asIdeal.ResidueField (TensorProduct A a.asIdeal.ResidueField ↑V) = n)
+  {X : AlgebraicGeometry.Scheme} (j : AlgebraicGeometry.Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+  (f : X ⟶ AlgebraicGeometry.Spec ↧A) [AlgebraicGeometry.IsSeparated f]
+  (hj : CategoryTheory.CategoryStruct.comp j f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ↑R)))
+  {E : X.Modules} [SheafOfModules.IsQuasicoherent E]
+  (hE : ∀ (W : ↑X.affineOpens), Module.Finite ↑(X.presheaf.obj (Opposite.op ↑W)) ↑(E.presheaf.obj (Opposite.op ↑W)))
+  (p : E.restrict j ⟶ AlgebraicGeometry.tilde V) [CategoryTheory.Epi p] :
+  ∃ Q q,
+    CategoryTheory.Epi q ∧
+      RelativeQuotRestriction.IsRelativeQuotFamily f Q n ∧
+        ∃ e, CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map q) e.hom = p
+HilbertQuarter.QuotScheme.presentedAffineMarkedFamily {K A : Type} [Field K] [CommRing A] [Algebra K A] {m e n : ℕ}
+  (J : Ideal (PolyModule.Pol K m)) (u : QuotScheme.AffinePresentedPoints J) :
+  AffineSheafQuotient.Presentation ↧(Fin e → TensorProduct K A (PolyModule.Pol K m ⧸ J))
+HilbertQuarter.QuotScheme.presentedAffineMarkedFamily_extends {K A : Type} [Field K] [CommRing A] [Algebra K A]
+  {m e n : ℕ} (J : Ideal (PolyModule.Pol K m)) (u : QuotScheme.AffinePresentedPoints J) {X : AlgebraicGeometry.Scheme}
+  (j : AlgebraicGeometry.Spec ↧(TensorProduct K A (PolyModule.Pol K m ⧸ J)) ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+  (f : X ⟶ AlgebraicGeometry.Spec ↧A) [AlgebraicGeometry.IsSeparated f]
+  (hj :
+    CategoryTheory.CategoryStruct.comp j f =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (TensorProduct K A (PolyModule.Pol K m ⧸ J)))))
+  {E : X.Modules} [SheafOfModules.IsQuasicoherent E]
+  (hE : ∀ (W : ↑X.affineOpens), Module.Finite ↑(X.presheaf.obj (Opposite.op ↑W)) ↑(E.presheaf.obj (Opposite.op ↑W)))
+  (b : E.restrict j ≅ AlgebraicGeometry.tilde ↧(Fin e → TensorProduct K A (PolyModule.Pol K m ⧸ J))) :
+  ∃ Q p,
+    CategoryTheory.Epi p ∧
+      RelativeQuotRestriction.IsRelativeQuotFamily f Q n ∧
+        ∃ a,
+          CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map p) a.hom =
+            CategoryTheory.CategoryStruct.comp b.hom (QuotScheme.presentedAffineMarkedFamily J u).hom
+HilbertQuarter.affineTestMorphism {X Y : AlgebraicGeometry.Scheme}
+  (F : (A : CommRingCat) → (AlgebraicGeometry.Spec A ⟶ X) → (AlgebraicGeometry.Spec A ⟶ Y))
+  (h :
+    ∀ {A B : CommRingCat} (u : B ⟶ A) (p : AlgebraicGeometry.Spec B ⟶ X),
+      F A (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map u) p) =
+        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map u) (F B p)) :
+  X ⟶ Y
+HilbertQuarter.affineTestMorphism_apply {X Y : AlgebraicGeometry.Scheme}
+  (F : (A : CommRingCat) → (AlgebraicGeometry.Spec A ⟶ X) → (AlgebraicGeometry.Spec A ⟶ Y))
+  (h :
+    ∀ {A B : CommRingCat} (u : B ⟶ A) (p : AlgebraicGeometry.Spec B ⟶ X),
+      F A (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map u) p) =
+        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map u) (F B p))
+  {A : CommRingCat} (p : AlgebraicGeometry.Spec A ⟶ X) :
+  CategoryTheory.CategoryStruct.comp p (affineTestMorphism F ⋯) = F A p
+HilbertQuarter.injective_of_surjective_of_rankAtStalk_eq {A M N : Type} [CommRing A] [AddCommGroup M] [Module A M]
+  [Module.Finite A M] [Module.Projective A M] [AddCommGroup N] [Module A N] [Module.Finite A N] [Module.Projective A N]
+  (f : M →ₗ[A] N) (hf : Function.Surjective ⇑f) (hr : Module.rankAtStalk M = Module.rankAtStalk N) :
+  Function.Injective ⇑f
+HilbertQuarter.Mesh.FirstLayerOnClosure (K J : Type) [Field K] [Fintype J] {G : Type} [Field G] [Algebra K G]
+  {m n d : ℕ} (L : MatrixChart.Frame m (Fintype.card J)) [Finite (Jets.Col L)] (hL : ChartRing.Valid L n)
+  (x : MatrixChart.Cell L → G) (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x))
+  (q : ℕ) : Prop
+HilbertQuarter.Mesh.GraphParameterMap (K A : Type) [Field K] [CommRing A] [Algebra K A] (D : ℕ) : Prop
+HilbertQuarter.Mesh.blockWordRelations_specialize {K J B : Type} [Field K] [Fintype J] [DecidableEq B] {m e n : ℕ}
+  (L : MatrixChart.Frame m e) [Finite (Jets.Col L)] (E : J ≃ Fin e) (block : J → B) (exp : J → Monomial.Var m →₀ ℕ)
+  {A F G : Type} [CommRing A] [CommRing F] [CommRing G] [Algebra K A] [Algebra K F] [Algebra K G]
+  (hL : ChartRing.Valid L n) (j : A →ₐ[K] G) (hj : Function.Injective ⇑j) (f : A →ₐ[K] F) (x : MatrixChart.Cell L → A)
+  (hr : Mesh.BlockWordRelations L E block exp (⇑j ∘ x)) : Mesh.BlockWordRelations L E block exp (⇑f ∘ x)
+HilbertQuarter.Mesh.blockWordRelations_no_scalar {J B : Type} [Fintype J] [DecidableEq J] [DecidableEq B] {m e n d : ℕ}
+  (L : MatrixChart.Frame m e) [Finite (Jets.Col L)] (E : J ≃ Fin e) (block : J → B) (exp : J → Monomial.Var m →₀ ℕ)
+  {F : Type} [Field F] {x : MatrixChart.Cell L → F}
+  (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x))
+  (hr : Mesh.BlockWordRelations L E block exp x) (hd : ∀ (j : J), Finsupp.degree (exp j) = d)
+  (hu : ∀ (j k : J), block j = block k → exp j = exp k → j = k) :
+  have x := Box.chartPolynomialModule L hx;
+  ∀ (f : ChartPoints.Space L F →ₗ[MvPolynomial (Monomial.Var m) F] Box.JetAlgebra F (Monomial.Var m) (d + 1)),
+    ¬Function.Surjective ⇑f
+HilbertQuarter.grassmannianExtend_recovers {K H M : Type} [Field K] [AddCommGroup H] [Module K H] [Module.Finite K H]
+  [AddCommGroup M] [Module K M] [Module.Finite K M] {A : Type} [CommRing A] [Algebra K A] {q : ℕ} (i : H →ₗ[K] M)
+  (hi : Function.Injective ⇑i) (N : Module.Grassmannian A (TensorProduct K A H) q) :
+  Submodule.comap (LinearMap.baseChange A i) (grassmannianExtend i hi N).toSubmodule = N.toSubmodule
+HilbertQuarter.grassmannianExtend_annihilated {K H M : Type} [Field K] [AddCommGroup H] [Module K H] [Module.Finite K H]
+  [AddCommGroup M] [Module K M] [Module.Finite K M] {A : Type} [CommRing A] [Algebra K A] {q : ℕ} (i : H →ₗ[K] M)
+  (hi : Function.Injective ⇑i) (N : Module.Grassmannian A (TensorProduct K A H) q) (T : Module.End K M)
+  (hT : T ∘ₗ i = 0) : (grassmannianExtend i hi N).toSubmodule ≤ (LinearMap.baseChange A T).ker
+HilbertQuarter.grassmannianExtend_natural {K H M : Type} [Field K] [AddCommGroup H] [Module K H] [Module.Finite K H]
+  [AddCommGroup M] [Module K M] [Module.Finite K M] {A : Type} [CommRing A] [Algebra K A] {q : ℕ} (i : H →ₗ[K] M)
+  (hi : Function.Injective ⇑i) {B : Type} [CommRing B] [Algebra K B] (φ : A →ₐ[K] B)
+  (N : Module.Grassmannian A (TensorProduct K A H) q) :
+  Module.Grassmannian.map φ (grassmannianExtend i hi N) = grassmannianExtend i hi (Module.Grassmannian.map φ N)
+HilbertQuarter.Mesh.tensorMarkedRead_surjective {K M : Type} [Field K] [AddCommGroup M] [Module K M] {m e : ℕ}
+  [Module (PolyModule.Pol K m) M] [IsScalarTower K (PolyModule.Pol K m) M]
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) (A : Type) [CommRing A] [Algebra K A]
+  (hp : Function.Surjective ⇑p) : Function.Surjective ⇑(Mesh.tensorMarkedRead p A)
+HilbertQuarter.Mesh.tensorMarkedRead_natural {K M : Type} [Field K] [AddCommGroup M] [Module K M] {m e : ℕ}
+  [Module (PolyModule.Pol K m) M] [IsScalarTower K (PolyModule.Pol K m) M]
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) {A : Type} [CommRing A] [Algebra K A] {B : Type}
+  [CommRing B] [Algebra K B] (φ : A →ₐ[K] B) (w : PolyModule.Free A m e) :
+  (LinearMap.rTensor M φ.toLinearMap) ((Mesh.tensorMarkedRead p A) w) =
+    (Mesh.tensorMarkedRead p B) ((Change.coeff φ.toRingHom) w)
+'HilbertQuarter.RelativeQuotRestriction.exists_marked_relativeQuotFamily_of_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.presentedAffineMarkedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.presentedAffineMarkedFamily_extends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.affineTestMorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.affineTestMorphism_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.injective_of_surjective_of_rankAtStalk_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.FirstLayerOnClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.GraphParameterMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.blockWordRelations_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.blockWordRelations_no_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.grassmannianExtend_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.grassmannianExtend_annihilated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.grassmannianExtend_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.tensorMarkedRead_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.tensorMarkedRead_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+HilbertQuarter.QuotScheme.FramedModel.affinePoint_hasRelativeFamily {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e n : ℕ} {N : X.Modules} (A : QuotScheme.FramedModel N r e) (B : Type) [CommRing B]
+  [Algebra K B] [AlgebraicGeometry.IsSeparated q]
+  [((AlgebraicGeometry.Scheme.Modules.pullback
+            (CategoryTheory.Limits.pullback.snd (AlgebraicGeometry.Spec.algebraMap K B) q)).obj
+        N).IsQuasicoherent]
+  (hE :
+    ∀ (W : ↑(CategoryTheory.Limits.pullback (AlgebraicGeometry.Spec.algebraMap K B) q).affineOpens),
+      Module.Finite
+        ↑((CategoryTheory.Limits.pullback (AlgebraicGeometry.Spec.algebraMap K B) q).presheaf.obj (Opposite.op ↑W))
+        ↑(((AlgebraicGeometry.Scheme.Modules.pullback
+                      (CategoryTheory.Limits.pullback.snd (AlgebraicGeometry.Spec.algebraMap K B) q)).obj
+                  N).presheaf.obj
+            (Opposite.op ↑W)))
+  (u : QuotScheme.AffinePresentedPoints A.J) :
+  ∃ Q p,
+    CategoryTheory.Epi p ∧
+      RelativeQuotRestriction.IsRelativeQuotFamily
+          (CategoryTheory.Limits.pullback.fst (AlgebraicGeometry.Spec.algebraMap K B) q) Q n ∧
+        ∃ a,
+          CategoryTheory.CategoryStruct.comp
+              ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (A.baseChangeAmbientMap B)).map p) a.hom =
+            CategoryTheory.CategoryStruct.comp (A.baseChangeAmbientTildeFrame B).hom
+              (QuotScheme.presentedAffineMarkedFamily A.J u).hom
+HilbertQuarter.SmoothJets.pullbackAffineSections_natural {S T : Type} [CommRing S] [CommRing T] (f : ↧S ⟶ ↧T)
+  {M N : (AlgebraicGeometry.Spec ↧S).Modules} (u : M ⟶ N) (x : ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj M)) :
+  (SmoothJets.pullbackAffineSections f N)
+      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.moduleSpecΓFunctor.map u)) x) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.moduleSpecΓFunctor.map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map f)).map u)))
+      ((SmoothJets.pullbackAffineSections f M) x)
+HilbertQuarter.SmoothJets.sheafFrameTransition_pullback {S T : Type} [CommRing S] [CommRing T] {e : ℕ} (f : ↧S ⟶ ↧T)
+  {M : (AlgebraicGeometry.Spec ↧S).Modules} (b c : M ≅ SheafOfModules.free (Fin e)) :
+  (Units.map ↑(CommRingCat.Hom.hom f).mapMatrix) (SmoothJets.sheafFrameTransition b c) =
+    SmoothJets.sheafFrameTransition (SmoothJets.pullbackTrivialization f b) (SmoothJets.pullbackTrivialization f c)
+HilbertQuarter.RelativeQuotRestriction.affineTensor_isPullback (A B C : Type) [CommRing A] [CommRing B] [CommRing C]
+  [Algebra A B] [Algebra A C] :
+  CategoryTheory.IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (TensorProduct A B C))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (HilbertQuarter.RelativeQuotRestriction.tensorRight✝ A B C)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)))
+HilbertQuarter.RelativeQuotRestriction.affineTildePushforwardBaseChange (A B C : Type) [CommRing A] [CommRing B]
+  [CommRing C] [Algebra A B] [Algebra A C] (M : ModuleCat B) :
+  (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))).obj
+        (AlgebraicGeometry.tilde M)) ≅
+    (AlgebraicGeometry.Scheme.Modules.pushforward
+          (AlgebraicGeometry.Spec.map
+            (CommRingCat.ofHom (HilbertQuarter.RelativeQuotRestriction.tensorRight✝ A B C)))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (TensorProduct A B C))))).obj
+        (AlgebraicGeometry.tilde M))
+HilbertQuarter.RelativeQuotRestriction.affineTildePushforwardPullbackBaseChange (A B C : Type) [CommRing A] [CommRing B]
+  [CommRing C] [Algebra A B] [Algebra A C] (M : ModuleCat B) :
+  have f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B));
+  have g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C));
+  (AlgebraicGeometry.Scheme.Modules.pullback g).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (AlgebraicGeometry.tilde M)) ≅
+    (AlgebraicGeometry.Scheme.Modules.pushforward (CategoryTheory.Limits.pullback.snd f g)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (CategoryTheory.Limits.pullback.fst f g)).obj
+        (AlgebraicGeometry.tilde M))
+'HilbertQuarter.QuotScheme.FramedModel.affinePoint_hasRelativeFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.SmoothJets.pullbackAffineSections_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.sheafFrameTransition_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.affineTensor_isPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.affineTildePushforwardBaseChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.affineTildePushforwardPullbackBaseChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HilbertQuarter.Mesh.grassmannianMarkedPoint_injective {K H M : Type} [Field K] [AddCommGroup H] [Module K H]
+  [Module.Finite K H] [AddCommGroup M] [Module K M] [Module.Finite K M] {m e q : ℕ} [Module (PolyModule.Pol K m) M]
+  [IsScalarTower K (PolyModule.Pol K m) M] (i : H →ₗ[K] M) (hi : Function.Injective ⇑i)
+  (hzero : ∀ (j : Monomial.Var m), Mesh.moduleCoordinates K M m j ∘ₗ i = 0)
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) {A : Type} [CommRing A] [Algebra K A]
+  (J : Ideal (PolyModule.Pol K m)) (hJ : ∀ z ∈ J, ∀ (x : M), z • x = 0) (hp : Function.Surjective ⇑p) :
+  Function.Injective (Mesh.grassmannianMarkedPoint i hi hzero p J hJ hp)
+HilbertQuarter.Mesh.grassmannianMarkedPoint_natural {K H M : Type} [Field K] [AddCommGroup H] [Module K H]
+  [Module.Finite K H] [AddCommGroup M] [Module K M] [Module.Finite K M] {m e q : ℕ} [Module (PolyModule.Pol K m) M]
+  [IsScalarTower K (PolyModule.Pol K m) M] (i : H →ₗ[K] M) (hi : Function.Injective ⇑i)
+  (hzero : ∀ (j : Monomial.Var m), Mesh.moduleCoordinates K M m j ∘ₗ i = 0)
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) {A : Type} [CommRing A] [Algebra K A]
+  (J : Ideal (PolyModule.Pol K m)) (hJ : ∀ z ∈ J, ∀ (x : M), z • x = 0) (hp : Function.Surjective ⇑p) {B : Type}
+  [CommRing B] [Algebra K B] (φ : A →ₐ[K] B) (N : Module.Grassmannian A (TensorProduct K A H) q) :
+  QuotScheme.changeAffinePresentedPoint J φ (Mesh.grassmannianMarkedPoint i hi hzero p J hJ hp N) =
+    Mesh.grassmannianMarkedPoint i hi hzero p J hJ hp (Module.Grassmannian.map φ N)
+HilbertQuarter.Mesh.grassmannianSocleFamilyMap {K M : Type} [Field K] [AddCommGroup M] [Module K M] [Module.Finite K M]
+  {b q e m : ℕ} [Module (PolyModule.Pol K m) M] [IsScalarTower K (PolyModule.Pol K m) M] (i : (Fin b → K) →ₗ[K] M)
+  (hi : Function.Injective ⇑i) (hzero : ∀ (j : Monomial.Var m), Mesh.moduleCoordinates K M m j ∘ₗ i = 0)
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) (hp : Function.Surjective ⇑p)
+  (J : Ideal (PolyModule.Pol K m)) (hJ : ∀ z ∈ J, ∀ (x : M), z • x = 0) :
+  QuotScheme.grassmannianScheme K b q ⟶ (QuotScheme.presentedConditions J).cutScheme
+HilbertQuarter.Mesh.grassmannianSocleFamilyMap_affine {K M : Type} [Field K] [AddCommGroup M] [Module K M]
+  [Module.Finite K M] {b q e m : ℕ} [Module (PolyModule.Pol K m) M] [IsScalarTower K (PolyModule.Pol K m) M]
+  (i : (Fin b → K) →ₗ[K] M) (hi : Function.Injective ⇑i)
+  (hzero : ∀ (j : Monomial.Var m), Mesh.moduleCoordinates K M m j ∘ₗ i = 0)
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) (hp : Function.Surjective ⇑p)
+  (J : Ideal (PolyModule.Pol K m)) (hJ : ∀ z ∈ J, ∀ (x : M), z • x = 0) {A : CommRingCat}
+  (f : AlgebraicGeometry.Spec A ⟶ QuotScheme.grassmannianScheme K b q) :
+  CategoryTheory.CategoryStruct.comp f (Mesh.grassmannianSocleFamilyMap i hi hzero p hp J hJ) =
+    HilbertQuarter.Mesh.grassmannianTestMap✝ i hi hzero p hp J hJ A f
+HilbertQuarter.Mesh.grassmannianSocleFamilyMap_over {K M : Type} [Field K] [AddCommGroup M] [Module K M]
+  [Module.Finite K M] {b q e m : ℕ} [Module (PolyModule.Pol K m) M] [IsScalarTower K (PolyModule.Pol K m) M]
+  (i : (Fin b → K) →ₗ[K] M) (hi : Function.Injective ⇑i)
+  (hzero : ∀ (j : Monomial.Var m), Mesh.moduleCoordinates K M m j ∘ₗ i = 0)
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) (hp : Function.Surjective ⇑p)
+  (J : Ideal (PolyModule.Pol K m)) (hJ : ∀ z ∈ J, ∀ (x : M), z • x = 0) :
+  CategoryTheory.CategoryStruct.comp (Mesh.grassmannianSocleFamilyMap i hi hzero p hp J hJ)
+      (QuotScheme.presentedConditions J).cutBase =
+    QuotScheme.grassmannianBase K b q
+HilbertQuarter.RelativeQuotRestriction.finite_projective_rank_of_tilde_hasLocallyFreeRank {R : CommRingCat}
+  (M : ModuleCat ↑R) (n : ℕ) (h : RelativeQuotRestriction.HasLocallyFreeRank (AlgebraicGeometry.tilde M) n) :
+  Module.Finite ↑R ↑M ∧
+    Module.Projective ↑R ↑M ∧
+      ∀ (p : PrimeSpectrum ↑R), Module.finrank p.asIdeal.ResidueField (TensorProduct (↑R) p.asIdeal.ResidueField ↑M) = n
+'HilbertQuarter.Mesh.grassmannianMarkedPoint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.grassmannianMarkedPoint_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.grassmannianSocleFamilyMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.grassmannianSocleFamilyMap_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.grassmannianSocleFamilyMap_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.RelativeQuotRestriction.finite_projective_rank_of_tilde_hasLocallyFreeRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HilbertQuarter.Mesh.grassmannianSocleFamilyMap_affine_point {K M : Type} [Field K] [AddCommGroup M] [Module K M]
+  [Module.Finite K M] {b q e m : ℕ} [Module (PolyModule.Pol K m) M] [IsScalarTower K (PolyModule.Pol K m) M]
+  (i : (Fin b → K) →ₗ[K] M) (hi : Function.Injective ⇑i)
+  (hzero : ∀ (j : Monomial.Var m), Mesh.moduleCoordinates K M m j ∘ₗ i = 0)
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) (hp : Function.Surjective ⇑p)
+  (J : Ideal (PolyModule.Pol K m)) (hJ : ∀ z ∈ J, ∀ (x : M), z • x = 0) {A : CommRingCat} [instA : Algebra K ↑A]
+  (f : QuotScheme.AffinePresentedPoints (QuotScheme.grassmannianIdeal K)) :
+  CategoryTheory.CategoryStruct.comp (↑f) (Mesh.grassmannianSocleFamilyMap i hi hzero p hp J hJ) =
+    ↑(Mesh.grassmannianMarkedPoint i hi hzero p J hJ hp (QuotScheme.grassmannianAffineEquiv f))
+HilbertQuarter.Mesh.grassmannianSocleFamilyMap_mono {K M : Type} [Field K] [AddCommGroup M] [Module K M]
+  [Module.Finite K M] {b q e m : ℕ} [Module (PolyModule.Pol K m) M] [IsScalarTower K (PolyModule.Pol K m) M]
+  (i : (Fin b → K) →ₗ[K] M) (hi : Function.Injective ⇑i)
+  (hzero : ∀ (j : Monomial.Var m), Mesh.moduleCoordinates K M m j ∘ₗ i = 0)
+  (p : (Fin e → PolyModule.Pol K m) →ₗ[PolyModule.Pol K m] M) (hp : Function.Surjective ⇑p)
+  (J : Ideal (PolyModule.Pol K m)) (hJ : ∀ z ∈ J, ∀ (x : M), z • x = 0) :
+  CategoryTheory.Mono (Mesh.grassmannianSocleFamilyMap i hi hzero p hp J hJ)
+HilbertQuarter.Mesh.finiteBlock_grassmannian_map {K J B : Type} [Field K] [Fintype J] [DecidableEq J] {m d : ℕ}
+  (block : J → B) (exp : J → Monomial.Var m →₀ ℕ) (hd : ∀ (j : J), Finsupp.degree (exp j) = d) (p₀ : J)
+  (i i' : Monomial.Var m) (hi : i' ≠ i) (hd₀ : 0 < d) (h₀ : exp p₀ = Finsupp.single i' d) (k t a : ℕ)
+  (ha : a ≤ Module.finrank K ↥(Submodule.restrictScalars K (Box.RetainedBlockTop block exp hd p₀ i i' hi hd₀ h₀ k))) :
+  have H := Submodule.restrictScalars K (Box.RetainedBlockTop block exp hd p₀ i i' hi hd₀ h₀ k);
+  have M := Box.ExtendedBlockRay block exp hd p₀ i i' hi hd₀ h₀ (k + 1) (k + d) t ⋯;
+  have b := Module.finrank K ↥H;
+  have cap := max (k + 1 + d) (1 + (k + d + t));
+  have J₀ := MvPolynomial.idealOfVars (Monomial.Var m) K ^ cap;
+  have D := QuotScheme.presentedConditions J₀;
+  ∃ f, CategoryTheory.CategoryStruct.comp f D.cutBase = QuotScheme.grassmannianBase K b (b - a)
+HilbertQuarter.Mesh.finiteDepth_obstructed_chart_and_grassmannian_family (K : Type) [Field K] (m e d j n : ℕ)
+  (hm : 0 < m) (he : 0 < e) (hd : 0 < d) (hdj : d < j)
+  (hn : e * (Box.jetExponents (Monomial.Var m) (j + 1) (j + 1)).card ≤ n) :
+  have q := e ⌈/⌉ Fintype.card (Box.FirstLayer (Monomial.Var m) d);
+  have b := e * Lower.layer m j - q * Lower.layer m (j - d);
+  Mesh.FirstLayerChartWithClosure K (Fin e) m d n q ((b - 1) ^ 2 / 4) ∧
+    ∃ cap,
+      have J₀ := MvPolynomial.idealOfVars (Monomial.Var m) K ^ cap;
+      have D := QuotScheme.presentedConditions J₀;
+      have a := (b - 1) / 2;
+      ∃ f, CategoryTheory.CategoryStruct.comp f D.cutBase = QuotScheme.grassmannianBase K (b - 1) (b - 1 - a)
+'HilbertQuarter.Mesh.grassmannianSocleFamilyMap_affine_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.grassmannianSocleFamilyMap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.finiteBlock_grassmannian_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.finiteDepth_obstructed_chart_and_grassmannian_family' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

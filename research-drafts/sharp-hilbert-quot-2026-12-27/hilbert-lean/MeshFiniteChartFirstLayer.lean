@@ -23,7 +23,9 @@ def FirstLayerChartWithClosure (K J : Type) [Field K] [Fintype J]
       ((D : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (ChartRing.Ring K L n true) ∧
       ChartFirstLayerConditions (d := d) L (Fintype.equivFin J) hx q ∧
       let P := RingHom.ker ((ChartPoints.points K F L hL true).symm ⟨x,hx⟩).toRingHom
-      P.IsPrime ∧ ringKrullDim (ChartRing.Ring K L n true ⧸ P) = (D : WithBot ℕ∞)
+      P.IsPrime ∧ ringKrullDim (ChartRing.Ring K L n true ⧸ P) = (D : WithBot ℕ∞) ∧
+      FirstLayerOnClosure K J (d := d) L hL x hx q ∧
+      GraphParameterMap K (ChartRing.Ring K L n true ⧸ P) D
 
 private theorem firstLayerChart_addClosure {K J : Type} [Field K] [Fintype J]
     {m d n q D : ℕ}
@@ -33,14 +35,17 @@ private theorem firstLayerChart_addClosure {K J : Type} [Field K] [Fintype J]
           (x : Cell L → F) (hx : Normal L n true (ops L x) (generators L x)),
         Parameters.count K x = (D : Cardinal) ∧
         ((D : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (ChartRing.Ring K L n true) ∧
-        ChartFirstLayerConditions (d := d) L (Fintype.equivFin J) hx q) :
+        ChartFirstLayerConditions (d := d) L (Fintype.equivFin J) hx q ∧
+        FirstLayerOnClosure K J (d := d) L hL x hx q ∧
+        GraphParameterMap K (ChartRing.Ring K L n true ⧸ RingHom.ker
+          ((ChartPoints.points K F L hL true).symm ⟨x, hx⟩).toRingHom) D) :
     FirstLayerChartWithClosure K J m d n q D := by
-  obtain ⟨L,hL,F,hF,hA,x,hN,hcount,hdim,hfirst⟩ := h
+  obtain ⟨L,hL,F,hF,hA,x,hN,hcount,hdim,hfirst,hclosure,hmap⟩ := h
   let _ := colType L hL
   let _ : Field F := hF
   let _ : Algebra K F := hA
-  exact ⟨L,hL,F,hF,hA,x,hN,hcount,hdim,hfirst,
-    punctualChartClosure_dimension K L hL x hN hcount⟩
+  obtain ⟨hp, hdim'⟩ := punctualChartClosure_dimension K L hL x hN hcount
+  exact ⟨L,hL,F,hF,hA,x,hN,hcount,hdim,hfirst,hp,hdim',hclosure,hmap⟩
 
 variable {K J B : Type} [Field K] [Fintype J] [DecidableEq J] [DecidableEq B]
   [Fintype B] {m d : ℕ} (block : J → B) (exponent : J → Var m →₀ ℕ)
