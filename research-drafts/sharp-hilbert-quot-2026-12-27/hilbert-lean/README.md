@@ -2,19 +2,28 @@
 
 [Paper](../Hilbert-Quot.pdf) · [Source](../Hilbert-Quot.tex) · [Axiom report](verify.log)
 
-**Partial verification.** This package proves lower bounds for explicit polynomial chart spaces and arithmetic and combinatorial results used in the paper. It does not yet prove either main theorem for schemes. The earlier Briançon tangent-space project is separate.
+**28 December 2026.** [Atlas.uniform_lower](Atlas.lean) proves the sharp lower estimate in Krull dimension for both collections of normalized affine charts. [Atlas.iff_chains](Atlas.lean) compares their dimensions with the matrix-chain problem over an algebraically closed field. The leading upper estimate and rigidity of general members are still open in Lean. The earlier Briançon tangent-space project is separate.
 
 ## Reproduction
 
-From this directory run `bash verify.sh` with Lean 4.36.0 and its matching leanchecker. Only Std is imported. The script treats warnings as errors and replays each module in the kernel. It caches compiled modules and successful replay stamps under `.build/`. Remove that directory for a fresh build. The final audit prints the axiom dependencies of the named results. The standard logical axioms listed there are not mathematical hypotheses. The hypotheses carried by the declarations themselves matter equally.
+Use Lean 4.36.0 with the matching leanchecker and the repository's pinned shared Mathlib. From the repository root, populate the shared cache once if these imports are missing.
+
+```bash
+(cd tools/lean && leancap-run lake exe cache get \
+  Mathlib.RingTheory.Nullstellensatz Mathlib.RingTheory.KrullDimension.Polynomial \
+  Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Dimension.Constructions)
+bash research/local-algebras/hilbert-lean/verify-geometry.sh
+```
+
+The full replay first runs [verify.sh](verify.sh) for the original Std development. [verify-geometry.sh](verify-geometry.sh) adds the Mathlib results, treating warnings as errors and replaying each compiled module. It accepts the path to a matching shared workspace in `HILBERT_MATHLIB`. The persistent `.build/` holds compiled modules and replay stamps. The [geometry report](geometry-report.txt) includes the theorem types and axiom dependencies. The hypotheses carried by the declarations matter as much as the axioms.
 
 ## Strongest current statements
 
-[Congruence.lower](QuotientDimension.lean) proves the uniform sharp lower bound below directly for polynomial-module quotient relations with designated monomial bases. The topology on each chart is defined by nonvanishing of polynomials in the coefficients of reduced terms. The argument works over fields admitting an injection from the naturals. Rank one is the ideal case.
-
-* [QuotientChart](QuotientChart.lean) recovers the multiplication equations from a linear map on finite formal sums, normalized on the chosen basis, whose kernel is stable under each variable.
-* [Congruence.classify and back](Congruence.lean) start from an equivalence relation compatible with linear combinations and variable shifts. Two lists defining the same formal sum are identified by testing against arbitrary functions on terms. Each class has a unique representative on the designated basis. The proof constructs the projection, recovers the entire relation as equality of normal forms, and proves the reverse identity. Punctuality means that all terms of sufficiently large degree are equivalent to zero.
-* [Congruence.quotient_iff](QuotientDimension.lean) transports strict chains both ways between these charts and the commuting matrix equations. The sharp two-sided result **Congruence.both still assumes ChartDimension.upperInput**. This field-valued construction leaves the scheme comparison open, including chart coverage and the comparison of chain dimensions with scheme dimension.
+* [KrullChart.chain_iff](KrullChart.lean) proves the chain comparison for any finite set of coordinate variables and any ideal of equations over an algebraically closed field. An irreducible closed set gives its prime vanishing ideal. The reverse construction uses the Nullstellensatz. This also treats nonradical equation ideals.
+* [WordFiltration.cutoff and generate](WordFiltration.lean) prove the two length bounds for arbitrary finite-dimensional representations. A spanning frame reaches the entire space with words of length less than its dimension. Eventual annihilation implies annihilation in degree equal to the dimension.
+* [ChartRing.defining and zero_iff](ChartRing.lean) impose commutation, monomial basis normalization and, at the origin, vanishing of degree-$n$ words. [ChartRing.quotient_iff](ChartRing.lean) identifies chains of polynomial module quotient relations with the Krull dimension inequalities for these specific rings. The previous [field-valued classification](Congruence.lean) recovers the linear projection from a quotient relation and recovers that relation from the projection.
+* [Atlas.dimension](Atlas.lean) is the supremum of ring Krull dimensions as the ordered monomial basis varies. The supremum is at most $rn^2+en$ and is attained whenever a chart is inhabited over the algebraically closed field. [Atlas.uniform_lower](Atlas.lean) puts the common cutoff and the attained lower bound **before** the field quantifier. It works over every infinite field. The parameter $m$ is $r-1$, and $k$ here indexes the accuracy.
+* [Congruence.both](QuotientDimension.lean) still assumes [ChartDimension.upperInput](ChartDimension.lean). To finish, one must derive the sharp upper estimate from the actual equations. Further scheme work includes chart coverage, gluing and the reduction from a smooth variety. The lower result alone does not supply these steps.
 
 [Growth.chain_independent](Growth.lean) produces $(k+1)^d$ independent polynomial functions of degree at most $kM$ from a strict chain of length $d$, with $M$ depending on the chain. Separators of adjacent closed sets supply the new powers. Irreducibility permits cancellation off the separator's zero set. The theorem chain_le_special_growth then bounds the chain length by the growth exponent on a special fiber. Its inputs include homogeneous presentations, constancy of the punctured Hilbert function, evaluation killing the relations and degree-preserving lifts. These inputs still need to be constructed for the geometric degeneration.
 
@@ -32,7 +41,7 @@ Then $2^r(r!l^m H)^2\le B^{2r} E^r$. The pointwise lemma local_charge bounds eac
 
 ### Matrix and jet arguments
 
-[MatrixChart.uniform_lower](MatrixChart.lean) constructs the sharp lower chains in finite matrices. For a list of n standard terms the entries are the e generating vectors and r multiplication matrices. The equations impose commutation, evaluation of the designated terms at the coordinate basis and, for punctual points, eventual vanishing of monomials. [PolynomialMap.transport](PolynomialMap.lean) proves the chain transfer by polynomial maps with a left inverse. [Commuting.chain_iff](Commuting.lean) proves both directions, using the diamond property for monomial increments and the matrix commutators to prove independence of word order. These are explicit equations over a field. No Mathlib scheme comparison is claimed.
+[MatrixChart.uniform_lower](MatrixChart.lean) constructs the sharp lower chains in finite matrices. For a list of n standard terms the entries are the e generating vectors and r multiplication matrices. The equations impose commutation, evaluation of the designated terms at the coordinate basis and, for punctual points, eventual vanishing of monomials. [PolynomialMap.transport](PolynomialMap.lean) proves the chain transfer by polynomial maps with a left inverse. [Commuting.chain_iff](Commuting.lean) proves both directions, using the diamond property for monomial increments and the matrix commutators to prove independence of word order. Their comparison with the coordinate rings is now proved in ChartRing.
 
 [ChartDimension.both](ChartDimension.lean) works with maxima of strict chains in these matrix charts. It proves existence of maxima and the two sharp asymptotics **conditional on ChartDimension.upperInput** for the unrestricted matrix charts. It supplies the lower bound and the punctual inclusion internally. There is no unconditional proof of upperInput.
 
@@ -54,7 +63,7 @@ Then $2^r(r!l^m H)^2\le B^{2r} E^r$. The pointwise lemma local_charge bounds eac
 
 ## The lower bound on polynomial chart spaces
 
-[GeometricLower.uniform_chains](GeometricLower.lean) constructs a chain of the sharp asymptotic length in a space of normal-form coefficients, including a finite degree cutoff and stability of all linear relations under every variable. It does not take a dimension inequality, an inclusion between schemes or a Grassmannian existence hypothesis. The chain is in the space defined by the equations. Its transfer to a scheme is outstanding.
+[GeometricLower.uniform_chains](GeometricLower.lean) constructs a chain of the sharp asymptotic length in a space of normal-form coefficients, including a finite degree cutoff and stability of all linear relations under every variable. It does not take a dimension inequality, an inclusion between schemes or a Grassmannian existence hypothesis. The chain is in the space defined by the equations. The transfer to the affine coordinate rings is proved above.
 
 * [Line](Line.lean) proves eventual nonvanishing of a polynomial nonzero at one point along any injective sequence in a field. [Dimension](Dimension.lean) defines chains using basic opens and [Chart](Chart.lean) constructs strict chains of irreducible closed subsets by taking closures of nested coordinate planes. The basic opens are nonvanishing sets of polynomial expressions in the entries.
 * [Jets](Jets.lean) uses the normal-form compatibility equations. The reserved pure term is index zero in each layer. The free rectangle has one row for each imposed relation and one column for each remaining nonreserved position in that degree. The other rows are fixed at zero. [Standard](Standard.lean) counts every standard term including the tail, with no duplicates, and proves the chart bound at exactly length n.
@@ -68,7 +77,7 @@ $$
  d \ge D_e(n) \left(\frac{k}{k+1}\right)^{2m}.
 $$
 
-The theorem uses the equivalent cleared integer powers. The coefficient coordinates run over all nonstandard monomials and each test polynomial uses finitely many coordinates. The multiplication equations enforce consistent normal forms. Punctuality imposes eventual vanishing in the degree. These spaces now have a polynomial comparison with normalized commuting matrices. The identification of these latter spaces with reduced scheme charts is outstanding. No claim about a scheme in Mathlib follows yet. In particular the geometric upper-bound certificate remains open.
+The theorem uses the equivalent cleared integer powers. The coefficient coordinates run over all nonstandard monomials and each test polynomial uses finitely many coordinates. The multiplication equations enforce consistent normal forms. Punctuality imposes eventual vanishing in the degree. These spaces now have a polynomial comparison with normalized commuting matrices. The ring comparison above now applies to those matrices. The geometric upper-bound certificate remains open.
 
 ## The original numerical interface
 
@@ -84,7 +93,7 @@ The certificate asks for support lengths summing to $n$, each split among $e$ po
 
 ## Remaining work
 
-1. Extend the field-valued quotient classification to geometric Quot charts and compare dimensions. Prove the support incidence and sparse record dimension estimates. Construct simultaneous degeneration and apply the specialization inequality to its homogeneous equations.
+1. Extend the affine ring calculation to the whole Quot functor and show that the charts cover. Prove the support incidence and sparse record dimension estimates. Construct simultaneous degeneration and apply the specialization inequality to its homogeneous equations.
 2. Verify evaluation on truncated curves, common coordinate sorting, the lattice and flag parameter spaces, and the determinant valuation calculation. Instantiate the dimension inputs of the two-plane lemma.
 3. Formalize the real assignment minimum and its equality case, the varying-characteristic Borel limit, the dyadic tails and the mesh estimates. The highest priority is the scalar band estimate of Proposition 6.1 including uniformity and equality. Supply the certificate and instantiate the arithmetic squeeze.
 4. Formalize near equality for actual constructible families, the interior-simplex conclusion, the link to the coefficient defect of Rigidity.uniform_free and the growing-rank counterexample. The numerical support loss alone does not imply geometric rigidity.

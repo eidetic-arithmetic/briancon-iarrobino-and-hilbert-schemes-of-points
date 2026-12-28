@@ -1,0 +1,31 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking KrullChart
+Checking WordFiltration
+Checking ChartRing
+Checking Atlas
+Checking GeometryAudit
+HilbertQuarter.Atlas.uniform_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∃ d,
+            e ^ 2 * (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
+                (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
+              ∀ (K : Type) [inst : Field K] [Infinite K] (p : Bool), ↑d ≤ Atlas.dimension K m e n p
+HilbertQuarter.Atlas.iff_chains {m e n d : ℕ} {p : Bool} {K : Type} [Field K] [IsAlgClosed K] :
+  ↑d ≤ Atlas.dimension K m e n p ↔ MatrixChart.hasChain K m e n d p
+HilbertQuarter.ChartRing.quotient_iff {m e n : ℕ} {K : Type} [Field K] (L : MatrixChart.Frame m e) [IsAlgClosed K]
+  (h : ChartRing.Valid L n) (p : Bool) (d : ℕ) :
+  Dimension.chain (Congruence.opens L p) d ↔ ↑d ≤ ringKrullDim (ChartRing.Ring K L n p)
+'HilbertQuarter.KrullChart.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.WordFiltration.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.WordFiltration.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.ChartRing.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.ChartRing.geometric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.ChartRing.quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Atlas.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Atlas.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Atlas.iff_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Atlas.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Atlas.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

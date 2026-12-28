@@ -1,21 +1,32 @@
-# The asymptotic dimension of Hilbert and Quot schemes of points — research draft (27 December 2026)
+# The asymptotic dimension of Hilbert and Quot schemes of points — research draft (28 December 2026 UTC)
 
 **Jason Gray and Nick Etz.** Draft; specialist mathematical review and exhaustive priority review remain outstanding.
 
 - [Standalone manuscript](Hilbert-Quot.pdf) · [TeX](Hilbert-Quot.tex)
-- [Partial Lean verification, expanded checkpoint at 12:42 UTC](hilbert-lean/README.md) · [source-reported kernel audit](hilbert-lean/verify.log)
+- [Current Lean scope guide](hilbert-lean/README.md) · [40-module partial proof reproduction](#reproduction) · [Original Std audit (49 queries)](hilbert-lean/verify.log) · [Mathlib geometry report (11 queries)](hilbert-lean/geometry-report.txt)
 
-This manuscript proposes the sharp leading coefficient for punctual and full Hilbert schemes in fixed ambient dimension r≥3, uniformly in characteristic, with rank-e Quot extension for n/e→∞ and near-extremal rigidity. It consolidates the separate [geometric quarter audit](../geometric-quarter-audit-2026-12-27/README.md). The original manuscript and PDF remain byte-identical to the previous release.
+This is a continuation of the previous 27 December checkpoint ([pinned edition](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/e043ecdf5d58bf9f27ac37dd3897e8f8104f3ba7/research-drafts/sharp-hilbert-quot-2026-12-27)). The standalone manuscript and PDF remain byte-identical. The new Lean checkpoint includes:
 
-## Expanded partial Lean checkpoint
+- `KrullChart.chain_iff`: correspondence between irreducible closed-set chains and prime-ideal chains in a finitely generated polynomial coordinate ring over an algebraically closed field, also for nonradical equation ideals.
+- `WordFiltration.generate` and `WordFiltration.cutoff`: dimension-length bounds on generation and eventual annihilation.
+- `ChartRing.quotient_iff`: chain dimension of normalized polynomial-module quotient relations agrees with the Krull dimension inequalities of the explicit affine coordinate rings.
+- `Atlas.uniform_lower`: sharp asymptotic lower estimate (cutoff before field quantification) for both punctual and unrestricted normalized chart collections over every infinite field. `Atlas.iff_chains` compares these chart dimensions with the matrix-chain problem over algebraically closed fields.
 
-The package now includes `Congruence.lower` for the sharp uniform lower bound on **field-valued polynomial-module quotient charts with designated monomial bases**; the classification and inverse constructions for quotient relations and normalized commuting matrix equations; polynomial chain transfer in both directions; specialization and growth of chains given homogeneous presentation and lift inputs; quantitative support stability given a numerical certificate; discrete balanced inverse-price inequalities and the sharp finite volume-charge inequality on a right-endpoint grid. The included Lean 4.36.0 transcript records 35 module checks and 49 named axiom queries; each named result uses only the listed standard logical axioms or no axioms. This release copies and checks source identity; no fresh Lean replay is claimed.
+**Proof scope.** The source reports 35 earlier Std module checks and 49 named axiom queries, plus five Mathlib geometry modules and 11 additional named axiom queries. All report only the standard logical axioms or no axioms. This export verifies exact source identity and import closure; no fresh Lean execution occurred. `Atlas.dimension` is a supremum of explicit chart-ring Krull dimensions, not yet the scheme's dimension as represented by the whole Quot functor. **The leading upper estimate, chart coverage/gluing and smooth-variety reduction, general geometric rigidity, support incidence and actual mesh/certificate construction remain open in Lean.** The sharp lower bound and coordinate-ring comparison do not replace these steps.
 
-**Not end-to-end verification of the geometric theorems.** `Congruence.both` and `ChartDimension.both` retain `ChartDimension.upperInput`; growth specialization requires specific presentation/Hilbert-function/lift data. The quotient scheme chart coverage and dimension comparison remain unproved, as do the uniform scalar band estimate, arbitrary downset-to-mesh charge, continuous assignment limit, and geometric rigidity's small-defect hypothesis. The new discrete charge and normalized relation results are genuine supporting steps, not a replacement for those outstanding hypotheses.
+## Reproduction
+
+Use Lean 4.36.0 with matching `leanchecker`. In a standalone clone, at this repository's root:
+
+```sh
+bash research-drafts/sharp-hilbert-quot-2026-12-27/hilbert-lean/replay-public-geometry.sh --cache
+```
+
+The wrapper uses the existing public `Lean/` Lake workspace and the pinned Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, downloads only required cache modules when `--cache` is passed, and runs the exact historical geometry script with its workspace override. Without `--cache`, reuse the existing populated public cache. A separate matching workspace may be supplied via `HILBERT_MATHLIB`. The wrapper is an export adaptation, not part of the historical source or recorded Lean run.
 
 ## Provenance
 
-Source Math revision `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (27 December 2026, 12:42:18 UTC). All listed original Git blobs are byte-identical to the pinned source. Earlier checkpoint: public commit [ef42190f](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/commit/ef42190fa76f0146f9bccb621114e65b886648c2). The previous version remains available in Git history.
+The additional original files and updated formal-coverage guide are pinned to Math `f2ea812517f4cf360d3017404fc20cb971e06da1` (28 December 2026, 00:41:26 UTC). Previously exported files were compared with the same pin; their source identities are unchanged except the formal-coverage guide. Earlier source checkpoint: `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (27 December, 12:42:18 UTC). The exact manuscript and PDF retain that earlier pin. The historical verification transcripts and original replay scripts are included unchanged.
 
 | Original path | Git blob SHA |
 | --- | --- |
@@ -47,7 +58,7 @@ Source Math revision `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (27 December 202
 | `research/local-algebras/hilbert-lean/Prices.lean` | `ff64dc2e6ef4d67a26e82a008cab490722cc2755` |
 | `research/local-algebras/hilbert-lean/QuotientChart.lean` | `073271c2d0d85466df7eba70f62d1d166518c95c` |
 | `research/local-algebras/hilbert-lean/QuotientDimension.lean` | `ad1dd41befcdbdad1246e9ad1ab63536f1c90a3c` |
-| `research/local-algebras/hilbert-lean/README.md` | `fb8685d74e9edda3005b7d3c29797288316795d1` |
+| `research/local-algebras/hilbert-lean/README.md` | `aac7c1c72c80dc49075962cc66f293f9a3e36ec7` |
 | `research/local-algebras/hilbert-lean/Relations.lean` | `811345d5c4013f3e894ea9a99f19d7f241626389` |
 | `research/local-algebras/hilbert-lean/Rigidity.lean` | `8442488891b989c4fa2752d2d42925f4a32300fc` |
 | `research/local-algebras/hilbert-lean/Sandwich.lean` | `cf1d8fcef1c1311a7e8b6473f35d139f54e1502a` |
@@ -60,3 +71,10 @@ Source Math revision `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (27 December 202
 | `research/local-algebras/hilbert-lean/lean-toolchain` | `00f848359b1cdaf7c12cd6b7acc5b4364752e154` |
 | `research/local-algebras/hilbert-lean/verify.log` | `0c834f512ef78f3a32fec32a98aaff8658573b15` |
 | `research/local-algebras/hilbert-lean/verify.sh` | `d91df4b491c985c8b056782fdd9fc4ef006d47f9` |
+| `research/local-algebras/hilbert-lean/Atlas.lean` | `877227c01069967fb4afed2ddaaf4e456045ed2a` |
+| `research/local-algebras/hilbert-lean/ChartRing.lean` | `101c29055a513582421175ecf4de6c9440296e4b` |
+| `research/local-algebras/hilbert-lean/GeometryAudit.lean` | `9c59f3382b39ffd13942c638598598f58b6c106d` |
+| `research/local-algebras/hilbert-lean/KrullChart.lean` | `992158417340f38c6f2f944e0c7d0361f92444a0` |
+| `research/local-algebras/hilbert-lean/WordFiltration.lean` | `32f916fe1198b4d2a38a992c67a98a09d4284474` |
+| `research/local-algebras/hilbert-lean/geometry-report.txt` | `06e1c676b832bd3d5bcd2f1e34c487672c6454ac` |
+| `research/local-algebras/hilbert-lean/verify-geometry.sh` | `3c383b2ed7d3c2b6a89b28ce1ec33d15d48668b5` |
