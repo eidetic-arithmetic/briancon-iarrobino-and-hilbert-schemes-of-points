@@ -23,11 +23,24 @@ SchemeMaps
 FieldQuotients
 HilbertScheme
 AllFields
-MeshAssignment
-MeshGrid
-MeshCharge
-MeshScore
-MeshOptimize
+FiniteAffineNeighborhood
+FiniteOverlapNeighborhood
+SmoothJets
+SmoothRelativeJets
+SmoothJetCoordinates
+SmoothSupportGluing
+SmoothAffineSupport
+SmoothSupportCutoff
+SmoothAffineLengths
+SmoothKernelDescent
+SmoothSchemeJets
+SmoothBundleJets
+SmoothJetQuotients
+PunctualJetCharts
+SmoothLocalQuotients
+SmoothAwayJets
+SmoothAwayCoordinates
+SmoothLocalCoordinates
 ParameterField
 Fresh
 Cone
@@ -49,6 +62,7 @@ Companion
 ReadDescent
 BoxChart
 BoxPunctual
+PunctualRead
 MovingSupport
 Echelon
 BoxOrder
@@ -69,7 +83,6 @@ BoxGrid
 GridCost
 BorelBox
 InfiniteBox
-PunctualRead
 SchemeBand
 FlagCost
 ScalarEntries
@@ -122,39 +135,165 @@ WeightSlices
 Pieces
 SchemePieces
 MeshMass
-MeshBranchCost
 MeshCapacity
-MeshPositiveCapacity
 MeshRectangles
 MeshCells
-MeshCore
 MeshCarry
 MeshBorel
-MeshHeight
-MeshCubes
-MeshStaircase
-MeshVolume
 MeshPositions
 MeshRank
 MeshRankStability
 MeshJetRigidity
 MeshJetExtract
+MeshChartJets
+MeshToScheme
+MeshChartRigidity
+MeshChartIdeal
+MeshChartJetAlgebra
+SmoothJetIdeal
+FieldPointDimension
+SmoothSupportCost
 MeshRectanglePrice
 MeshExterior
 MeshDyadic
-MeshToScheme
 MeshSmall
+MeshTrim
+MeshBookkeeping
+MeshOuterData
+MeshScale
+MeshHeight
+MeshCubes
+MeshStaircase
+MeshRoot
 MeshFaces
 MeshAffine
 MeshInterior
 MeshTiling
-MeshStaircaseFit
-MeshPositiveParent
-MeshPositiveWeights
-MeshPositiveWindow
+MeshCentralLabels
+MeshLabelData
 MeshBadCells
 MeshFlatCells
+MeshStaircaseFit
+MeshCentral
+MeshCentralSelect
+MeshRootSetup
+MeshCentralCapacity
+MeshCentralBudget
+MeshAssignment
+MeshGrid
+MeshCharge
+MeshScore
+MeshOptimize
+MeshBranchCost
+MeshPositiveCapacity
+MeshCore
+MeshVolume
+MeshPositiveWeights
+MeshPositiveWindow
 MeshRigidity
+MeshPositiveBudget
+MeshPositiveParent
+MeshPositiveChoices
+MeshParentGrid
+MeshGoodBudget
+MeshErrors
+MeshPositiveScales
+MeshCentralPositive
+MeshGoodReady
+MeshCentralInstance
+MeshSelected
+MeshUpper
+MeshCentralToUpper
+MeshCentralScales
+MeshStrictErrors
+MeshStrictScalar
+MeshRigidityGrid
+MeshRigidityMargin
+MeshRigidityArea
+MeshCentralRigidity
+MeshCentralSharp
+MeshAffineUpper
+MeshSupportBlocks
+MeshSupportCharts
+MeshSupportParameters
+MeshSupportReconstruct
+MeshSupportMoving
+MeshSupportConcentration
+MeshSupportTail
+MeshSupportScale
+SmoothMovingBounds
+SmoothAffineDescent
+SmoothAffineLocalChart
+SmoothAffinePrincipalDescent
+SmoothPointParameters
+MeshSupportNear
+SmoothSupportNear
+MeshJetScales
+MeshSupportRadius
+MeshUniformRigidity
+MeshMovingRigidity
+SmoothMovingRigidity
+SmoothSupportFrames
+FiniteProjNeighborhood
+FiniteQuasiProjectiveNeighborhood
+QuotClosedAtlas
+PresentedQuotientEquations
+MeshAffineBounds
+SmoothTruncatedCut
+AffineKernelIso
+PresentedQuotientBaseChange
+PresentedQuotientPoints
+PresentedQuotientTensor
+SmoothPresentedUpper
+SmoothPresentedBounds
+SmoothAffinePresentedBounds
+SmoothPresentedFieldExtension
+SmoothAffineGeometricBounds
+SmoothBundleTrivialization
+SmoothQuasiProjectiveModels
+SmoothBundleFrameChange
+SmoothBasisTransitions
+QuotPrincipalAction
+PresentedQuotientCharts
+PresentedQuotPrincipal
+PresentedQuotPrincipalKernel
+SmoothSupportOpenness
+SmoothQuotCover
+MeshFreeQuotientObstruction
+MeshBlockQuotient
+MeshBlockLayers
+MeshBlockPadding
+MeshBlockExample
+MeshGraphRecovery
+MeshGraphQuotient
+MeshPolynomialModule
+MeshGraphBaseChange
+MeshGraphObstruction
+MeshBlockCharts
+MeshJetEnumeration
+MeshBlockAsymptotic
+MeshBlockSequence
+MeshFullJets
+MeshIntrinsicJet
+MeshHilbertProfile
+MeshAlgebraicSpread
+MeshBasicOpenColumns
+MeshChartSpecialization
+MeshSplitSpecialization
+MeshSplitPoint
+MeshSplitPrimary
+MeshPrimaryJetAlgebra
+MeshPunctualGeneral
+MeshMovingGeneral
+MeshMovingPrimaryOpen
+MeshMovingPrimaryJetOpen
+SmoothSupportBounds
+SmoothPunctualCharts
+SmoothPunctualGluing
+MeshPunctualRigidity
+MeshFatPoint
+MeshPunctualFatPoint
+MeshRigidityUniform
 GeometryAudit
 HilbertQuarter.QuotScheme.all_fields_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
   ∃ C,
@@ -165,6 +304,919 @@ HilbertQuarter.QuotScheme.all_fields_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
             e ^ 2 * (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
                 (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
               ∀ (K : Type) [inst : Field K] (p : Bool), ↑d ≤ topologicalKrullDim ↥(QuotScheme.scheme K p m e n)
+HilbertQuarter.smooth_projective_finite_support_sheaf_model.{u_1} {K A : Type} [Field K] [Infinite K] [CommRing A]
+  [Algebra K A] {σ : Type u_1} [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Proj 𝒜) [AlgebraicGeometry.IsImmersion f]
+  (p : X ⟶ AffineTest.affine K) {r : ℕ} [AlgebraicGeometry.SmoothOfRelativeDimension r p] (N : X.Modules)
+  [SheafOfModules.IsQuasicoherent N] (e : ℕ)
+  (hN :
+    ∀ (a : ℕ) (J : Ideal (PolyModule.Pol K a)) (i : AffineTest.affine (PolyModule.Pol K a ⧸ J) ⟶ X)
+      [inst : AlgebraicGeometry.IsOpenImmersion i],
+      let M := AlgebraicGeometry.moduleSpecΓFunctor.obj (N.restrict i);
+      Module.Finite (PolyModule.Pol K a ⧸ J) ↑M ∧
+        Module.Projective (PolyModule.Pol K a ⧸ J) ↑M ∧
+          ∀ (y : PrimeSpectrum (PolyModule.Pol K a ⧸ J)),
+            Module.finrank y.asIdeal.ResidueField (TensorProduct (PolyModule.Pol K a ⧸ J) y.asIdeal.ResidueField ↑M) =
+              e)
+  {I : Type} [Fintype I] [Nonempty I] (x : I → ↥X) (hK : ∀ (c : K), (algebraMap K A) c ∈ 𝒜 0) :
+  ∃ a J,
+    ∃ (_ : J.FG) (_ : Nontrivial (PolyModule.Pol K a ⧸ J)),
+      ∃ i,
+        ∃ (x_3 : AlgebraicGeometry.IsOpenImmersion i),
+          (∀ (t : I), x t ∈ Set.range ⇑i) ∧
+            CategoryTheory.CategoryStruct.comp i p = AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J) ∧
+              AlgebraicGeometry.SmoothOfRelativeDimension r
+                  (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J)) ∧
+                Nonempty (N.restrict i ≅ SheafOfModules.free (Fin e))
+HilbertQuarter.exists_common_principal_finite.{u_1, u_2} {X : AlgebraicGeometry.Scheme} {U V : X.Opens} {I : Type u_1}
+  [Fintype I] (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (x : I → ↥X)
+  (hx : ∀ (i : I), x i ∈ U ⊓ V) : ∃ f g, X.basicOpen f = X.basicOpen g ∧ ∀ (i : I), x i ∈ X.basicOpen f
+HilbertQuarter.SmoothJets.jetCoordinates_map_maximal {F R : Type} [Field F] [CommRing R] [Algebra F R] {m v : ℕ}
+  (x : R →ₐ[F] F) (E : SmoothJets.PolynomialJet F m v ≃ₐ[F] SmoothJets.Jet x v) (hv : 0 < v) (s : ℕ) :
+  Ideal.map (SmoothJets.jetCoordinates x E).toRingHom (PolyModule.maximal F m ^ s) =
+    RingHom.ker (SmoothJets.residue x hv).toRingHom ^ s
+HilbertQuarter.SmoothJets.smooth_affine_point_rigidity {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        0 < H ∧
+          ∀ (e n : ℕ),
+            0 < e →
+              H * e ≤ n →
+                ∀ (K S G : Type) [inst : Field K] [inst_1 : CommRing S] [inst_2 : Algebra K S] [inst_3 : Field G]
+                  [IsAlgClosed G] [inst_5 : Algebra K G]
+                  [AlgebraicGeometry.SmoothOfRelativeDimension (m + 1) (AlgebraicGeometry.Spec.algebraMap K S)]
+                  (Y : AlgebraicGeometry.Scheme) (q : Y ⟶ AffineTest.affine K)
+                  (D : SmoothJets.RepresentsAffineKernels q e n) (P : FieldPointDimension.AffinePresentation q)
+                  (j : P.I) (g : ↑(P.ring j) →ₐ[K] G),
+                  (1 - ζ) * Mesh.rankDimension m e n ≤ ↑(Cardinal.toNat (Algebra.trdeg K ↥g.range)) →
+                    ∃ B i,
+                      (1 - ε) * ↑n < ↑(B.v i) ∧
+                        have s := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                        ∃ (hs : s ≤ B.v i),
+                          ∃ J,
+                            (1 - ε) * ↑e ≤ ↑J.card ∧
+                              Function.Injective ⇑(Box.chartPositionJetAlgebraMap (B.L i) ⋯ ⋯ J hs)
+HilbertQuarter.smooth_projective_finite_support_model.{u_1} {K A : Type} [Field K] [Infinite K] [CommRing A]
+  [Algebra K A] {σ : Type u_1} [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Proj 𝒜) [AlgebraicGeometry.IsImmersion f]
+  (p : X ⟶ AffineTest.affine K) {r : ℕ} [AlgebraicGeometry.SmoothOfRelativeDimension r p] {I : Type} [Fintype I]
+  (x : I → ↥X) (hK : ∀ (c : K), (algebraMap K A) c ∈ 𝒜 0) :
+  ∃ a J,
+    ∃ (_ : J.FG),
+      ∃ i,
+        ∃ (_ : AlgebraicGeometry.IsOpenImmersion i),
+          (∀ (t : I), x t ∈ Set.range ⇑i) ∧
+            CategoryTheory.CategoryStruct.comp i p = AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J) ∧
+              AlgebraicGeometry.SmoothOfRelativeDimension r
+                (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J))
+HilbertQuarter.smooth_affine_bundle_model_at_support.{u} {K S M I : Type u} [Field K] [Infinite K] [CommRing S]
+  [Algebra K S] [AddCommGroup M] [Module S M] [Module.Finite S M] [Module.Projective S M] [Fintype I] [Nonempty I]
+  {X : AlgebraicGeometry.Scheme} (p : X ⟶ AffineTest.affine K) {r : ℕ} [AlgebraicGeometry.SmoothOfRelativeDimension r p]
+  (i : AffineTest.affine S ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] (x : I → PrimeSpectrum S) (e : ℕ)
+  (rank : ∀ (t : I), Module.finrank (x t).asIdeal.ResidueField (TensorProduct S (x t).asIdeal.ResidueField M) = e) :
+  ∃ g w b,
+    (∀ (t : Fin e), b t = 1 ⊗ₜ[S] w t) ∧
+      ∃ a J,
+        ∃ (_ : J.FG),
+          ∃ E,
+            (∀ (t : I),
+                i (x t) ∈
+                  Set.range
+                    ⇑(CategoryTheory.CategoryStruct.comp
+                        (CategoryTheory.CategoryStruct.comp E.hom (AffineTest.inclusion g)) i)) ∧
+              CategoryTheory.CategoryStruct.comp
+                    (CategoryTheory.CategoryStruct.comp
+                      (CategoryTheory.CategoryStruct.comp E.hom (AffineTest.inclusion g)) i)
+                    p =
+                  AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J) ∧
+                AlgebraicGeometry.SmoothOfRelativeDimension r
+                  (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J))
+HilbertQuarter.SmoothJets.kernelInBundleBasis_reframe.{u} {K S A M : Type u} [CommRing K] [CommRing S] [CommRing A]
+  [Algebra K S] [Algebra K A] [AddCommGroup M] [Module S M] {e : ℕ} (b c : Module.Basis (Fin e) S M)
+  (W : Submodule (TensorProduct K A S) (TensorProduct S (TensorProduct K A S) M)) :
+  SmoothJets.kernelInBundleBasis c W =
+    SmoothJets.reframeKernel (SmoothJets.basisFrameTransition b c) (SmoothJets.kernelInBundleBasis b W)
+HilbertQuarter.QuotScheme.principalSupport_factor_iff {K : Type} [Field K] {m e n : ℕ} (i : Overlap.Index m e n)
+  (J : Ideal (PolyModule.Pol K m)) {T : AlgebraicGeometry.Scheme} [Algebra K ↑(AffineTest.global T)]
+  (p : QuotScheme.PresentedChart i J →ₐ[K] ↑(AffineTest.global T)) (g : PolyModule.Pol K m) :
+  (∃ b,
+      CategoryTheory.CategoryStruct.comp b (QuotScheme.principalSupportInclusion i J g) =
+        (AffineTest.hom (QuotScheme.PresentedChart i J) T).symm p.toRingHom) ↔
+    ∃ f,
+      ∀ (a : QuotScheme.PresentedTest J),
+        f ((algebraMap (QuotScheme.PresentedTest J) (Localization.Away (QuotScheme.presentedDenominator J g))) a) =
+          (QuotScheme.presentedAction i J p) a
+HilbertQuarter.QuotScheme.supportedKernel_natural {K A B : Type} [Field K] [CommRing A] [CommRing B] [Algebra K A]
+  [Algebra K B] {m e n : ℕ} (i : Overlap.Index m e n) (J : Ideal (PolyModule.Pol K m)) (g : PolyModule.Pol K m)
+  (p : QuotScheme.PresentedChart i J →ₐ[K] A) (hp : IsUnit (p (QuotScheme.principalSupportDet i J g))) (j : A →ₐ[K] B) :
+  QuotScheme.supportedKernel i J g (j.comp p) ⋯ =
+    Submodule.span (QuotScheme.LocalizedTest J g B)
+      (QuotScheme.localizedCoefficientVector J g j '' ↑(QuotScheme.supportedKernel i J g p hp))
+HilbertQuarter.immersion_proj_finite_points_affine.{u_1} {K A : Type} [Field K] [Infinite K] [CommRing A] [Algebra K A]
+  {σ : Type u_1} [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜] {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Proj 𝒜) [AlgebraicGeometry.IsImmersion f] {I : Type} [Fintype I] (x : I → ↥X)
+  (hK : ∀ (c : K), (algebraMap K A) c ∈ 𝒜 0) : ∃ U, AlgebraicGeometry.IsAffineOpen U ∧ ∀ (i : I), x i ∈ U
+HilbertQuarter.SmoothJets.affine_support_exact_open {e : ℕ} {K S : Type} [Field K] [CommRing S] [Algebra K S]
+  [IsAlgClosed K] (W : Submodule S (Fin e → S)) [Module.Finite K ((Fin e → S) ⧸ W)] :
+  ∃ I x x_1 len,
+    Function.Injective x_1 ∧
+      (∀ (i : I), 0 < len i) ∧
+        ∑ i, len i = Module.finrank K ((Fin e → S) ⧸ W) ∧
+          ∃ N,
+            (∀ (i : I),
+                Module.Finite K ((Fin e → SmoothJets.Jet (x_1 i) (len i)) ⧸ N i) ∧
+                  Module.finrank K ((Fin e → SmoothJets.Jet (x_1 i) (len i)) ⧸ N i) = len i) ∧
+              SmoothJets.glueSupport (fun i => RingHom.ker (x_1 i).toRingHom ^ len i) N = W ∧
+                ∀ (g : S), LinearMap.det ((SmoothJets.quotientAction W) g) ≠ 0 ↔ ∀ (i : I), (x_1 i) g ≠ 0
+HilbertQuarter.QuotScheme.smooth_presented_dimension_bounds_nontrivial {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (a : ℕ) (J : Ideal (PolyModule.Pol K a)) [Nontrivial (PolyModule.Pol K a ⧸ J)]
+            [AlgebraicGeometry.SmoothOfRelativeDimension r
+                (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J))],
+            ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤
+                topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ∧
+              topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ≤
+                ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.SmoothJets.exists_principal_bundle_frame_at_points.{u} {S M I : Type u} [CommRing S] [AddCommGroup M]
+  [Module S M] [Module.Finite S M] [Module.Projective S M] [Fintype I] {K F : Type u} [Field K] [Infinite K]
+  [Algebra K S] [Field F] [Algebra K F] (x : I → S →ₐ[K] F) (e : ℕ)
+  (hM :
+    ∀ (i : I),
+      have x := (x i).toAlgebra;
+      Module.finrank F (TensorProduct S F M) = e) :
+  ∃ w g, (∀ (i : I), (x i) g ≠ 0) ∧ ∃ b, ∀ (j : Fin e), b j = 1 ⊗ₜ[S] w j
+HilbertQuarter.QuotScheme.smooth_covered_dimension_bounds.{u_1} {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (Y : AlgebraicGeometry.Scheme) [Nonempty ↥Y] (U : Y.OpenCover),
+            (∀ (i : U.I₀),
+                ∃ a J,
+                  ∃ (_ : Nontrivial (PolyModule.Pol K a ⧸ J)) (_ :
+                    AlgebraicGeometry.SmoothOfRelativeDimension r
+                      (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J))),
+                    Nonempty (U.X i ≅ (QuotScheme.presentedConditions J).cutScheme)) →
+              ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤ topologicalKrullDim ↥Y ∧
+                topologicalKrullDim ↥Y ≤ ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.QuotScheme.smooth_presented_dimension_bounds {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (a : ℕ) (J : Ideal (PolyModule.Pol K a))
+            [AlgebraicGeometry.SmoothOfRelativeDimension r
+                (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J))]
+            (a_1 : PolyModule.Pol K a ⧸ J →ₐ[K] K),
+            ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤
+                topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ∧
+              topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ≤
+                ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.QuotScheme.smooth_presented_upper {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (a : ℕ) (J : Ideal (PolyModule.Pol K a))
+            [AlgebraicGeometry.SmoothOfRelativeDimension r
+                (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K a ⧸ J))],
+            topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ≤
+              ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.Mesh.oneBlock_polynomial_asymptotic (K : Type) [Field K] (m : ℕ) (hm : 0 < m) {ε : ℝ} (hε : 0 < ε)
+  (hε₁ : ε ≤ 1 / 2) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∃ L,
+        ∃ (hL : ChartRing.Valid L (Mesh.exampleLength m d)),
+          have x := ChartRing.colType L hL;
+          ∃ F x_1 x_2 x_3,
+            ∃ (hx :
+              ChartPoints.Normal L (Mesh.exampleLength m d) true (ChartPoints.ops L x_3)
+                (ChartPoints.generators L x_3)),
+              (1 - ε) * Mesh.rankDimension m (d + 1) (Mesh.exampleLength m d) ≤
+                  ↑(Cardinal.toNat (Parameters.count K x_3)) ∧
+                have x := Box.chartPolynomialModule L hx;
+                ∀
+                  (f :
+                    ChartPoints.Space L F →ₗ[MvPolynomial (Monomial.Var m) F]
+                      Box.JetAlgebra F (Monomial.Var m) (d + 1)),
+                  ¬Function.Surjective ⇑f
+HilbertQuarter.QuotScheme.standard_smooth_presented_dimension_bounds {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (a : ℕ) (J : Ideal (PolyModule.Pol K a))
+            [Algebra.IsStandardSmoothOfRelativeDimension r K (PolyModule.Pol K a ⧸ J)]
+            (a_1 : PolyModule.Pol K a ⧸ J →ₐ[K] K),
+            ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤
+                topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ∧
+              topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ≤
+                ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.Mesh.oneBlock_obstructed_asymptotic (K : Type) [Field K] (m : ℕ) (hm : 0 < m) {ε : ℝ} (hε : 0 < ε)
+  (hε₁ : ε ≤ 1 / 2) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∃ L,
+        ∃ (hL : ChartRing.Valid L (Mesh.exampleLength m d)),
+          have x := ChartRing.colType L hL;
+          ∃ F x_1 x_2 x_3,
+            ChartPoints.Normal L (Mesh.exampleLength m d) true (ChartPoints.ops L x_3) (ChartPoints.generators L x_3) ∧
+              (1 - ε) * Mesh.rankDimension m (d + 1) (Mesh.exampleLength m d) ≤
+                  ↑(Cardinal.toNat (Parameters.count K x_3)) ∧
+                ∀ (f : ChartPoints.Space L F →ₗ[F] Box.JetAlgebra F (Monomial.Var m) (d + 1)),
+                  (∀ (j : Monomial.Var m) (z : ChartPoints.Space L F),
+                      f ((ChartPoints.ops L x_3 j) z) = MvPolynomial.X j • f z) →
+                    ¬Function.Surjective ⇑f
+HilbertQuarter.SmoothJets.awayPointedJetEquiv_natural.{u} {K S A B ι : Type u} [CommRing K] [CommRing S] [CommRing A]
+  [CommRing B] [Algebra K S] [Algebra K A] [Algebra K B] (g : S) (c : MvPolynomial ι K →ₐ[K] Localization.Away g)
+  (hc : c.Etale) (x : S →ₐ[K] A) (hx : IsUnit (x g)) (j : A →ₐ[K] B) {n : ℕ} (hn : 0 < n) (b : MvPolynomial ι A) :
+  (SmoothJets.coefficientJetMap j x n)
+      ((SmoothJets.awayPointedJetEquiv g c hc x hx hn) ((Ideal.Quotient.mk (MvPolynomial.idealOfVars ι A ^ n)) b)) =
+    (SmoothJets.awayPointedJetEquiv g c hc (j.comp x) ⋯ hn)
+      ((Ideal.Quotient.mk (MvPolynomial.idealOfVars ι B ^ n)) ((MvPolynomial.map j.toRingHom) b))
+HilbertQuarter.SmoothJets.smoothAffine_local_chart.{u} {K S : Type u} [CommRing K] [CommRing S] [Algebra K S] (r : ℕ)
+  [AlgebraicGeometry.SmoothOfRelativeDimension r (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K S)))]
+  {F : Type u} [Field F] [Algebra K F] (x : S →ₐ[K] F) :
+  ∃ g, IsUnit (x g) ∧ Algebra.IsStandardSmoothOfRelativeDimension r K (Localization.Away g)
+HilbertQuarter.QuotScheme.standard_smooth_covered_upper.{u_1} {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (Y : AlgebraicGeometry.Scheme) (U : Y.OpenCover),
+            (∀ (i : U.I₀),
+                ∃ a J,
+                  ∃ (_ : Algebra.IsStandardSmoothOfRelativeDimension r K (PolyModule.Pol K a ⧸ J)),
+                    Nonempty (U.X i ≅ (QuotScheme.presentedConditions J).cutScheme)) →
+              topologicalKrullDim ↥Y ≤ ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.QuotScheme.presentedBasisChart {K A : Type} [Field K] [CommRing A] [Algebra K A] {m e n : ℕ}
+  (J : Ideal (PolyModule.Pol K m)) (i : Overlap.Index m e n) :
+  ((QuotScheme.presentedConditions J).A i →ₐ[K] A) ≃
+    { N // ∀ g ∈ J, ∀ (j : Fin e), (MvPolynomial.map (algebraMap K A)) g • (PolyModule.gen A m e) j ∈ ↑N }
+HilbertQuarter.QuotScheme.standard_smooth_presented_upper {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (a : ℕ) (J : Ideal (PolyModule.Pol K a))
+            [Algebra.IsStandardSmoothOfRelativeDimension r K (PolyModule.Pol K a ⧸ J)],
+            topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ≤
+              ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.QuotScheme.presentedRepresents {K : Type} [Field K] {a e n : ℕ} (J : Ideal (PolyModule.Pol K a)) :
+  SmoothJets.RepresentsAffineKernels (QuotScheme.presentedConditions J).cutBase e n
+HilbertQuarter.QuotScheme.presentedTensorPoints_natural {K F G : Type} [Field K] [Field F] [Field G] [Algebra K F]
+  [Algebra K G] {m e n : ℕ} (J : Ideal (PolyModule.Pol K m)) (j : F →ₐ[K] G)
+  (a : FieldPointDimension.Points (QuotScheme.presentedConditions J).cutBase F) :
+  Submodule.restrictScalars G ↑((QuotScheme.presentedTensorPoints J) (FieldPointDimension.changeField j a)) =
+    Submodule.span G (⇑(SmoothJets.coefficientVector j) '' ↑↑((QuotScheme.presentedTensorPoints J) a))
+HilbertQuarter.SmoothJets.presentedBaseChange_tmul.{u_1, u_2, u_3} {K : Type u_1} {A : Type u_2} [CommRing K]
+  [CommRing A] [Algebra K A] {ι : Type u_3} (J : Ideal (MvPolynomial ι K)) (a : A) (p : MvPolynomial ι K) :
+  (SmoothJets.presentedBaseChange J) (a ⊗ₜ[K] (Ideal.Quotient.mk J) p) =
+    (Ideal.Quotient.mk (SmoothJets.presentedIdeal J)) (a • (MvPolynomial.map (algebraMap K A)) p)
+HilbertQuarter.Box.chart_profile_distance_by_layer {F : Type} [Field F] {m e n : ℕ} [NeZero n]
+  (L : MatrixChart.Frame m e) [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F} (hL : ChartRing.Valid L n)
+  (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)) (he : 0 < e) {t : ℕ}
+  (ht : t ≤ n) :
+  ∑ d ∈ Finset.range n, |↑(Module.finrank F (Box.chartLayer L d)) - if d < t then ↑e * ↑(Lower.layer m d) else 0| =
+    ↑(Box.chartDefect L t) + ↑(Module.finrank F ↥(Box.chartTail L x t))
+HilbertQuarter.QuotScheme.presentedFieldPoints {K F : Type} [Field K] [Field F] [Algebra K F] {m e n : ℕ}
+  (J : Ideal (PolyModule.Pol K m)) :
+  FieldPointDimension.Points (QuotScheme.presentedConditions J).cutBase F ≃
+    { V //
+      Module.Finite F ((Fin e → QuotScheme.fiberRing J) ⧸ V) ∧
+        Module.finrank F ((Fin e → QuotScheme.fiberRing J) ⧸ V) = n }
+HilbertQuarter.QuotScheme.ClosedConditions.cutPresentation {K : Type} [Field K] {m e n : ℕ}
+  (D : QuotScheme.ClosedConditions K m e n) : FieldPointDimension.AffinePresentation D.cutBase
+HilbertQuarter.SmoothJets.affine_quotientSupportDescent {K S : Type} [Field K] [CommRing S] [Algebra K S]
+  {Y : AlgebraicGeometry.Scheme} (q : Y ⟶ AffineTest.affine K) {m e n : ℕ}
+  [Algebra.IsStandardSmoothOfRelativeDimension (m + 1) K S] (D : SmoothJets.RepresentsAffineKernels q e n) :
+  SmoothJets.QuotientSupportDescent q m e n
+HilbertQuarter.SmoothJets.glueSupport_coefficient_span {K S A B : Type} [Field K] [CommRing S] [Field A] [Field B]
+  [Algebra K S] [Algebra K A] [Algebra K B] {e : ℕ} {I : Type} [Fintype I] (j : A →ₐ[K] B) (x : I → S →ₐ[K] A)
+  (hx : Function.Injective x) (n : I → ℕ)
+  (N :
+    (i : I) →
+      Submodule (SmoothJets.Jet (SmoothJets.relativeAugmentation (x i)) (n i))
+        (Fin e → SmoothJets.Jet (SmoothJets.relativeAugmentation (x i)) (n i)))
+  (N' :
+    (i : I) →
+      Submodule (SmoothJets.Jet (SmoothJets.relativeAugmentation (j.comp (x i))) (n i))
+        (Fin e → SmoothJets.Jet (SmoothJets.relativeAugmentation (j.comp (x i))) (n i)))
+  [∀ (i : I), Module.Finite A ((Fin e → SmoothJets.Jet (SmoothJets.relativeAugmentation (x i)) (n i)) ⧸ N i)]
+  [∀ (i : I), Module.Finite B ((Fin e → SmoothJets.Jet (SmoothJets.relativeAugmentation (j.comp (x i))) (n i)) ⧸ N' i)]
+  (hN : ∀ (i : I), ∀ v ∈ N i, (fun k => (SmoothJets.coefficientJetMap j (x i) (n i)) (v k)) ∈ N' i)
+  (hlen :
+    ∀ (i : I),
+      Module.finrank B ((Fin e → SmoothJets.Jet (SmoothJets.relativeAugmentation (j.comp (x i))) (n i)) ⧸ N' i) =
+        Module.finrank A ((Fin e → SmoothJets.Jet (SmoothJets.relativeAugmentation (x i)) (n i)) ⧸ N i)) :
+  let J := fun i => RingHom.ker (SmoothJets.relativeAugmentation (x i)).toRingHom ^ n i;
+  let J' := fun i => RingHom.ker (SmoothJets.relativeAugmentation (j.comp (x i))).toRingHom ^ n i;
+  have W := SmoothJets.glueSupport J N;
+  have W' := SmoothJets.glueSupport J' N';
+  Submodule.span B (⇑(SmoothJets.coefficientVector j) '' ↑W) = Submodule.restrictScalars B W'
+HilbertQuarter.SmoothJets.pointedJetEquiv_natural.{u} {K S A : Type u} [CommRing K] [CommRing S] [CommRing A]
+  [Algebra K S] [Algebra K A] {B : Type u} [CommRing B] [Algebra K B] {ι : Type u} (c : MvPolynomial ι K →ₐ[K] S)
+  (hc : c.Etale) (j : A →ₐ[K] B) (x : S →ₐ[K] A) {n : ℕ} (hn : 0 < n) (p : MvPolynomial ι A) :
+  (SmoothJets.coefficientJetMap j x n)
+      ((SmoothJets.pointedJetEquiv c x hc hn) ((Ideal.Quotient.mk (MvPolynomial.idealOfVars ι A ^ n)) p)) =
+    (SmoothJets.pointedJetEquiv c (j.comp x) hc hn)
+      ((Ideal.Quotient.mk (MvPolynomial.idealOfVars ι B ^ n)) ((MvPolynomial.map j.toRingHom) p))
+HilbertQuarter.MeshSupport.uniform_moving_primary_jet_family {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε)
+  (hε' : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        0 < H ∧
+          ∀ (e n : ℕ),
+            0 < e →
+              H * e ≤ n →
+                ∀ (K R : Type) [inst : Field K] [inst_1 : CommRing R] [IsDomain R] [inst_3 : Algebra K R]
+                  (L : MatrixChart.Frame m e) [inst_4 : Finite (Jets.Col L)] (hL : ChartRing.Valid L n)
+                  (z : ChartRing.Ring K L n false →ₐ[K] R),
+                  Function.Surjective ⇑z →
+                    ↑⌈(1 - ζ) * Mesh.rankDimension m e n⌉₊ ≤ ringKrullDim R →
+                      have d := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                      ∃ v P,
+                        d ≤ v ∧
+                          (1 - ε) * ↑n < ↑v ∧ (1 - ε) * ↑e ≤ ↑P.card ∧ MeshSupport.GeometricPrimaryJetOpen L hL z P v d
+HilbertQuarter.SplitSpecialization.primaryPositionJetAlgebraMap_injective {F : Type} [Field F] [IsAlgClosed F]
+  {m e n : ℕ} (L : MatrixChart.Frame m e) [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F}
+  (hx : ChartPoints.Normal L n false (ChartPoints.ops L x) (ChartPoints.generators L x))
+  (p : MeshSupport.Point (ChartPoints.ops L x)) {N d : ℕ} (P : Finset (Fin e)) (hd : d ≤ N)
+  (h : Function.Injective ⇑(SplitSpecialization.primaryPositionJetMap L hx p N P d)) :
+  Function.Injective ⇑(SplitSpecialization.primaryPositionJetAlgebraMap L hx p P d)
+HilbertQuarter.SmoothJets.affine_support_exact {K S : Type} [Field K] [CommRing S] [Algebra K S] {e : ℕ} [IsAlgClosed K]
+  (W : Submodule S (Fin e → S)) [Module.Finite K ((Fin e → S) ⧸ W)] :
+  ∃ I x x_1 len,
+    Function.Injective x_1 ∧
+      (∀ (i : I), 0 < len i) ∧
+        ∑ i, len i = Module.finrank K ((Fin e → S) ⧸ W) ∧
+          ∃ N,
+            (∀ (i : I),
+                Module.Finite K ((Fin e → SmoothJets.Jet (x_1 i) (len i)) ⧸ N i) ∧
+                  Module.finrank K ((Fin e → SmoothJets.Jet (x_1 i) (len i)) ⧸ N i) = len i) ∧
+              SmoothJets.glueSupport (fun i => RingHom.ker (x_1 i).toRingHom ^ len i) N = W
+HilbertQuarter.MeshSupport.uniform_moving_primary_family {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        0 < H ∧
+          ∀ (e n : ℕ),
+            0 < e →
+              H * e ≤ n →
+                ∀ (K R : Type) [inst : Field K] [inst_1 : CommRing R] [IsDomain R] [inst_3 : Algebra K R]
+                  (L : MatrixChart.Frame m e) [inst_4 : Finite (Jets.Col L)] (hL : ChartRing.Valid L n)
+                  (z : ChartRing.Ring K L n false →ₐ[K] R),
+                  Function.Surjective ⇑z →
+                    ↑⌈(1 - ζ) * Mesh.rankDimension m e n⌉₊ ≤ ringKrullDim R →
+                      have d := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                      ∃ v P,
+                        d ≤ v ∧
+                          (1 - ε) * ↑n < ↑v ∧ (1 - ε) * ↑e ≤ ↑P.card ∧ MeshSupport.GeometricPrimaryOpen L hL z P v d
+HilbertQuarter.Box.intrinsic_free_jets {F : Type} [Field F] {m e n : ℕ} [NeZero n] (L : MatrixChart.Frame m e)
+  [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F} (hL : ChartRing.Valid L n)
+  (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)) {s t : ℕ} (hst : s ≤ t)
+  (htn : t ≤ n) :
+  ∃ P,
+    e - Box.chartDefect L t / (Box.jetExponents (Monomial.Var m) n (t - s + 1)).card ≤ P.card ∧
+      ∃ f, Function.Injective ⇑f
+HilbertQuarter.Box.defect_of_free_jet {F : Type} [Field F] {m e n : ℕ} [NeZero n] (L : MatrixChart.Frame m e)
+  [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F} (hL : ChartRing.Valid L n)
+  (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)) (he : 0 < e) {s t : ℕ}
+  (hs : s ≤ n) (P : Finset (Fin e))
+  (f : (↥P → Box.JetAlgebra F (Monomial.Var m) s) →ₗ[Box.JetAlgebra F (Monomial.Var m) s] Box.ChartJet L x s)
+  (hi : Function.Injective ⇑f) :
+  Box.chartDefect L t ≤
+    (e - P.card) * (Box.jetExponents (Monomial.Var m) n s).card +
+      e * ((Box.jetExponents (Monomial.Var m) n t).card - (Box.jetExponents (Monomial.Var m) n s).card)
+HilbertQuarter.SmoothJets.smooth_dimension_bounds_from_support_charts {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (X Y : AlgebraicGeometry.Scheme) (f : X ⟶ AffineTest.affine K)
+            (q : Y ⟶ AffineTest.affine K) [AlgebraicGeometry.SmoothOfRelativeDimension r f]
+            [AlgebraicGeometry.LocallyOfFiniteType q],
+            SmoothJets.MarkedQuotientReconstruction f q (r - 1) e n →
+              ∀ (ι : QuotScheme.scheme K true (r - 1) e n ⟶ Y),
+                Topology.IsInducing ⇑ι →
+                  ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤ topologicalKrullDim ↥Y ∧
+                    topologicalKrullDim ↥Y ≤ ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.SmoothJets.smooth_support_descends {K F : Type} [Field K] [Field F] [Algebra K F]
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AffineTest.affine K) (r : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension r f]
+  {I : Type} [Fintype I] (z : I → FieldPointDimension.Points f F) :
+  ∃ E, Algebra.trdeg K ↥E ≤ ↑(r * Fintype.card I) ∧ ∀ (i : I), ∃ q, FieldPointDimension.changeField E.val q = z i
+HilbertQuarter.SmoothJets.Coordinates.fieldEquiv {K : Type} [Field K] {X : AlgebraicGeometry.Scheme} {z : ↥X}
+  {m e n : ℕ} {M : Type} [AddCommGroup M] [Module (↑(X.presheaf.stalk z)) M] [Algebra K ↑(X.presheaf.stalk z)]
+  (D : SmoothJets.Coordinates K X z m e n M) {F : Type} [Field F] [Algebra K F] :
+  QuotScheme.Points K true F m e n ≃
+    SmoothJets.FreeQuotientKernels F (TensorProduct K F (SmoothJets.StalkJet X z n))
+      (SmoothJets.Coordinates.baseModule F) n
+HilbertQuarter.SmoothJets.standardSmooth_relativeJet.{u_1, u_2, u_3} {K : Type u_1} {S : Type u_2} {A : Type u_3}
+  [CommRing K] [CommRing S] [CommRing A] [Algebra K S] [Algebra K A] (r : ℕ)
+  [Algebra.IsStandardSmoothOfRelativeDimension r K S] (x : S →ₐ[K] A) {n : ℕ} (hn : 0 < n) :
+  Nonempty
+    (SmoothJets.Jet (SmoothJets.relativeAugmentation x) n ≃ₐ[A]
+      MvPolynomial (Fin r) A ⧸ MvPolynomial.idealOfVars (Fin r) A ^ n)
+HilbertQuarter.SmoothJets.glueSupport_map_eq.{u_2, u_3} {S : Type u_2} [CommRing S] {I : Type u_3} {e : ℕ} [Fintype I]
+  (J : I → Ideal S) (hJ : Pairwise fun i j => IsCoprime (J i) (J j)) (W : Submodule S (Fin e → S))
+  (hW : (⨅ i, J i) • ⊤ ≤ W) : (SmoothJets.glueSupport J fun i => Submodule.map (SmoothJets.reduceSupport (J i)) W) = W
+HilbertQuarter.Box.blockTopQuotient_length {F U : Type} [Field F] {J B : Type} (block : J → B) (exponent : J → U →₀ ℕ)
+  {d : ℕ} (hdegree : ∀ (j : J), Finsupp.degree (exponent j) = d) [Fintype U] [DecidableEq U] [Fintype J] (k : ℕ)
+  (S : Submodule F (Box.BlockJetQuotient block exponent hdegree (k + 1)))
+  (hS : S ≤ Submodule.restrictScalars F (Box.blockJetReduction block exponent hdegree ⋯).ker) :
+  Module.finrank F (Box.BlockTopQuotient block exponent hdegree k S hS) + Module.finrank F ↥S =
+    Module.finrank F (Box.BlockJetQuotient block exponent hdegree (k + 1))
+HilbertQuarter.Box.blockPadding_length {F U : Type} [Field F] [Fintype U] [DecidableEq U] (i : U) (d q : ℕ) :
+  Module.finrank F (Box.BlockPadding i d q) = (Box.jetExponents U d d).card + q
+HilbertQuarter.MeshSupport.uniform_moving_rigidity {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        0 < H ∧
+          ∀ (e n : ℕ),
+            0 < e →
+              H * e ≤ n →
+                ∀ (K F : Type) [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] (L : MatrixChart.Frame m e)
+                  [inst_3 : Finite (Jets.Col L)],
+                  ChartRing.Valid L n →
+                    ∀ (x : MatrixChart.Cell L → F),
+                      ChartPoints.Normal L n false (ChartPoints.ops L x) (ChartPoints.generators L x) →
+                        (1 - ζ) * Mesh.rankDimension m e n ≤ ↑(Cardinal.toNat (Parameters.count K x)) →
+                          ∃ G x_1,
+                            ∃ (x_2 : IsAlgClosed G),
+                              ∃ x_3 x_4,
+                                ∃ (_ : IsScalarTower K F G) (_ : Algebra.IsAlgebraic F G),
+                                  ∃ z p,
+                                    ∃ (hz :
+                                      ChartPoints.Normal L n false (ChartPoints.ops L z) (ChartPoints.generators L z)),
+                                      z = ⇑(algebraMap F G) ∘ x ∧
+                                        let v := Module.finrank G ↥(MeshSupport.block (ChartPoints.ops L z) p);
+                                        (1 - ε) * ↑n < ↑v ∧
+                                          ∃ (hv : 0 < v),
+                                            ∃ Q,
+                                              ∃ (hQ : ChartRing.Valid Q v),
+                                                have x := ChartRing.colType Q hQ;
+                                                have x_7 := ⋯;
+                                                ∃ y g,
+                                                  ∃ (hy :
+                                                    ChartPoints.Normal Q v true (ChartPoints.ops Q y)
+                                                      (ChartPoints.generators Q y)),
+                                                    (∀ (i : Monomial.Var m)
+                                                        (a : ↥(MeshSupport.block (ChartPoints.ops L z) p)),
+                                                        g ((MeshSupport.restrictBlock (ChartPoints.ops L z) ⋯ p i) a) =
+                                                          (ChartPoints.ops Q y i) (g a) + ↑p i • g a) ∧
+                                                      (∀ (k : Fin e),
+                                                          g
+                                                              (MeshSupport.projected (ChartPoints.ops L z)
+                                                                (ChartPoints.generators L z) ⋯ p k) =
+                                                            ChartPoints.generators Q y k) ∧
+                                                        have s := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                                                        ∃ (hs : s ≤ v),
+                                                          ∃ P,
+                                                            (1 - ε) * ↑e ≤ ↑P.card ∧
+                                                              Function.Injective
+                                                                ⇑(Box.chartPositionJetAlgebraMap Q hy hQ P hs)
+HilbertQuarter.Mesh.punctual_rigidity {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H₀,
+        ∀ (e n : ℕ),
+          0 < e →
+            H₀ * e ≤ n →
+              0 < n →
+                ∀ (K F : Type) [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] (L : MatrixChart.Frame m e)
+                  [inst_3 : Finite (Jets.Col L)],
+                  ChartRing.Valid L n →
+                    ∀ (x : MatrixChart.Cell L → F)
+                      (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)),
+                      (1 - ζ) * Mesh.rankDimension m e n ≤ ↑(Cardinal.toNat (Parameters.count K x)) →
+                        have s := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                        ∃ P, (1 - ε) * ↑e ≤ ↑P.card ∧ ∃ f, Function.Injective ⇑f
+HilbertQuarter.Mesh.uniform_punctual_integral_family {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        ∀ (e n : ℕ),
+          0 < e →
+            H * e ≤ n →
+              ∀ (hn : 0 < n) (K R : Type) [inst : Field K] [inst_1 : CommRing R] [IsDomain R] [inst_3 : Algebra K R]
+                (L : MatrixChart.Frame m e) [inst_4 : Finite (Jets.Col L)] (hL : ChartRing.Valid L n)
+                (z : ChartRing.Ring K L n true →ₐ[K] R),
+                Function.Surjective ⇑z →
+                  ↑⌈(1 - ζ) * Mesh.rankDimension m e n⌉₊ ≤ ringKrullDim R →
+                    have s := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                    have x := ⋯;
+                    ∃ P, (1 - ε) * ↑e ≤ ↑P.card ∧ Mesh.FreePositionsOpen L hL z P s
+HilbertQuarter.Mesh.punctual_hilbert_fat_point {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        ∀ (n : ℕ),
+          H ≤ n →
+            0 < n →
+              ∀ (K F : Type) [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] (L : MatrixChart.Frame m 1)
+                [inst_3 : Finite (Jets.Col L)],
+                ChartRing.Valid L n →
+                  ∀ (x : MatrixChart.Cell L → F)
+                    (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)),
+                    (1 - ζ) * Mesh.rankDimension m 1 n ≤ ↑(Cardinal.toNat (Parameters.count K x)) →
+                      (HilbertScheme.ideals F m)
+                          (PolyModule.kernel (ChartPoints.ops L x) ⋯ (ChartPoints.generators L x)) ≤
+                        PolyModule.maximal F m ^ ⌊(1 - ε) * Mesh.baseRadius m ↑n⌋₊
+HilbertQuarter.Box.kernel_le_power_of_full_jet {F : Type} [Field F] {m e n : ℕ} [NeZero n] (L : MatrixChart.Frame m e)
+  [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F} (hL : ChartRing.Valid L n)
+  (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)) {d : ℕ} (hd : d ≤ n)
+  (hi : Function.Injective ⇑(Box.chartPositionJetAlgebraMap L hx hL Finset.univ hd)) :
+  PolyModule.kernel (ChartPoints.ops L x) ⋯ (ChartPoints.generators L x) ≤ PolyModule.power F m e d
+HilbertQuarter.SmoothJets.smooth_punctual_atlas {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (K : Type) [inst : Field K] (X : AlgebraicGeometry.Scheme) (f : X ⟶ AlgebraicGeometry.Spec ↧K)
+      [AlgebraicGeometry.SmoothOfRelativeDimension r f] (s : AlgebraicGeometry.Spec ↧K ⟶ X),
+      CategoryTheory.CategoryStruct.comp s f = CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧K) →
+        ∀ (e n : ℕ),
+          0 < e →
+            C * e ≤ n →
+              ∀ (M : Type) [inst_2 : AddCommGroup M]
+                [inst_3 : Module (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M]
+                [Module.Finite (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M]
+                [Module.Flat (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M],
+                Module.finrank (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M = e →
+                  (∃ D,
+                      ∀ (A : Type) [inst_6 : CommRing A] [inst_7 : Algebra K A] (i : Overlap.Index (r - 1) e n),
+                        Nonempty ((Overlap.R i K true →ₐ[K] A) ≃ D.chart A i.L)) ∧
+                    ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤
+                        topologicalKrullDim ↥(QuotScheme.scheme K true (r - 1) e n) ∧
+                      topologicalKrullDim ↥(QuotScheme.scheme K true (r - 1) e n) ≤
+                        ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.Box.jet_block_no_surjection.{u_1} {F U : Type} [Field F] [Fintype U] [DecidableEq U] {d : ℕ} {J B : Type}
+  [Fintype J] [DecidableEq J] [DecidableEq B] (block : J → B) (exponent : J → U →₀ ℕ) {M : Type u_1} [AddCommGroup M]
+  [Module HilbertQuarter.Box.R✝ M] (q : (J → MvPolynomial U F) →ₗ[MvPolynomial U F] M) (hq : Function.Surjective ⇑q)
+  (hdegree : ∀ (j : J), Finsupp.degree (exponent j) = d)
+  (hunique : ∀ (j k : J), block j = block k → exponent j = exponent k → j = k)
+  (hrel : ∀ (b : B), q (Box.jetBlockRelation block exponent b) = 0)
+  (f : M →ₗ[MvPolynomial U F] Box.JetAlgebra F U (d + 1)) : ¬Function.Surjective ⇑f
+HilbertQuarter.SmoothJets.smooth_bundle_jet.{u, v} {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec ↧K) (r : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension r f]
+  (s : AlgebraicGeometry.Spec ↧K ⟶ X)
+  (hs : CategoryTheory.CategoryStruct.comp s f = CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧K)) {n : ℕ}
+  (hn : 0 < n) (M : Type v) [AddCommGroup M] [Module (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M]
+  [Module.Finite (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M]
+  [Module.Flat (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M] (e : ℕ)
+  (he : Module.finrank (↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) M = e) :
+  let z := s (IsLocalRing.closedPoint K);
+  let T := SmoothJets.StalkJet X z n;
+  let P := MvPolynomial (Fin r) K ⧸ MvPolynomial.idealOfVars (Fin r) K ^ n;
+  ∃ F, Nonempty (TensorProduct (↑(X.presheaf.stalk z)) T M ≃ₛₗ[↑F.toRingEquiv] Fin e → P)
+HilbertQuarter.SmoothJets.freeQuotientKernelsEquiv.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} {N : Type u_5} [CommRing K] [CommRing R] [CommRing S] [Algebra K R] [Algebra K S]
+  [AddCommGroup M] [AddCommGroup N] [Module R M] [Module S N] [Module K M] [Module K N] [IsScalarTower K R M]
+  [IsScalarTower K S N] (F : R ≃ₐ[K] S) (E : M ≃ₛₗ[↑F.toRingEquiv] N) (q : ℕ) :
+  SmoothJets.FreeQuotientKernels K R M q ≃ SmoothJets.FreeQuotientKernels K S N q
+HilbertQuarter.Mesh.uniform_punctual_rigidity {m : ℕ} (hm : 2 ≤ m) (hMesh : Mesh.StrictScalarMesh m) {ε : ℝ}
+  (hε : 0 < ε) (hε₁ : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H₀,
+        ∀ (e n : ℕ),
+          0 < e →
+            H₀ * e ≤ n →
+              ∀ (hn0 : 0 < n) (K F : Type) [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]
+                (L : MatrixChart.Frame m e) [inst_3 : Finite (Jets.Col L)],
+                ChartRing.Valid L n →
+                  ∀ (x : MatrixChart.Cell L → F)
+                    (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)),
+                    (1 - ζ) * Mesh.rankDimension m e n ≤ ↑(Cardinal.toNat (Parameters.count K x)) →
+                      have s := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                      have x_1 := ⋯;
+                      ∃ P,
+                        (1 - ε) * ↑e ≤ ↑P.card ∧
+                          Function.Injective ⇑(Box.chartPositionJetMap L hx P s) ∧
+                            ∀ (i : Monomial.Var m) (v : ↥(Box.positionTerms P s) → F),
+                              (Box.chartPositionJetMap L hx P s) ((Box.positionAction P s i) v) =
+                                (Box.chartJetAction L x s i) ((Box.chartPositionJetMap L hx P s) v)
+HilbertQuarter.SmoothJets.smooth_stalk_jet.{u} {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec ↧K) (r : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension r f]
+  (s : AlgebraicGeometry.Spec ↧K ⟶ X)
+  (hs : CategoryTheory.CategoryStruct.comp s f = CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧K)) {n : ℕ}
+  (hn : 0 < n) :
+  Nonempty
+    ((↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K))) ⧸
+        IsLocalRing.maximalIdeal ↑(X.presheaf.stalk (s (IsLocalRing.closedPoint K))) ^ n) ≃ₐ[K]
+      MvPolynomial (Fin r) K ⧸ MvPolynomial.idealOfVars (Fin r) K ^ n)
+HilbertQuarter.SmoothJets.smooth_neighborhood_iso.{u} {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec ↧K) (r : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension r f]
+  (s : AlgebraicGeometry.Spec ↧K ⟶ X)
+  (hs : CategoryTheory.CategoryStruct.comp s f = CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧K)) {n : ℕ}
+  (hn : 0 < n) :
+  Nonempty
+    (SmoothJets.neighborhood X (s (IsLocalRing.closedPoint K)) n ≅
+      AlgebraicGeometry.Spec ↧(MvPolynomial (Fin r) K ⧸ MvPolynomial.idealOfVars (Fin r) K ^ n))
+HilbertQuarter.MeshSupport.chart_count_at_support_equiv {K F : Type} [Field K] [Field F] [Algebra K F] [IsAlgClosed F]
+  {m e n : ℕ} {L : MatrixChart.Frame m e} [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F} (hL : ChartRing.Valid L n)
+  (hx : ChartPoints.Normal L n false (ChartPoints.ops L x) (ChartPoints.generators L x))
+  (p : MeshSupport.Point (ChartPoints.ops L x)) (D : ℕ → ℕ)
+  (hpunct : ∀ (v : ℕ), topologicalKrullDim ↥(QuotScheme.scheme K true m e v) ≤ ↑(D v)) {α A C : ℝ} (hα : 1 ≤ α)
+  (hA : 0 ≤ A) (hlocal : ∀ (v : ℕ), ↑(D v) ≤ A * ↑v ^ α + C * ↑v) :
+  have v := Module.finrank F ↥(MeshSupport.block (ChartPoints.ops L x) p);
+  ∃ Q,
+    ∃ (hQ : ChartRing.Valid Q v),
+      have x_1 := ChartRing.colType Q hQ;
+      ∃ y g,
+        ChartPoints.Normal Q v true (ChartPoints.ops Q y) (ChartPoints.generators Q y) ∧
+          (∀ (i : Monomial.Var m) (a : ↥(MeshSupport.block (ChartPoints.ops L x) p)),
+              g ((MeshSupport.restrictBlock (ChartPoints.ops L x) ⋯ p i) a) =
+                (ChartPoints.ops Q y i) (g a) + ↑p i • g a) ∧
+            (∀ (k : Fin e),
+                g (MeshSupport.projected (ChartPoints.ops L x) (ChartPoints.generators L x) ⋯ p k) =
+                  ChartPoints.generators Q y k) ∧
+              ↑(Cardinal.toNat (Parameters.count K x)) ≤
+                ↑(Cardinal.toNat (Parameters.count K y)) + ↑((m + 1) * n) + A * ↑(n - v) ^ α + C * ↑(n - v)
+HilbertQuarter.Mesh.strict_central_estimate {m : ℕ} (hm : 2 ≤ m) : Mesh.StrictCentralEstimate m
+HilbertQuarter.Mesh.strict_scalar_mesh {m : ℕ} (hm : 2 ≤ m) : Mesh.StrictScalarMesh m
+HilbertQuarter.Mesh.CentralReady.central_rigidity_area {U : Type} [Fintype U] {p q e n k j w : ℕ}
+  {u : U ≃ Fin (p + q + 1)} {S O : Finset (Box.Idx U e n)} {pos : Fin e}
+  (T : Mesh.CentralReady u S (Mesh.Staircase.height u O pos) k j w) (μ : ℝ) (hO : Box.Down O) (hm : 0 < p + q)
+  (hfit :
+    ∀ (b : T.PositiveParents μ),
+      T.fit ↑b = fun i => Mesh.slope (fun x => ↑(Mesh.Staircase.height u O pos x)) (k * w) (T.layout.parentOrigin ↑b) i)
+  (hgrid : ∀ (i : Fin (p + q)), T.layout.root i + k ^ j * (k * w) ≤ n) {d : ℕ} (hdiv : d ∣ k * w) {ε R δ γ : ℝ}
+  (hε : 0 < ε) (hR : 0 < R) (hN : R ≤ ↑n) (hδ : 0 ≤ δ) (hγ : 0 ≤ γ) (hγ₁ : γ < 1)
+  (hγsmall : γ ≤ MeshRigidity.rigidityMargin (p + q) ε)
+  (hroot : ∀ (i : Fin (p + q)), ↑(T.layout.root i) ≤ MeshRigidity.rigidityMargin (p + q) ε * R)
+  (hsmall : ↑(k * w) ≤ MeshRigidity.rigidityMargin (p + q) ε * R)
+  (hwidth : ∀ (b : T.PositiveParents μ) (i : Fin (p + q)), ↑(k * w) ≤ δ * (↑(T.layout.parentOrigin (↑b) i) + 1))
+  (hlower : ∀ (b : T.PositiveParents μ) (i : Fin (p + q)), 1 - γ ≤ T.fit (↑b) i)
+  (hVolume : (1 + δ) / (1 - γ) * ↑(Box.size O pos) ≤ R ^ (p + q + 1) / ↑(p + q + 1).factorial) {a : Box.Idx U e n}
+  (hpos : a.1 = pos) (ha : a ∉ O) (hmissing : ↑(∑ i, Mesh.exponents a i) ≤ (1 - ε) * R) :
+  ↑d * ↑(Fintype.card (Mesh.Core (p + q) (fun x => k * w) d)) ≤
+    (1 - MeshRigidity.rigidityLoss (p + q) ε) * MeshOptimize.simplexArea (p + q) R
+HilbertQuarter.MeshRigidity.AlignedCubes.area_deficit.{u_1, u_2} {ι : Type u_1} {I : Type u_2} [Fintype ι] [Fintype I]
+  {P N : ℕ} (A : MeshRigidity.AlignedCubes ι I P N) (i : ι) (a : Mesh.Point ι) (h : ℕ) {R ε τ : ℝ} (hP : 0 < P)
+  (hR : 0 < R) (hN : R ≤ ↑N) (hε : 0 < ε)
+  (hroot : ∀ (i : ι), ↑(A.root i) ≤ MeshRigidity.rigidityMargin (Fintype.card ι) ε * R)
+  (hsmall : ↑P ≤ MeshRigidity.rigidityMargin (Fintype.card ι) ε * R) (hmissing : ↑(∑ j, a j) + ↑h ≤ (1 - ε) * R)
+  (g : Mesh.Point ι → ℝ) (hg : Antitone g) (hg₀ : ∀ (x : Mesh.Point ι), 0 ≤ g x)
+  (hcap : ∀ (x : Mesh.Point ι), a ≤ x → g x ≤ ↑h) (hτ : 0 ≤ τ)
+  (hτsmall : τ ≤ MeshRigidity.rigidityMargin (Fintype.card ι) ε)
+  (hslope : ∀ (b : I), 1 - τ ≤ Mesh.slope g P (A.origin b) i)
+  (hMoment :
+    ∑ x ∈ A.sites, MeshRigidity.degree x ≤
+      ↑(Fintype.card ι) * (R ^ (Fintype.card ι + 1) / ↑(Fintype.card ι + 1).factorial)) :
+  ↑A.sites.card ≤ (1 - MeshRigidity.rigidityLoss (Fintype.card ι) ε) * MeshOptimize.simplexArea (Fintype.card ι) R
+HilbertQuarter.Box.chartJetRank {F : Type} [Field F] {m e n : ℕ} [NeZero n] (L : MatrixChart.Frame m e)
+  [Finite (Jets.Col L)] (hL : ChartRing.Valid L n) {x : MatrixChart.Cell L → F}
+  (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)) (d : ℕ) :
+  Box.jetRank (Box.kernelAt L hx) d = Module.finrank F (Box.ChartJet L x d)
+HilbertQuarter.Box.chartTail_eq_power {F : Type} [Field F] {m e n : ℕ} (L : MatrixChart.Frame m e) [Finite (Jets.Col L)]
+  {x : MatrixChart.Cell L → F} (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x))
+  (d : ℕ) :
+  Box.chartTail L x d =
+    Submodule.map (PolyModule.read (ChartPoints.ops L x) ⋯ (ChartPoints.generators L x))
+      (Submodule.restrictScalars F (PolyModule.power F m e d))
+HilbertQuarter.Mesh.chart_jet_defect_from_mesh {K F : Type} [Field K] [Field F] [Algebra K F] {m e n : ℕ} [NeZero n]
+  {D : ℕ} [NeZero D] {L : MatrixChart.Frame m e} [Finite (Jets.Col L)] (hL : ChartRing.Valid L n)
+  {x : MatrixChart.Cell L → F} (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x))
+  (hm : 0 < m) (he : 0 < e) (t : ℕ) {η δ τ overhead totalError : ℝ} (hη : 0 < η) (hη₁ : η < 1) (hδ : 0 < δ) (hτ : τ ≤ 1)
+  (hNear : overhead + (1 - τ) ^ 2 * Mesh.rankDimension m e n ≤ ↑(Cardinal.toNat (Parameters.count K x)))
+  (hLocal :
+    ∀ (E : Type) [inst : Field E] [Infinite E] [Algebra K E] (O : Finset (Box.Idx (Monomial.Var m) e n)),
+      Box.Down O →
+        Box.Borel E (Box.order m) O →
+          O.card = n → ↑(Box.bill D O) ≤ overhead ∧ Mesh.JetMeshCertificate m e n D t O η δ totalError) :
+  have C := Mesh.baseArea m (↑n / ↑e) / 2;
+  have defect := e * (Box.jetExponents (Monomial.Var m) n t).card - Module.finrank F (Box.ChartJet L x t);
+  Mesh.positionGap m η δ * C * ↑defect ≤ (τ * ↑e * C + totalError) * ↑(Box.jetExponents (Monomial.Var m) n t).card
+HilbertQuarter.QuotScheme.affine_dimension_bounds {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (p : Bool),
+            ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤ topologicalKrullDim ↥(QuotScheme.scheme K p (r - 1) e n) ∧
+              topologicalKrullDim ↥(QuotScheme.scheme K p (r - 1) e n) ≤ ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.HilbertScheme.affine_dimension_bounds {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (n : ℕ),
+      C ≤ n →
+        ∀ (K : Type) [inst : Field K] (p : Bool),
+          ↑⌈(1 - ε) * Mesh.affineLeadingDimension r 1 n⌉₊ ≤ topologicalKrullDim ↥(HilbertScheme.scheme K p (r - 1) n) ∧
+            topologicalKrullDim ↥(HilbertScheme.scheme K p (r - 1) n) ≤ ↑⌊(1 + ε) * Mesh.affineLeadingDimension r 1 n⌋₊
+HilbertQuarter.Mesh.affineLeadingDimension_eq {r e n : ℕ} (hr : 0 < r) (he : 0 < e) :
+  Mesh.affineLeadingDimension r e n = Mesh.rankDimension (r - 1) e n
+HilbertQuarter.Mesh.affineLeadingDimension_rank_one {r n : ℕ} (hr : 0 < r) :
+  Mesh.affineLeadingDimension r 1 n = ↑r.factorial ^ (2 - 2 / ↑r) / (4 * ↑(r - 1).factorial ^ 2) * ↑n ^ (2 - 2 / ↑r)
+HilbertQuarter.Mesh.central_estimate {m : ℕ} (hm : 2 ≤ m) : Mesh.CentralEstimate m
+HilbertQuarter.Mesh.scalar_mesh {m : ℕ} (hm : 2 ≤ m) : Mesh.ScalarMesh m
+HilbertQuarter.QuotScheme.affine_upper {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (p : Bool),
+            topologicalKrullDim ↥(QuotScheme.scheme K p m e n) ≤ ↑⌊(1 + ε) * Mesh.rankDimension m e n⌋₊
+HilbertQuarter.Mesh.CentralReady.central_instance {U K : Type} [Fintype U] [DecidableEq U] [Field K] {p q e n k j w : ℕ}
+  {u : U ≃ Fin (p + (q + 1) + 1)} {S O : Finset (Box.Idx U e n)} {pos : Fin e}
+  (T : Mesh.CentralReady u S (Mesh.Staircase.height u O pos) k j w) {μ M ε η : ℝ}
+  (A : Mesh.CentralPositiveScales (p + (q + 1)) μ M ε η) (hO : Box.Down O) (hBorel : Box.Borel K u O)
+  (hpos : T.layout.position = pos) (hp : q + 1 ≤ p) (hq : p ≤ q + 2) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (hM : 1 ≤ M)
+  (hε : 0 ≤ ε) (hε₁ : ε < 1) (hbound : T.bound ≤ M) (hP : A.P₀ ≤ k * w) (hw : ↑w ≤ ↑(k * w) / ↑A.K₀) (herr₀ : 0 ≤ T.err)
+  (herr : T.err ≤ A.κ * ↑(k * w)) (hradius : ↑T.radius ≤ A.κ * ↑(k * w))
+  (hgrid : ∀ (i : Fin (p + (q + 1))), T.layout.root i + k ^ j * (k * w) ≤ n)
+  (hcap :
+    ∀ (l : T.PositiveParents μ),
+      (Mesh.Staircase.height u O pos fun i => T.layout.parentOrigin (↑l) i + k * w / 2) + k * w / 8 < n)
+  (hmean :
+    ∀ (l : T.PositiveParents μ),
+      T.fit ↑l = fun i => Mesh.slope (fun x => ↑(Mesh.Staircase.height u O pos x)) (k * w) (T.layout.parentOrigin ↑l) i)
+  (hdiv : Mesh.CentralReady.denominator A.s ∣ k * w) {δ Rvolume : ℝ} (hδ : 0 ≤ δ) (hRvolume : 0 < Rvolume)
+  (hwidth : ∀ (l : T.PositiveParents μ) (i : Fin (p + (q + 1))), ↑(k * w) ≤ δ * (↑(T.layout.parentOrigin (↑l) i) + 1))
+  (hVolume : (1 + δ) / (1 - ε) * ↑(Box.size O pos) ≤ Rvolume ^ (p + (q + 1) + 1) / ↑(p + (q + 1) + 1).factorial)
+  (Rflat : ℕ) (hRflat : T.stripRadius μ + T.err + ↑(p + (q + 1)) * (↑(k * w) * μ) ≤ ↑Rflat)
+  (hthin : 2 * Rflat + 1 ≤ k * w) {Hbad β : ℝ}
+  (hHbad :
+    ∀ (x y : Mesh.Point (Fin (p + (q + 1)))),
+      T.badBase ≤ x → T.badBase ≤ y → ↑(Mesh.Staircase.height u O pos x) - ↑(Mesh.Staircase.height u O pos y) ≤ Hbad)
+  (hβ : ↑T.badGrid.card ≤ (↑k ^ (j + 1)) ^ (p + (q + 1)) * β) :
+  ∃ D,
+    have m := p + (q + 1);
+    have d := Mesh.CentralReady.denominator A.s;
+    have N := Mesh.CentralReady.numeratorCap A.s M ε;
+    have C := ↑(Fintype.card (Mesh.Core m (fun x => k * w) d));
+    have H := MeshOptimize.simplexArea m Rvolume;
+    have F := ↑(Mesh.positiveFee d N);
+    have ρ := (1 + η) ^ m - 1;
+    have spill := √(↑d * ↑N * (ρ * C) ^ 2 + 2 * F * (ρ * C));
+    have flat := Mesh.centralFactor m * (↑k ^ (j + 1) * ↑w) ^ m * (↑(2 * Rflat + 1) / ↑(k * w));
+    have bad :=
+      Mesh.centralFactor m * (↑k ^ (j + 1) * ↑w) ^ m * √β *
+        √(β * (1 + (2 * ↑T.radius + 1) / ↑w) + ↑m * (3 * Hbad / ↑k ^ (j + 1)) / ↑w);
+    C ≤ H / ↑d ∧
+      Mesh.mass D.slopes D.side Finset.univ ≤ √(2 * (H ^ 2 / 4 + (↑d * ↑N + F) * C)) + spill + flat + bad ∧
+        (∀ (ζ : ℝ),
+            0 < ζ →
+              ζ ≤ 1 / 2 →
+                ↑d * C ≤ (1 - ζ) * H →
+                  ↑d * ↑N * C ≤ ζ ^ 2 / (4 * ↑(m + 1)) * H ^ 2 / 4 →
+                    Mesh.mass D.slopes D.side Finset.univ <
+                      √(2 * ((1 - ζ ^ 2 / (4 * ↑(m + 1))) ^ 2 * H ^ 2 / 4 + F * C)) + spill + flat + bad) ∧
+          ∀ (l : T.PositiveParents μ) (i : Fin (p + (q + 1))), 1 - ε ≤ T.fit (↑l) i
+HilbertQuarter.Mesh.central_knobs (m T K₀ : ℕ) {M B β κ δ : ℝ} (hB : 0 < B) (hβ : 0 < β) (hκ : 0 < κ) (hδ : 0 < δ)
+  (hMB : M / B ≤ β / 3) : Nonempty (Mesh.CentralKnobs m T K₀ M B β κ δ)
+HilbertQuarter.Mesh.root_parent_fraction (b T ℓ A j : ℕ) (hb : T + 1 ≤ b) (hj : j ≤ A) (h : ℓ * A ≤ b + T) :
+  ↑(Mesh.width A (2 ^ ℓ) (2 ^ (b + T - ℓ * A)) j) / (↑(Mesh.rootOrigin b T) + 1) = 2 ^ (2 * T + 1) / 2 ^ (ℓ * j)
+HilbertQuarter.MeshSupport.chart_concentration {K F : Type} [Field K] [Field F] [Algebra K F] {m e n : ℕ}
+  {L : MatrixChart.Frame m e} [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F} (hL : ChartRing.Valid L n)
+  (hx : ChartPoints.Normal L n false (ChartPoints.ops L x) (ChartPoints.generators L x)) (D : ℕ → ℕ)
+  (hpunct : ∀ (v : ℕ), topologicalKrullDim ↥(QuotScheme.scheme K true m e v) ≤ ↑(D v)) {α A C ε : ℝ} (hα : 1 ≤ α)
+  (hA : 0 ≤ A) (hlocal : ∀ (v : ℕ), ↑(D v) ≤ A * ↑v ^ α + C * ↑v)
+  (hnear : A * ↑n * ((1 - ε) * ↑n) ^ (α - 1) + (C + ↑(m + 1)) * ↑n < ↑(Cardinal.toNat (Parameters.count K x))) :
+  ∃ G x_1,
+    ∃ (_ : IsAlgClosed G),
+      ∃ x_3 z p,
+        ChartPoints.Normal L n false (ChartPoints.ops L z) (ChartPoints.generators L z) ∧
+          Parameters.count K z = Parameters.count K x ∧
+            (1 - ε) * ↑n < ↑(Module.finrank G ↥(MeshSupport.block (ChartPoints.ops L z) p))
+HilbertQuarter.MeshSupport.chart_count_at_support {K F : Type} [Field K] [Field F] [Algebra K F] [IsAlgClosed F]
+  {m e n : ℕ} {L : MatrixChart.Frame m e} [Finite (Jets.Col L)] {x : MatrixChart.Cell L → F} (hL : ChartRing.Valid L n)
+  (hx : ChartPoints.Normal L n false (ChartPoints.ops L x) (ChartPoints.generators L x))
+  (p : MeshSupport.Point (ChartPoints.ops L x)) (D : ℕ → ℕ)
+  (hpunct : ∀ (v : ℕ), topologicalKrullDim ↥(QuotScheme.scheme K true m e v) ≤ ↑(D v)) {α A C : ℝ} (hα : 1 ≤ α)
+  (hA : 0 ≤ A) (hlocal : ∀ (v : ℕ), ↑(D v) ≤ A * ↑v ^ α + C * ↑v) :
+  have v := Module.finrank F ↥(MeshSupport.block (ChartPoints.ops L x) p);
+  ∃ Q,
+    ∃ (hQ : ChartRing.Valid Q v),
+      have x_1 := ChartRing.colType Q hQ;
+      ∃ y,
+        ChartPoints.Normal Q v true (ChartPoints.ops Q y) (ChartPoints.generators Q y) ∧
+          ↑(Cardinal.toNat (Parameters.count K x)) ≤
+            ↑(Cardinal.toNat (Parameters.count K y)) + ↑((m + 1) * n) + A * ↑(n - v) ^ α + C * ↑(n - v)
+HilbertQuarter.Mesh.CentralReady.joint_positive_ready {U : Type} [Fintype U] {p q e n k j w : ℕ}
+  {u : U ≃ Fin (p + (q + 1) + 1)} {S O : Finset (Box.Idx U e n)} {pos : Fin e}
+  (T : Mesh.CentralReady u S (Mesh.Staircase.height u O pos) k j w) {μ M ε η : ℝ} {s : ℕ} (hO : Box.Down O)
+  (hpos : T.layout.position = pos) (hM : 1 ≤ M) (hε : 0 ≤ ε) (hε₁ : ε < 1)
+  (hmean :
+    ∀ (l : T.PositiveParents μ),
+      T.fit ↑l = fun i => Mesh.slope (fun x => ↑(Mesh.Staircase.height u O pos x)) (k * w) (T.layout.parentOrigin ↑l) i)
+  (hgrid : ∀ (i : Fin (p + (q + 1))), T.layout.root i + k ^ j * (k * w) ≤ n)
+  (hdiv : Mesh.CentralReady.denominator s ∣ k * w) (hp : q + 1 ≤ p) (hq : p ≤ q + 2)
+  (P : (l : T.PositiveParents μ) → T.PositiveData (↑l) s M ε η) {δ R : ℝ} (hδ : 0 ≤ δ) (hR : 0 < R)
+  (hwidth : ∀ (l : T.PositiveParents μ) (i : Fin (p + (q + 1))), ↑(k * w) ≤ δ * (↑(T.layout.parentOrigin (↑l) i) + 1))
+  (hVolume : (1 + δ) / (1 - ε) * ↑(Box.size O pos) ≤ R ^ (p + (q + 1) + 1) / ↑(p + (q + 1) + 1).factorial) :
+  ∃ positiveData,
+    have d := Mesh.CentralReady.denominator s;
+    have N := Mesh.CentralReady.numeratorCap s M ε;
+    have C := ↑(Fintype.card (Mesh.Core (p + (q + 1)) (fun x => k * w) d));
+    have H := MeshOptimize.simplexArea (p + (q + 1)) R;
+    have F := ↑(Mesh.positiveFee d N);
+    have ρ := (1 + η) ^ (p + (q + 1)) - 1;
+    have spill := √(↑d * ↑N * (ρ * C) ^ 2 + 2 * F * (ρ * C));
+    ↑d * C ≤ H ∧
+      T.positivePlanMass positiveData ≤ √(2 * (H ^ 2 / 4 + (↑d * ↑N + F) * C)) + spill ∧
+        ∀ (ζ : ℝ),
+          0 < ζ →
+            ζ ≤ 1 / 2 →
+              ↑d * C ≤ (1 - ζ) * H →
+                ↑d * ↑N * C ≤ ζ ^ 2 / (4 * ↑(p + (q + 1) + 1)) * H ^ 2 / 4 →
+                  T.positivePlanMass positiveData <
+                    √(2 * ((1 - ζ ^ 2 / (4 * ↑(p + (q + 1) + 1))) ^ 2 * H ^ 2 / 4 + F * C)) + spill
+HilbertQuarter.Mesh.sqrt_spill {H C d F M M₀ ρ γ : ℝ} (hH : 0 ≤ H) (hC : 0 ≤ C) (hd : 0 < d) (hF : 0 ≤ F) (hM : 0 ≤ M)
+  (hM₀ : 1 ≤ M₀) (hMd : M ≤ d * M₀) (hcore : d * C ≤ H) (hρ : 0 ≤ ρ) (hγ : 0 < γ) (hsmall : ρ ≤ γ / (M₀ + 1))
+  (hfee : F / d ≤ γ ^ 2 * H / 2) (hρone : ρ ≤ 1) : √(d * M * (ρ * C) ^ 2 + 2 * F * (ρ * C)) ≤ 2 * γ * H
+HilbertQuarter.Mesh.area_eventually {m : ℕ} (hm : 1 ≤ m) (Q : ℝ) : ∃ H, ∀ h ≥ H, Q ≤ Mesh.baseArea m ↑h
+HilbertQuarter.Mesh.central_to_scalar {m : ℕ} (hm : 2 ≤ m) (hC : Mesh.CentralEstimate m) : Mesh.ScalarMesh m
+HilbertQuarter.Mesh.uniform_upper {m : ℕ} (hm : 2 ≤ m) (hmsh : Mesh.ScalarMesh m) {ε : ℝ} (heps : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (p : Bool),
+            topologicalKrullDim ↥(QuotScheme.scheme K p m e n) ≤ ↑⌊(1 + ε) * Mesh.rankDimension m e n⌋₊
+HilbertQuarter.Mesh.root_select {U : Type} [Fintype U] [DecidableEq U] {m : ℕ} (u : U ≃ Fin (m + 1)) (D T ℓ j₀ J r : ℕ)
+  [NeZero D] (hr : 0 < r) (hk : 5 ≤ 2 ^ ℓ) (hJ : 0 < J) {B η : ℝ} (hB : 0 < B) (hη : 0 < η) :
+  ∃ b₀,
+    ∀ b ≥ b₀,
+      ∀ {e' n' : ℕ} {O : Finset (Box.Idx U e' n')},
+        Box.Down O →
+          ∀ (pos : Fin e'),
+            Box.size O pos ≤ (2 * 2 ^ b) ^ (m + 1) →
+              have k := 2 ^ ℓ;
+              have A := j₀ + J;
+              have L := Mesh.lastWidth b T ℓ A;
+              have G := Mesh.Staircase.height u O pos;
+              have s := Mesh.inside (Mesh.Fib (Box.band O (Box.grid D O)) pos) b T;
+              have M := ↑m * ↑(Mesh.rootHeightFactor m T);
+              ∃ j,
+                j₀ ≤ j ∧
+                  j < A ∧
+                    ∃ C,
+                      (C.layout.root = fun x => Mesh.rootOrigin b T) ∧
+                        C.layout.position = pos ∧
+                          C.radius ≤ 2 ^ (b - (T + 2)) ∧
+                            r * C.radius ≤ L ∧
+                              C.bound = B ∧
+                                (∀ (p : Mesh.Parent m k j),
+                                    C.good p →
+                                      C.fit p =
+                                        Mesh.cubeSlopes A k L (fun x => Mesh.rootOrigin b T) (fun y => ↑(G y)) j p) ∧
+                                  C.err =
+                                      ↑m *
+                                        (↑k * ↑(Mesh.width A k L (j + 1)) * η +
+                                          ↑(Mesh.width A k L (j + 1)) * (3 * B + η)) ∧
+                                    (Mesh.discardedFraction fun p => ¬C.good p) ≤
+                                      M / B + ↑k ^ m / Mesh.detection B η * (M / ↑J)
+HilbertQuarter.Mesh.CentralReady.central_data {U : Type} [Fintype U] [DecidableEq U] {m e n k j w : ℕ}
+  {s : Finset (Box.Idx U e n)} {u : U ≃ Fin (m + 1)} {g : Mesh.Point (Fin m) → ℕ} (T : Mesh.CentralReady u s g k j w)
+  (hm : 2 ≤ m) (μ : ℝ) (R : ℕ) (hR : T.stripRadius μ + T.err + ↑m * (↑(k * w) * μ) ≤ ↑R) (hthin : 2 * R + 1 ≤ k * w)
+  {H β : ℝ} (hH : ∀ (x y : Mesh.Point (Fin m)), T.badBase ≤ x → T.badBase ≤ y → ↑(g x) - ↑(g y) ≤ H)
+  (hβ : ↑T.badGrid.card ≤ (↑k ^ (j + 1)) ^ m * β) (F : (p : T.PositiveParents μ) → T.cells.LabelData (↑p, none)) :
+  ∃ A,
+    Mesh.mass A.slopes A.side Finset.univ ≤
+      T.positivePlanMass F + Mesh.centralFactor m * (↑k ^ (j + 1) * ↑w) ^ m * (↑(2 * R + 1) / ↑(k * w)) +
+        Mesh.centralFactor m * (↑k ^ (j + 1) * ↑w) ^ m * √β *
+          √(β * (1 + (2 * ↑T.radius + 1) / ↑w) + ↑m * (3 * H / ↑k ^ (j + 1)) / ↑w)
+HilbertQuarter.Mesh.CentralReady.joint_positive {U : Type} [Fintype U] {e n k j w : ℕ} {s : Finset (Box.Idx U e n)}
+  {p q : ℕ} {u : U ≃ Fin (p + (q + 1) + 1)} {g : Mesh.Point (Fin (p + (q + 1))) → ℕ} (T : Mesh.CentralReady u s g k j w)
+  (μ : ℝ) (O : Finset (Box.Idx U e n)) (hO : Box.Down O) (hheight : g = Mesh.Staircase.height u O T.layout.position)
+  (hfit :
+    ∀ (b : T.PositiveParents μ), T.fit ↑b = fun i => Mesh.slope (fun x => ↑(g x)) (k * w) (T.layout.parentOrigin ↑b) i)
+  (hgrid : ∀ (i : Fin (p + (q + 1))), T.layout.root i + k ^ j * (k * w) ≤ n) {d M : ℕ} (hd : 0 < d) (hMd : d ≤ M)
+  (hdiv : d ∣ k * w) (E : T.PositiveParents μ → ℕ) (a b : T.PositiveParents μ → Branch.Slope) (hp : q + 1 ≤ p)
+  (hq : p ≤ q + 2) (hden : ∀ (l : T.PositiveParents μ), (a l).d = d ∧ (b l).d = d)
+  (hmin : ∀ (l : T.PositiveParents μ), d ≤ (a l).a ∧ d ≤ (b l).a)
+  (hmax : ∀ (l : T.PositiveParents μ), (a l).a ≤ M ∧ (b l).a ≤ M) {δ η κ R : ℝ} (hδ : 0 ≤ δ) (hη : 0 ≤ η) (hη₁ : η < 1)
+  (hR : 0 < R)
+  (hwidth : ∀ (l : T.PositiveParents μ) (i : Fin (p + (q + 1))), ↑(k * w) ≤ δ * (↑(T.layout.parentOrigin (↑l) i) + 1))
+  (ha : ∀ (l : T.PositiveParents μ) (i : Fin p), ↑(a l).a / ↑d ≤ T.fit (↑l) (Fin.castAdd (q + 1) i) + η)
+  (hb : ∀ (l : T.PositiveParents μ) (i : Fin (q + 1)), ↑(b l).a / ↑d ≤ T.fit (↑l) (Fin.natAdd p i) + η)
+  (hE : ∀ (l : T.PositiveParents μ), (↑(E l) + ↑d) / ↑(k * w) ≤ κ)
+  (hVolume : (1 + δ) / (1 - η) * ↑(Box.size O T.layout.position) ≤ R ^ (p + (q + 1) + 1) / ↑(p + (q + 1) + 1).factorial)
+  (hLabel :
+    ∀ (l : T.PositiveParents μ) (side : Fin (Mesh.positiveCopies (p + (q + 1)) (k * w) (E l) d) → Bool),
+      ∃ D key,
+        (∀ (i : Fin (Mesh.positiveCopies (p + (q + 1)) (k * w) (E l) d)),
+            D.slopes (key i) = if side i = true then a l else b l) ∧
+          ∀ (i : Fin (Mesh.positiveCopies (p + (q + 1)) (k * w) (E l) d)), D.side (key i) = side i) :
+  ∃ positiveData,
+    have C := ↑(Fintype.card (Mesh.Core (p + (q + 1)) (fun x => k * w) d));
+    have H := MeshOptimize.simplexArea (p + (q + 1)) R;
+    have F := ↑(Mesh.positiveFee d M);
+    have ρ := (1 + κ) ^ (p + (q + 1)) - 1;
+    have spill := √(↑d * ↑M * (ρ * C) ^ 2 + 2 * F * (ρ * C));
+    ↑d * C ≤ H ∧
+      T.positivePlanMass positiveData ≤ √(2 * (H ^ 2 / 4 + (↑d * ↑M + F) * C)) + spill ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ε ≤ 1 / 2 →
+              ↑d * C ≤ (1 - ε) * H →
+                ↑d * ↑M * C ≤ ε ^ 2 / (4 * ↑(p + (q + 1) + 1)) * H ^ 2 / 4 →
+                  T.positivePlanMass positiveData <
+                    √(2 * ((1 - ε ^ 2 / (4 * ↑(p + (q + 1) + 1))) ^ 2 * H ^ 2 / 4 + F * C)) + spill
 HilbertQuarter.Mesh.point_charge {p q N : ℕ} (u : MeshCharge.Grid p q N) (a b : ℕ) (d : ℝ) (v : Fin p ⊕ Fin q → ℝ)
   {err : ℝ} (ha : ∀ (i : Fin p), ↑a / d ≤ v (Sum.inl i) + err) (hb : ∀ (i : Fin q), ↑b / d ≤ v (Sum.inr i) + err) :
   (MeshCharge.X u * ↑a + MeshCharge.Y u * ↑b) / d ≤ ∑ i, (↑↑(u i) + 1) * (v i + err)
@@ -276,15 +1328,15 @@ HilbertQuarter.Mesh.exterior_exponent {U : Type} [Fintype U] [DecidableEq U] {x 
 HilbertQuarter.Mesh.exterior_series {U : Type} [Fintype U] [DecidableEq U] {t : ℝ} (ht : 0 ≤ t) (ht' : t < 1)
   (b L T : ℕ) (s : Finset (U → Fin L)) (hs : ∀ j ∈ s, ∃ i, T ≤ Mesh.displacement b ↑(j i)) :
   ∑ j ∈ s, (t * t) ^ ∑ i, Mesh.displacement b ↑(j i) ≤ t ^ T * (2 * (1 - t)⁻¹) ^ Fintype.card U
-HilbertQuarter.Mesh.Staircase.band_near {U : Type} [Fintype U] [DecidableEq U] {m e n : ℕ} (u : U ≃ Fin (m + 1)) (D : ℕ)
+HilbertQuarter.Mesh.Staircase.band_near {U : Type} [Fintype U] [DecidableEq U] {m : ℕ} (u : U ≃ Fin (m + 1)) (D : ℕ)
   [NeZero D] (C L : ℕ) :
   ∃ N₀,
     ∀ N ≥ N₀,
       ∃ R,
         L * R ≤ N ∧
-          ∀ {O : Finset (Box.Idx U e n)},
+          ∀ {e' n' : ℕ} {O : Finset (Box.Idx U e' n')},
             Box.Down O →
-              ∀ {b : Box.Idx U e n},
+              ∀ {b : Box.Idx U e' n'},
                 b ∈ Box.band O (Box.grid D O) →
                   (∀ (l : U), ↑(b.2 l) ≤ C * N) →
                     Mesh.Staircase.last u b <
@@ -780,6 +1832,100 @@ HilbertQuarter.ChartRing.quotient_iff {m e n : ℕ} {K : Type} [Field K] (L : Ma
   (h : ChartRing.Valid L n) (p : Bool) (d : ℕ) :
   Dimension.chain (Congruence.opens L p) d ↔ ↑d ≤ ringKrullDim (ChartRing.Ring K L n p)
 'HilbertQuarter.KrullChart.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.smooth_projective_finite_support_sheaf_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.exists_common_principal_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.jetCoordinates_map_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_affine_point_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.smooth_projective_finite_support_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.smooth_affine_bundle_model_at_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.kernelInBundleBasis_reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupport_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.supportedKernel_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.immersion_proj_finite_points_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.affine_support_exact_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.smooth_presented_dimension_bounds_nontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.SmoothJets.exists_principal_bundle_frame_at_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.smooth_covered_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.smooth_presented_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.smooth_presented_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.oneBlock_polynomial_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.standard_smooth_presented_dimension_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.Mesh.oneBlock_obstructed_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.awayPointedJetEquiv_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smoothAffine_local_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.standard_smooth_covered_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.presentedBasisChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.standard_smooth_presented_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.presentedRepresents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.presentedTensorPoints_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.presentedBaseChange_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.chart_profile_distance_by_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.presentedFieldPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.ClosedConditions.cutPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.affine_quotientSupportDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.glueSupport_coefficient_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.pointedJetEquiv_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshSupport.uniform_moving_primary_jet_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.SplitSpecialization.primaryPositionJetAlgebraMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.SmoothJets.affine_support_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshSupport.uniform_moving_primary_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.intrinsic_free_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.defect_of_free_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_dimension_bounds_from_support_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_support_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.Coordinates.fieldEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.standardSmooth_relativeJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.glueSupport_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.blockTopQuotient_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.blockPadding_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshSupport.uniform_moving_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.punctual_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.uniform_punctual_integral_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.punctual_hilbert_fat_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.kernel_le_power_of_full_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_punctual_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.jet_block_no_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_bundle_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.freeQuotientKernelsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.uniform_punctual_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_stalk_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_neighborhood_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshSupport.chart_count_at_support_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.strict_central_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.strict_scalar_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.CentralReady.central_rigidity_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshRigidity.AlignedCubes.area_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.chartJetRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.chartTail_eq_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.chart_jet_defect_from_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.affine_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.HilbertScheme.affine_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.affineLeadingDimension_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.affineLeadingDimension_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.central_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.scalar_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.affine_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.CentralReady.central_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.central_knobs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshSupport.chart_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshSupport.chart_count_at_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.CentralReady.joint_positive_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.central_to_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.root_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.CentralReady.central_data' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Box.ground_jet_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.QuotScheme.charged_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Mesh.small_plan' depends on axioms: [propext, Classical.choice, Quot.sound]

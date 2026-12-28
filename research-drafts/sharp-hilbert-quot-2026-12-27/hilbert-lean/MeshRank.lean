@@ -107,4 +107,66 @@ theorem grid_record_bound {U : Type} [Fintype U] [DecidableEq U]
   exact ((pow_le_pow_iff_left₀ (by positivity) (by positivity) (by decide)).mp hc).trans
     (scale_power hm he hn)
 
+
+theorem third_root {H : ℝ} {Q : ℕ} (h : (Q : ℝ)^3 ≤ H) :
+    (Q : ℝ) ≤ H^((1:ℝ)/3) := by
+  have h0 : 0 ≤ (Q : ℝ)^3 := by positivity
+  have he := Real.rpow_le_rpow h0 h (by norm_num : (0:ℝ) ≤ 1/3)
+  rw [← Real.rpow_natCast_mul (Nat.cast_nonneg _),
+    show ((3:ℕ):ℝ)*(1/3:ℝ) = 1 by norm_num,Real.rpow_one] at he
+  exact he
+
+theorem area_absorbs {m e n Q : ℕ} (hm : 2 ≤ m) (he : 0 < e)
+    (hQ : 1 ≤ Q) (hn : Q^3*e ≤ n) :
+    (Q : ℝ) ≤ (fac m : ℝ)*baseArea m ((n : ℝ)/e) := by
+  have he' : (0:ℝ) < e := by exact_mod_cast he
+  let H := (n : ℝ)/e
+  have hH : (Q:ℝ)^3 ≤ H := by
+    apply (le_div_iff₀ he').mpr
+    exact_mod_cast hn
+  have h1 : (1:ℝ) ≤ H := (one_le_pow₀ (Nat.cast_le.mpr hQ)).trans hH
+  have hα : ((1:ℝ)/3) ≤ exponent m := by have := exponent_lower hm; linarith
+  have heq : (fac m : ℝ)*baseArea m H = ((fac (m+1) : ℝ)*H)^exponent m := by
+    unfold baseArea
+    rw [mul_div_cancel₀ _ (Nat.cast_pos.mpr (fac_pos m)).ne']
+  rw [heq]
+  apply (third_root hH).trans
+  apply (Real.rpow_le_rpow_of_exponent_le h1 hα).trans
+  exact Real.rpow_le_rpow (zero_le_one.trans h1) (le_mul_of_one_le_left (zero_le_one.trans h1)
+    (by exact_mod_cast fac_pos (m+1))) (exponent_nonneg m)
+
+
+theorem moving_absorbs {m e n Q : ℕ} (hm : 2 ≤ m) (he : 0 < e)
+    (hQ : 1 ≤ Q) (hn : Q^3*e ≤ n) {ε : ℝ} (heps : 0 < ε)
+    (hbig : (m+1:ℝ)*(4*(fac m : ℝ)^2) ≤ ε*Q) :
+    (m+1:ℝ)*n ≤ ε*rankDimension m e n := by
+  have he' : (0:ℝ) < e := by exact_mod_cast he
+  have he1 : (1:ℝ) ≤ e := by exact_mod_cast he
+  let H := (n : ℝ)/e
+  have hH : (Q:ℝ)^3 ≤ H := by
+    apply (le_div_iff₀ he').mpr
+    exact_mod_cast hn
+  have h1 : (1:ℝ) ≤ H := (one_le_pow₀ (Nat.cast_le.mpr hQ)).trans hH
+  have heN : e ≤ n := by exact_mod_cast (one_le_div he').mp h1
+  have hp : 0 < (4*(fac m : ℝ)^2) := by
+    have : (0:ℝ) < fac m := Nat.cast_pos.mpr (fac_pos m)
+    positivity
+  have hR : (n:ℝ)*Q ≤ (e:ℝ)^2*H^((4:ℝ)/3) := by
+    rw [show (4:ℝ)/3 = 1+1/3 by norm_num,Real.rpow_add (zero_lt_one.trans_le h1),Real.rpow_one]
+    have ht : (n:ℝ) = (e:ℝ)*H := by dsimp [H]; field_simp
+    calc
+      _ ≤ (n:ℝ)*H^((1:ℝ)/3) := mul_le_mul_of_nonneg_left (third_root hH) (Nat.cast_nonneg _)
+      _ = (e:ℝ)*(H*H^((1:ℝ)/3)) := by rw [ht,mul_assoc]
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_self_pow₀ he1 (by decide)) (by positivity)
+  have hBudget := (hR.trans (scale_power hm he heN))
+  have hmul := mul_le_mul_of_nonneg_right hbig (Nat.cast_nonneg (α := ℝ) n)
+  have hmul' := mul_le_mul_of_nonneg_left hBudget heps.le
+  apply (le_of_mul_le_mul_right _ hp)
+  calc
+    _ = ((m+1:ℝ)*(4*(fac m : ℝ)^2))*n := by ring
+    _ ≤ _ := hmul
+    _ = ε*((n:ℝ)*Q) := by ring
+    _ ≤ _ := hmul'
+    _ = _ := by ring
+
 end HilbertQuarter.Mesh

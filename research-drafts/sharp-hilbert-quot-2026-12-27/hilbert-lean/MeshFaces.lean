@@ -128,4 +128,33 @@ theorem cubeMass_le_of_range (J k L : ℕ) (a : Point ι) (g : Point ι → R)
       Finset.sum_le_sum fun i _ => slope_le_of_range g hw a i hH
     _ = _ := by simp
 
+theorem slope_le_of_range_above (g : Point ι → R) {w : ℕ} (hw : 0 < w) (a : Point ι)
+    (i : ι) {H : R} (hH : ∀ x y, a ≤ x → a ≤ y → g x - g y ≤ H) :
+    slope g w a i ≤ H / w := by
+  have hwR : (0 : R) < w := by exact_mod_cast hw
+  rw [le_div_iff₀ hwR, mul_comm, slope_mul_width g hw]
+  unfold face
+  rw [← avg_sub]
+  have hline (z : Digit ι w) (t : ℕ) : a ≤ linePoint a z i t := by
+    intro j
+    by_cases hj : j = i <;> simp [linePoint, hj]
+  simp_rw [linePoint_move, Nat.add_zero]
+  calc
+    _ ≤ avg (fun _ : Digit ι w => H) :=
+      avg_mono fun z => hH _ _ (hline z 0) (hline z w)
+    _ = _ := by
+      have : Nonempty (Fin w) := ⟨⟨0, hw⟩⟩
+      exact avg_const H
+
+theorem cubeMass_le_of_range_above (J k L : ℕ) (a : Point ι) (g : Point ι → R)
+    (hk : 0 < k) (hL : 0 < L) {H : R} (hH : ∀ x y, a ≤ x → a ≤ y → g x - g y ≤ H) :
+    ∑ i, slope g (width J k L 0) a i ≤ Fintype.card ι * (H / width J k L 0) := by
+  have hw : 0 < width J k L 0 := by
+    unfold width
+    positivity
+  calc
+    _ ≤ ∑ _ : ι, H / width J k L 0 :=
+      Finset.sum_le_sum fun i _ => slope_le_of_range_above g hw a i hH
+    _ = _ := by simp
+
 end HilbertQuarter.Mesh

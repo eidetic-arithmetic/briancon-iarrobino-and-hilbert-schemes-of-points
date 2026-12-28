@@ -14,7 +14,7 @@ open scoped Classical BigOperators
 
 variable {U F : Type} [Fintype U] [DecidableEq U] [Field F] {e n : ℕ}
 
-private theorem full_early_card (d : ℕ) :
+theorem full_early_card (d : ℕ) :
     (early (univ : Finset (Idx U e n)) d).card = e*(jetExponents U n d).card := by
   let E : ↥(early (univ : Finset (Idx U e n)) d) ≃ Fin e × ↥(jetExponents U n d) :=
     { toFun := fun b => (b.val.1,⟨b.val.2,mem_filter.mpr ⟨mem_univ _,(mem_filter.mp b.property).2⟩⟩)

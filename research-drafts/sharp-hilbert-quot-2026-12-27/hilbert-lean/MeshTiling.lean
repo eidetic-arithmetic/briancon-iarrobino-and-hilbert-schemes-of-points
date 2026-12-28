@@ -173,4 +173,20 @@ theorem discardedGrid_card_le {k j : ℕ} (hk : 4 ≤ k)
   rw [hI₁] at hI
   exact mul_le_mul_of_nonneg_left (hI.trans (add_le_add le_rfl hI₂)) (by positivity)
 
+def discardedFraction {k j : ℕ} (badParent : (Fin j → Digit ι k) → Prop) : ℝ :=
+  avg (fun p => if badParent p then 1 else 0)
+
+theorem discardedGrid_loss_le {k j : ℕ} (hk : 4 ≤ k)
+    (badParent : (Fin j → Digit ι k) → Prop) :
+    ((discardedGrid badParent).card : ℝ) ≤ ((k : ℝ) ^ (j + 1)) ^ Fintype.card ι *
+      (discardedFraction badParent + Fintype.card ι * (4 / (k : ℝ))) := by
+  simpa [discardedFraction, Digit] using discardedGrid_card_le hk badParent
+
+theorem discardedFraction_unstable {k j : ℕ} (S : SlopeFamily ℝ (Digit ι k) ι) (B η : ℝ) :
+    discardedFraction (fun p => ¬ stable S B η j p) = unstableFraction S B η j := by
+  unfold discardedFraction unstableFraction
+  congr 1
+  funext p
+  by_cases h : stable S B η j p <;> simp [h]
+
 end HilbertQuarter.Mesh

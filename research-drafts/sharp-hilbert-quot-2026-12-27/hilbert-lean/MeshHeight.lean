@@ -253,48 +253,61 @@ theorem unstableFraction_le (hs : ∀ j p i, 0 ≤ s j p i)
   simp only [avg, div_eq_mul_inv, Finset.sum_mul]
   exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun i _ => by ring
 
+theorem exists_stable_level_from (hs : ∀ j p i, 0 ≤ s j p i) (j₀ : ℕ) {J : ℕ}
+    (hav : ∀ j < j₀ + J, ∀ p i, avg (fun a => s (j + 1) (Fin.snoc p a) i) = s j p i)
+    {M B η : R} (hM : slopeMass s 0 ≤ M) (hB : 0 < B) (hη : 0 < η) (hJ : 0 < J) :
+    ∃ j, j₀ ≤ j ∧ j < j₀ + J ∧ unstableFraction s B η j ≤
+      M / B + (Fintype.card A / detection B η) * (M / J) := by
+  let E (i : ℕ) := energy s (j₀ + i)
+  have hstart : 0 ≤ E 0 :=
+    avg_nonneg fun p => Finset.sum_nonneg fun i _ => price_nonneg (hs (j₀ + 0) p i)
+  have hend : E J ≤ M := calc
+    _ ≤ slopeMass s (j₀ + J) := avg_mono fun p => Finset.sum_le_sum fun i _ =>
+      price_le (hs (j₀ + J) p i)
+    _ = slopeMass s 0 := slopeMass_const s hav (j₀ + J) le_rfl
+    _ ≤ M := hM
+  have hgap : ∃ i < J, E (i + 1) - E i ≤ M / J := by
+    by_contra! hnot
+    have hlow : ∀ i ≤ J, (i : R) * (M / J) ≤ E i := by
+      intro i
+      induction i with
+      | zero => simpa using hstart
+      | succ i ih =>
+        intro hi
+        have hlt : i < J := by omega
+        specialize ih hlt.le
+        push_cast
+        linarith [hnot i hlt]
+    obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hJ.ne'
+    have hJr : (0 : R) < (i + 1 : ℕ) := by positivity
+    have hlarge : ((i + 1 : ℕ) : R) * (M / (i + 1 : ℕ)) < E (i + 1) := by
+      have h := hlow i (Nat.le_succ i)
+      push_cast
+      push_cast at h
+      have h' := hnot i (Nat.lt_succ_self i)
+      push_cast at h'
+      linarith
+    rw [mul_div_cancel₀ _ hJr.ne'] at hlarge
+    exact (hlarge.not_ge hend)
+  obtain ⟨i, hi, hgap⟩ := hgap
+  have hj : j₀ + i < j₀ + J := by omega
+  refine ⟨j₀ + i, by omega, hj, (unstableFraction_le s hs hB hη (j₀ + i)).trans ?_⟩
+  rw [slopeMass_const s hav (j₀ + i) hj.le, variation_eq s hs (hav (j₀ + i) hj)]
+  have hcoeff : 0 ≤ (Fintype.card A : R) / detection B η := by
+    have := detection_pos hB hη
+    positivity
+  have hgap' : energy s (j₀ + i + 1) - energy s (j₀ + i) ≤ M / J := by
+    simpa only [E, Nat.add_assoc] using hgap
+  gcongr
+
 theorem exists_stable_level (hs : ∀ j p i, 0 ≤ s j p i) {J : ℕ}
     (hav : ∀ j < J, ∀ p i, avg (fun a => s (j + 1) (Fin.snoc p a) i) = s j p i)
     {M B η : R} (hM : slopeMass s 0 ≤ M) (hB : 0 < B) (hη : 0 < η) (hJ : 0 < J) :
     ∃ j < J, unstableFraction s B η j ≤
       M / B + (Fintype.card A / detection B η) * (M / J) := by
-  have hstart : 0 ≤ energy s 0 :=
-    avg_nonneg fun p => Finset.sum_nonneg fun i _ => price_nonneg (hs 0 p i)
-  have hend : energy s J ≤ M := calc
-    energy s J ≤ slopeMass s J := avg_mono fun p => Finset.sum_le_sum fun i _ =>
-      price_le (hs J p i)
-    _ = slopeMass s 0 := slopeMass_const s hav J le_rfl
-    _ ≤ M := hM
-  have hgap : ∃ j < J, energy s (j + 1) - energy s j ≤ M / J := by
-    by_contra! hnot
-    have hlow : ∀ k ≤ J, (k : R) * (M / J) ≤ energy s k := by
-      intro k
-      induction k with
-      | zero => simpa using hstart
-      | succ k ih =>
-        intro hk
-        have hlt : k < J := by omega
-        specialize ih hlt.le
-        push_cast
-        linarith [hnot k hlt]
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hJ.ne'
-    have hJr : (0 : R) < (k + 1 : ℕ) := by positivity
-    have hlarge : ((k + 1 : ℕ) : R) * (M / (k + 1 : ℕ)) < energy s (k + 1) := by
-      have h := hlow k (Nat.le_succ k)
-      push_cast
-      push_cast at h
-      have h' := hnot k (Nat.lt_succ_self k)
-      push_cast at h'
-      linarith
-    rw [mul_div_cancel₀ _ hJr.ne'] at hlarge
-    exact (hlarge.not_ge hend)
-  obtain ⟨j, hj, hjgap⟩ := hgap
-  refine ⟨j, hj, (unstableFraction_le s hs hB hη j).trans ?_⟩
-  rw [slopeMass_const s hav j hj.le, variation_eq s hs (hav j hj)]
-  have hcoeff : 0 ≤ (Fintype.card A : R) / detection B η := by
-    have := detection_pos hB hη
-    positivity
-  gcongr
+  have h := exists_stable_level_from s hs 0 (by simpa using hav) hM hB hη hJ
+  obtain ⟨j, _, hj, h⟩ := h
+  exact ⟨j, by simpa using hj, h⟩
 
 end Refinement
 end HilbertQuarter.Mesh

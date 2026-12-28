@@ -1,4 +1,63 @@
 import AllFields
+import FiniteOverlapNeighborhood
+import SmoothJetIdeal
+import SmoothMovingRigidity
+import SmoothQuasiProjectiveModels
+import SmoothBasisTransitions
+import PresentedQuotPrincipalKernel
+import FiniteQuasiProjectiveNeighborhood
+import SmoothSupportOpenness
+import SmoothAffineGeometricBounds
+import SmoothBundleTrivialization
+import SmoothQuotCover
+import SmoothAffinePresentedBounds
+import SmoothPresentedBounds
+import SmoothAwayCoordinates
+import SmoothAffineLocalChart
+import SmoothQuotCover
+import MeshBlockSequence
+import PresentedQuotientCharts
+import SmoothPresentedUpper
+import MeshHilbertProfile
+import SmoothAffineDescent
+import PresentedQuotientPoints
+import MeshMovingPrimaryJetOpen
+import SmoothAffineLengths
+import MeshMovingPrimaryOpen
+import MeshIntrinsicJet
+import SmoothSupportBounds
+import SmoothPunctualGluing
+import SmoothRelativeJets
+import SmoothSupportGluing
+import MeshBlockLayers
+import MeshBlockPadding
+import MeshMovingRigidity
+import MeshPunctualRigidity
+import MeshPunctualGeneral
+import MeshPunctualFatPoint
+import SmoothPunctualCharts
+import MeshFreeQuotientObstruction
+import SmoothBundleJets
+import SmoothJetQuotients
+import MeshUniformRigidity
+import SmoothSchemeJets
+import MeshRigidityUniform
+import MeshCentralSharp
+import MeshChartIdeal
+import MeshChartRigidity
+import MeshAffineBounds
+import MeshAffineUpper
+import MeshSelected
+import MeshCentralScales
+import MeshErrors
+import MeshGoodReady
+import MeshCentralToUpper
+import MeshRootSetup
+import MeshSupportTail
+import MeshSupportConcentration
+import MeshGoodBudget
+import MeshCentralBudget
+import MeshPositiveScales
 import MeshVolume
 import MeshJetExtract
 import MeshSmall
@@ -42,9 +101,97 @@ import MovingSupport
 import FilteredPoint
 import SpecialFiber
 
+set_option format.width 160
+
 open HilbertQuarter
 
 #check QuotScheme.all_fields_lower
+#check smooth_projective_finite_support_sheaf_model
+#check exists_common_principal_finite
+#check SmoothJets.jetCoordinates_map_maximal
+#check SmoothJets.smooth_affine_point_rigidity
+#check smooth_projective_finite_support_model
+#check smooth_affine_bundle_model_at_support
+#check SmoothJets.kernelInBundleBasis_reframe
+#check QuotScheme.principalSupport_factor_iff
+#check QuotScheme.supportedKernel_natural
+#check immersion_proj_finite_points_affine
+#check SmoothJets.affine_support_exact_open
+#check QuotScheme.smooth_presented_dimension_bounds_nontrivial
+#check SmoothJets.exists_principal_bundle_frame_at_points
+#check QuotScheme.smooth_covered_dimension_bounds
+#check QuotScheme.smooth_presented_dimension_bounds
+#check QuotScheme.smooth_presented_upper
+#check Mesh.oneBlock_polynomial_asymptotic
+#check QuotScheme.standard_smooth_presented_dimension_bounds
+#check Mesh.oneBlock_obstructed_asymptotic
+#check SmoothJets.awayPointedJetEquiv_natural
+#check SmoothJets.smoothAffine_local_chart
+#check QuotScheme.standard_smooth_covered_upper
+#check QuotScheme.presentedBasisChart
+#check QuotScheme.standard_smooth_presented_upper
+#check QuotScheme.presentedRepresents
+#check QuotScheme.presentedTensorPoints_natural
+#check SmoothJets.presentedBaseChange_tmul
+#check Box.chart_profile_distance_by_layer
+#check QuotScheme.presentedFieldPoints
+#check QuotScheme.ClosedConditions.cutPresentation
+#check SmoothJets.affine_quotientSupportDescent
+#check SmoothJets.glueSupport_coefficient_span
+#check SmoothJets.pointedJetEquiv_natural
+#check MeshSupport.uniform_moving_primary_jet_family
+#check SplitSpecialization.primaryPositionJetAlgebraMap_injective
+#check SmoothJets.affine_support_exact
+#check MeshSupport.uniform_moving_primary_family
+#check Box.intrinsic_free_jets
+#check Box.defect_of_free_jet
+#check SmoothJets.smooth_dimension_bounds_from_support_charts
+#check SmoothJets.smooth_support_descends
+#check SmoothJets.Coordinates.fieldEquiv
+#check SmoothJets.standardSmooth_relativeJet
+#check SmoothJets.glueSupport_map_eq
+#check Box.blockTopQuotient_length
+#check Box.blockPadding_length
+#check MeshSupport.uniform_moving_rigidity
+#check Mesh.punctual_rigidity
+#check Mesh.uniform_punctual_integral_family
+#check Mesh.punctual_hilbert_fat_point
+#check Box.kernel_le_power_of_full_jet
+#check SmoothJets.smooth_punctual_atlas
+#check Box.jet_block_no_surjection
+#check SmoothJets.smooth_bundle_jet
+#check SmoothJets.freeQuotientKernelsEquiv
+#check Mesh.uniform_punctual_rigidity
+#check SmoothJets.smooth_stalk_jet
+#check SmoothJets.smooth_neighborhood_iso
+#check MeshSupport.chart_count_at_support_equiv
+#check Mesh.strict_central_estimate
+#check Mesh.strict_scalar_mesh
+#check Mesh.CentralReady.central_rigidity_area
+#check MeshRigidity.AlignedCubes.area_deficit
+#check Box.chartJetRank
+#check Box.chartTail_eq_power
+#check Mesh.chart_jet_defect_from_mesh
+#check QuotScheme.affine_dimension_bounds
+#check HilbertScheme.affine_dimension_bounds
+#check Mesh.affineLeadingDimension_eq
+#check Mesh.affineLeadingDimension_rank_one
+#check Mesh.central_estimate
+#check Mesh.scalar_mesh
+#check QuotScheme.affine_upper
+#check Mesh.CentralReady.central_instance
+#check Mesh.central_knobs
+#check Mesh.root_parent_fraction
+#check MeshSupport.chart_concentration
+#check MeshSupport.chart_count_at_support
+#check Mesh.CentralReady.joint_positive_ready
+#check Mesh.sqrt_spill
+#check Mesh.area_eventually
+#check Mesh.central_to_scalar
+#check Mesh.uniform_upper
+#check Mesh.root_select
+#check Mesh.CentralReady.central_data
+#check Mesh.CentralReady.joint_positive
 #check Mesh.point_charge
 #check Mesh.weighted_average_rectangle
 #check Box.ground_jet_positions
@@ -158,6 +305,88 @@ open HilbertQuarter
 #check Atlas.iff_chains
 #check ChartRing.quotient_iff
 #print axioms KrullChart.chain_iff
+#print axioms smooth_projective_finite_support_sheaf_model
+#print axioms exists_common_principal_finite
+#print axioms SmoothJets.jetCoordinates_map_maximal
+#print axioms SmoothJets.smooth_affine_point_rigidity
+#print axioms smooth_projective_finite_support_model
+#print axioms smooth_affine_bundle_model_at_support
+#print axioms SmoothJets.kernelInBundleBasis_reframe
+#print axioms QuotScheme.principalSupport_factor_iff
+#print axioms QuotScheme.supportedKernel_natural
+#print axioms immersion_proj_finite_points_affine
+#print axioms SmoothJets.affine_support_exact_open
+#print axioms QuotScheme.smooth_presented_dimension_bounds_nontrivial
+#print axioms SmoothJets.exists_principal_bundle_frame_at_points
+#print axioms QuotScheme.smooth_covered_dimension_bounds
+#print axioms QuotScheme.smooth_presented_dimension_bounds
+#print axioms QuotScheme.smooth_presented_upper
+#print axioms Mesh.oneBlock_polynomial_asymptotic
+#print axioms QuotScheme.standard_smooth_presented_dimension_bounds
+#print axioms Mesh.oneBlock_obstructed_asymptotic
+#print axioms SmoothJets.awayPointedJetEquiv_natural
+#print axioms SmoothJets.smoothAffine_local_chart
+#print axioms QuotScheme.standard_smooth_covered_upper
+#print axioms QuotScheme.presentedBasisChart
+#print axioms QuotScheme.standard_smooth_presented_upper
+#print axioms QuotScheme.presentedRepresents
+#print axioms QuotScheme.presentedTensorPoints_natural
+#print axioms SmoothJets.presentedBaseChange_tmul
+#print axioms Box.chart_profile_distance_by_layer
+#print axioms QuotScheme.presentedFieldPoints
+#print axioms QuotScheme.ClosedConditions.cutPresentation
+#print axioms SmoothJets.affine_quotientSupportDescent
+#print axioms SmoothJets.glueSupport_coefficient_span
+#print axioms SmoothJets.pointedJetEquiv_natural
+#print axioms MeshSupport.uniform_moving_primary_jet_family
+#print axioms SplitSpecialization.primaryPositionJetAlgebraMap_injective
+#print axioms SmoothJets.affine_support_exact
+#print axioms MeshSupport.uniform_moving_primary_family
+#print axioms Box.intrinsic_free_jets
+#print axioms Box.defect_of_free_jet
+#print axioms SmoothJets.smooth_dimension_bounds_from_support_charts
+#print axioms SmoothJets.smooth_support_descends
+#print axioms SmoothJets.Coordinates.fieldEquiv
+#print axioms SmoothJets.standardSmooth_relativeJet
+#print axioms SmoothJets.glueSupport_map_eq
+#print axioms Box.blockTopQuotient_length
+#print axioms Box.blockPadding_length
+#print axioms MeshSupport.uniform_moving_rigidity
+#print axioms Mesh.punctual_rigidity
+#print axioms Mesh.uniform_punctual_integral_family
+#print axioms Mesh.punctual_hilbert_fat_point
+#print axioms Box.kernel_le_power_of_full_jet
+#print axioms SmoothJets.smooth_punctual_atlas
+#print axioms Box.jet_block_no_surjection
+#print axioms SmoothJets.smooth_bundle_jet
+#print axioms SmoothJets.freeQuotientKernelsEquiv
+#print axioms Mesh.uniform_punctual_rigidity
+#print axioms SmoothJets.smooth_stalk_jet
+#print axioms SmoothJets.smooth_neighborhood_iso
+#print axioms MeshSupport.chart_count_at_support_equiv
+#print axioms Mesh.strict_central_estimate
+#print axioms Mesh.strict_scalar_mesh
+#print axioms Mesh.CentralReady.central_rigidity_area
+#print axioms MeshRigidity.AlignedCubes.area_deficit
+#print axioms Box.chartJetRank
+#print axioms Box.chartTail_eq_power
+#print axioms Mesh.chart_jet_defect_from_mesh
+#print axioms QuotScheme.affine_dimension_bounds
+#print axioms HilbertScheme.affine_dimension_bounds
+#print axioms Mesh.affineLeadingDimension_eq
+#print axioms Mesh.affineLeadingDimension_rank_one
+#print axioms Mesh.central_estimate
+#print axioms Mesh.scalar_mesh
+#print axioms QuotScheme.affine_upper
+#print axioms Mesh.CentralReady.central_instance
+#print axioms Mesh.central_knobs
+#print axioms MeshSupport.chart_concentration
+#print axioms MeshSupport.chart_count_at_support
+#print axioms Mesh.CentralReady.joint_positive_ready
+#print axioms Mesh.central_to_scalar
+#print axioms Mesh.uniform_upper
+#print axioms Mesh.root_select
+#print axioms Mesh.CentralReady.central_data
 #print axioms Box.ground_jet_positions
 #print axioms QuotScheme.charged_upper
 #print axioms Mesh.small_plan

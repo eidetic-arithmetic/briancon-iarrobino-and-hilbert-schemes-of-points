@@ -368,14 +368,14 @@ variable {U : Type} [Fintype U] [DecidableEq U] {m e n : ℕ}
 height test at one common sublinear distance. -/
 theorem band_near (D : ℕ) [NeZero D] (C L : ℕ) :
     ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ R : ℕ, L * R ≤ N ∧
-      ∀ {O : Finset (Idx U e n)}, Down O → ∀ {b : Idx U e n},
+      ∀ {e' n' : ℕ} {O : Finset (Idx U e' n')}, Down O → ∀ {b : Idx U e' n'},
         b ∈ band O (grid D O) → (∀ l, (b.2 l).val ≤ C * N) →
           last u b < height u O b.1 (fun i => base u b i - R) + R ∧
           height u O b.1 (fun i => base u b i + R) ≤ last u b + R := by
   obtain ⟨N₀, huni⟩ := PowerGrid.uniform_rounding D C L
   refine ⟨N₀, fun N hN => ?_⟩
   obtain ⟨R, hR, hround⟩ := huni N hN
-  refine ⟨R, hR, fun {O} hO {b} hb hcentral => ?_⟩
+  refine ⟨R, hR, fun {e' n' O} hO {b} hb hcentral => ?_⟩
   have hlim l := Box.outer_lt D hO (Finset.mem_filter.mp hb).1 l
   have hleft (i : Fin m) : base u b i - R ≤ PowerGrid.root D (base u b i) ^ D := by
     have he := hround (base u b i) (hcentral _) (Box.size O b.1) (hlim _).le

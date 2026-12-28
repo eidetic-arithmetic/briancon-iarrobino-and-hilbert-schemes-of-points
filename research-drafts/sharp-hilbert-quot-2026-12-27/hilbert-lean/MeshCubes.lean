@@ -101,4 +101,16 @@ theorem exists_stable_cube_level (J k L : ℕ) (a : Point ι) (g : Point ι → 
     (fun _ hj p i => cubeSlopes_avg J k L a g hj p i) _ hB hη hJ
   simpa only [slopeMass, cubeSlopes, origin, avg_const] using hM
 
+/-- The refinement can start after any prescribed number of coarse levels. -/
+theorem exists_stable_cube_level_from (j₀ J k L : ℕ) (a : Point ι) (g : Point ι → R)
+    (hg : Antitone g) (hJ : 0 < J) (hk : 0 < k) {M B η : R}
+    (hM : ∑ i, slope g (width (j₀ + J) k L 0) a i ≤ M) (hB : 0 < B) (hη : 0 < η) :
+    ∃ j, j₀ ≤ j ∧ j < j₀ + J ∧ unstableFraction (cubeSlopes (j₀ + J) k L a g) B η j ≤
+      M / B + (Fintype.card (Digit ι k) / detection B η) * (M / J) := by
+  let : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+  apply exists_stable_level_from (cubeSlopes (j₀ + J) k L a g)
+    (fun j p i => slope_nonneg g hg (width (j₀ + J) k L j) (origin (j₀ + J) k L a j p) i) j₀
+    (fun _ hj p i => cubeSlopes_avg (j₀ + J) k L a g hj p i) _ hB hη hJ
+  simpa only [slopeMass, cubeSlopes, origin, avg_const] using hM
+
 end HilbertQuarter.Mesh
