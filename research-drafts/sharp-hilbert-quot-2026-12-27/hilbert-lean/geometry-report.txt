@@ -23,6 +23,11 @@ SchemeMaps
 FieldQuotients
 HilbertScheme
 AllFields
+MeshAssignment
+MeshGrid
+MeshCharge
+MeshScore
+MeshOptimize
 ParameterField
 Fresh
 Cone
@@ -33,15 +38,8 @@ SpecialFiber
 Coordinates
 Descent
 SubspaceCost
-FlagCost
 InvariantBound
 Subquotient
-ScalarEntries
-Join
-GraphData
-LinearIndex
-Commutator
-FlagIndex
 WeightLimit
 FilteredPoint
 BoxAction
@@ -73,6 +71,90 @@ BorelBox
 InfiniteBox
 PunctualRead
 SchemeBand
+FlagCost
+ScalarEntries
+Join
+GraphData
+LinearIndex
+Commutator
+FlagIndex
+Sections
+PaddedLift
+PlaneFlag
+FlagBudget
+TruncatedString
+StringMap
+CrossBound
+StringExtend
+StringTails
+StringConductor
+SingleBranch
+CrossTail
+ProjectedCross
+Plane
+BlockMaps
+PlaneActions
+OnePlane
+PowerProfile
+LayerMaps
+HomProfile
+GluingCost
+GenericPoint
+ProfileCost
+GenericFlag
+TwoPlanes
+BranchOrders
+Padding
+StringRead
+PlaneRead
+BranchBound
+SeriesMatrix
+FirstThree
+SortingPath
+SortedFamily
+GenericRank
+SampleRows
+WeightedTerms
+Interpolation
+Successors
+SuccessorBound
+WeightSlices
+Pieces
+SchemePieces
+MeshMass
+MeshBranchCost
+MeshCapacity
+MeshPositiveCapacity
+MeshRectangles
+MeshCells
+MeshCore
+MeshCarry
+MeshBorel
+MeshHeight
+MeshCubes
+MeshStaircase
+MeshVolume
+MeshPositions
+MeshRank
+MeshRankStability
+MeshJetRigidity
+MeshJetExtract
+MeshRectanglePrice
+MeshExterior
+MeshDyadic
+MeshToScheme
+MeshSmall
+MeshFaces
+MeshAffine
+MeshInterior
+MeshTiling
+MeshStaircaseFit
+MeshPositiveParent
+MeshPositiveWeights
+MeshPositiveWindow
+MeshBadCells
+MeshFlatCells
+MeshRigidity
 GeometryAudit
 HilbertQuarter.QuotScheme.all_fields_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
   ∃ C,
@@ -83,6 +165,393 @@ HilbertQuarter.QuotScheme.all_fields_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
             e ^ 2 * (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
                 (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
               ∀ (K : Type) [inst : Field K] (p : Bool), ↑d ≤ topologicalKrullDim ↥(QuotScheme.scheme K p m e n)
+HilbertQuarter.Mesh.point_charge {p q N : ℕ} (u : MeshCharge.Grid p q N) (a b : ℕ) (d : ℝ) (v : Fin p ⊕ Fin q → ℝ)
+  {err : ℝ} (ha : ∀ (i : Fin p), ↑a / d ≤ v (Sum.inl i) + err) (hb : ∀ (i : Fin q), ↑b / d ≤ v (Sum.inr i) + err) :
+  (MeshCharge.X u * ↑a + MeshCharge.Y u * ↑b) / d ≤ ∑ i, (↑↑(u i) + 1) * (v i + err)
+HilbertQuarter.Mesh.weighted_average_rectangle {W : Type} (S : Finset W) (w f : W → ℝ) (favg low δ : ℝ) (hδ : 0 ≤ δ)
+  (hf : ∀ x ∈ S, 0 ≤ f x) (hw : ∀ x ∈ S, low ≤ w x ∧ w x ≤ (1 + δ) * low) (havg : ↑S.card * favg = ∑ x ∈ S, f x)
+  (havg0 : 0 ≤ favg) : ∑ x ∈ S, w x * favg ≤ (1 + δ) * ∑ x ∈ S, w x * f x
+HilbertQuarter.Box.ground_jet_positions {U F : Type} [Fintype U] [DecidableEq U] [Field F] {e n r : ℕ} [NeZero n]
+  (u : U ≃ Fin r) (W : Submodule F (Box.Idx U e n → F)) (hw : Plucker.Kept (Box.nil F U e n) W) {s t : ℕ} (hst : s ≤ t)
+  (htn : t ≤ n) :
+  ∃ P,
+    e - Box.jetDefect W t / (Box.jetExponents U n (t - s + 1)).card ≤ P.card ∧
+      Function.Injective ⇑(Box.positionJetMap W P s)
+HilbertQuarter.Box.positionJetMap_intertwines {U F : Type} [Fintype U] [DecidableEq U] [Field F] {e n : ℕ}
+  (W : Submodule F (Box.Idx U e n → F)) (hw : Plucker.Kept (Box.nil F U e n) W) (P : Finset (Fin e)) (d : ℕ) (i : U)
+  (v : ↥(Box.positionTerms P d) → F) :
+  (Box.positionJetMap W P d) ((Box.positionAction P d i) v) = (Box.jetAction W hw d i) ((Box.positionJetMap W P d) v)
+HilbertQuarter.QuotScheme.charged_upper (K : Type) [Field K] (m e n : ℕ) [NeZero n] (he : 0 < e) (hm : 2 ≤ m) {k : ℕ}
+  (hk : 0 < k) (hn : e ≤ n) (hgrid : k ^ 12 * Box.gridFactor ((m + 1) * 4) (m + 1) ^ 3 * e ≤ n) {c A : ℝ} (hc : 0 ≤ c)
+  (hLocal :
+    ∀ (E : Type) [inst : Field E] [Infinite E] [Algebra K E] (O : Finset (Box.Idx (Monomial.Var m) e n)),
+      Box.Down O →
+        Box.Borel E (Box.order m) O →
+          O.card = n →
+            ∀ (j : Fin e),
+              ∃ J x x_1 P T, Mesh.mass T.slopes T.side Finset.univ ≤ c * Mesh.baseArea m ↑(Box.size O j) + A) :
+  have B := 4 * ↑(Lower.fac m) ^ 2 * Mesh.rankDimension m e n / ↑k + (↑e * (c * Mesh.baseArea m (↑n / ↑e) + A)) ^ 2 / 2;
+  topologicalKrullDim ↥(QuotScheme.scheme K true m e n) ≤ ↑⌊B⌋₊ ∧
+    topologicalKrullDim ↥(QuotScheme.scheme K false m e n) ≤ ↑((m + 1) * n + ⌊B⌋₊)
+HilbertQuarter.Mesh.small_plan {U : Type} [Fintype U] [DecidableEq U] {e n D : ℕ} [NeZero D] (hr : 2 ≤ Fintype.card U)
+  {O : Finset (Box.Idx U e n)} (hO : Box.Down O) {j : Fin e} {H : ℕ} (h : Box.size O j ≤ H) :
+  ∃ P T, Mesh.mass T.slopes T.side Finset.univ ≤ Mesh.smallCost U D H
+HilbertQuarter.Mesh.child_rounding_inside.{u_1} {ι : Type u_1} {k w : ℕ} (a x : Mesh.Point ι) (d : Mesh.Digit ι k)
+  (hd : ¬Mesh.expandedBoundary d) {ρ : ℕ} (hρ : ρ ≤ w)
+  (hx : ∀ (i : ι), Mesh.child w a d i ≤ x i ∧ x i < Mesh.child w a d i + w) :
+  (∀ (i : ι), a i + w ≤ x i - ρ ∧ x i - ρ + w < a i + k * w) ∧ ∀ (i : ι), a i + w ≤ x i + ρ ∧ x i + ρ + w < a i + k * w
+HilbertQuarter.Box.jet_defect_of_dimension {U F : Type} [Fintype U] [DecidableEq U] [Field F] {e n m : ℕ} (hm : 0 < m)
+  (he : 0 < e) (hn : 0 < n) (O : Finset (Box.Idx U e n)) (hO : O.card = n) (W : Submodule F (Box.Idx U e n → F)) (d : ℕ)
+  (hjet : Box.jetRank W d = (Box.early O d).card) (cost err : Fin e → ℝ) {η δ τ overhead dim : ℝ} (hη : 0 < η)
+  (hη₁ : η < 1) (hδ : 0 < δ) (hτ : τ ≤ 1) (hcost : ∀ (i : Fin e), 0 ≤ cost i)
+  (hbnd : ∀ (i : Fin e), cost i ≤ Mesh.baseArea m ↑(Box.size O i) / 2 + err i)
+  (hbad :
+    ∀ i ∈ Box.failedPositions O d,
+      1 - η ≤ ↑(Box.size O i) / (↑n / ↑e) →
+        ↑(Box.size O i) / (↑n / ↑e) ≤ 1 + η → cost i ≤ (1 - δ) * (Mesh.baseArea m ↑(Box.size O i) / 2) + err i)
+  (hdim : dim ≤ overhead + (∑ i, cost i) ^ 2) (hnear : overhead + (1 - τ) ^ 2 * Mesh.rankDimension m e n ≤ dim) :
+  have C := Mesh.baseArea m (↑n / ↑e) / 2;
+  Mesh.positionGap m η δ * C * ↑(Box.jetDefect W d) ≤ (τ * ↑e * C + ∑ i, err i) * ↑(Box.jetExponents U n d).card
+HilbertQuarter.Mesh.Staircase.positive_parent_center.{u_1} {U K : Type} [Fintype U] [DecidableEq U] [Field K]
+  {m e n : ℕ} (u : U ≃ Fin (m + 1)) {R : Type u_1} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [FloorSemiring R]
+  {O : Finset (Box.Idx U e n)} {j : Fin e} (hO : Box.Down O) (hBorel : Box.Borel K u O) (a : Mesh.Point (Fin m))
+  (w P W B : ℕ) (hw : 0 < w) (hB : 0 < B) (k : Fin m) (fit : Fin m → R) {μ M err : R} (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+  (hM : 1 ≤ M) (herr : 0 ≤ err) (hfit : ∀ (i : Fin m), 0 ≤ fit i ∧ fit i ≤ M) (hlarge : μ ≤ fit k)
+  (hfrac : 8 * (W + 2 * B + w) ≤ P) (htrunc : ∀ (i : Fin m), a i + P ≤ n)
+  (hcap : (Mesh.Staircase.height u O j fun i => a i + P / 2) + (W + 2 * B) < n) (hroom : 2 * err + 1 + M * ↑B ≤ μ * ↑W)
+  (hshift : ↑(W + 2 * B) + 2 * err ≤ ↑(P / 4) * μ)
+  (hinside :
+    ∀ (y : Mesh.Point (Fin m)),
+      (∀ (i : Fin m), a i + w ≤ y i ∧ y i + w < a i + P) →
+        |Mesh.Staircase.realHeight u O j y - Mesh.affineHeight (Mesh.Staircase.realHeight u O j) w a fit y| ≤ err) :
+  have τ := 4 * (2 * (err + 1) + M) / ↑B;
+  (∀ (i : Fin m), 1 - τ ≤ fit i) ∧ ∀ (i i' : Fin m), i < i' → fit i' ≤ fit i + τ
+HilbertQuarter.Mesh.exterior_boxes {U : Type} [Fintype U] [DecidableEq U] {L b C T : ℕ} {S : Finset (U → Fin L)}
+  (j k : (U → Fin L) → U) (hr : 3 ≤ Fintype.card U) (hj : ∀ l ∈ S, l (k l) ≤ l (j l))
+  (hk : ∀ l ∈ S, ∀ (i : U), i ≠ j l → l i ≤ l (k l)) (hvol : ∀ l ∈ S, ∑ i, ↑(l i) ≤ Fintype.card U * b + C)
+  (hout : ∀ l ∈ S, ∃ i, T ≤ Mesh.displacement b ↑(l i)) :
+  ∑ l ∈ S, Mesh.rectanglePrice (fun i => Mesh.dyadicWidth ↑(l i)) (j l) (k l) ≤
+    Mesh.rectangleFactor (Fintype.card U) * √2 * 2 ^ ((↑(Fintype.card U) - 1) * ↑b + 2 * ↑C) *
+      (Mesh.tailRatio U ^ T * (2 * (1 - Mesh.tailRatio U)⁻¹) ^ Fintype.card U)
+HilbertQuarter.Mesh.positiveCopies_relative.{u_1} {R : Type u_1} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+  [FloorSemiring R] {m L E d : ℕ} (hm : 0 < m) (hL : 0 < L) (hd : 0 < d) (hdiv : d ∣ L) :
+  ↑(Mesh.positiveCopies m L E d) ≤ (1 + (↑E + ↑d) / ↑L) ^ m * ↑(Mesh.positiveCore m L d)
+HilbertQuarter.Mesh.sum_bad_grid_price_scaled.{u_1} {ι : Type u_1} [Fintype ι] {k L : ℕ} (hk : 0 < k) (hL : 0 < L)
+  (g : Mesh.Point ι → ℝ) (hg : Antitone g) (a : Mesh.Point ι) (pad : ℕ) {H R C β : ℝ}
+  (hH : ∀ (x y : Mesh.Point ι), a ≤ x → a ≤ y → g x - g y ≤ H) (hC : 0 ≤ C) (hR : 0 ≤ R) (E : Finset (Mesh.Digit ι k))
+  (V : Mesh.Digit ι k → ℕ) (price : Mesh.Digit ι k → ℝ) (hβ : ↑E.card ≤ ↑(Fintype.card (Mesh.Digit ι k)) * β)
+  (hV : ∀ d ∈ E, ↑(V d) ≤ Mesh.cornerDrop g a L pad d + R)
+  (hp : ∀ d ∈ E, price d ≤ C * ↑L ^ Fintype.card ι * √(1 + ↑(V d) / ↑L)) :
+  ∑ d ∈ E, price d ≤
+    C * (↑k * ↑L) ^ Fintype.card ι * √β * √(β * (1 + R / ↑L) + ↑(Fintype.card ι) * (↑pad * H / ↑k) / ↑L)
+HilbertQuarter.MeshRigidity.rectangle_gap.{u_1} {J : Type u_1} [Fintype J] [DecidableEq J] {N : ℕ}
+  (D : Finset (J → Fin N)) (b : J → ℕ) (i : J) (w H : ℕ) (fit : ∀ (j : J), (b j + if j = i then H + w else w) ≤ N)
+  (g : (J → ℕ) → ℝ) (hg : ∀ (x : J → ℕ), 0 ≤ g x) (hcap : ∀ (x : J → ℕ), b ≤ x → g x ≤ ↑H) {R err : ℝ} (hR : 0 ≤ R)
+  (hdegree : ↑(∑ j, b j) + ↑H + ↑(Fintype.card J + 1) * ↑w ≤ R)
+  (hlocal :
+    ↑(MeshRigidity.rectangle b i w H fit ∩ D).card ≤
+      ∑ u ∈ MeshRigidity.rectangle b i w H fit, MeshRigidity.drop g i u + err) :
+  R * ↑D.card + ↑w * (↑w ^ Fintype.card J - err) ≤
+    ∑ u ∈ D, MeshRigidity.degree u + R ^ (Fintype.card J + 1) / ↑(Fintype.card J + 1).factorial
+HilbertQuarter.QuotScheme.upper_from_mesh (K : Type) [Field K] (m e n : ℕ) [NeZero n] (he : 0 < e) {D : ℕ} [NeZero D]
+  {B : ℝ}
+  (h :
+    ∀ (E : Type) [inst : Field E] [Infinite E] [Algebra K E] (O : Finset (Box.Idx (Monomial.Var m) e n)),
+      Box.Down O →
+        Box.Borel E (Box.order m) O →
+          O.card = n → ∃ J x x_1 P T, ↑(Box.bill D O) + Mesh.mass T.slopes T.side Finset.univ ^ 2 / 2 ≤ B) :
+  topologicalKrullDim ↥(QuotScheme.scheme K true m e n) ≤ ↑⌊B⌋₊ ∧
+    topologicalKrullDim ↥(QuotScheme.scheme K false m e n) ≤ ↑((m + 1) * n + ⌊B⌋₊)
+HilbertQuarter.QuotScheme.joined_from_local (e n : ℕ) {U : Type} [Fintype U] [DecidableEq U]
+  {s : Finset (Box.Idx U e n)} {m : ℕ} {c A : ℝ} (he : 0 < e) (hc : 0 ≤ c) (h : Fin e → ℕ)
+  (hLocal : ∀ (j : Fin e), ∃ J x x_1 P T, Mesh.mass T.slopes T.side Finset.univ ≤ c * Mesh.baseArea m ↑(h j) + A) :
+  ∃ J x x_1 P T, Mesh.mass T.slopes T.side Finset.univ ≤ ↑e * (c * Mesh.baseArea m ((∑ j, ↑(h j)) / ↑e) + A)
+HilbertQuarter.MeshAssignment.branch_cost {I : Type} [DecidableEq I] (T d : ℕ) (s : Finset I) (A B : I → ℕ)
+  (side : I → Bool) (σ : I → Branch.Slope) (hT : ∀ i ∈ s, A i ≤ T ∧ B i ≤ T)
+  (hσ : ∀ i ∈ s, (σ i).d = d ∧ (σ i).a = if side i = true then A i else B i) :
+  Mesh.sqMass σ side s = d * MeshAssignment.value T s A B side + 2 * ∑ i ∈ s, (σ i).fee
+HilbertQuarter.Mesh.exterior_exponent {U : Type} [Fintype U] [DecidableEq U] {x : U → ℝ} {j k : U} (hjk' : x k ≤ x j)
+  (hk : ∀ (i : U), i ≠ j → x i ≤ x k) (hr : 3 ≤ Fintype.card U) {C : ℝ} (hC : 0 ≤ C) (h : ∑ i, x i ≤ C) :
+  ∑ i, x i - (x j + x k) / 2 ≤ 2 * C - (∑ i, |x i|) / (2 * ↑(Fintype.card U) ^ 2)
+HilbertQuarter.Mesh.exterior_series {U : Type} [Fintype U] [DecidableEq U] {t : ℝ} (ht : 0 ≤ t) (ht' : t < 1)
+  (b L T : ℕ) (s : Finset (U → Fin L)) (hs : ∀ j ∈ s, ∃ i, T ≤ Mesh.displacement b ↑(j i)) :
+  ∑ j ∈ s, (t * t) ^ ∑ i, Mesh.displacement b ↑(j i) ≤ t ^ T * (2 * (1 - t)⁻¹) ^ Fintype.card U
+HilbertQuarter.Mesh.Staircase.band_near {U : Type} [Fintype U] [DecidableEq U] {m e n : ℕ} (u : U ≃ Fin (m + 1)) (D : ℕ)
+  [NeZero D] (C L : ℕ) :
+  ∃ N₀,
+    ∀ N ≥ N₀,
+      ∃ R,
+        L * R ≤ N ∧
+          ∀ {O : Finset (Box.Idx U e n)},
+            Box.Down O →
+              ∀ {b : Box.Idx U e n},
+                b ∈ Box.band O (Box.grid D O) →
+                  (∀ (l : U), ↑(b.2 l) ≤ C * N) →
+                    Mesh.Staircase.last u b <
+                        (Mesh.Staircase.height u O b.1 fun i => Mesh.Staircase.base u b i - R) + R ∧
+                      (Mesh.Staircase.height u O b.1 fun i => Mesh.Staircase.base u b i + R) ≤
+                        Mesh.Staircase.last u b + R
+HilbertQuarter.Mesh.Staircase.weighted_drop.{u_1} {U : Type} {m e n : ℕ} (u : U ≃ Fin (m + 1))
+  {O : Finset (Box.Idx U e n)} {j : Fin e} {R : Type u_1} [CommRing R] (hO : Box.Down O) (i : Fin m) :
+  ∑ x,
+      (↑↑(x i) + 1) *
+        (↑(Mesh.Staircase.height u O j fun l => ↑(x l)) -
+          ↑(Mesh.Staircase.height u O j (Mesh.step (fun l => ↑(x l)) i))) =
+    ↑(Box.size O j)
+HilbertQuarter.MeshOptimize.assignment.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {p q N d T : ℕ}
+  (D : Finset (MeshCharge.Grid p (q + 1) N)) (a b : MeshCharge.Grid p (q + 1) N → ℕ) (s : Finset I) (A B : I → ℕ)
+  (hp : q + 1 ≤ p) (hq : p ≤ q + 2) (hd : 0 < d) (hT : d ≤ T) (hA : ∀ i ∈ s, d ≤ A i) (hB : ∀ i ∈ s, d ≤ B i)
+  (hmesh : ∀ (f : ℕ → ℕ → ℕ), ∑ u ∈ D, f (a u) (b u) = d * ∑ i ∈ s, f (A i) (B i)) {R : ℝ} (hR : 0 < R)
+  (hvol : MeshCharge.volume D a b d ≤ ↑(p + (q + 1)) * (R ^ (p + (q + 1) + 1) / ↑(p + (q + 1) + 1).factorial)) :
+  ∃ side,
+    have E := ↑d * ↑(MeshAssignment.value T s A B side);
+    have C := √(E / 2);
+    have H := MeshOptimize.simplexArea (p + (q + 1)) R;
+    E / 2 ≤ H ^ 2 / 4 + MeshOptimize.rounding s A B T d ∧
+      ∀ (ε : ℝ),
+        0 ≤ ε →
+          ε ≤ 1 →
+            (1 - ε ^ 2 / (2 * ↑(p + (q + 1) + 1))) * C * H + MeshOptimize.rounding s A B T d ≤ E →
+              (1 - ε) * 2 * E ≤ ↑D.card ^ 2
+HilbertQuarter.Mesh.Cells.cost {U J : Type} [DecidableEq U] {e n : ℕ} {s : Finset (Box.Idx U e n)} (P : Mesh.Cells J s)
+  [Fintype U] [Fintype J] [DecidableEq J] (K : Type) [Field K] [Infinite K]
+  (hs : ∀ {x y z : Box.Idx U e n}, x ∈ s → z ∈ s → Box.Below x y → Box.Below y z → y ∈ s) (D : P.Data) :
+  Invariant.Bound (Band.cut s (Box.nil K U e n)) ↑(Branch.total D.slopes D.side / 2)
+HilbertQuarter.Mesh.combine_mass {U : Type} [Fintype U] {n e : ℕ} {s : Finset (Box.Idx U e n)} {J : Fin e → Type}
+  (P : (j : Fin e) → Mesh.Cells (J j) (Mesh.Fib s j)) [(j : Fin e) → Fintype (J j)] [(j : Fin e) → DecidableEq (J j)]
+  (D : (j : Fin e) → (P j).Data) :
+  Mesh.mass (Mesh.combine P D).slopes (Mesh.combine P D).side Finset.univ ≤
+    ∑ j, Mesh.mass (D j).slopes (D j).side Finset.univ
+HilbertQuarter.Mesh.affineSlab_borel_all.{u_1} {K U : Type} {R : Type u_1} [Field K] [Fintype U] [DecidableEq U]
+  [Field R] {e n r : ℕ} {u : U ≃ Fin r} {O : Finset (Box.Idx U e n)} [LinearOrder R] [IsStrictOrderedRing R]
+  [FloorSemiring R] {w : U → R} {a : Box.Idx U e n} {B W : ℕ} {c err E : R} (hO : Box.Borel K u O) (hB : 0 < B)
+  (hslab : Mesh.AffineSlab O a (W + 2 * B) w c err) (hE : |Mesh.affineValue w a - c| ≤ E) (herr : 0 ≤ err)
+  (hlow : ∀ (l : U), W + 2 * B ≤ ↑(a.2 l)) (hhigh : ∀ (l : U), ↑(a.2 l) + (W + 2 * B) < n) {μ M : R} (hμ : 0 < μ)
+  (hw : ∀ (l : U), 0 ≤ w l ∧ w l ≤ M) (hpivots : ∃ k₁ k₂, k₁ ≠ k₂ ∧ μ ≤ w k₁ ∧ μ ≤ w k₂)
+  (hroom : err + E + M * ↑B ≤ μ * ↑W) (i j : U) : u i < u j → w j ≤ w i + 4 * (2 * err + M) / ↑B
+HilbertQuarter.Mesh.stable_cube_affine.{u_1, u_2} {R : Type u_1} {ι : Type u_2} [Field R] [LinearOrder R]
+  [IsStrictOrderedRing R] [Fintype ι] (J k L : ℕ) (a : Mesh.Point ι) (g : Mesh.Point ι → R) (hg : Antitone g)
+  (hk : 0 < k) (hL : 0 < L) {η B : R} (hη : 0 ≤ η) {j : ℕ} (p : Fin j → Mesh.Digit ι k)
+  (hst : Mesh.stable (Mesh.cubeSlopes J k L a g) B η j p) :
+  have b := Mesh.origin J k L a j p;
+  have w := Mesh.width J k L (j + 1);
+  ∀ (x : Mesh.Point ι),
+    (∀ (i : ι), b i + w ≤ x i ∧ x i + w < b i + k * w) →
+      |g x - Mesh.affineHeight g w b (Mesh.cubeSlopes J k L a g j p) x| ≤
+        ↑(Fintype.card ι) * (↑k * ↑w * η + ↑w * (3 * B + η))
+HilbertQuarter.Mesh.exists_stable_cube_level.{u_1, u_2} {R : Type u_1} {ι : Type u_2} [Field R] [LinearOrder R]
+  [IsStrictOrderedRing R] [Fintype ι] (J k L : ℕ) (a : Mesh.Point ι) (g : Mesh.Point ι → R) (hg : Antitone g)
+  (hJ : 0 < J) (hk : 0 < k) {M B η : R} (hM : ∑ i, Mesh.slope g (Mesh.width J k L 0) a i ≤ M) (hB : 0 < B)
+  (hη : 0 < η) :
+  ∃ j < J,
+    Mesh.unstableFraction (Mesh.cubeSlopes J k L a g) B η j ≤
+      M / B + ↑(Fintype.card (Mesh.Digit ι k)) / Mesh.detection B η * (M / ↑J)
+HilbertQuarter.MeshAssignment.minimize.{u_1} {I : Type u_1} [DecidableEq I] [Fintype I] (T : ℕ) (s : Finset I)
+  (A B : I → ℕ) : ∃ side, ∀ (side' : I → Bool), MeshAssignment.value T s A B side ≤ MeshAssignment.value T s A B side'
+HilbertQuarter.Mesh.box_estimates {U : Type} [Fintype U] [DecidableEq U] {B J : Type} (a : B → Sample.Term J U) (l : J)
+  (origin width : U → ℕ) (j : U) (hw : ∀ (i : U), 0 < width i) (hj : ∀ (i : U), width i ≤ width j)
+  (hbox : ∀ (x : B), (a x).1 = l → ∀ (i : U), origin i ≤ (a x).2 i ∧ (a x).2 i < origin i + width i) :
+  (∀ (x : B), (a x).1 = l → Sample.dot (Mesh.boxWeight width j) (a x).2 < Mesh.boxHeight origin width j) ∧
+    ∀ h < Mesh.boxHeight origin width j,
+      ∀ (E : Finset (U → ℕ)),
+        (∀ β ∈ E, Sample.Hits a l β ∧ Sample.dot (Mesh.boxWeight width j) β = h) → E.card ≤ Mesh.boxCopies width j
+HilbertQuarter.Mesh.exists_carry_step.{u_1} (K : Type u_1) [Field K] {B : ℕ} (hB : 0 < B) :
+  ∃ d, B ≤ 4 * d ∧ d ≤ B ∧ ∀ (A : ℕ), ∃ a, A ≤ a ∧ a ≤ A + d ∧ ↑((a + d).choose d) ≠ 0
+HilbertQuarter.Mesh.triangle {I : Type} [Fintype I] [DecidableEq I] (σ : I → Branch.Slope) (side : I → Bool) {J : Type}
+  [Fintype J] [DecidableEq J] (s : Finset I) (g : I → J) :
+  Mesh.mass σ side s ≤ ∑ j, Mesh.mass σ side ({i ∈ s | g i = j})
+HilbertQuarter.Mesh.successor_box {U J B : Type} [Fintype U] {a : B → Sample.Term J U} (j : J) (w origin widths : U → ℕ)
+  {H G : ℕ}
+  (h :
+    ∀ (x : B),
+      (a x).1 = j →
+        H ≤ Sample.dot w (a x).2 + G + 1 ∧ ∀ (i : U), origin i ≤ (a x).2 i ∧ (a x).2 i < origin i + widths i)
+  {β : U → ℕ} (hβ : Sample.Hits a j β) (ht : Sample.dot w β < H) (i : U) (hi : 0 < w i) :
+  origin i ≤ β i ∧ β i < origin i + (widths i + G / w i)
+HilbertQuarter.Mesh.slice_congruence {U : Type} [Fintype U] [DecidableEq U] (E : Finset (U → ℕ))
+  (w origin widths : U → ℕ) {j k : U} (hjk : j ≠ k) (hj : 0 < w j) (hc : (w j).Coprime (w k)) (n : ℕ)
+  (h :
+    ∀ x ∈ E,
+      Sample.dot w x = n ∧
+        ∀ (i : U), i ≠ j → origin i ≤ x i ∧ x i < origin i + if i = k then widths i * w j else widths i) :
+  E.card ≤ ∏ i, widths ↑i
+HilbertQuarter.Subdivision.bound {U : Type} [Fintype U] [DecidableEq U] {e n : ℕ} {s : Finset (Box.Idx U e n)}
+  (P : Subdivision s) (K : Type) [Field K] [Infinite K] : Invariant.Bound (Band.cut s (Box.nil K U e n)) ↑P.budget
+HilbertQuarter.QuotScheme.via_pieces (K : Type) [Field K] (m e n : ℕ) [NeZero n] (he : 0 < e) {D b : ℕ} [NeZero D]
+  (h :
+    ∀ (E : Type) [inst : Field E] [Infinite E] [Algebra K E] (O : Finset (Box.Idx (Monomial.Var m) e n)),
+      Box.Down O → Box.Borel E (Box.order m) O → O.card = n → ∃ P, Box.bill D O + P.budget ≤ b) :
+  topologicalKrullDim ↥(QuotScheme.scheme K true m e n) ≤ ↑b ∧
+    topologicalKrullDim ↥(QuotScheme.scheme K false m e n) ≤ ↑((m + 1) * n + b)
+HilbertQuarter.Branch.generic_inj {I J K F : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Field K]
+  [Field F] [Algebra K F] {t : F} (ht : Transcendental K t) {M : Matrix I J (Polynomial K)}
+  (h : Function.Injective (M.map ⇑(Polynomial.aeval 1)).mulVec) :
+  Function.Injective (M.map ⇑(Polynomial.aeval t)).mulVec
+HilbertQuarter.Sample.powers (K : Type) [Field K] [Infinite K] (s : Finset ℕ) : ∃ z, Set.InjOn (fun n => z ^ n) ↑s
+HilbertQuarter.Sample.interpolation {U J K : Type} [Field K] [Fintype U] [DecidableEq J] {m H : J → ℕ}
+  {s : Finset (Sample.Term J U)} {w : J → U → ℕ} {σ : Branch.Keys m → Branch.Slope} {side : Branch.Keys m → Bool}
+  [Fintype J] [Infinite K] (D : Branch.Sorting K (Sample.weights w m) σ side) (hs : Sample.Enough w H m s) :
+  ∃ v,
+    ∀ (F : Type) [inst : Field F] [inst_1 : Algebra K F] (t : F),
+      Transcendental K t → Function.Injective ((Sample.matrix H s (D.form v)).map ⇑(Polynomial.aeval t)).mulVec
+HilbertQuarter.Sample.successor_bound {J U : Type} [Fintype U] [DecidableEq U] [Fintype J] [DecidableEq J] {H m : J → ℕ}
+  {s : Finset (Sample.Term J U)} {w : J → U → ℕ} {σ : Branch.Keys m → Branch.Slope} {side : Branch.Keys m → Bool}
+  (K : Type) [Field K] [Infinite K] (hw : ∀ (i : Branch.Keys m), Branch.Allowed (Sample.weights w m i) (σ i) (side i))
+  (hs : Sample.Enough w H m s) (hc : Sample.Closed w H s) :
+  Invariant.Bound (Sample.edges K fun a => ↑a) ↑(Branch.total σ side / 2)
+HilbertQuarter.Sample.pieces {J U B : Type} [Fintype U] [DecidableEq U] [DecidableEq J] [Fintype B]
+  {a : B → Sample.Term J U} [DecidableEq B] [Fintype J] {H m : J → ℕ} {w : J → U → ℕ} {σ : Branch.Keys m → Branch.Slope}
+  {side : Branch.Keys m → Bool} (K : Type) [Field K] [Infinite K] (hi : Function.Injective a) (hc : Sample.Convex a)
+  (hp : ∀ (j : J) (i : U), 0 < w j i) (hf : Sample.Fits a w H) (hm : Sample.Capacity a w H m)
+  (hw : ∀ (i : Branch.Keys m), Branch.Allowed (Sample.weights w m i) (σ i) (side i)) :
+  Invariant.Bound (Sample.edges K a) ↑(Branch.total σ side / 2)
+HilbertQuarter.Branch.moments {K U : Type} [Field K] [Fintype U] [DecidableEq U] {w : U → ℕ} {τ : Branch.Slope}
+  {b : Bool} {z : U → K} (hz : Function.Injective z) (hs : Branch.Allowed w τ b) : ∃ f g, Branch.Moments z w τ b f g
+HilbertQuarter.Branch.sorted_eq {K U : Type} [Field K] [Fintype U] {w : U → ℕ} {τ : Branch.Slope} {b : Bool} {c : K}
+  {z f g v : U → K} (h : Branch.Moments z w τ b f g) (l : ℕ) :
+  Branch.time ^ 2 * Branch.sorted z w τ b c f g v l = Branch.time ^ l * Branch.blend z l (Branch.raw w τ b c f g v)
+HilbertQuarter.Branch.Sorting.generic {K U I F : Type} [Field K] [Field F] [Algebra K F] [Fintype U] [Fintype I]
+  {w : I → U → ℕ} {σ : I → Branch.Slope} {side : I → Bool} (D : Branch.Sorting K w σ side) (v : I → U → K) (H : I → ℕ)
+  [DecidableEq I] {t : F} (ht : Transcendental K t) {W : Submodule F (Branch.Keys H → F)}
+  (hw : Plucker.Kept (Plucker.atParam (D.source v H) t) W) :
+  Plucker.cost (↥(Parameters.generated K fun x => t)) W ≤ ↑(Branch.total σ side / 2)
+HilbertQuarter.Branch.separate {I : Type} (K : Type) [Field K] [Infinite K] [Fintype I] (σ : I → Branch.Slope) :
+  ∃ c, Branch.Separate σ c
+HilbertQuarter.Branch.padding {K I : Type} [Field K] {σ : I → Branch.Slope} {c : I → K} [Fintype I]
+  (hc : Branch.Separate σ c) (h : ℕ) (s : Finset I) : ∃ P, Branch.Packed h σ c s P
+HilbertQuarter.Branch.strings {K F I : Type} [Field K] [Field F] [Algebra K F] [Fintype I] [DecidableEq I]
+  {σ : I → Branch.Slope} {c : I → K} {side : I → Bool} {H : I → ℕ} (hf : Generic.Ample K F) (hc : Branch.Separate σ c)
+  {A : Branch.Dir → Matrix (Branch.Keys H) (Branch.Keys H) F}
+  (ha :
+    ∀ (j : Branch.Dir) (v : Branch.Keys H → F) (i : I),
+      (Branch.slice i) ((A j).mulVec v) = (Branch.atString F (H i) (σ i) (c i) (side i) j) ((Branch.slice i) v))
+  {W : Submodule F (Branch.Keys H → F)} (hw : Plucker.Kept A W) : 2 * Plucker.price K W ≤ Branch.total σ side
+HilbertQuarter.Branch.bound {K I : Type} [Field K] [Fintype I] [DecidableEq I] {σ : I → Branch.Slope} {c : I → K}
+  {side : I → Bool} {H : I → ℕ} (hc : Branch.Separate σ c) {A : Branch.Dir → Matrix (Branch.Keys H) (Branch.Keys H) K}
+  (ha :
+    ∀ (F : Type) [inst : Field F] [inst_1 : Algebra K F] (j : Branch.Dir) (v : Branch.Keys H → F) (i : I),
+      (Branch.slice i) ((Invariant.extend A F j).mulVec v) =
+        (Branch.atString F (H i) (σ i) (c i) (side i) j) ((Branch.slice i) v)) :
+  Invariant.Bound A ↑(Branch.total σ side / 2)
+HilbertQuarter.Generic.line {K F I : Type} [Field K] [Field F] [Algebra K F] [Fintype I] [DecidableEq I]
+  (h : Generic.Ample K F) {B W : Submodule F (I → F)} (hb : Plucker.Defined ⊥ B) (hl : B < W) :
+  ∃ C,
+    B ≤ C ∧
+      C ≤ W ∧
+        Module.finrank F ↥C = Module.finrank F ↥B + 1 ∧
+          Module.finrank F ↥W - Module.finrank F ↥B ≤ Plucker.price K C + 1
+HilbertQuarter.Generic.full {K F I : Type} [Field K] [Field F] [Algebra K F] [Fintype I] [DecidableEq I]
+  {W : Submodule F (I → F)} {U X : Module.End F (I → F)} {m : ℕ} (h : PowerProfile.Stable U W (Submodule.map X W))
+  (hm : U ^ m = 0) (hK : Generic.Ample K F) (rx : Invariant.Rational K X) :
+  ∃ C,
+    Join.Full W X U C ∧
+      ∃ z, ↑(Plucker.price K W + z) ≤ ChainCost.book K C ∧ PowerProfile.extra U W (Submodule.map X W) m ≤ 2 * z
+HilbertQuarter.PowerProfile.correction {F V W : Type} [Field F] [AddCommGroup V] [Module F V] [FiniteDimensional F V]
+  [AddCommGroup W] [Module F W] [FiniteDimensional F W] {A B : Submodule F V} {U : Module.End F V} {m : ℕ}
+  {D E : Submodule F W} {S : Module.End F W} (h : PowerProfile.Stable U A B) (g : PowerProfile.Stable S D E)
+  (hm : U ^ m = 0) (hs : S ^ m = 0) :
+  2 * PowerProfile.pairing U A B S D E m ≤
+    PowerProfile.extra U A B m + PowerProfile.extra S D E m +
+      (Module.finrank F ↥A - Module.finrank F ↥B + (Module.finrank F ↥D - Module.finrank F ↥E))
+HilbertQuarter.Branch.two_planes {K F : Type} [Field K] [Field F] [Algebra K F] {P Q : List (Branch.Ray K)} {h : ℕ}
+  (hK : Generic.Ample K F) (hp : Branch.Ready h P) (hq : Branch.Ready h Q)
+  {W : Submodule F (Branch.Pts P ⊕ Branch.Pts Q → F)}
+  (hw :
+    ∀ (v : Branch.Pts P ⊕ Branch.Pts Q → F),
+      (Join.block (Branch.primaryAction F P) (Branch.primaryAction F Q) ^ h) v ∈ W)
+  (hu : Join.Fixed (Join.block (Branch.secondary F P) (Branch.secondary F Q)) W)
+  (hx : Join.Fixed (Join.block (Branch.primaryAction F P) 0) W)
+  (hy : Join.Fixed (Join.block 0 (Branch.primaryAction F Q)) W) :
+  2 * Plucker.price K W ≤ Branch.energy P + Branch.energy Q
+HilbertQuarter.PowerProfile.telescope {F V : Type} [Field F] [AddCommGroup V] [Module F V] {W B : Submodule F V}
+  {U : Module.End F V} [FiniteDimensional F V] (h : PowerProfile.Stable U W B) (m : ℕ) :
+  ∑ j ∈ Finset.range m, PowerProfile.drop U W B j + Module.finrank F ↥(PowerProfile.level U W B m) = Module.finrank F ↥W
+HilbertQuarter.PowerProfile.hom_bound {F V W Z Y : Type} [Field F] [AddCommGroup V] [AddCommGroup W] [AddCommGroup Z]
+  [AddCommGroup Y] [Module F V] [Module F W] [Module F Z] [Module F Y] {A B : Submodule F V} {C D : Submodule F W}
+  {H : Submodule F Z} {U : Module.End F V} {S : Module.End F W} [FiniteDimensional F V] [FiniteDimensional F W]
+  [FiniteDimensional F Z] (h : PowerProfile.Stable U A B) (g : PowerProfile.Stable S D C) (T : Z →ₗ[F] V →ₗ[F] W)
+  (ht : H ≤ PowerProfile.sends T A D) (hb : H ≤ PowerProfile.sends T B C)
+  (he : ∀ z ∈ H, ∀ a ∈ A, S ((T z) a) - (T z) (U a) ∈ C) (R : Z →ₗ[F] Y) (hr : H ⊓ PowerProfile.sends T A C ≤ R.ker)
+  {m : ℕ} (hm : U ^ m = 0) : Module.finrank F ↥(Submodule.map R H) ≤ PowerProfile.pairing U A B S D C m
+HilbertQuarter.Join.glue {F I J : Type} [Field F] {X U : Module.End F (I → F)} {Y D : Module.End F (J → F)}
+  {W : Submodule F (I ⊕ J → F)} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] (K : Type) [Field K]
+  [Algebra K F] (rx : Invariant.Rational K X) (ry : Invariant.Rational K Y) (ru : Invariant.Rational K U)
+  (rd : Invariant.Rational K D) (hu : Commute X U) (hd : Commute Y D) (hw : Join.Fixed (Join.block U D) W)
+  (hx : Join.Fixed (Join.block X 0) W) (hy : Join.Fixed (Join.block 0 Y) W) (hk : LinearMap.ker Y ≤ Join.inter W)
+  {m : ℕ} (hm : U ^ m = 0) :
+  Plucker.cost K W ≤
+    Plucker.cost K (Join.proj W) + Plucker.cost K (Join.inter W) +
+      ↑(PowerProfile.pairing U (Join.proj W) (Submodule.map X (Join.proj W)) D (Join.inter W)
+          (Submodule.map Y (Join.inter W)) m)
+HilbertQuarter.Branch.plane_padded {K : Type} [Field K] {P : List (Branch.Ray K)} {h : ℕ} (F : Type) [Field F]
+  [Algebra K F] (hp : Branch.Ready h P) :
+  LinearMap.ker (Branch.primaryAction F P) ≤ LinearMap.range (Branch.primaryAction F P ^ h)
+HilbertQuarter.Branch.plane_width {K : Type} [Field K] {P : List (Branch.Ray K)} {h : ℕ} (F : Type) [Field F]
+  [Algebra K F] (hp : Branch.Ready h P) :
+  Module.finrank F ↥(LinearMap.ker (Branch.primaryAction F P)) = Branch.widthSum P
+HilbertQuarter.Branch.all_cross {K F : Type} [Field K] [Field F] [Algebra K F] {P : List (Branch.Ray K)} {h : ℕ}
+  (i : Branch.Ray K) (hp : ∀ j ∈ P, i.Before j h) {A : Submodule F (Branch.Str F i.len)} (hx : Join.Fixed (i.x F) A)
+  (hu : Join.Fixed (i.u F) A) (hh : ∀ (v : Branch.Str F i.len), (i.x F ^ h) v ∈ A) :
+  Module.finrank F ↥(Join.common A (i.x F) (i.u F) (Branch.primaryAction F P) (Branch.secondary F P)) ≤
+    Branch.across i P
+HilbertQuarter.Branch.one_plane {K F : Type} [Field K] [Field F] [Algebra K F] {P : List (Branch.Ray K)} {h : ℕ}
+  (hp : Branch.Ready h P) {W : Submodule F (Branch.Ambient F P)} {C : ℕ → Submodule F (Branch.Ambient F P)}
+  (hw : ∀ (v : Branch.Ambient F P), (Branch.primaryAction F P ^ h) v ∈ W)
+  (hc : Join.Full W (Branch.primaryAction F P) (Branch.secondary F P) C) : ChainCost.book K C ≤ ↑(Branch.planeFee P)
+HilbertQuarter.Join.Full.budget {I F : Type} [Field F] [Fintype I] [DecidableEq I] {W : Submodule F (I → F)}
+  {X U : Module.End F (I → F)} {C : ℕ → Submodule F (I → F)} (K : Type) [Field K] [Algebra K F] (hc : Join.Full W X U C)
+  (rx : Invariant.Rational K X) :
+  ChainCost.book K C ≤ Plucker.cost K W + ↑((Module.finrank F ↥W - Module.finrank F ↥(Submodule.map X W)) ^ 2)
+HilbertQuarter.Branch.exact_tail {F : Type} [Field F] {N : ℕ} {W : Submodule F (Branch.Str F N)}
+  (h : Join.Fixed (Branch.shift N 1) W) : ∃ k, W = Branch.tail F N k
+HilbertQuarter.Branch.smooth_flag {F : Type} [Field F] {N : ℕ} {C : ℕ → Submodule F (Branch.Str F N)} (K : Type)
+  [Field K] [Algebra K F] (h : ∀ (t : ℕ), Join.Fixed (Branch.shift N 1) (C t)) : ChainCost.book K C = 0
+HilbertQuarter.Branch.single {F : Type} [Field F] {N a d : ℕ} {c : F} {W : Submodule F (Branch.Str F N)}
+  {C : ℕ → Submodule F (Branch.Str F N)} (K : Type) [Field K] [Algebra K F] (ha : 0 < a) (hl : a ≤ N) (hg : a.Coprime d)
+  (hc : c ≠ 0) (hr : Invariant.Rational K (Branch.scaled N a c))
+  (h : Join.Full W (Branch.scaled N a c) (Branch.shift N d) C) : ChainCost.book K C ≤ ↑(Branch.error a d)
+HilbertQuarter.Branch.cross {F : Type} [Field F] {a b d e : ℕ} {c f u v : F} (N M : ℕ) (ha : 0 < a) (hd : 0 < d)
+  (hc : c ≠ 0) (hf : f ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0) (sep : a * e = d * b → c ^ d * v ^ a ≠ u ^ a * f ^ d) :
+  Module.finrank F ↥(Branch.two N M a b d e c f u v) ≤ min (a * e) (d * b)
+HilbertQuarter.Branch.terminal {F : Type} [Field F] {N M a b d e : ℕ} {c f u v : F} {A : Submodule F (Branch.Str F N)}
+  {Z : Branch.Str F N →ₗ[F] Branch.Str F M} (hc : c ≠ 0) (hf : f ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0)
+  (sep : a * e = d * b → c ^ d * v ^ a ≠ u ^ a * f ^ d) (hx : Join.Fixed (Branch.scaled N a c) A)
+  (hs : Join.Fixed (Branch.scaled N d u) A) (hz : Z ∈ Join.intertwine A (Branch.scaled N a c) (Branch.scaled M b f))
+  (ht : Z ∈ Join.intertwine A (Branch.scaled N d u) (Branch.scaled M e v)) (x : Branch.Str F N) (hm : x ∈ A) :
+  (Branch.shift M (min (a * e) (d * b))) (Z x) = 0
+HilbertQuarter.Branch.extend {F V : Type} [Field F] [AddCommGroup V] [Module F V] {X : Module.End F V}
+  {A : Submodule F V} {M b m : ℕ} {f : F} (hb : 0 < b) (hf : f ≠ 0) (hm : M = m * b) (hx : Join.Fixed X A)
+  {Z : V →ₗ[F] Branch.Str F M} (hz : Z ∈ Join.intertwine A X (Branch.scaled M b f))
+  (hdeep : ∀ (x : V), Z ((X ^ m) x) = 0) : ∃ T ∈ Join.intertwine ⊤ X (Branch.scaled M b f), ∀ x ∈ A, T x = Z x
+HilbertQuarter.Branch.restricted_cross {F : Type} [Field F] {N M a b d e m h : ℕ} {c f u v : F}
+  {A : Submodule F (Branch.Str F N)} (ha : 0 < a) (hb : 0 < b) (hd : 0 < d) (hc : c ≠ 0) (hf : f ≠ 0) (hu : u ≠ 0)
+  (hv : v ≠ 0) (sep : a * e = d * b → c ^ d * v ^ a ≠ u ^ a * f ^ d) (hx : Join.Fixed (Branch.scaled N a c) A)
+  (hs : Join.Fixed (Branch.scaled N d u) A) (hh : ∀ (x : Branch.Str F N), (Branch.scaled N a c ^ h) x ∈ A)
+  (hl : h + min (a * e) (d * b) ≤ m) (hm : M = m * b) :
+  Module.finrank F
+      ↥(Join.common A (Branch.scaled N a c) (Branch.scaled N d u) (Branch.scaled M b f) (Branch.scaled M e v)) ≤
+    min (a * e) (d * b)
+HilbertQuarter.Join.straighten {F V W : Type} [Field F] [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
+  {A : Submodule F V} {B : Submodule F W} {X : Module.End F V} {Y : Module.End F W} {m : ℕ} (Z : V →ₗ[F] W)
+  (hx : Join.Fixed X A) (hy : Join.Fixed Y B) (hk : LinearMap.ker X ≤ Submodule.map (X ^ m) A) (hn : Y ^ m = 0)
+  (hz : ∀ a ∈ A, Y (Z a) - Z (X a) ∈ B) : ∃ T ∈ Join.intertwine A X Y, ∀ (v : V), T v - Z v ∈ B
+HilbertQuarter.Join.Full.lift {F I J : Type} [Field F] {X U : Module.End F (I → F)} {Y D : Module.End F (J → F)}
+  {W : Submodule F (I ⊕ J → F)} {C : ℕ → Submodule F (I ⊕ J → F)} {m : ℕ}
+  (h : Join.Full W (Join.block X Y) (Join.block U D) C) (hk : LinearMap.ker X ≤ Submodule.map (X ^ m) (Join.proj W))
+  (hn : Y ^ m = 0) : ∃ Z ∈ Join.intertwine (Join.proj W) X Y, ∀ (t : ℕ), Join.Splits (C t) Z
+HilbertQuarter.Join.Full.parts {F I J : Type} [Field F] {X U : Module.End F (I → F)} {Y D : Module.End F (J → F)}
+  {W : Submodule F (I ⊕ J → F)} {C : ℕ → Submodule F (I ⊕ J → F)} [Fintype I] [Fintype J]
+  (h : Join.Full W (Join.block X Y) (Join.block U D) C) (hc : Join.Covers W X) :
+  Join.Full (Join.proj W) X U (Join.proj ∘ C) ∧ Join.Full (Join.inter W) Y D (Join.inter ∘ C)
+HilbertQuarter.Join.Full.bound {F I J : Type} [Field F] {X U : Module.End F (I → F)} {Y D : Module.End F (J → F)}
+  {W : Submodule F (I ⊕ J → F)} {C : ℕ → Submodule F (I ⊕ J → F)} [Fintype I] [Fintype J] [DecidableEq I]
+  [DecidableEq J] (K : Type) [Field K] [Algebra K F] {m : ℕ} (h : Join.Full W (Join.block X Y) (Join.block U D) C)
+  (hk : LinearMap.ker X ≤ Submodule.map (X ^ m) (Join.proj W)) (hn : Y ^ m = 0) (rx : Invariant.Rational K X)
+  (ry : Invariant.Rational K Y) (ru : Invariant.Rational K U) (rd : Invariant.Rational K D) (hu : Commute X U)
+  (hd : Commute Y D) :
+  ChainCost.book K C ≤
+    ChainCost.book K (Join.proj ∘ C) + ChainCost.book K (Join.inter ∘ C) +
+      ↑(Module.finrank F ↥(Join.common (Join.proj W) X U Y D))
 HilbertQuarter.Parameters.linear {L I : Type} [Field L] (K : Type) [Field K] [Algebra K L] (x : I → L)
   (S : Submodule L (I → L)) [Module.Finite L ↥S] (h : ∀ (f : L →ₗ[K] L), ⇑f ∘ x ∈ S) :
   Parameters.count K x ≤ ↑(Module.finrank L ↥S)
@@ -311,6 +780,46 @@ HilbertQuarter.ChartRing.quotient_iff {m e n : ℕ} {K : Type} [Field K] (L : Ma
   (h : ChartRing.Valid L n) (p : Bool) (d : ℕ) :
   Dimension.chain (Congruence.opens L p) d ↔ ↑d ≤ ringKrullDim (ChartRing.Ring K L n p)
 'HilbertQuarter.KrullChart.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.ground_jet_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.charged_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.small_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.jet_defect_of_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.Staircase.positive_parent_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.exterior_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.sum_bad_grid_price_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshRigidity.rectangle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.upper_from_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshAssignment.branch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.exterior_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.Staircase.weighted_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshOptimize.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.combine_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.affineSlab_borel_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.stable_cube_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.MeshAssignment.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.box_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.exists_carry_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Mesh.slice_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.via_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Sample.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Sample.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.Sorting.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Generic.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.two_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.PowerProfile.hom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Join.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.plane_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.all_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.one_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Join.Full.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Branch.restricted_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Join.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Join.Full.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Join.Full.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Parameters.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Join.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.LinearIndex.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]

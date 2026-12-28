@@ -1,4 +1,38 @@
 import AllFields
+import MeshVolume
+import MeshJetExtract
+import MeshSmall
+import MeshTiling
+import MeshRankStability
+import MeshJetRigidity
+import MeshPositiveParent
+import MeshDyadic
+import MeshStaircaseFit
+import MeshPositiveWindow
+import MeshBadCells
+import MeshFlatCells
+import MeshRigidity
+import MeshToScheme
+import MeshBranchCost
+import MeshExterior
+import MeshStaircase
+import MeshOptimize
+import MeshPositions
+import MeshInterior
+import MeshScore
+import MeshRectangles
+import MeshCarry
+import MeshCapacity
+import SchemePieces
+import Pieces
+import SortedFamily
+import BranchBound
+import TwoPlanes
+import GluingCost
+import OnePlane
+import SingleBranch
+import ProjectedCross
+import PlaneFlag
 import FlagIndex
 import SchemeBand
 import BorelBox
@@ -11,6 +45,75 @@ import SpecialFiber
 open HilbertQuarter
 
 #check QuotScheme.all_fields_lower
+#check Mesh.point_charge
+#check Mesh.weighted_average_rectangle
+#check Box.ground_jet_positions
+#check Box.positionJetMap_intertwines
+#check QuotScheme.charged_upper
+#check Mesh.small_plan
+#check Mesh.child_rounding_inside
+#check Box.jet_defect_of_dimension
+#check Mesh.Staircase.positive_parent_center
+#check Mesh.exterior_boxes
+#check Mesh.positiveCopies_relative
+#check Mesh.sum_bad_grid_price_scaled
+#check MeshRigidity.rectangle_gap
+#check QuotScheme.upper_from_mesh
+#check QuotScheme.joined_from_local
+#check MeshAssignment.branch_cost
+#check Mesh.exterior_exponent
+#check Mesh.exterior_series
+#check Mesh.Staircase.band_near
+#check Mesh.Staircase.weighted_drop
+#check MeshOptimize.assignment
+#check Mesh.Cells.cost
+#check Mesh.combine_mass
+#check Mesh.affineSlab_borel_all
+#check Mesh.stable_cube_affine
+#check Mesh.exists_stable_cube_level
+#check MeshAssignment.minimize
+#check Mesh.box_estimates
+#check Mesh.exists_carry_step
+#check Mesh.triangle
+#check Mesh.successor_box
+#check Mesh.slice_congruence
+#check Subdivision.bound
+#check QuotScheme.via_pieces
+#check Branch.generic_inj
+#check Sample.powers
+#check Sample.interpolation
+#check Sample.successor_bound
+#check Sample.pieces
+#check Branch.moments
+#check Branch.sorted_eq
+#check Branch.Sorting.generic
+#check Branch.separate
+#check Branch.padding
+#check Branch.strings
+#check Branch.bound
+#check Generic.line
+#check Generic.full
+#check PowerProfile.correction
+#check Branch.two_planes
+#check PowerProfile.telescope
+#check PowerProfile.hom_bound
+#check Join.glue
+#check Branch.plane_padded
+#check Branch.plane_width
+#check Branch.all_cross
+#check Branch.one_plane
+#check Join.Full.budget
+#check Branch.exact_tail
+#check Branch.smooth_flag
+#check Branch.single
+#check Branch.cross
+#check Branch.terminal
+#check Branch.extend
+#check Branch.restricted_cross
+#check Join.straighten
+#check Join.Full.lift
+#check Join.Full.parts
+#check Join.Full.bound
 #check Parameters.linear
 #check Join.graph_bound
 #check LinearIndex.quotient
@@ -55,6 +158,46 @@ open HilbertQuarter
 #check Atlas.iff_chains
 #check ChartRing.quotient_iff
 #print axioms KrullChart.chain_iff
+#print axioms Box.ground_jet_positions
+#print axioms QuotScheme.charged_upper
+#print axioms Mesh.small_plan
+#print axioms Box.jet_defect_of_dimension
+#print axioms Mesh.Staircase.positive_parent_center
+#print axioms Mesh.exterior_boxes
+#print axioms Mesh.sum_bad_grid_price_scaled
+#print axioms MeshRigidity.rectangle_gap
+#print axioms QuotScheme.upper_from_mesh
+#print axioms MeshAssignment.branch_cost
+#print axioms Mesh.exterior_series
+#print axioms Mesh.Staircase.weighted_drop
+#print axioms MeshOptimize.assignment
+#print axioms Mesh.combine_mass
+#print axioms Mesh.affineSlab_borel_all
+#print axioms Mesh.stable_cube_affine
+#print axioms MeshAssignment.minimize
+#print axioms Mesh.box_estimates
+#print axioms Mesh.exists_carry_step
+#print axioms Mesh.triangle
+#print axioms Mesh.slice_congruence
+#print axioms QuotScheme.via_pieces
+#print axioms Sample.interpolation
+#print axioms Sample.pieces
+#print axioms Branch.Sorting.generic
+#print axioms Branch.bound
+#print axioms Generic.full
+#print axioms Branch.two_planes
+#print axioms PowerProfile.hom_bound
+#print axioms Join.glue
+#print axioms Branch.plane_width
+#print axioms Branch.all_cross
+#print axioms Branch.one_plane
+#print axioms Join.Full.budget
+#print axioms Branch.single
+#print axioms Branch.cross
+#print axioms Branch.restricted_cross
+#print axioms Join.straighten
+#print axioms Join.Full.parts
+#print axioms Join.Full.bound
 #print axioms Parameters.linear
 #print axioms Join.graph_bound
 #print axioms LinearIndex.quotient
