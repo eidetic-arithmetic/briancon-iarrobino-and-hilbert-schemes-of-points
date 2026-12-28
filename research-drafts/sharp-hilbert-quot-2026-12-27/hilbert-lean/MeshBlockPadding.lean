@@ -174,4 +174,106 @@ theorem paddingOtherPower (i j : U) (hij : j ≠ i) {d : ℕ} (hd : 0 < d) (q : 
       omega
   exact (coeff_monomial _ _ _).trans (ite_eq_right hn)
 
+/-- The pure ray is finite-dimensional, including at its initial length. -/
+theorem paddingRay_finite (i : U) (q : ℕ) :
+    Module.Finite F (BlockPadding (F := F) i 1 q) := by
+  apply Module.finite_of_finrank_pos
+  rw [blockPadding_length]
+  have hpos : 0 < (jetExponents U 1 1).card := Finset.card_pos.mpr
+    ⟨fun _ => 0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simp⟩⟩
+  omega
+
+/-- A padding summand of initial depth one retains exactly the powers
+of its selected variable through the stated last degree. -/
+theorem paddingRay_mem_iff (i : U) (j : ℕ) (f : R₀) :
+    f ∈ paddingIdeal i 1 j ↔ ∀ t ≤ j, f.coeff (Finsupp.single i t) = 0 := by
+  change f ∈ (paddingIdeal (F := F) i 1 j).restrictScalars F ↔ _
+  rw [← padCoeff_ker, LinearMap.mem_ker]
+  constructor
+  · intro h t ht
+    cases t with
+    | zero =>
+      have hz := congrFun h (Sum.inl (lowExponent 0 (by simp : (0 : U →₀ ℕ).degree < 1)))
+      change f.coeff (jetExponentVector (lowExponent 0 _).val) = 0 at hz
+      simpa only [lowExponent_vector, Finsupp.single_zero] using hz
+    | succ t =>
+      have ht' : t < j := by omega
+      have hz := congrFun h (Sum.inr ⟨t, ht'⟩)
+      change f.coeff (Finsupp.single i (1+t)) = 0 at hz
+      simpa only [Nat.add_comm] using hz
+  · intro h
+    funext a
+    cases a with
+    | inl a =>
+      change f.coeff (jetExponentVector a.val) = 0
+      have hd : (jetExponentVector a.val).degree < 1 := bounded_degree a
+      have hzero := (Finsupp.degree_eq_zero_iff _).mp (Nat.lt_one_iff.mp hd)
+      simpa only [hzero, Finsupp.single_zero] using h 0 (Nat.zero_le _)
+    | inr a =>
+      exact h (1+a.val) (by have := a.isLt; omega)
+
+/-- A positive power in any other variable vanishes on the pure ray. -/
+theorem paddingRay_otherPower (i i' : U) (hii' : i' ≠ i) {d : ℕ}
+    (hd : 0 < d) (q : ℕ) :
+    monomial (Finsupp.single i' d) (1:F) ∈ paddingIdeal i 1 q := by
+  rw [paddingRay_mem_iff]
+  intro t _
+  have hne : (Finsupp.single i' d : U →₀ ℕ) ≠ Finsupp.single i t := by
+    intro h
+    have hs := congrArg (fun a : U →₀ ℕ => a i') h
+    simp only [Finsupp.single_eq_same, Finsupp.single_eq_of_ne hii'] at hs
+    omega
+  simp [coeff_monomial, hne]
+
+/-- The quotient map between two lengths of the same pure ray. -/
+def paddingRayReduction (i : U) {j k : ℕ} (h : j ≤ k) :
+    BlockPadding (F := F) i 1 k →ₗ[R₀] BlockPadding (F := F) i 1 j :=
+  (Ideal.Quotient.factorₐ R₀ (show paddingIdeal (F := F) i 1 k ≤ paddingIdeal i 1 j from by
+    intro f hf
+    exact (paddingRay_mem_iff i j f).mpr
+      (fun t ht => (paddingRay_mem_iff i k f).mp hf t (ht.trans h)))).toLinearMap
+
+theorem paddingRayReduction_surjective (i : U) {j k : ℕ} (h : j ≤ k) :
+    Function.Surjective (paddingRayReduction (F := F) i h) := by
+  intro v
+  obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective v
+  exact ⟨Ideal.Quotient.mk _ f, rfl⟩
+
+/-- A ray vector vanishing through degree `j` has a representative
+supported in total degrees strictly above `j`. -/
+theorem paddingRay_high_representative (i : U) {j k : ℕ} (h : j ≤ k)
+    (z : BlockPadding (F := F) i 1 k) (hz : paddingRayReduction i h z = 0) :
+    ∃ f ∈ 𝔪₀^(j+1), Ideal.Quotient.mk (paddingIdeal i 1 k) f = z := by
+  obtain ⟨g, rfl⟩ := Ideal.Quotient.mk_surjective z
+  have hg : g ∈ paddingIdeal i 1 j := Ideal.Quotient.eq_zero_iff_mem.mp hz
+  let f : R₀ := ∑ t : Fin (k+1), monomial (Finsupp.single i t.val)
+    (g.coeff (Finsupp.single i t.val))
+  have he (t : Fin (k+1)) : f.coeff (Finsupp.single i t.val) =
+      g.coeff (Finsupp.single i t.val) := by
+    simp only [f, coeff_sum, coeff_monomial]
+    rw [sum_eq_single t]
+    · simp
+    · intro u _ hne
+      have hk : Finsupp.single i u.val ≠ Finsupp.single i t.val := by
+        intro hk
+        have := congrArg Finsupp.degree hk
+        simp only [Finsupp.degree_single] at this
+        exact hne (Fin.ext this)
+      simp [hk]
+    · simp
+  refine ⟨f, ?_, Ideal.Quotient.eq.mpr ?_⟩
+  · rw [mem_pow_idealOfVars_iff']
+    intro a ha
+    by_cases hh : ∃ t : Fin (k+1), a = Finsupp.single i t.val
+    · obtain ⟨t, rfl⟩ := hh
+      rw [Finsupp.degree_single] at ha
+      exact (he t).trans ((paddingRay_mem_iff i j g).mp hg t (by omega))
+    · simp only [f, coeff_sum]
+      apply Finset.sum_eq_zero
+      intro t _
+      exact (coeff_monomial _ _ _).trans (ite_eq_right (fun ht => hh ⟨t, ht.symm⟩))
+  · rw [paddingRay_mem_iff]
+    intro t ht
+    rw [coeff_sub, he ⟨t, by omega⟩, sub_self]
+
 end HilbertQuarter.Box

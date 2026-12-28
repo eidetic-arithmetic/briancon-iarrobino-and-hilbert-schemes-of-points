@@ -96,11 +96,13 @@ private theorem pointKernel_natural (j : F →ₐ[K] G)
   rw [fieldPoint_eq K false G _ i _ hnew, fieldPoint_eq K false F _ i _ hf]
   exact Change.natural i.L i.h false j f
 
-private theorem polynomial_tensor_mem
+/-- Testing a polynomial vector in the actual tensor-product kernel is
+equivalent to testing it in the polynomial kernel of the chart. -/
+theorem polynomial_tensor_mem
     (a : FieldPointDimension.Points (presentedConditions (e := e) (n := n) J).cutBase F)
     (v : Free F m e) :
     (fun k => polynomialToTensor J (v k)) ∈ (presentedTensorPoints J a).val ↔
-      v ∈ pointKernel J a := by
+      v ∈ (fieldPoint K false F ((presentedConditions J).forgetPoint a)).val := by
   let f := reduceSupport (e := e) (fiberIdeal (F := F) J)
   let c := (presentedBaseChange (A := F) J).symm
   let _ := RingHomInvPair.of_ringEquiv c.toRingEquiv
@@ -152,6 +154,7 @@ theorem presentedTensorPoints_natural (j : F →ₐ[K] G)
   change coefficientVector j v ∈ (presentedTensorPoints J (changeField j a)).val
   rw [hcoeff]
   apply (polynomial_tensor_mem J (changeField j a) _).mpr
+  change Change.coeff j.toRingHom u ∈ pointKernel J (changeField j a)
   rw [pointKernel_natural]
   exact Submodule.subset_span ⟨u,hU,rfl⟩
 

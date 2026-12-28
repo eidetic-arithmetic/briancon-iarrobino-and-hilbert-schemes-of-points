@@ -1,3 +1,4 @@
+import JetCoefficientAlgebra
 import MeshRankStability
 import InfiniteBox
 
@@ -15,9 +16,6 @@ open Finset
 open scoped Classical BigOperators
 
 variable {U F : Type} [Fintype U] [DecidableEq U] [Field F] {e n : ℕ}
-
-def jetExponents (U : Type) [Fintype U] [DecidableEq U] (n d : ℕ) : Finset (U → Fin n) :=
-  univ.filter fun x => (∑ i, (x i).val) < d
 
 def failedPositions (O : Finset (Idx U e n)) (d : ℕ) : Finset (Fin e) :=
   univ.filter fun j => ∃ x ∈ jetExponents U n d, (j,x) ∉ O

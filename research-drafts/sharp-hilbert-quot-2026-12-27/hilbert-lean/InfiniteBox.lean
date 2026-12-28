@@ -1,4 +1,5 @@
 import BorelBox
+import JetEnumeration
 
 /-!
 # Removing the cardinality restriction for Borel selection
@@ -57,8 +58,6 @@ theorem lift_jets (K : Type) [Field K] [Algebra K L] [Algebra K F] [Algebra L F]
 open Monomial ChartRing
 attribute [local instance] varType
 open scoped Classical
-
-def order (m : ℕ) : Var m ≃ Fin (m+1) := Fintype.equivFinOfCardEq (var_card m)
 
 variable {m : ℕ} [NeZero n]
 

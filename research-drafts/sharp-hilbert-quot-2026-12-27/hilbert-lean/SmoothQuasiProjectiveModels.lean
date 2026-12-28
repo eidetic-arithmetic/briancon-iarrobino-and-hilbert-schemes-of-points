@@ -1,6 +1,8 @@
 import FiniteQuasiProjectiveNeighborhood
-import SmoothAffineGeometricBounds
+import AffineTest
+import PolyModule
 import SmoothBundleTrivialization
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.RingTheory.Spectrum.Prime.RingHom
 import Mathlib.AlgebraicGeometry.Modules.Tilde
 import Mathlib.RingTheory.Localization.BaseChange

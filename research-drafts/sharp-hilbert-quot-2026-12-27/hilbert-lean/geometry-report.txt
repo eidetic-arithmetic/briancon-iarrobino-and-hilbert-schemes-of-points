@@ -23,22 +23,49 @@ SchemeMaps
 FieldQuotients
 HilbertScheme
 AllFields
-FiniteAffineNeighborhood
-FiniteOverlapNeighborhood
+QuotPrincipalAction
+FieldPointDimension
+QuotClosedAtlas
+PresentedQuotientEquations
+PresentedQuotientCharts
 SmoothJets
-SmoothRelativeJets
-SmoothJetCoordinates
-SmoothSupportGluing
-SmoothAffineSupport
-SmoothSupportCutoff
-SmoothAffineLengths
-SmoothKernelDescent
 SmoothSchemeJets
 SmoothBundleJets
 SmoothJetQuotients
 PunctualJetCharts
-SmoothLocalQuotients
+PresentedQuotientBaseChange
+SmoothRelativeJets
+SmoothJetCoordinates
 SmoothAwayJets
+PresentedQuotPrincipal
+PresentedQuotPrincipalKernel
+SmoothSupportGluing
+PresentedQuotientPoints
+SmoothAffineSupport
+SmoothSupportCutoff
+SmoothAffineLengths
+SmoothSupportOpenness
+FiniteAffineNeighborhood
+FiniteOverlapNeighborhood
+QuotSupportOverlap
+QuotSupportGluing
+QuotPrincipalRefinement
+QuotPrincipalUnitOpen
+PresentedQuotRechart
+PresentedQuotPrincipalRepresented
+QuotSupportKernelCompare
+AffineMarkedKernelTransition
+PresentedLocalizationTensor
+PresentedQuotPrincipalOverlap
+LocalizedQuotBasisCover
+PresentedQuotPrincipalCut
+SmoothBundleFrameChange
+SmoothFrameNaturality
+PresentedQuotPrincipalCocycle
+QuotPrincipalTransition
+QuotPrincipalTransitionComposition
+SmoothKernelDescent
+SmoothLocalQuotients
 SmoothAwayCoordinates
 SmoothLocalCoordinates
 ParameterField
@@ -151,7 +178,10 @@ MeshChartRigidity
 MeshChartIdeal
 MeshChartJetAlgebra
 SmoothJetIdeal
-FieldPointDimension
+SmoothPrimaryJet
+PrimaryJetPolynomialWitnesses
+SmoothDepthCoordinates
+SmoothPrimaryInjection
 SmoothSupportCost
 MeshRectanglePrice
 MeshExterior
@@ -233,32 +263,41 @@ MeshSupportRadius
 MeshUniformRigidity
 MeshMovingRigidity
 SmoothMovingRigidity
-SmoothSupportFrames
-FiniteProjNeighborhood
-FiniteQuasiProjectiveNeighborhood
-QuotClosedAtlas
-PresentedQuotientEquations
+SmoothPrimaryInjectionResult
+PresentedQuotientTensor
 MeshAffineBounds
+SmoothPresentedUpper
+SmoothPresentedGenericRigidity
 SmoothTruncatedCut
 AffineKernelIso
-PresentedQuotientBaseChange
-PresentedQuotientPoints
-PresentedQuotientTensor
-SmoothPresentedUpper
 SmoothPresentedBounds
 SmoothAffinePresentedBounds
 SmoothPresentedFieldExtension
 SmoothAffineGeometricBounds
+SmoothPresentedHilbert
+PresentedQuotPrincipalCutIso
+SmoothSupportFrames
+FiniteProjNeighborhood
+FiniteQuasiProjectiveNeighborhood
 SmoothBundleTrivialization
 SmoothQuasiProjectiveModels
-SmoothBundleFrameChange
+RelativeQuotAmbient
 SmoothBasisTransitions
-QuotPrincipalAction
-PresentedQuotientCharts
-PresentedQuotPrincipal
-PresentedQuotPrincipalKernel
-SmoothSupportOpenness
+QuotSheafFrames
+RelativeQuotFrames
+RelativeQuotPrincipalMaps
+WholeSupportOpen
 SmoothQuotCover
+RelativeQuotDimension
+MeshAlgebraicSpread
+MeshBasicOpenColumns
+MeshPolynomialSpread
+MeshPrimaryCertificateSpread
+MeshPrimaryDepth
+MeshPrimaryComplement
+QuotSupportMembership
+RelativeQuotSupport
+QuotOverlapAtlas
 MeshFreeQuotientObstruction
 MeshBlockQuotient
 MeshBlockLayers
@@ -276,8 +315,6 @@ MeshBlockSequence
 MeshFullJets
 MeshIntrinsicJet
 MeshHilbertProfile
-MeshAlgebraicSpread
-MeshBasicOpenColumns
 MeshChartSpecialization
 MeshSplitSpecialization
 MeshSplitPoint
@@ -304,6 +341,340 @@ HilbertQuarter.QuotScheme.all_fields_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
             e ^ 2 * (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
                 (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
               ∀ (K : Type) [inst : Field K] (p : Bool), ↑d ≤ topologicalKrullDim ↥(QuotScheme.scheme K p m e n)
+HilbertQuarter.QuotScheme.principalSupportTransition_trans {K : Type} [Field K] {m m' m'' e n : ℕ}
+  {J : Ideal (PolyModule.Pol K m)} {g : PolyModule.Pol K m} {I : Ideal (PolyModule.Pol K m')} {t : PolyModule.Pol K m'}
+  {H : Ideal (PolyModule.Pol K m'')} {u : PolyModule.Pol K m''}
+  (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (L : QuotScheme.PrincipalAmbient I t ≃ₐ[K] QuotScheme.PrincipalAmbient H u)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ)
+  (D : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient H u))ˣ) :
+  CategoryTheory.CategoryStruct.comp (QuotScheme.principalSupportTransition F G)
+      (QuotScheme.principalSupportTransition L D) =
+    QuotScheme.principalSupportTransition (F.trans L) (SmoothJets.mapFrame (↑L) G * D)
+HilbertQuarter.PrimaryCertificate.lift_primary_jet_action {F R U : Type} [Field F] [CommRing R] [Algebra F R]
+  {E₀ : Type} [Field E₀] [Algebra E₀ F] {m e v : ℕ} {L : MatrixChart.Frame m e} [Finite (Jets.Col L)]
+  (hL : ChartRing.Valid L v) (a : ChartRing.Ring E₀ L v true →ₐ[E₀] F) (x : R →ₐ[F] F)
+  (E : SmoothJets.PolynomialJet F m v ≃ₐ[F] SmoothJets.Jet x v) (f : MvPolynomial U F →ₐ[F] R)
+  (hf : Function.Surjective ⇑f) :
+  ∃ b,
+    ∀ (p : PolyModule.Pol F m) (u : ChartPoints.Space L F),
+      (SmoothJets.coordinatePrimaryEquiv hL a x E)
+          (((PolyModule.rep (ChartPoints.ops L ↑(SmoothJets.record hL a)) ⋯) p) u) =
+        (Ideal.Quotient.mk (RingHom.ker x.toRingHom ^ v)) (f ((MvPolynomial.aeval b) p)) •
+          (SmoothJets.coordinatePrimaryEquiv hL a x E) u
+HilbertQuarter.QuotScheme.smooth_affine_generic_primary_rigidity {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε)
+  (hε' : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        0 < H ∧
+          ∀ (e n : ℕ),
+            0 < e →
+              H * e ≤ n →
+                ∀ (K S R : Type) [inst : Field K] [inst_1 : CommRing S] [inst_2 : Algebra K S] [inst_3 : CommRing R]
+                  [inst_4 : IsDomain R] [inst_5 : Algebra K R]
+                  [AlgebraicGeometry.SmoothOfRelativeDimension (m + 1) (AlgebraicGeometry.Spec.algebraMap K S)]
+                  (Y : AlgebraicGeometry.Scheme) (q : Y ⟶ AffineTest.affine K)
+                  (D : SmoothJets.RepresentsAffineKernels q e n) (P : FieldPointDimension.AffinePresentation q)
+                  (j : P.I) (z : ↑(P.ring j) →ₐ[K] R),
+                  Function.Surjective ⇑z →
+                    ↑⌈(1 - ζ) * Mesh.rankDimension m e n⌉₊ ≤ ringKrullDim R →
+                      let G := AlgebraicClosure (FractionRing R);
+                      let p := P.realize j ((IsScalarTower.toAlgHom K R G).comp z);
+                      ∃ B i,
+                        (1 - ε) * ↑n < ↑(B.v i) ∧
+                          have s := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                          ∃ (hs : s ≤ B.v i),
+                            ∃ I,
+                              (1 - ε) * ↑e ≤ ↑I.card ∧
+                                let u := SmoothJets.relativeAugmentation (B.x i);
+                                ∃ f, Function.Injective ⇑f
+HilbertQuarter.HilbertScheme.presentedFieldIdeals {K F : Type} [Field K] [Field F] [Algebra K F] {m n : ℕ}
+  (J : Ideal (PolyModule.Pol K m)) :
+  FieldPointDimension.Points (QuotScheme.presentedConditions J).cutBase F ≃
+    HilbertScheme.AffineIdealPoint K (PolyModule.Pol K m ⧸ J) F n
+HilbertQuarter.HilbertScheme.smooth_presented_dimension_bounds {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (n : ℕ),
+      C ≤ n →
+        ∀ (K : Type) [inst : Field K] (m : ℕ) (J : Ideal (PolyModule.Pol K m)) [Nontrivial (PolyModule.Pol K m ⧸ J)]
+          [AlgebraicGeometry.SmoothOfRelativeDimension r
+              (AlgebraicGeometry.Spec.algebraMap K (PolyModule.Pol K m ⧸ J))],
+          ↑⌈(1 - ε) * Mesh.affineLeadingDimension r 1 n⌉₊ ≤
+              topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ∧
+            topologicalKrullDim ↥(QuotScheme.presentedConditions J).cutScheme ≤
+              ↑⌊(1 + ε) * Mesh.affineLeadingDimension r 1 n⌋₊
+HilbertQuarter.QuotScheme.principalTransitionCutIso {K : Type} [Field K] {m m' e n : ℕ} {J : Ideal (PolyModule.Pol K m)}
+  {g : PolyModule.Pol K m} {I : Ideal (PolyModule.Pol K m')} {t : PolyModule.Pol K m'} (i : Overlap.Index m e n)
+  (j : Overlap.Index m' e n) (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ) :
+  AffineTest.basic (QuotScheme.principalTransitionDet i j F G) ≅
+    AffineTest.basic (QuotScheme.principalTransitionDet j i F.symm (QuotScheme.principalInverseFrame F G))
+HilbertQuarter.QuotScheme.principalTransitionMorphism_open {K : Type} [Field K] {m m' e n : ℕ}
+  {J : Ideal (PolyModule.Pol K m)} {g : PolyModule.Pol K m} {I : Ideal (PolyModule.Pol K m')} {t : PolyModule.Pol K m'}
+  (i : Overlap.Index m e n) (j : Overlap.Index m' e n)
+  (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ) :
+  AlgebraicGeometry.IsOpenImmersion (QuotScheme.principalTransitionMorphism i j F G)
+HilbertQuarter.QuotScheme.relative_dimension_bounds_of_wholeSupport.{u_1} {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K A : Type) [inst : Field K] [Infinite K] [inst_2 : CommRing A] [inst_3 : Algebra K A] {σ : Type u_1}
+            [inst_4 : SetLike σ A] [inst_5 : AddSubgroupClass σ A] (𝒜 : ℕ → σ) [inst_6 : GradedRing 𝒜]
+            (X : AlgebraicGeometry.Scheme) (f : X ⟶ AlgebraicGeometry.Proj 𝒜) [AlgebraicGeometry.IsImmersion f]
+            (q : X ⟶ AffineTest.affine K) [AlgebraicGeometry.SmoothOfRelativeDimension r q] (N : X.Modules)
+            [SheafOfModules.IsQuasicoherent N],
+            (∀ (a : ℕ) (J : Ideal (PolyModule.Pol K a)) (i : AffineTest.affine (PolyModule.Pol K a ⧸ J) ⟶ X)
+                [inst_10 : AlgebraicGeometry.IsOpenImmersion i],
+                let M := AlgebraicGeometry.moduleSpecΓFunctor.obj (N.restrict i);
+                Module.Finite (PolyModule.Pol K a ⧸ J) ↑M ∧
+                  Module.Projective (PolyModule.Pol K a ⧸ J) ↑M ∧
+                    ∀ (y : PrimeSpectrum (PolyModule.Pol K a ⧸ J)),
+                      Module.finrank y.asIdeal.ResidueField
+                          (TensorProduct (PolyModule.Pol K a ⧸ J) y.asIdeal.ResidueField ↑M) =
+                        e) →
+              (∀ (c : K), (algebraMap K A) c ∈ 𝒜 0) →
+                ∀ (Z Y : AlgebraicGeometry.Scheme) [Nonempty ↥Y] (p : Z ⟶ Y) [inst_11 : AlgebraicGeometry.IsFinite p]
+                  (a : Z ⟶ X),
+                  Function.Surjective ⇑p →
+                    (∀ (D : QuotScheme.FramedModel N r e),
+                        Nonempty
+                          (↑(wholeSupportOpen p a (AlgebraicGeometry.Scheme.Hom.opensRange D.map)) ≅
+                            (QuotScheme.presentedConditions D.J).cutScheme)) →
+                      ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤ topologicalKrullDim ↥Y ∧
+                        topologicalKrullDim ↥Y ≤ ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.PrimaryCertificate.span_depthColumns_eq_intrinsic {I C V F S : Type} [Fintype V] [Field F] [CommRing S]
+  [Algebra F S] [Module S (V → F)] [IsScalarTower F S (V → F)] (D : PrimaryCertificate.Split I C V F)
+  (q : MvPolynomial I F →ₐ[F] S) (hq : Function.Surjective ⇑q) (x : S →ₐ[F] F)
+  (ha :
+    ∀ (i : I) (z : V → F),
+      (D.centered i).mulVec z = (q (MvPolynomial.X i) - (algebraMap F S) (x (q (MvPolynomial.X i)))) • z)
+  (d : ℕ) :
+  Submodule.span F (Set.range (PrimaryCertificate.depthColumns D d)) =
+    Submodule.restrictScalars F (RingHom.ker x.toRingHom ^ d • ⊤)
+HilbertQuarter.QuotScheme.FramedModel.principalQuotIso {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e : ℕ} {N : X.Modules} (A B : QuotScheme.FramedModel N r e)
+  {g : PolyModule.Pol K A.a} {h : PolyModule.Pol K B.a} (H : A.principal g = B.principal h) (n : ℕ) :
+  ↑(QuotScheme.principalSupportOpen A.J g) ≅ ↑(QuotScheme.principalSupportOpen B.J h)
+HilbertQuarter.QuotScheme.principalSupportTransitionIso {K : Type} [Field K] {m m' e n : ℕ}
+  {J : Ideal (PolyModule.Pol K m)} {g : PolyModule.Pol K m} {I : Ideal (PolyModule.Pol K m')} {t : PolyModule.Pol K m'}
+  (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ) :
+  ↑(QuotScheme.principalSupportOpen J g) ≅ ↑(QuotScheme.principalSupportOpen I t)
+HilbertQuarter.QuotScheme.principalSupportTransition_realize {K : Type} [Field K] {m m' e n : ℕ}
+  {J : Ideal (PolyModule.Pol K m)} {g : PolyModule.Pol K m} {I : Ideal (PolyModule.Pol K m')} {t : PolyModule.Pol K m'}
+  (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ) {A : Type} [CommRing A] [Algebra K A]
+  (i : Overlap.Index m e n) (j : Overlap.Index m' e n) (p : QuotScheme.PrincipalTransitionSource i j F G A) :
+  CategoryTheory.CategoryStruct.comp (QuotScheme.principalSupportRealize J g i ↑p)
+      (QuotScheme.principalSupportTransition F G) =
+    QuotScheme.principalSupportRealize I t j ↑((QuotScheme.principalTransitionPoints i j F G) p)
+HilbertQuarter.QuotScheme.principalSupportIsoOfPresentation {K : Type} [Field K] {m m' e n : ℕ}
+  {J : Ideal (PolyModule.Pol K m)} {g : PolyModule.Pol K m} {I : Ideal (PolyModule.Pol K m')}
+  (P : QuotScheme.PrincipalAmbient J g ≃ₐ[K] PolyModule.Pol K m' ⧸ I) :
+  ↑(QuotScheme.principalSupportOpen J g) ≅ (QuotScheme.presentedConditions I).cutScheme
+HilbertQuarter.wholeSupportOpen_pullback.{u_1} {X Z Y : AlgebraicGeometry.Scheme} (p : Z ⟶ Y)
+  [AlgebraicGeometry.IsFinite p] (a : Z ⟶ X) {T : AlgebraicGeometry.Scheme} (f : T ⟶ Y) (U : X.Opens) :
+  (TopologicalSpace.Opens.map f.base).obj (wholeSupportOpen p a U) =
+    wholeSupportOpen (CategoryTheory.Limits.pullback.snd p f)
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst p f) a) U
+HilbertQuarter.PrimaryCertificate.primary_matrix_on_basicOpen {I C V E : Type} [Fintype I] [Fintype C] [Fintype V]
+  {R Q G U J : Type} [CommRing R] [IsDomain R] [qField : Field Q] [rqAlg : Algebra R Q] [rqFrac : IsFractionRing R Q]
+  [Field G] [qgAlg : Algebra Q G] [Algebra R G] [rqg : IsScalarTower R Q G] [qg : Algebra.IsAlgebraic Q G] [Finite U]
+  [Fintype J] (x : U → G) (T : I → Matrix C C (MvPolynomial U R)) (u : E → C → MvPolynomial U R)
+  (v : E → V → MvPolynomial U R) (D : PrimaryCertificate.Split I C V (MvPolynomial U R)) (d : ℕ)
+  (kept : J → V → MvPolynomial U R)
+  (hs :
+    PrimaryCertificate.IsPrimary (fun i => (T i).map ⇑(MvPolynomial.eval₂Hom (algebraMap R G) x))
+      (AlgebraicSpread.evalFamily (algebraMap R G) x u) (AlgebraicSpread.evalFamily (algebraMap R G) x v)
+      (PrimaryCertificate.Split.map (MvPolynomial.eval₂Hom (algebraMap R G) x) D))
+  (hi :
+    Function.Injective
+      ⇑(BasicOpenColumns.quotientColumns
+          (PrimaryCertificate.depthColumns (PrimaryCertificate.Split.map (MvPolynomial.eval₂Hom (algebraMap R G) x) D)
+            d)
+          (AlgebraicSpread.evalFamily (algebraMap R G) x kept))) :
+  ∃ r,
+    r ≠ 0 ∧
+      Dense ↑(PrimeSpectrum.basicOpen r) ∧
+        ∀ (F : Type) [inst : Field F] (ψ : R →+* F),
+          ψ r ≠ 0 →
+            have ψ' := (algebraMap F (AlgebraicClosure F)).comp ψ;
+            ∃ y,
+              (∀ (p : MvPolynomial U R),
+                  (MvPolynomial.eval₂Hom (algebraMap R G) x) p = 0 → (MvPolynomial.eval₂Hom ψ' y) p = 0) ∧
+                PrimaryCertificate.IsPrimary (fun i => (T i).map ⇑(MvPolynomial.eval₂Hom ψ' y))
+                    (AlgebraicSpread.evalFamily ψ' y u) (AlgebraicSpread.evalFamily ψ' y v)
+                    (PrimaryCertificate.Split.map (MvPolynomial.eval₂Hom ψ' y) D) ∧
+                  Function.Injective
+                    ⇑(BasicOpenColumns.quotientColumns
+                        (PrimaryCertificate.depthColumns (PrimaryCertificate.Split.map (MvPolynomial.eval₂Hom ψ' y) D)
+                          d)
+                        (AlgebraicSpread.evalFamily ψ' y kept))
+HilbertQuarter.PrimaryCertificate.IsPrimary.range_eq_generalized {F I C V E : Type} [Field F] [Fintype I] [Fintype C]
+  [Fintype V] (T : I → Matrix C C F) (u : E → C → F) (v : E → V → F) (D : PrimaryCertificate.Split I C V F)
+  (h : PrimaryCertificate.IsPrimary T u v D) :
+  Set.range D.embed.mulVec = {a | ∀ (i : I), a ∈ Module.End.maxGenEigenspace (Matrix.toLin' (T i)) (D.atPoint i)}
+HilbertQuarter.QuotScheme.AmbientModel.commonOpens_eq_overlap {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e n : ℕ} (A B : QuotScheme.AmbientModel q r) : A.commonOpens B = A.overlap B
+HilbertQuarter.QuotScheme.AmbientModel.principalAlgEquiv_trans {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r : ℕ} (A B C : QuotScheme.AmbientModel q r) {g : PolyModule.Pol K A.a}
+  {h : PolyModule.Pol K B.a} {k : PolyModule.Pol K C.a} (H : A.principal g = B.principal h)
+  (H' : B.principal h = C.principal k) :
+  (A.principalAlgEquiv B H).trans (B.principalAlgEquiv C H') = A.principalAlgEquiv C ⋯
+HilbertQuarter.QuotScheme.exists_framed_model.{u_1} {K : Type} [Field K] {X : AlgebraicGeometry.Scheme} {A : Type}
+  [CommRing A] [Infinite K] [Algebra K A] {σ : Type u_1} [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
+  (f : X ⟶ AlgebraicGeometry.Proj 𝒜) [AlgebraicGeometry.IsImmersion f] (q : X ⟶ AffineTest.affine K) {r : ℕ}
+  [AlgebraicGeometry.SmoothOfRelativeDimension r q] (N : X.Modules) [SheafOfModules.IsQuasicoherent N] (e : ℕ)
+  (hN :
+    ∀ (a : ℕ) (J : Ideal (PolyModule.Pol K a)) (i : AffineTest.affine (PolyModule.Pol K a ⧸ J) ⟶ X)
+      [inst : AlgebraicGeometry.IsOpenImmersion i],
+      let M := AlgebraicGeometry.moduleSpecΓFunctor.obj (N.restrict i);
+      Module.Finite (PolyModule.Pol K a ⧸ J) ↑M ∧
+        Module.Projective (PolyModule.Pol K a ⧸ J) ↑M ∧
+          ∀ (y : PrimeSpectrum (PolyModule.Pol K a ⧸ J)),
+            Module.finrank y.asIdeal.ResidueField (TensorProduct (PolyModule.Pol K a ⧸ J) y.asIdeal.ResidueField ↑M) =
+              e)
+  {I : Type} [Fintype I] [Nonempty I] (x : I → ↥X) (hK : ∀ (c : K), (algebraMap K A) c ∈ 𝒜 0) :
+  ∃ M, ∀ (i : I), x i ∈ AlgebraicGeometry.Scheme.Hom.opensRange M.map
+HilbertQuarter.QuotScheme.FramedModel.principalQuotChartMap {K : Type} [Field K] {X : AlgebraicGeometry.Scheme}
+  {q : X ⟶ AffineTest.affine K} {r e n : ℕ} {N : X.Modules} (A B : QuotScheme.FramedModel N r e)
+  {g : PolyModule.Pol K A.a} {h : PolyModule.Pol K B.a} (H : A.principal g = B.principal h) (i : Overlap.Index A.a e n)
+  (j : Overlap.Index B.a e n) : AffineTest.basic (A.quotBasisDet B H i j) ⟶ QuotScheme.principalSupportPatch j B.J h
+HilbertQuarter.QuotScheme.principalTransitionPoints_comp {K A : Type} [Field K] [CommRing A] [Algebra K A]
+  {m m' m'' e n : ℕ} {J : Ideal (PolyModule.Pol K m)} {g : PolyModule.Pol K m} {I : Ideal (PolyModule.Pol K m')}
+  {t : PolyModule.Pol K m'} {H : Ideal (PolyModule.Pol K m'')} {u : PolyModule.Pol K m''} (i : Overlap.Index m e n)
+  (j : Overlap.Index m' e n) (k : Overlap.Index m'' e n)
+  (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (L : QuotScheme.PrincipalAmbient I t ≃ₐ[K] QuotScheme.PrincipalAmbient H u)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ)
+  (D : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient H u))ˣ) (p : QuotScheme.PrincipalTransitionSource i j F G A)
+  (q : QuotScheme.PrincipalTransitionSource j k L D A) (hq : ↑q = ↑((QuotScheme.principalTransitionPoints i j F G) p)) :
+  ↑((QuotScheme.principalTransitionPoints j k L D) q) =
+    ↑((QuotScheme.principalTransitionPoints i k (F.trans L) (SmoothJets.mapFrame (↑L) G * D))
+        (QuotScheme.principalTransitionSource_comp i j k F L G D p q hq))
+HilbertQuarter.QuotScheme.principalSupportRealize_eq_iff_kernel {K A : Type} [Field K] [CommRing A] [Algebra K A]
+  {m e n : ℕ} (J : Ideal (PolyModule.Pol K m)) (g : PolyModule.Pol K m) {i j : Overlap.Index m e n}
+  (p : QuotScheme.PrincipalSupportRing J g i →ₐ[K] A) (q : QuotScheme.PrincipalSupportRing J g j →ₐ[K] A) :
+  QuotScheme.principalSupportRealize J g i p = QuotScheme.principalSupportRealize J g j q ↔
+    ↑((QuotScheme.principalSupportKernels i J g) p) = ↑((QuotScheme.principalSupportKernels j J g) q)
+HilbertQuarter.QuotScheme.exists_localizedTransitionBasis {K A : Type} [Field K] [Field A] [Algebra K A] {m e n : ℕ}
+  (J : Ideal (PolyModule.Pol K m)) (g : PolyModule.Pol K m) {m' : ℕ} {I : Ideal (PolyModule.Pol K m')}
+  {t : PolyModule.Pol K m'} (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ) (i : Overlap.Index m e n)
+  (p : Localization.Away (QuotScheme.principalSupportDet i J g) →ₐ[K] A) :
+  ∃ j,
+    Coverage.Short j.L n ∧
+      Function.Bijective
+        ⇑(QuotScheme.localizedBasisMap j I t
+            ((QuotScheme.principalTransitionKernel F G) ↑((QuotScheme.principalSupportKernels i J g) p)))
+HilbertQuarter.AlgebraicSpread.finite_polynomial_quotientColumns {R Q G : Type} [CommRing R] [IsDomain R]
+  [qField : Field Q] [rqAlg : Algebra R Q] [rqFrac : IsFractionRing R Q] [Field G] [qgAlg : Algebra Q G] [Algebra R G]
+  [rqg : IsScalarTower R Q G] [qg : Algebra.IsAlgebraic Q G] {U I C B : Type} [Finite U] [Fintype I] [Fintype C]
+  (x : U → G) (tail : B → C → MvPolynomial U R) (v : I → C → MvPolynomial U R)
+  (hi :
+    Function.Injective
+      ⇑(BasicOpenColumns.quotientColumns (AlgebraicSpread.evalFamily (algebraMap R G) x tail)
+          (AlgebraicSpread.evalFamily (algebraMap R G) x v))) :
+  ∃ r,
+    r ≠ 0 ∧
+      Dense ↑(PrimeSpectrum.basicOpen r) ∧
+        ∀ (F : Type) [inst : Field F] (ψ : R →+* F),
+          ψ r ≠ 0 →
+            ∃ y,
+              (∀ (f : MvPolynomial U R),
+                  (MvPolynomial.eval₂Hom (algebraMap R G) x) f = 0 →
+                    (MvPolynomial.eval₂Hom ((algebraMap F (AlgebraicClosure F)).comp ψ) y) f = 0) ∧
+                Function.Injective
+                  ⇑(BasicOpenColumns.quotientColumns
+                      (AlgebraicSpread.evalFamily ((algebraMap F (AlgebraicClosure F)).comp ψ) y tail)
+                      (AlgebraicSpread.evalFamily ((algebraMap F (AlgebraicClosure F)).comp ψ) y v))
+HilbertQuarter.QuotScheme.exists_supportOverlapOpen_iff {K F : Type} [Field K] [Field F] [Algebra K F] {m e n : ℕ}
+  (J : Ideal (PolyModule.Pol K m)) [IsAlgClosed F]
+  (a : FieldPointDimension.Points (QuotScheme.presentedConditions J).cutBase F) :
+  ∃ I x x_1 len,
+    Function.Injective x_1 ∧
+      (∀ (t : I), 0 < len t) ∧
+        ∑ t, len t = n ∧
+          ∃ N,
+            (∀ (t : I),
+                Module.Finite F ((Fin e → SmoothJets.Jet (x_1 t) (len t)) ⧸ N t) ∧
+                  Module.finrank F ((Fin e → SmoothJets.Jet (x_1 t) (len t)) ⧸ N t) = len t) ∧
+              SmoothJets.glueSupport (fun t => RingHom.ker (x_1 t).toRingHom ^ len t) N =
+                  ↑((QuotScheme.presentedFieldPoints J) a) ∧
+                ∀ (U : (AffineTest.affine (PolyModule.Pol K m ⧸ J)).Opens),
+                  ↑a default ∈ QuotScheme.supportOverlapOpen J U ↔
+                    ∀ (t : I), QuotScheme.ambientSupportPoint J (x_1 t) ∈ U
+HilbertQuarter.QuotScheme.principalSupportCover {K : Type} [Field K] {m e n : ℕ} (J : Ideal (PolyModule.Pol K m))
+  (g : PolyModule.Pol K m) : (↑(QuotScheme.principalSupportOpen J g)).OpenCover
+HilbertQuarter.QuotScheme.principalTransitionPoints_natural {K A B : Type} [Field K] [CommRing A] [CommRing B]
+  [Algebra K A] [Algebra K B] {m m' e n : ℕ} {J : Ideal (PolyModule.Pol K m)} {g : PolyModule.Pol K m}
+  {I : Ideal (PolyModule.Pol K m')} {t : PolyModule.Pol K m'} (i : Overlap.Index m e n) (j : Overlap.Index m' e n)
+  (F : QuotScheme.PrincipalAmbient J g ≃ₐ[K] QuotScheme.PrincipalAmbient I t)
+  (G : (Matrix (Fin e) (Fin e) (QuotScheme.PrincipalAmbient I t))ˣ) (p : QuotScheme.PrincipalTransitionSource i j F G A)
+  (f : A →ₐ[K] B) :
+  ↑((QuotScheme.principalTransitionPoints i j F G) (QuotScheme.principalTransitionSource_baseChange i j F G p f)) =
+    f.comp ↑((QuotScheme.principalTransitionPoints i j F G) p)
+HilbertQuarter.QuotScheme.QuotOverlapAtlas.glued_equal_iff {K : Type} [Field K] {r e n : ℕ}
+  (D : QuotScheme.QuotOverlapAtlas K r e n) {T : AlgebraicGeometry.Scheme} (i j : D.J) (a : T ⟶ D.atlas.U i)
+  (b : T ⟶ D.atlas.U j) :
+  CategoryTheory.CategoryStruct.comp a (D.atlas.glue.ι i) = CategoryTheory.CategoryStruct.comp b (D.atlas.glue.ι j) ↔
+    D.compare ⟨i, a⟩ ⟨j, b⟩
+HilbertQuarter.QuotScheme.QuotOverlapAtlas.dimension_bounds {r : ℕ} (hr : 3 ≤ r) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∀ (K : Type) [inst : Field K] (D : QuotScheme.QuotOverlapAtlas K r e n) [Nonempty ↥D.glued],
+            ↑⌈(1 - ε) * Mesh.affineLeadingDimension r e n⌉₊ ≤ topologicalKrullDim ↥D.glued ∧
+              topologicalKrullDim ↥D.glued ≤ ↑⌊(1 + ε) * Mesh.affineLeadingDimension r e n⌋₊
+HilbertQuarter.SmoothJets.smooth_affine_primary_rigidity {m : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 2) :
+  ∃ ζ,
+    0 < ζ ∧
+      ∃ H,
+        0 < H ∧
+          ∀ (e n : ℕ),
+            0 < e →
+              H * e ≤ n →
+                ∀ (K S G : Type) [inst : Field K] [inst_1 : CommRing S] [inst_2 : Algebra K S] [inst_3 : Field G]
+                  [IsAlgClosed G] [inst_5 : Algebra K G]
+                  [AlgebraicGeometry.SmoothOfRelativeDimension (m + 1) (AlgebraicGeometry.Spec.algebraMap K S)]
+                  (Y : AlgebraicGeometry.Scheme) (q : Y ⟶ AffineTest.affine K)
+                  (D : SmoothJets.RepresentsAffineKernels q e n) (P : FieldPointDimension.AffinePresentation q)
+                  (j : P.I) (g : ↑(P.ring j) →ₐ[K] G),
+                  (1 - ζ) * Mesh.rankDimension m e n ≤ ↑(Cardinal.toNat (Algebra.trdeg K ↥g.range)) →
+                    ∃ B i,
+                      (1 - ε) * ↑n < ↑(B.v i) ∧
+                        have s := ⌊(1 - ε) * Mesh.baseRadius m (↑n / ↑e)⌋₊;
+                        ∃ (hs : s ≤ B.v i),
+                          ∃ J,
+                            (1 - ε) * ↑e ≤ ↑J.card ∧
+                              let u := SmoothJets.relativeAugmentation (B.x i);
+                              ∃ f, Function.Injective ⇑f
+HilbertQuarter.SmoothJets.reframeQuotient_extend.{u} {K S A B : Type u} [CommRing K] [CommRing S] [CommRing A]
+  [CommRing B] [Algebra K S] [Algebra K A] [Algebra K B] {e : ℕ} (g : (Matrix (Fin e) (Fin e) S)ˣ) (f : A →ₐ[K] B)
+  (W : Submodule (TensorProduct K A S) (SmoothJets.AffineFree K S A e))
+  (v : SmoothJets.AffineFree K S A e ⧸ SmoothJets.reframeKernel g W) :
+  (SmoothJets.reframeQuotient g (SmoothJets.extendFrameKernel f W)) ((SmoothJets.extendReframedQuotient g f W) v) =
+    (SmoothJets.extendFrameQuotient f W) ((SmoothJets.reframeQuotient g W) v)
+HilbertQuarter.QuotScheme.principalSupportKernels_natural {K A B : Type} [Field K] [CommRing A] [CommRing B]
+  [Algebra K A] [Algebra K B] {m e n : ℕ} (i : Overlap.Index m e n) (J : Ideal (PolyModule.Pol K m))
+  (g : PolyModule.Pol K m) (p : Localization.Away (QuotScheme.principalSupportDet i J g) →ₐ[K] A) (j : A →ₐ[K] B) :
+  ↑((QuotScheme.principalSupportKernels i J g) (j.comp p)) =
+    Submodule.span (QuotScheme.LocalizedTest J g B)
+      (QuotScheme.localizedCoefficientVector J g j '' ↑↑((QuotScheme.principalSupportKernels i J g) p))
+HilbertQuarter.QuotScheme.rechart_presented_action {K A V : Type} [Field K] [CommRing A] [Algebra K A] [AddCommGroup V]
+  [Module A V] {m e n : ℕ} (i : Overlap.Index m e n) (J : Ideal (PolyModule.Pol K m))
+  (ρ : PolyModule.Pol A m →ₐ[A] Module.End A V) (v : Fin e → V) (h : Function.Bijective ⇑(QuotScheme.actionBasis i ρ v))
+  (hJ : ∀ r ∈ J, ρ ((MvPolynomial.map (algebraMap K A)) r) = 0) :
+  ∃ p,
+    QuotScheme.presentedPolynomialKernel i J p = QuotPrincipal.actionKernel ρ v ∧
+      (∀ (a : PolyModule.Pol A m) (u : ChartPoints.Space i.L A),
+          (QuotScheme.actionBasis i ρ v) (((QuotScheme.presentedPolynomialAction i J p) a) u) =
+            (ρ a) ((QuotScheme.actionBasis i ρ v) u)) ∧
+        ∀ (j : Fin e), (QuotScheme.actionBasis i ρ v) (QuotScheme.presentedGenerators i J p j) = v j
 HilbertQuarter.smooth_projective_finite_support_sheaf_model.{u_1} {K A : Type} [Field K] [Infinite K] [CommRing A]
   [Algebra K A] {σ : Type u_1} [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
   {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Proj 𝒜) [AlgebraicGeometry.IsImmersion f]
@@ -1832,6 +2203,59 @@ HilbertQuarter.ChartRing.quotient_iff {m e n : ℕ} {K : Type} [Field K] (L : Ma
   (h : ChartRing.Valid L n) (p : Bool) (d : ℕ) :
   Dimension.chain (Congruence.opens L p) d ↔ ↑d ≤ ringKrullDim (ChartRing.Ring K L n p)
 'HilbertQuarter.KrullChart.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupportTransition_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.PrimaryCertificate.lift_primary_jet_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.smooth_affine_generic_primary_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.HilbertScheme.presentedFieldIdeals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.HilbertScheme.smooth_presented_dimension_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.principalTransitionCutIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.relative_dimension_bounds_of_wholeSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.PrimaryCertificate.span_depthColumns_eq_intrinsic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.principalQuotIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupportTransitionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupportTransition_realize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupportIsoOfPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.wholeSupportOpen_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.PrimaryCertificate.primary_matrix_on_basicOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.PrimaryCertificate.IsPrimary.range_eq_generalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.AmbientModel.commonOpens_eq_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.AmbientModel.principalAlgEquiv_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.exists_framed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.FramedModel.principalQuotChartMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalTransitionPoints_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupportRealize_eq_iff_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.exists_localizedTransitionBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.AlgebraicSpread.finite_polynomial_quotientColumns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertQuarter.QuotScheme.exists_supportOverlapOpen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupportCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalTransitionPoints_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.QuotOverlapAtlas.dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.smooth_affine_primary_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.SmoothJets.reframeQuotient_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.principalSupportKernels_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.rechart_presented_action' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.smooth_projective_finite_support_sheaf_model' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.exists_common_principal_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.SmoothJets.jetCoordinates_map_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]

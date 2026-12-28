@@ -914,15 +914,19 @@ and depths within a bounded distance of $k$. The minimum concerns
 the first relation space, without an assertion of optimality
 for the dimension loss.
 
-\section*{Further directions for the formal proof}
+\section*{Formal verification and relative Quot charts}
 
-The companion Lean development proves the affine dimension
-bounds by a finite mesh argument. A strict loss for a missing
-low term replaces a separate formalization of equality in the
-continuous minimum. A one-block sequence and the smooth
-affine models also have formal proofs. We describe how to pass
-from the latter to a global atlas, and how to treat the sharper
-finite statement above. These are proposals for formalization.
+The companion Lean development proves the affine dimension bounds
+by a finite mesh argument. It uses a strict loss for a missing low
+term to obtain the jet rigidity estimate. It also verifies the
+dimension bounds on smooth presented affine models, intrinsic
+primary-jet rigidity at their geometric points, and a one-block
+sequence with the growing-rank obstruction. The formal atlas uses
+determinant opens and stable kernels over affine test algebras.
+The constructions below describe the passage to a global relative
+atlas and the additional finite obstruction statement. The
+verification guide records the exact scope of the checked
+declarations.
 
 \paragraph{Cover the support, not just the variety.}
 A fixed affine cover need not contain the whole support in any one

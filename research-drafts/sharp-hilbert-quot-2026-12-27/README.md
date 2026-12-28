@@ -1,20 +1,20 @@
-# The asymptotic dimension of Hilbert and Quot schemes of points — research draft (28 December 2026 UTC)
+# The asymptotic dimension of Hilbert and Quot schemes of points — research draft (28 December 2026 UTC, 08:42 checkpoint)
 
 **Jason Gray and Nick Etz.** Research draft; independent specialist verification and exhaustive priority review remain outstanding. OpenAI Codex assisted with reconstruction, review, source comparison, formal proofs and typesetting (see the source verification notes).
 
 - [Updated standalone paper](Hilbert-Quot.pdf) · [TeX](Hilbert-Quot.tex) · [Paper verification and literature notes](hilbert-lean/VERIFICATION.md)
-- [Current Lean scope guide](hilbert-lean/README.md) · [Std audit](hilbert-lean/verify.log) · [Geometry audit and module order](hilbert-lean/geometry-report.txt)
-- [Earlier public edition at 04:41 UTC](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/97eea93e3e329f666019dfede93ca1da25693168/research-drafts/sharp-hilbert-quot-2026-12-27)
+- [Current Lean scope guide](hilbert-lean/README.md) · [Std audit](hilbert-lean/verify.log) · [Recorded geometry audit and module order](hilbert-lean/geometry-report.txt)
+- [Earlier public 06:42 UTC edition](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/tree/544c36e27c8f8772fc64ebdabf5b0742b785aaa7/research-drafts/sharp-hilbert-quot-2026-12-27)
 
 ## Formal verification progress
 
-- **Sharp two-sided affine dimension estimates are now unconditional in the recorded Lean endpoints.** [QuotScheme.affine_dimension_bounds and HilbertScheme.affine_dimension_bounds](hilbert-lean/MeshAffineBounds.lean) state the sharp leading factorial coefficient, for every field and fixed ambient dimension at least three, with one cutoff on the length/rank ratio, on actual glued Mathlib schemes. The flag selects the punctual truncation or unrestricted scheme. The proofs invoke the completed finite central estimate and sharp upper bound, not the earlier assumed chart upper bound.
-- [Smooth presented affine bounds](hilbert-lean/SmoothAffineGeometricBounds.lean) prove the sharp two-sided estimate for every nonempty smooth affine polynomial presentation of the specified pure relative dimension with a free bundle; the lower estimate comes from a residue-field point. [SmoothQuotCover](hilbert-lean/SmoothQuotCover.lean) transports the estimate from a supplied open cover by verified smooth affine models.
-- The near-maximal-dimension dominant primary block and independent free jet positions now reach [punctual integral-chart families](hilbert-lean/MeshPunctualGeneral.lean), [unrestricted affine integral-chart families](hilbert-lean/MeshMovingPrimaryOpen.lean) and [actual smooth affine geometric points](hilbert-lean/SmoothMovingRigidity.lean) via the parameter field and actual support reconstruction. The [root selection and finite scalar costs](hilbert-lean/MeshCentralSharp.lean), [strict area deficit](hilbert-lean/MeshRigidityArea.lean) and [jet comparison](hilbert-lean/MeshChartJets.lean) supply the needed geometric input.
-- [Principal-support factorization](hilbert-lean/PresentedQuotPrincipal.lean) and [localized kernels](hilbert-lean/PresentedQuotPrincipalKernel.lean) establish actual whole-support opens in the presented Quot atlas, preserving normalized bases under arbitrary base change. [Smooth quasi-projective neighborhoods](hilbert-lean/SmoothQuasiProjectiveModels.lean) and bundle frames support the global passage. The growing-rank example [MeshBlockSequence](hilbert-lean/MeshBlockSequence.lean) verifies an asymptotically leading punctual sequence without a scalar free-jet quotient at the stated depth.
-- The revised manuscript's first-failed-depth refinement (§8.3) remains a paper proof outside the recorded replay. Global relative Quot functor gluing across general intersections, identification with arbitrary smooth-variety schemes, and transfer of smooth rigidity to dense opens of general integral families remain to be assembled. The punctual truncation agrees on geometric points; no claim about the nilpotent structure of the punctual locus is made.
+- **Sharp two-sided affine dimension estimates are unconditional in the recorded Lean endpoints.** [QuotScheme.affine_dimension_bounds and HilbertScheme.affine_dimension_bounds](hilbert-lean/MeshAffineBounds.lean) give the sharp leading factorial coefficient, for every field and fixed ambient dimension at least three, with one cutoff on the length/rank ratio, on actual glued Mathlib schemes. The flag selects the punctual truncation or unrestricted scheme. [Smooth presented affine bounds](hilbert-lean/SmoothAffineGeometricBounds.lean) extend the estimates to nonempty smooth affine presentations of pure relative dimension with a free bundle.
+- **New scheme gluing and naturality.** [QuotPrincipalTransition](hilbert-lean/QuotPrincipalTransition.lean), [QuotPrincipalTransitionComposition](hilbert-lean/QuotPrincipalTransitionComposition.lean) and [RelativeQuotDimension](hilbert-lean/RelativeQuotDimension.lean) reach actual principal-support isomorphisms, the common-neighborhood cocycle and dimension bounds given the whole-support atlas data. Further current sources [RelativeQuotAmbientRefinement](hilbert-lean/RelativeQuotAmbientRefinement.lean), [RelativeQuotRefinement](hilbert-lean/RelativeQuotRefinement.lean) and [PresentedQuotAffineEquivalence](hilbert-lean/PresentedQuotAffineEquivalence.lean) give principal refinements and natural equivalence on affine tests. [PresentedQuotAffineSheaf](hilbert-lean/PresentedQuotAffineSheaf.lean) identifies actual marked quasicoherent affine families with finite annihilator support. Global relative Quot on a general smooth quasi-projective ambient still needs the frame restriction identity and universal sheaf-quotient assembly.
+- **Smooth family rigidity.** The recorded [smooth generic primary rigidity](hilbert-lean/SmoothPresentedGenericRigidity.lean) and [intrinsic depth-columns](hilbert-lean/MeshPrimaryDepth.lean) reach generic points and intrinsic jets. [PresentedQuotientPrimaryOpen](hilbert-lean/PresentedQuotientPrimaryOpen.lean) gives specialization for normalized integral smooth charts with a supplied generic certificate. Complete replay joining this specialization with the quantitative generic-point theorem remains outstanding.
+- **The first failed depth (§8.3, Proposition 8.1).** The current [MeshFirstObstruction](hilbert-lean/MeshFirstObstruction.lean) supplies the exact maximum free quotient rank and minimum initial relation rank, with a punctual quotient attaining the minimum. [MeshFiniteBlockRay](hilbert-lean/MeshFiniteBlockRay.lean) and [MeshFiniteBlockAlgebraicSequence](hilbert-lean/MeshFiniteBlockAlgebraicSequence.lean) extend to every admissible length and [MeshFiniteBlockFamily](hilbert-lean/MeshFiniteBlockFamily.lean) supplies an injective affine parameter family. [MeshFiniteChartClosure](hilbert-lean/MeshFiniteChartClosure.lean) proves the closure dimension formula for normalized chart points. The full construction of such a point at every length and complete scheme-dimension replay are still in progress. See the [current verification scope](hilbert-lean/README.md#remaining-work).
+- The punctual truncation agrees on geometric points; no assertion about identification of its nilpotent structure with the conventional punctual locus is made.
 
-**Proof scope.** 330 Lean modules (35 Std and 295 geometry), 258 source-reported named axiom queries (49 Std and 209 geometry). The recorded endpoint queries use only standard logical axioms or no axioms. This edition verifies Git blob identity and local import closure; no new Lean/kernel execution or independent complete proof audit has been performed by the publication sync. The geometric report records replay from the source worker, including cached per-module stamps. The source records supersede older conditional numerical interfaces, which remain for historical comparison.
+**Proof scope:** the exact current source import closure contains 412 modules (35 Std and 377 geometry), plus one retained supplementary module. The most recent recorded geometry report at this pin covers 332 geometry modules and 240 named axiom queries; the Std report records 35 modules and 49 axiom queries. All recorded axioms are standard logical axioms or none. The current GeometryAudit source lists 307 axiom queries, not all of which appear in the recorded report. This edition checks source identity and import closure, not a fresh Lean build or independent full proof audit. The later additions are source checkpoints, not certified end-to-end by the earlier log; use the explicit remaining-work notes. The earlier conditional numerical interfaces are retained for historical comparison.
 
 ## Reproduction
 
@@ -25,18 +25,23 @@ bash research-drafts/sharp-hilbert-quot-2026-12-27/hilbert-lean/replay-public-ge
 bash research-drafts/sharp-hilbert-quot-2026-12-27/hilbert-lean/check-paper.sh
 ```
 
-The first command uses the public Lean workspace and pinned Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. It obtains the required Mathlib modules from the exact historical module-order script if `--cache` is supplied; otherwise reuse a populated public cache. A matching alternate workspace may be supplied via `HILBERT_MATHLIB`. The paper check rebuilds with latexmk/pdfLaTeX and Poppler, compares bytes or extracted text, and checks metadata, date, log and references. The portable wrapper is retained from previous editions; its source scripts and reports are exact originals.
+The first command uses the public Lean workspace and pinned Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. It obtains the required Mathlib modules from the exact module-order script if `--cache` is supplied; otherwise reuse a populated public cache. A matching alternate workspace may be supplied via `HILBERT_MATHLIB`. The paper check rebuilds with latexmk/pdfLaTeX and Poppler, compares bytes or extracted text, and checks metadata, date, log and references. The portable wrapper is retained from previous editions; the source scripts and reports are exact originals.
 
 ## Provenance
 
-All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf49aa7256fa888f4ece010` (28 December 2026, 06:42:25 UTC). 153 are new or changed relative to the previous public edition and 189 are unchanged. Source Git blob identity is the manifest criterion. The previous edit history and its pinned edition are preserved.
+All 425 originals below are pinned to private Math revision `b673abfb6d65dc5e9bad40878b8c191d556ead77` (28 December 2026, 08:42:33 UTC). 100 are new or changed relative to the previous public edition and 325 are unchanged. Source Git blob identity is the manifest criterion. The previous public history and exact pinned edition are preserved.
 
 | Original path | Git blob SHA |
 | --- | --- |
 | `research/local-algebras/hilbert-lean/.gitignore` | `30bcfa4ed5ccf1f8ec2345e2662ac64067336180` |
 | `research/local-algebras/hilbert-lean/AffineKernelIso.lean` | `ec473644c5edb90fa17bf9d51bbdb5310600faa4` |
+| `research/local-algebras/hilbert-lean/AffineMarkedKernelTransition.lean` | `96418def2f3cad384ba7d1b40c79a602df292778` |
+| `research/local-algebras/hilbert-lean/AffineQuotFiberBasis.lean` | `6489f1ec8984290bd3f87729b362dc476c249225` |
 | `research/local-algebras/hilbert-lean/AffineRank.lean` | `8856fc70de39f475996e142c821ac919a5cb0c08` |
+| `research/local-algebras/hilbert-lean/AffineSheafFiniteSupport.lean` | `75dd22fcae58f06ac78f15b0e9f022f468f29de1` |
+| `research/local-algebras/hilbert-lean/AffineSheafQuotient.lean` | `6d8d5a56733616bd106169643f3bee0a75b6f71a` |
 | `research/local-algebras/hilbert-lean/AffineTest.lean` | `93ef1c8bea41815d57153f2a554ebd99188751e3` |
+| `research/local-algebras/hilbert-lean/AffineTestComparison.lean` | `0cabd5df1996b8b2a84c9b599bc73cffc97f20b9` |
 | `research/local-algebras/hilbert-lean/Aggregate.lean` | `5b944bb3f12022a604ca2b691765ba97d0213fd5` |
 | `research/local-algebras/hilbert-lean/AllFields.lean` | `be2a8af997ab7ef7c533e75457d17f5317163a50` |
 | `research/local-algebras/hilbert-lean/Assignment.lean` | `cc67444b0357b346fb8fc1f7d51ef73eed6e2aae` |
@@ -63,6 +68,7 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/ChartPoints.lean` | `f9d53d2a4764dcfb82eac02cbb72cd9089aaed67` |
 | `research/local-algebras/hilbert-lean/ChartRank.lean` | `9fef0d7dce185483b82636cf0459b95b321449cf` |
 | `research/local-algebras/hilbert-lean/ChartRing.lean` | `101c29055a513582421175ecf4de6c9440296e4b` |
+| `research/local-algebras/hilbert-lean/check-paper.sh` | `7d28447cd0f4d09258e06c8e8838cc6959463fa2` |
 | `research/local-algebras/hilbert-lean/ClosedMinors.lean` | `623284444a23cd88cbfde6fff0bab191403fbf43` |
 | `research/local-algebras/hilbert-lean/Commutator.lean` | `6758a0c52c10896612caaa74c98a0e5fa2897de0` |
 | `research/local-algebras/hilbert-lean/Commuting.lean` | `8046834a2e3b9c8ff4a0503b6a75007b44d77864` |
@@ -97,7 +103,8 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/GenericPoint.lean` | `fbba2707e511461cf239f4f782dd7d5e4748c8c1` |
 | `research/local-algebras/hilbert-lean/GenericRank.lean` | `217f7aba6d1d925736af7e348c13d8c88248bdb4` |
 | `research/local-algebras/hilbert-lean/GeometricLower.lean` | `bf9c1805232a17271d8917fcb8ca17b65dd29eb0` |
-| `research/local-algebras/hilbert-lean/GeometryAudit.lean` | `49f8d71bad7ce846444a80e3c65c9be20ce6999e` |
+| `research/local-algebras/hilbert-lean/geometry-report.txt` | `f1d467ebedb3a988840ad0b9921eb30be4c9bcb3` |
+| `research/local-algebras/hilbert-lean/GeometryAudit.lean` | `9e4a39daf29e49b782319c681b9a0ee8ef0c45df` |
 | `research/local-algebras/hilbert-lean/GlueAtlas.lean` | `c5b02953cc6a1f5f717e8a6f0e5fce01364cdfe1` |
 | `research/local-algebras/hilbert-lean/GluingCost.lean` | `4a9bfd91987e6f6dfa9de28a40e4860a7f4d647a` |
 | `research/local-algebras/hilbert-lean/GraphData.lean` | `d61e23fe22ff128a34088fe2fe05dca07db77169` |
@@ -105,17 +112,24 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/Growth.lean` | `0dc018e8bdc79d7ef83e6652b3e7213a317960a6` |
 | `research/local-algebras/hilbert-lean/HilbertScheme.lean` | `12fe1a486d2d4f325f3938cb79931fee34f4ed29` |
 | `research/local-algebras/hilbert-lean/HomProfile.lean` | `aab4ef9ccae81d5889bb598e17fc1627d54275ed` |
-| `research/local-algebras/hilbert-lean/InfiniteBox.lean` | `6ae7c942a2f4b0d03b71419a101028f659a430f4` |
+| `research/local-algebras/hilbert-lean/InfiniteBox.lean` | `bf36dfbabfc9c46df70300431d5ff415b820c303` |
+| `research/local-algebras/hilbert-lean/InitialRelationRank.lean` | `576187b511e0b52a55dd19481d963069eb45f943` |
 | `research/local-algebras/hilbert-lean/Interpolation.lean` | `f0b0274aac0b5d22c86d075144b0a294f4871065` |
 | `research/local-algebras/hilbert-lean/InvariantBound.lean` | `e6d24d50169821162aa880d0f1cda1705bd89a61` |
+| `research/local-algebras/hilbert-lean/JetBlockObstruction.lean` | `ffff4fc8c2e1be54e5d4a16de40e6c933048bc6c` |
+| `research/local-algebras/hilbert-lean/JetBlockQuotient.lean` | `0fa03c2307273ad39f91e6195f9ec048166e6f63` |
+| `research/local-algebras/hilbert-lean/JetCoefficientAlgebra.lean` | `f140aacd84b4c5dcc99053f28f796bdf08431a88` |
+| `research/local-algebras/hilbert-lean/JetEnumeration.lean` | `7bae2a4635b1437cf901d907ddad7bd725244a40` |
 | `research/local-algebras/hilbert-lean/Jets.lean` | `d3c3e90c5b9fb7e5d5e60f8845d4370f4f7d9a72` |
 | `research/local-algebras/hilbert-lean/Join.lean` | `0fd522917a623c68b065e527583235c4ee10feef` |
 | `research/local-algebras/hilbert-lean/KrullChart.lean` | `992158417340f38c6f2f944e0c7d0361f92444a0` |
 | `research/local-algebras/hilbert-lean/LayerMaps.lean` | `f71361d8fb6e14c828ec82ce58b06d38eb1d56d9` |
+| `research/local-algebras/hilbert-lean/lean-toolchain` | `00f848359b1cdaf7c12cd6b7acc5b4364752e154` |
 | `research/local-algebras/hilbert-lean/Limits.lean` | `318460abd099e0eb24067419337757092c5e4a24` |
 | `research/local-algebras/hilbert-lean/Line.lean` | `5a6dd4c01c9079d7577f0a42acc36682821cdf49` |
 | `research/local-algebras/hilbert-lean/LinearIndex.lean` | `100d3cfe6ec32b6891c110297ca46ed76a4e1057` |
 | `research/local-algebras/hilbert-lean/LocalCharge.lean` | `92911891b7e8ca4983af558b0c6acf1a3ecd5c8b` |
+| `research/local-algebras/hilbert-lean/LocalizedQuotBasisCover.lean` | `39927d16d7d09a50bf52d27985be008d2afce2a4` |
 | `research/local-algebras/hilbert-lean/Lower.lean` | `c69c296bbc4e2b4c24b5641e3ef57b1921b67947` |
 | `research/local-algebras/hilbert-lean/MatrixChart.lean` | `18ce3e6c8f247aac7124c916933faef1b75253fc` |
 | `research/local-algebras/hilbert-lean/MeshAffine.lean` | `c32ffb1b55fafa956496aa0c5a9ef7039eb49342` |
@@ -128,9 +142,9 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/MeshBlockAsymptotic.lean` | `139cf97505da53e842360b6296b658dc5fb0af10` |
 | `research/local-algebras/hilbert-lean/MeshBlockCharts.lean` | `e2e0d154c57f6e6d4c7da4265ed39344f39569a5` |
 | `research/local-algebras/hilbert-lean/MeshBlockExample.lean` | `545fc77fbd404b9598564e103a72cbe54029ee89` |
-| `research/local-algebras/hilbert-lean/MeshBlockLayers.lean` | `c51392938fb98cf76b235541fff62f22d97506cc` |
-| `research/local-algebras/hilbert-lean/MeshBlockPadding.lean` | `1bc1f97ae739f4937a48029c7200c615ffea1d1d` |
-| `research/local-algebras/hilbert-lean/MeshBlockQuotient.lean` | `24a696143b9f10e275d42cfc2ab8f1716658b4be` |
+| `research/local-algebras/hilbert-lean/MeshBlockLayers.lean` | `a3377d50861976f3a4292564f93f45d8516e939c` |
+| `research/local-algebras/hilbert-lean/MeshBlockPadding.lean` | `28d8d0b3a2fea67596b18f604cd64907dc952b65` |
+| `research/local-algebras/hilbert-lean/MeshBlockQuotient.lean` | `23764a0cb851dbc034f6f0c7e993248a266380b1` |
 | `research/local-algebras/hilbert-lean/MeshBlockSequence.lean` | `e29e443527294a95012b2ed7518d7af3bfc7833f` |
 | `research/local-algebras/hilbert-lean/MeshBookkeeping.lean` | `a304672b1d198f833f763a2353e68047fe234721` |
 | `research/local-algebras/hilbert-lean/MeshBorel.lean` | `e4197046dd47eb0070c0236136b66acc4a04091e` |
@@ -150,8 +164,8 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/MeshCentralSharp.lean` | `075e8f75841c754780d39b95f9291c448ff1ad20` |
 | `research/local-algebras/hilbert-lean/MeshCentralToUpper.lean` | `8d2e0d849b6c0815018c1bf1cde8de204fcc76f9` |
 | `research/local-algebras/hilbert-lean/MeshCharge.lean` | `d4519fdda7e3bd8eb1cf96f6a05d8bed76fa82fd` |
-| `research/local-algebras/hilbert-lean/MeshChartIdeal.lean` | `b811d67994b90dbe99d21bd35e4bb96185b1fa82` |
-| `research/local-algebras/hilbert-lean/MeshChartJetAlgebra.lean` | `4521927b4620d4ab658f52329a3dab68bd8a9295` |
+| `research/local-algebras/hilbert-lean/MeshChartIdeal.lean` | `e13972a110b79d88208e663c2e7b37e1553b1909` |
+| `research/local-algebras/hilbert-lean/MeshChartJetAlgebra.lean` | `2acd5a079a5a57eadbfa674406357ee3a607fc47` |
 | `research/local-algebras/hilbert-lean/MeshChartJets.lean` | `dd32984003aff7993c128f3b0986a8c38b4ad36a` |
 | `research/local-algebras/hilbert-lean/MeshChartRigidity.lean` | `1c4344c276c35dc13a05f507f4f1a10056106ddb` |
 | `research/local-algebras/hilbert-lean/MeshChartSpecialization.lean` | `2e4a62cbef472bfcc9c8788015a9464831287070` |
@@ -162,8 +176,15 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/MeshExterior.lean` | `098de2ccae1bbab6735b901d0e8a3fc1b47eb0ae` |
 | `research/local-algebras/hilbert-lean/MeshFaces.lean` | `4214548fcba54e8ece26bce9a3f3e10b37dad554` |
 | `research/local-algebras/hilbert-lean/MeshFatPoint.lean` | `389869693bda5913eead80e4ba5beef4672b2662` |
+| `research/local-algebras/hilbert-lean/MeshFiniteBlockAlgebraicSequence.lean` | `3491eda53ebb9d98ef711774e42cc7225518e133` |
+| `research/local-algebras/hilbert-lean/MeshFiniteBlockFamily.lean` | `fdc0fc1d5cac0d9b317cc1ab7b5fc92d0d11bc21` |
+| `research/local-algebras/hilbert-lean/MeshFiniteBlockInitial.lean` | `f2c068b878429bce7c2f87e6c4817ae79ced9af4` |
+| `research/local-algebras/hilbert-lean/MeshFiniteBlockPlanes.lean` | `615173f9f2ae4a0a6325f46660ecf5d8e551520c` |
+| `research/local-algebras/hilbert-lean/MeshFiniteBlockRay.lean` | `c53337462b8f1283d1d19aac773d35c3140aa3a6` |
+| `research/local-algebras/hilbert-lean/MeshFiniteChartClosure.lean` | `1b93770d7a3ce52e8754469838ff8c6050f95e30` |
+| `research/local-algebras/hilbert-lean/MeshFirstObstruction.lean` | `cc6253fe5aa441daad73df6403b44651b0c57690` |
 | `research/local-algebras/hilbert-lean/MeshFlatCells.lean` | `2d43908c363f8f87ab1cc02e922b1529cdce3512` |
-| `research/local-algebras/hilbert-lean/MeshFreeQuotientObstruction.lean` | `0273e0b99a83a8340dc07fe7b38f457c4b971e8f` |
+| `research/local-algebras/hilbert-lean/MeshFreeQuotientObstruction.lean` | `fbea50174b3e9735cc534a96983db8326f60f84c` |
 | `research/local-algebras/hilbert-lean/MeshFullJets.lean` | `9ddc4e74616376540ced06e5aad99cdad1ad1b9e` |
 | `research/local-algebras/hilbert-lean/MeshGoodBudget.lean` | `4936dc3735ab840dbb203390a2f089e7c0e0908d` |
 | `research/local-algebras/hilbert-lean/MeshGoodReady.lean` | `60c686c215e427a179436a322f96289acea5ef16` |
@@ -176,9 +197,9 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/MeshHilbertProfile.lean` | `78e034b775e6585206cae867030392920aab1b24` |
 | `research/local-algebras/hilbert-lean/MeshInterior.lean` | `951e16b7af17e8db9d105b7ba8a54ac519d95027` |
 | `research/local-algebras/hilbert-lean/MeshIntrinsicJet.lean` | `f360118ffc3543e21fd49f043edaa59d0bc7aa2f` |
-| `research/local-algebras/hilbert-lean/MeshJetEnumeration.lean` | `e0a3a74affb570998325e5bc5b857281e4480b25` |
+| `research/local-algebras/hilbert-lean/MeshJetEnumeration.lean` | `8e4fe97f9840555c757693629612cd99bbcf4ddc` |
 | `research/local-algebras/hilbert-lean/MeshJetExtract.lean` | `34cd03935c4a6ca7ff04196c408eab84fb810416` |
-| `research/local-algebras/hilbert-lean/MeshJetRigidity.lean` | `29cfe58c2d429bb95a2acc77de76ff635da5af60` |
+| `research/local-algebras/hilbert-lean/MeshJetRigidity.lean` | `b3cdedf3f4753ac8bea05e1dd8bec19162521b45` |
 | `research/local-algebras/hilbert-lean/MeshJetScales.lean` | `829a334bef2925991ea95c7cbddead355b256e0f` |
 | `research/local-algebras/hilbert-lean/MeshLabelData.lean` | `7ba353174f0a6883f0ecb6a576ad2add51ccbeaa` |
 | `research/local-algebras/hilbert-lean/MeshMass.lean` | `62666c50a3118fe657ff7873addda28c4370aced` |
@@ -190,6 +211,7 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/MeshOuterData.lean` | `b94e4b10bdd3a313efe32d6aca52f4f597855e96` |
 | `research/local-algebras/hilbert-lean/MeshParentGrid.lean` | `d2db3b5d1f137f19b600ffff6ddb7cdcc4b3b6a4` |
 | `research/local-algebras/hilbert-lean/MeshPolynomialModule.lean` | `05db96b61c8e050f74396e868158da85f114d99e` |
+| `research/local-algebras/hilbert-lean/MeshPolynomialSpread.lean` | `377a4fc6a09337227a37e6563f9bc9b4f163f12e` |
 | `research/local-algebras/hilbert-lean/MeshPositions.lean` | `0258539cbc6a5e683e8687ced21bc4df835db895` |
 | `research/local-algebras/hilbert-lean/MeshPositiveBudget.lean` | `247f840aae8fb14562dfbc8bc6e5e0b7780beaed` |
 | `research/local-algebras/hilbert-lean/MeshPositiveCapacity.lean` | `5a665d5569f7cab8609cd9e4c31ae003ed5742f7` |
@@ -198,6 +220,10 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/MeshPositiveScales.lean` | `09b6d9886106b6d3b5107c333efe321174a58ea8` |
 | `research/local-algebras/hilbert-lean/MeshPositiveWeights.lean` | `0b5c90a179789326c62cc0a5d4bfa4a265e61427` |
 | `research/local-algebras/hilbert-lean/MeshPositiveWindow.lean` | `f0f4abc7cab55de6a18a83d388cb8b5bdd01111e` |
+| `research/local-algebras/hilbert-lean/MeshPrimaryCertificateSpread.lean` | `dc51ca071a331bc59ff3f381d821f3987a91c7d4` |
+| `research/local-algebras/hilbert-lean/MeshPrimaryComplement.lean` | `41ff9c25927e93c41b7445acdab3be302612510b` |
+| `research/local-algebras/hilbert-lean/MeshPrimaryDepth.lean` | `bc935a75ffd44bae3ed9433b70c16cfb11530dac` |
+| `research/local-algebras/hilbert-lean/MeshPrimaryExactSplit.lean` | `d072242ef67a4ed3473aa53580c9f5da2907f98b` |
 | `research/local-algebras/hilbert-lean/MeshPrimaryJetAlgebra.lean` | `4cc67c70111f45f212edb2392080fea861e0bf01` |
 | `research/local-algebras/hilbert-lean/MeshPunctualFatPoint.lean` | `a832ca11d50afa73732a83b0386870ead0c365d9` |
 | `research/local-algebras/hilbert-lean/MeshPunctualGeneral.lean` | `516217471502fae522a32c2d22a64fba547ad076` |
@@ -240,6 +266,7 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/MeshUniformRigidity.lean` | `b12b64449e26914e0879cdbdbcbb62a41d277c56` |
 | `research/local-algebras/hilbert-lean/MeshUpper.lean` | `6ff83ed53e981a72d2ca5bf0aec6cd116fc1dfc8` |
 | `research/local-algebras/hilbert-lean/MeshVolume.lean` | `ce472d181e1ec284275e14b104f42442dd06913e` |
+| `research/local-algebras/hilbert-lean/module-order.py` | `304369d5dea6602451e81db232c98954830cb84e` |
 | `research/local-algebras/hilbert-lean/Monomial.lean` | `58ba7fd95c863540f4f5cef1424881371bdbeb1a` |
 | `research/local-algebras/hilbert-lean/MovingSupport.lean` | `ba298ed68162438b4588c24cdc1be0c1038f9bf1` |
 | `research/local-algebras/hilbert-lean/NilBox.lean` | `480058483daa7593f715edbac4b9e39624c05e2e` |
@@ -263,28 +290,78 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/PolynomialMap.lean` | `ba3f795b958defcc5880502a640986a1a730c5c5` |
 | `research/local-algebras/hilbert-lean/PowerGrid.lean` | `bee59f0e03a2719b33e6a3dc3603b0f443ce68f0` |
 | `research/local-algebras/hilbert-lean/PowerProfile.lean` | `53fb4c3bf970acb51f5b26907af6d4f466544a35` |
-| `research/local-algebras/hilbert-lean/PresentedQuotPrincipal.lean` | `5ee8c525e0dc0748960063ed58d4d46438f01fea` |
-| `research/local-algebras/hilbert-lean/PresentedQuotPrincipalKernel.lean` | `165cb66d3b53b29ada22889dd8aebd4ec2fee1b7` |
+| `research/local-algebras/hilbert-lean/PresentedLocalizationTensor.lean` | `63f3e0184688efa527cc0475e67e9a146379d1ef` |
+| `research/local-algebras/hilbert-lean/PresentedQuotAffineEquivalence.lean` | `251ea2a9c33604b64170d5c2f2d6956b1d588678` |
+| `research/local-algebras/hilbert-lean/PresentedQuotAffineReconstruction.lean` | `3d31f9f5fe36f215ada49df3edbf1f9cae8d4c59` |
+| `research/local-algebras/hilbert-lean/PresentedQuotAffineSheaf.lean` | `8da21c54f487eaffb4fdce15e3168f373b23763a` |
+| `research/local-algebras/hilbert-lean/PresentedQuotAffineTest.lean` | `94cb1d2b248fd5048b63ae69b38732c903f66313` |
+| `research/local-algebras/hilbert-lean/PresentedQuotBasisNeighborhood.lean` | `9ac2152338e125a9628cd292ddb6a106a1a6edc7` |
 | `research/local-algebras/hilbert-lean/PresentedQuotientBaseChange.lean` | `0bc987f0e98fbc2bc4bd292a26ecf4dfc86a41cd` |
 | `research/local-algebras/hilbert-lean/PresentedQuotientCharts.lean` | `b622a3bc4ba12cacfc2376184a6e24b58b729f7f` |
 | `research/local-algebras/hilbert-lean/PresentedQuotientEquations.lean` | `2a0740b1596599251652d81cece70e2bdba22cb5` |
 | `research/local-algebras/hilbert-lean/PresentedQuotientPoints.lean` | `9973fb5ba3853aa7f055bb3e0854825f343f8ea2` |
-| `research/local-algebras/hilbert-lean/PresentedQuotientTensor.lean` | `60a8517ce73cf3b23cf4a50f284ebf9acaff617c` |
+| `research/local-algebras/hilbert-lean/PresentedQuotientPrimaryChart.lean` | `5bead44f1002d78f3c83fb686d8fa8e30832c029` |
+| `research/local-algebras/hilbert-lean/PresentedQuotientPrimaryOpen.lean` | `f77b452ed6750087f0b70d71628174e18c8609c0` |
+| `research/local-algebras/hilbert-lean/PresentedQuotientSheaf.lean` | `a7b2b30354259803f0be8e2e6ae4dd51a9535214` |
+| `research/local-algebras/hilbert-lean/PresentedQuotientTensor.lean` | `e766c5ef7cb291f2cc485ae3d3c427119943c13c` |
+| `research/local-algebras/hilbert-lean/PresentedQuotKernelDescent.lean` | `6f94a337a1775271b0e926d8e662f8337eada87c` |
+| `research/local-algebras/hilbert-lean/PresentedQuotPrincipal.lean` | `5ee8c525e0dc0748960063ed58d4d46438f01fea` |
+| `research/local-algebras/hilbert-lean/PresentedQuotPrincipalCocycle.lean` | `bb11fb650b227099691dea1643fdb813689c1d00` |
+| `research/local-algebras/hilbert-lean/PresentedQuotPrincipalCut.lean` | `f12cc747f1e89dd349046f30cfcc753b10acb032` |
+| `research/local-algebras/hilbert-lean/PresentedQuotPrincipalCutIso.lean` | `6f2abc6003919250a0af103ddc667b2487961cf1` |
+| `research/local-algebras/hilbert-lean/PresentedQuotPrincipalKernel.lean` | `165cb66d3b53b29ada22889dd8aebd4ec2fee1b7` |
+| `research/local-algebras/hilbert-lean/PresentedQuotPrincipalOverlap.lean` | `8b909c716e8d6ab1d2efade57442ed9fce90bfe7` |
+| `research/local-algebras/hilbert-lean/PresentedQuotPrincipalRepresented.lean` | `4b0354594f20e262765f5a60271351e98d4e6cbc` |
+| `research/local-algebras/hilbert-lean/PresentedQuotRankDescent.lean` | `da50ed9f8778c8bb8ca868a2e20a93207e4f16b0` |
+| `research/local-algebras/hilbert-lean/PresentedQuotRechart.lean` | `424cd05ef2937b9d79c117ffa9fb35f19371f3d5` |
 | `research/local-algebras/hilbert-lean/Prices.lean` | `ff64dc2e6ef4d67a26e82a008cab490722cc2755` |
+| `research/local-algebras/hilbert-lean/PrimaryJetAmbient.lean` | `9aebcf75783ceb9449e851d2403bb90e06c4e63b` |
+| `research/local-algebras/hilbert-lean/PrimaryJetCRTCertificate.lean` | `06b76e8be13142b14e646e7d846a9b0fb18053b9` |
+| `research/local-algebras/hilbert-lean/PrimaryJetFiber.lean` | `a67484424ccbde1497d08211aaaec5116de2a81e` |
+| `research/local-algebras/hilbert-lean/PrimaryJetIntrinsicSpread.lean` | `b2dc6149546480bc8315f517d788c1a57531d6a1` |
+| `research/local-algebras/hilbert-lean/PrimaryJetPolynomialWitnesses.lean` | `856d3b27d6a8995da550c72ba3ff25e4efdfaf12` |
+| `research/local-algebras/hilbert-lean/PrimaryJetQuotientTransport.lean` | `9d26b76970b256620c88258ae3c561c1e59e39fc` |
+| `research/local-algebras/hilbert-lean/PrimaryJetRetention.lean` | `d0c4273ce53a2ee0b8e54329f73c847c80f68c78` |
+| `research/local-algebras/hilbert-lean/PrimaryJetSplitEncoding.lean` | `e4acfcbae10d8c8d8c8b243168da89b91b8378f4` |
+| `research/local-algebras/hilbert-lean/PrimaryJetSupportProduct.lean` | `e7327b40d96d1e43ada261bdfa66dbb14428e958` |
+| `research/local-algebras/hilbert-lean/PrimaryJetWords.lean` | `c43c53a3c4e22c0aa50095f5672205735ae7aa8a` |
+| `research/local-algebras/hilbert-lean/PrimaryJetWordSpread.lean` | `0247b5a876163f1da7e32366e1b456a9fae715ab` |
+| `research/local-algebras/hilbert-lean/PrincipalBasisDescent.lean` | `1140c55529effb4422e2bfa01401aea26c88e8f8` |
+| `research/local-algebras/hilbert-lean/PrincipalKernelDescent.lean` | `1e576202a83febf0e605e13a50f207e459f4871e` |
 | `research/local-algebras/hilbert-lean/ProfileCost.lean` | `f364f53db863c6150ebf4f1576f638b9afec09a2` |
 | `research/local-algebras/hilbert-lean/ProjectedCross.lean` | `f52bf2f9401196b7fba7c0198995b09a49f55073` |
 | `research/local-algebras/hilbert-lean/PunctualJetCharts.lean` | `5ceddc27c8ba62e84d35183db440bd7034eecabe` |
 | `research/local-algebras/hilbert-lean/PunctualRead.lean` | `92be0be718e2cd6d662040769f1ed8bc87fe15dc` |
 | `research/local-algebras/hilbert-lean/QuotClosedAtlas.lean` | `9a2840a15ebfc982624163820c85f7828b05efc9` |
 | `research/local-algebras/hilbert-lean/QuotFunctor.lean` | `cb39303e3cdc986c8ea5dc7107fa12ad0430c383` |
-| `research/local-algebras/hilbert-lean/QuotPrincipalAction.lean` | `d8f182df568b7a858dd921123a56d91eadd83742` |
-| `research/local-algebras/hilbert-lean/QuotScheme.lean` | `404042b17c7873130b71531080dd6e81b2a933d4` |
 | `research/local-algebras/hilbert-lean/QuotientChart.lean` | `073271c2d0d85466df7eba70f62d1d166518c95c` |
 | `research/local-algebras/hilbert-lean/QuotientDimension.lean` | `ad1dd41befcdbdad1246e9ad1ab63536f1c90a3c` |
-| `research/local-algebras/hilbert-lean/README.md` | `a713153c12a416312a07a2ec5cd2f12f4d2ed120` |
+| `research/local-algebras/hilbert-lean/QuotOverlapAtlas.lean` | `dbd50da7e73ce736b4ff9c69103c9e5a6f828de1` |
+| `research/local-algebras/hilbert-lean/QuotPrincipalAction.lean` | `d8f182df568b7a858dd921123a56d91eadd83742` |
+| `research/local-algebras/hilbert-lean/QuotPrincipalKernelRefinement.lean` | `f07d04d2298884e1277d19984b7548f9651b7612` |
+| `research/local-algebras/hilbert-lean/QuotPrincipalRefinement.lean` | `2aea68809e221f42c2c8a6a2bb81cff2b284fdc2` |
+| `research/local-algebras/hilbert-lean/QuotPrincipalTransition.lean` | `ee93c26b8f39da31da6eb65660e9815d2cff7850` |
+| `research/local-algebras/hilbert-lean/QuotPrincipalTransitionComposition.lean` | `9ac7048f636c5df1fcc2af059aa72dfbc2f7a614` |
+| `research/local-algebras/hilbert-lean/QuotPrincipalTransitionRefinement.lean` | `621ade337f5e6c754a115c064f1778b4f88a2879` |
+| `research/local-algebras/hilbert-lean/QuotPrincipalUnitOpen.lean` | `5eb1a5a53bef923cce0b11562a4b137c21a479fb` |
+| `research/local-algebras/hilbert-lean/QuotScheme.lean` | `404042b17c7873130b71531080dd6e81b2a933d4` |
+| `research/local-algebras/hilbert-lean/QuotSheafFrames.lean` | `c942bb86b067be980455f371507a09a1d5a962e1` |
+| `research/local-algebras/hilbert-lean/QuotSupportGluing.lean` | `f2dc43ada103f21e8078f30efe1f3243fff4a86b` |
+| `research/local-algebras/hilbert-lean/QuotSupportKernelCompare.lean` | `c7874e6c74b4df7426a287937825dc7e3228b938` |
+| `research/local-algebras/hilbert-lean/QuotSupportMembership.lean` | `017cc6603120e23d371f05271ac15bb9a7699248` |
+| `research/local-algebras/hilbert-lean/QuotSupportOpenRefinement.lean` | `fe258b6019fa3507cb7a5f38f65897b0d83e6b7c` |
+| `research/local-algebras/hilbert-lean/QuotSupportOverlap.lean` | `9978dcc454df4a893447e9c931c6ad7e8386cf80` |
 | `research/local-algebras/hilbert-lean/ReadDescent.lean` | `6814162031da6db40b7ab9d914ccd10be443842f` |
+| `research/local-algebras/hilbert-lean/README.md` | `bacb8ff1165dcbd7096791746677be40eda0e025` |
 | `research/local-algebras/hilbert-lean/Records.lean` | `30c04fd608393755c54e7ef22c3430f9fa2811ab` |
 | `research/local-algebras/hilbert-lean/Relations.lean` | `811345d5c4013f3e894ea9a99f19d7f241626389` |
+| `research/local-algebras/hilbert-lean/RelativeQuotAmbient.lean` | `22e107e09da0642fa5589c60cbd5270bc8114720` |
+| `research/local-algebras/hilbert-lean/RelativeQuotAmbientRefinement.lean` | `9f1442c82698bc679442ca3bfee549709d8bb63e` |
+| `research/local-algebras/hilbert-lean/RelativeQuotDimension.lean` | `5942d5a0f06bd0b50d7418e705f098d2aaa45497` |
+| `research/local-algebras/hilbert-lean/RelativeQuotFrames.lean` | `658336632e4fa133ace3667ec924c0ecd182d6c7` |
+| `research/local-algebras/hilbert-lean/RelativeQuotPrincipalMaps.lean` | `02c14a318429db8f806d37a2f1494cd2293fd41f` |
+| `research/local-algebras/hilbert-lean/RelativeQuotRefinement.lean` | `ce045fb0df969bfaaf8470dd92452c4ebb40f929` |
+| `research/local-algebras/hilbert-lean/RelativeQuotSupport.lean` | `b37e02f67a81077b08e88ea5343534df62c95a02` |
 | `research/local-algebras/hilbert-lean/Rigidity.lean` | `8442488891b989c4fa2752d2d42925f4a32300fc` |
 | `research/local-algebras/hilbert-lean/RingPoints.lean` | `0a3a5427d7b746ca15e5e36c8118bfcee8fa24bf` |
 | `research/local-algebras/hilbert-lean/SampleRows.lean` | `eb552e7e4668865616556e84625815fd9a81e74c` |
@@ -313,6 +390,8 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/SmoothBundleFrameChange.lean` | `e0f411a28e44f322d2f30b27e4277eff97886115` |
 | `research/local-algebras/hilbert-lean/SmoothBundleJets.lean` | `73346eca66efa1c07998469842a0373013365b87` |
 | `research/local-algebras/hilbert-lean/SmoothBundleTrivialization.lean` | `a70fd52064edf243f8c8efff5da9128e73ac4513` |
+| `research/local-algebras/hilbert-lean/SmoothDepthCoordinates.lean` | `9947b6726af8192d6ae1d03080d8375d0a8dca51` |
+| `research/local-algebras/hilbert-lean/SmoothFrameNaturality.lean` | `ec6fb2560f3ffcca2ea3fe07b90809aadd819d19` |
 | `research/local-algebras/hilbert-lean/SmoothJetCoordinates.lean` | `fa7aea7ea16792f492f3772f0c941b6c593eb435` |
 | `research/local-algebras/hilbert-lean/SmoothJetIdeal.lean` | `3bdb9890476e9a7a0470f76eb7e00c78a51b67f8` |
 | `research/local-algebras/hilbert-lean/SmoothJetQuotients.lean` | `d9d46f1810fd48a807c5ef4d78bc17bad8a892dc` |
@@ -325,10 +404,17 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/SmoothPointParameters.lean` | `3e359d03269266eb63608b828735ee0a003deb56` |
 | `research/local-algebras/hilbert-lean/SmoothPresentedBounds.lean` | `cc3a814a968769eecaefbd40a983f467f9fdb9e0` |
 | `research/local-algebras/hilbert-lean/SmoothPresentedFieldExtension.lean` | `39bbcc2054334a23b22680adb4de519ef4ae6f97` |
+| `research/local-algebras/hilbert-lean/SmoothPresentedGenericRigidity.lean` | `dacf09cdecb1a98070f0773cff74228d6c8d51cb` |
+| `research/local-algebras/hilbert-lean/SmoothPresentedHilbert.lean` | `93e30d9b5809c59a092700dcf0eb7e28e4495b4a` |
 | `research/local-algebras/hilbert-lean/SmoothPresentedUpper.lean` | `5ea26839ab1b4dda485df239d90a7c7b3a321cea` |
+| `research/local-algebras/hilbert-lean/SmoothPrimaryInjection.lean` | `f3a239716174c7ac35fdb430b1aa7fdcbf7c6677` |
+| `research/local-algebras/hilbert-lean/SmoothPrimaryInjectionResult.lean` | `cf3ea55be2848d023e71cfe4f466aaa912c05e92` |
+| `research/local-algebras/hilbert-lean/SmoothPrimaryJet.lean` | `82bc504fb7cc1075cdf9e42580f73c721e6c1627` |
+| `research/local-algebras/hilbert-lean/SmoothPrimaryJetDimension.lean` | `2832567c62a9f2ce13d7c18ef7f99f73b50dbb9e` |
+| `research/local-algebras/hilbert-lean/SmoothPrimaryJetOpen.lean` | `0751ae884d7b134d22e101627b21cbfc7db0b1d9` |
 | `research/local-algebras/hilbert-lean/SmoothPunctualCharts.lean` | `49d26b0991839b49578956d3935d3efc5fff1fd3` |
 | `research/local-algebras/hilbert-lean/SmoothPunctualGluing.lean` | `af5619a7819d9d0786a3db1aa0ca08ee1a3cc456` |
-| `research/local-algebras/hilbert-lean/SmoothQuasiProjectiveModels.lean` | `4037ddfa612880fea697c096b10106eb94c9a84d` |
+| `research/local-algebras/hilbert-lean/SmoothQuasiProjectiveModels.lean` | `5b25a1dedd4b9de1b0b9fb1bb167a704c90bda79` |
 | `research/local-algebras/hilbert-lean/SmoothQuotCover.lean` | `109702bfce11d250ae7fd151cf74d8e7b2b2a151` |
 | `research/local-algebras/hilbert-lean/SmoothRelativeJets.lean` | `0ee6ac22d0196f7df77f50c757156b8cb1b4f65d` |
 | `research/local-algebras/hilbert-lean/SmoothSchemeJets.lean` | `7abda44a82642b1a9da4bf353816a5def43600a2` |
@@ -361,17 +447,14 @@ All 342 originals below are pinned to private Math revision `4836a0bd8c5d3ce4abf
 | `research/local-algebras/hilbert-lean/Transfer.lean` | `a04a81ce70bd0783ad945a9b5e298e375dafa192` |
 | `research/local-algebras/hilbert-lean/TruncatedString.lean` | `ba950a2854d2885fe4e85fb04690ab801f9befa0` |
 | `research/local-algebras/hilbert-lean/TwoPlanes.lean` | `144f87fb21586afac254edb0abc4f43778e41759` |
-| `research/local-algebras/hilbert-lean/VERIFICATION.md` | `71561c2ddbbeacf9b4285f7345a17e56c66be2d5` |
-| `research/local-algebras/hilbert-lean/WeightLimit.lean` | `51ecea36a095076cfc0386148096de867a739e8a` |
-| `research/local-algebras/hilbert-lean/WeightSlices.lean` | `fe40c1d1ca4f197823b4fca836f64de1c1f42ef0` |
-| `research/local-algebras/hilbert-lean/WeightedTerms.lean` | `0c4f5eb1d0fde90129b78ceba1c576e422156002` |
-| `research/local-algebras/hilbert-lean/WordFiltration.lean` | `44fe931fca7839f7cecec0afb61dc01acaa820de` |
-| `research/local-algebras/hilbert-lean/check-paper.sh` | `7d28447cd0f4d09258e06c8e8838cc6959463fa2` |
-| `research/local-algebras/hilbert-lean/geometry-report.txt` | `84bbebd159fd5684312589da0b5da00c07c2f24a` |
-| `research/local-algebras/hilbert-lean/lean-toolchain` | `00f848359b1cdaf7c12cd6b7acc5b4364752e154` |
-| `research/local-algebras/hilbert-lean/module-order.py` | `304369d5dea6602451e81db232c98954830cb84e` |
+| `research/local-algebras/hilbert-lean/VERIFICATION.md` | `7356f1b556e20185fc7f414bc83ef0800436acda` |
 | `research/local-algebras/hilbert-lean/verify-geometry.sh` | `39b298301ebac6179b2b37340b05a2394e2fe382` |
 | `research/local-algebras/hilbert-lean/verify.log` | `0c834f512ef78f3a32fec32a98aaff8658573b15` |
 | `research/local-algebras/hilbert-lean/verify.sh` | `d91df4b491c985c8b056782fdd9fc4ef006d47f9` |
-| `research/local-algebras/Hilbert-Quot.pdf` | `2a51fa2cebec5875815d2f3c3bb99d9603d4f571` |
-| `research/local-algebras/Hilbert-Quot.tex` | `f9d25d81982fe9102b4c68e2ec0aa08c962d0352` |
+| `research/local-algebras/hilbert-lean/WeightedTerms.lean` | `0c4f5eb1d0fde90129b78ceba1c576e422156002` |
+| `research/local-algebras/hilbert-lean/WeightLimit.lean` | `51ecea36a095076cfc0386148096de867a739e8a` |
+| `research/local-algebras/hilbert-lean/WeightSlices.lean` | `fe40c1d1ca4f197823b4fca836f64de1c1f42ef0` |
+| `research/local-algebras/hilbert-lean/WholeSupportOpen.lean` | `e2d5c9da60f730287e663fe68fe2205b308f6a83` |
+| `research/local-algebras/hilbert-lean/WordFiltration.lean` | `44fe931fca7839f7cecec0afb61dc01acaa820de` |
+| `research/local-algebras/Hilbert-Quot.pdf` | `9a4b81129fd5a22a92816d2d504e87066e35e484` |
+| `research/local-algebras/Hilbert-Quot.tex` | `6bd099e47018fa8cb4f9d6315c5c733530ea6748` |

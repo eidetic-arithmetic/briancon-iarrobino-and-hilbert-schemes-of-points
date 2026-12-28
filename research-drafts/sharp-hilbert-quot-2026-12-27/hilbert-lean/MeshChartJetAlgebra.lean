@@ -256,4 +256,12 @@ theorem chartPositionJetAlgebraMap_injective (hL : Valid L n) (P : Finset (Fin e
   hi.comp (positionJetAlgebraEquiv P hd).injective
 
 end Target
+theorem chartJetAlgebraAction_quotient {F : Type} [Field F] {m e n : ℕ}
+    (L : Frame m e) [Finite (Col L)] {x : Cell L → F}
+    (hx : Normal L n true (ops L x) (generators L x))
+    (d : ℕ) (p : PolyModule.Pol F m) (u : Space L F) :
+    chartJetAlgebraAction L hx d (Ideal.Quotient.mk _ p) ((chartTail L x d).mkQ u) =
+      (chartTail L x d).mkQ (PolyModule.rep (ops L x) hx.1 p u) := by
+  rw [chartJetAlgebraAction_mk]
+  exact chartJetPolyAction_mkQ L hx d p u
 end HilbertQuarter.Box

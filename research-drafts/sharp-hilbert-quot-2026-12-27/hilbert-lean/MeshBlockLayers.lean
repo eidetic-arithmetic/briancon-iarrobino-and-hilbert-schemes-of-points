@@ -1,4 +1,6 @@
-import MeshBlockQuotient
+import JetBlockQuotient
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 /-! # The highest layer of a truncated block quotient -/
 
@@ -157,7 +159,8 @@ section Length
 
 variable [Fintype U] [DecidableEq U] [Fintype J]
 
-private theorem blockJet_finite (t : ℕ) : Module.Finite F (BlockJetQuotient (F := F) block exponent hdegree t) := by
+/-- The truncated block quotient is finite-dimensional over the ground field. -/
+theorem blockJet_finite (t : ℕ) : Module.Finite F (BlockJetQuotient (F := F) block exponent hdegree t) := by
   let q := jetAlgebraCoeffs (F := F) (U := U) (n := t+d) (d := t+d) le_rfl
   let _ : Module.Finite F (JetAlgebra F U (t+d)) :=
     Module.Finite.of_surjective q.symm.toLinearMap q.symm.surjective
@@ -226,7 +229,9 @@ theorem blockTop_subspace_rank (k : ℕ) (a : ℕ) :
     exact (finrank_span_eq_card hi).trans (Fintype.card_fin a)
 
 omit [Fintype U] [DecidableEq U] [Fintype J] in
-private theorem subspace_graph_parameters {Q : Type} [AddCommGroup Q] [Module F Q] [Module.Finite F Q]
+/-- Graphs of linear maps give an injective affine parameter space of
+subspaces of a fixed dimension in the containing space. -/
+theorem subspace_graph_parameters {Q : Type} [AddCommGroup Q] [Module F Q] [Module.Finite F Q]
     {S K : Submodule F Q} (hS : S ≤ K) {a : ℕ} (hSa : finrank F S = a) :
     ∃ (V : Type) (_ : AddCommGroup V) (_ : Module F V),
       finrank F V = a*(finrank F K-a) ∧
