@@ -4,7 +4,7 @@ import RelativeQuotFramedAffineBaseChange
 /-! # Marked families on the base change of the actual framed ambient scheme -/
 
 noncomputable section
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped AlgebraicGeometry TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
@@ -36,5 +36,21 @@ theorem affinePoint_hasRelativeFamily [IsSeparated q] [SheafOfModules.IsQuasicoh
   exact presentedAffineMarkedFamily_extends A.J u (A.baseChangeAmbientMap B)
     (pullback.fst (Spec.algebraMap K B) q) (A.baseChangeAmbientMap_over B) hE
     (A.baseChangeAmbientTildeFrame B)
+
+/-- A marked family carried by the base-changed framed open recovers an
+affine point of that framed Quot model. -/
+theorem affinePoint_of_supportedRelativeFamily
+    {Q : Scheme.Modules Y} (p : E ⟶ Q) [Epi p]
+    (hQ : IsRelativeQuotFamily (pullback.fst (Spec.algebraMap K B) q) Q n)
+    (C : Set ↥(Y : Scheme.{0})) (hC : IsClosed C)
+    (hinside : C ⊆ ((A.baseChangeAmbientMap B).opensRange : Set ↥(Y : Scheme.{0})))
+    (hzero : VanishesOn Q ⟨Cᶜ, hC.isOpen_compl⟩) :
+    ∃ u : AffinePresentedPoints (A := B) (e := e) (n := n) A.J,
+      ∃ a : Q.restrict (A.baseChangeAmbientMap B) ≅ (presentedAffineMarkedFamily A.J u).target,
+        (Scheme.Modules.restrictFunctor (A.baseChangeAmbientMap B)).map p ≫ a.hom =
+          (A.baseChangeAmbientTildeFrame B).hom ≫ (presentedAffineMarkedFamily A.J u).hom := by
+  exact presentedAffineMarkedFamily_of_supportedEpimorphism A.J (A.baseChangeAmbientMap B)
+    (pullback.fst (Spec.algebraMap K B) q) (A.baseChangeAmbientMap_over B)
+    p hQ C hC hinside hzero (A.baseChangeAmbientTildeFrame B)
 
 end HilbertQuarter.QuotScheme.FramedModel

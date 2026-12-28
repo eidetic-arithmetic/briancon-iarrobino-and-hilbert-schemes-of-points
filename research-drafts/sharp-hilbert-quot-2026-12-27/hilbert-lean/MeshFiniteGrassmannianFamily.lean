@@ -32,7 +32,7 @@ theorem finiteBlock_grassmannian_map (k t a : ℕ)
     let J₀ := (idealOfVars (Var m) K)^cap
     let D := presentedConditions (e := Fintype.card J) (n := finrank K M-a) J₀
     ∃ f : grassmannianScheme K b (b-a) ⟶ D.cutScheme,
-      f ≫ D.cutBase = grassmannianBase K b (b-a) := by
+      f ≫ D.cutBase = grassmannianBase K b (b-a) ∧ Mono f := by
   let H : Type := (RetainedBlockTop (F := K) block exp hd p₀ i i' hi hd₀ h₀ k).restrictScalars K
   let M : Type := ExtendedBlockRay (F := K) block exp hd p₀ i i' hi hd₀ h₀ (k+1) (k+d) t (by omega)
   let _ : Module.Finite K H := finiteRetainedBlockTop (F := K) block exp hd p₀ i i' hi hd₀ h₀ k
@@ -81,7 +81,8 @@ theorem finiteBlock_grassmannian_map (k t a : ℕ)
       let D := presentedConditions (e := Fintype.card J)
         (n := (b-a) + (finrank K M - finrank K (Fin b → K))) J₀
       ∃ g : grassmannianScheme K b (b-a) ⟶ D.cutScheme,
-        g ≫ D.cutBase = grassmannianBase K b (b-a) := ⟨_, hm⟩
+        g ≫ D.cutBase = grassmannianBase K b (b-a) ∧ Mono g :=
+    ⟨_, hm, grassmannianSocleFamilyMap_mono (q := b-a) ι' hι' hzero π' hπ' J₀ hJ₀⟩
   dsimp only at hfam
   rw [hn] at hfam
   exact hfam

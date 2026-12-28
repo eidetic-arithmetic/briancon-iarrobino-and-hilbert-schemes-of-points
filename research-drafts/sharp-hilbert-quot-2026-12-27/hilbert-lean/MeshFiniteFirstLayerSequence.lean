@@ -46,7 +46,7 @@ theorem finiteDepth_obstructed_chart_and_grassmannian_family (K : Type) [Field K
       let D := presentedConditions (e := e) (n := n) J₀
       let a := (b-1)/2
       ∃ f : grassmannianScheme K (b-1) ((b-1)-a) ⟶ D.cutScheme,
-        f ≫ D.cutBase = grassmannianBase K (b-1) ((b-1)-a) := by
+        f ≫ D.cutBase = grassmannianBase K (b-1) ((b-1)-a) ∧ Mono f := by
   let i := (Box.order m).symm ⟨0, by omega⟩
   let i' := (Box.order m).symm ⟨1, by omega⟩
   have hi : i' ≠ i := by
@@ -131,7 +131,7 @@ theorem finiteDepth_obstructed_chart_and_grassmannian_family (K : Type) [Field K
   let J₀ := (idealOfVars (Var m) K)^max (k+1+d) (1+(k+d+t))
   let D (length : ℕ) := presentedConditions (e := Fintype.card (Fin e)) (n := length) J₀
   change (∃ f : grassmannianScheme K (finrank K H) (finrank K H-a) ⟶ (D (finrank K M-a)).cutScheme,
-    f ≫ (D (finrank K M-a)).cutBase = grassmannianBase K (finrank K H) (finrank K H-a)) at hmap
+    f ≫ (D (finrank K M-a)).cutBase = grassmannianBase K (finrank K H) (finrank K H-a) ∧ Mono f) at hmap
   rw [hlength, hdimH] at hmap
   dsimp only [D] at hmap
   rw [Fintype.card_fin] at hmap
