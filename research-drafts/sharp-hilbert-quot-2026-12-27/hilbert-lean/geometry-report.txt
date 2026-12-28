@@ -1,9 +1,301 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Checking KrullChart
-Checking WordFiltration
-Checking ChartRing
-Checking Atlas
-Checking GeometryAudit
+Geometry modules in dependency order
+KrullChart
+WordFiltration
+ChartRing
+Atlas
+ChartPoints
+AffineRank
+PointRank
+Parameters
+ChartRank
+PolyModule
+QuotFunctor
+Border
+Coverage
+BaseChange
+Overlap
+RingPoints
+GlueAtlas
+AffineTest
+QuotScheme
+SchemeMaps
+FieldQuotients
+HilbertScheme
+AllFields
+ParameterField
+Fresh
+Cone
+Plucker
+ClosedMinors
+Normalize
+SpecialFiber
+Coordinates
+Descent
+SubspaceCost
+FlagCost
+InvariantBound
+Subquotient
+ScalarEntries
+Join
+GraphData
+LinearIndex
+Commutator
+FlagIndex
+WeightLimit
+FilteredPoint
+BoxAction
+CoordinateChart
+NilBox
+Companion
+ReadDescent
+BoxChart
+BoxPunctual
+MovingSupport
+Echelon
+BoxOrder
+BoxTail
+BorelMinor
+TermOrder
+ShiftPower
+Shear
+ShearAction
+Records
+PivotJets
+PowerGrid
+BandCut
+Pins
+Sparse
+BoxSparse
+BoxGrid
+GridCost
+BorelBox
+InfiniteBox
+PunctualRead
+SchemeBand
+GeometryAudit
+HilbertQuarter.QuotScheme.all_fields_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∃ d,
+            e ^ 2 * (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
+                (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
+              ∀ (K : Type) [inst : Field K] (p : Bool), ↑d ≤ topologicalKrullDim ↥(QuotScheme.scheme K p m e n)
+HilbertQuarter.Parameters.linear {L I : Type} [Field L] (K : Type) [Field K] [Algebra K L] (x : I → L)
+  (S : Submodule L (I → L)) [Module.Finite L ↥S] (h : ∀ (f : L →ₗ[K] L), ⇑f ∘ x ∈ S) :
+  Parameters.count K x ≤ ↑(Module.finrank L ↥S)
+HilbertQuarter.Join.graph_bound {L I J T : Type} [Field L] [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  {Z : Join.Maps L I J} {C : T → Submodule L (I ⊕ J → L)} (K : Type) [Field K] [Algebra K L]
+  (h : ∀ (t : T), Join.Splits (C t) Z) (H : Submodule L (Join.Maps L I J))
+  (hc :
+    ∀ (E : IntermediateField K L),
+      (∀ (t : T), Plucker.Defined E (Join.proj (C t))) →
+        (∀ (t : T), Plucker.Defined E (Join.inter (C t))) → ∀ (f : L →ₗ[↥E] L), Invariant.onEntries f Z ∈ H) :
+  ChainCost.book K C ≤
+    ChainCost.book K (Join.proj ∘ C) + ChainCost.book K (Join.inter ∘ C) +
+      ↑(Module.finrank L ↥(Submodule.map (Join.readGraph (Join.proj ∘ C) (Join.inter ∘ C)) H))
+HilbertQuarter.LinearIndex.quotient {F V W : Type} [Field F] [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
+  (H : Submodule F V) [Module.Finite F ↥H] (R : V →ₗ[F] W) (S : Module.End F V) (T : Module.End F W)
+  (hs : ∀ x ∈ H, S x ∈ H) (ht : ∀ x ∈ H, R (S x) = T (R x)) :
+  Module.finrank F ↥(Submodule.map R H ⊓ LinearMap.ker T) ≤ Module.finrank F ↥(H ⊓ LinearMap.ker S)
+HilbertQuarter.Join.index_bound {L I J T : Type} [Field L] [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  {X U : Module.End L (I → L)} {Y D : Module.End L (J → L)} {A : T → Submodule L (I → L)} {B : T → Submodule L (J → L)}
+  {M : Submodule L (I → L)} (hu : Commute X U) (hd : Commute Y D) (hs : Join.Fixed U M) (hm : ∀ (t : T), A t ≤ M)
+  (ha : ∀ (t : T), Join.Fixed U (A t)) (hb : ∀ (t : T), Join.Fixed D (B t)) :
+  Module.finrank L ↥(Submodule.map (Join.readGraph A B) (Join.admissible A B M X U Y D)) ≤
+    Module.finrank L ↥(Join.common M X U Y D)
+HilbertQuarter.Join.one_split {L I J T : Type} [Field L] [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  {X U : Module.End L (I → L)} {Y D : Module.End L (J → L)} (K : Type) [Field K] [Algebra K L]
+  (rx : Invariant.Rational K X) (ry : Invariant.Rational K Y) (ru : Invariant.Rational K U)
+  (rd : Invariant.Rational K D) (hu : Commute X U) (hd : Commute Y D) {C : T → Submodule L (I ⊕ J → L)}
+  {Z : Join.Maps L I J} (s : T) (hs : ∀ (t : T), C t ≤ C s) (hc : ∀ (t : T), Join.Fixed (Join.block U D) (C t))
+  (hz : ∀ (t : T), Join.Splits (C t) Z) (hex : Z ∈ Join.intertwine (Join.proj (C s)) X Y) :
+  ChainCost.book K C ≤
+    ChainCost.book K (Join.proj ∘ C) + ChainCost.book K (Join.inter ∘ C) +
+      ↑(Module.finrank L ↥(Join.common (Join.proj (C s)) X U Y D))
+HilbertQuarter.Box.any_field {L : Type} [Field L] {n e m : ℕ} [NeZero n] (K : Type) [Field K] [Algebra K L] (he : 0 < e)
+  (W : Submodule L (Box.Idx (Monomial.Var m) e n → L)) (hw : Plucker.Kept (Box.nil L (Monomial.Var m) e n) W)
+  (hd : n + Module.finrank L ↥W = Fintype.card (Box.Idx (Monomial.Var m) e n)) :
+  ∃ E x,
+    ∃ (_ : Infinite E),
+      ∃ x_2 O,
+        Box.Down O ∧
+          Box.Borel E (Box.order m) O ∧
+            O.card = n ∧
+              (∀ (d : ℕ), Box.jetRank W d = (Box.early O d).card) ∧
+                ∀ (D : ℕ) [NeZero D] (b : Cardinal.{0}),
+                  Invariant.Bound (Band.cut (Box.band O (Box.grid D O)) (Box.nil E (Monomial.Var m) e n)) b →
+                    Plucker.cost K W ≤ ↑(Box.bill D O) + b
+HilbertQuarter.Box.punctual_record {F : Type} [Field F] {m e n : ℕ} (L : MatrixChart.Frame m e) [Finite (Jets.Col L)]
+  (hv : ChartRing.Valid L n) {x : MatrixChart.Cell L → F}
+  (hx : ChartPoints.Normal L n true (ChartPoints.ops L x) (ChartPoints.generators L x)) [NeZero n] (K : Type) [Field K]
+  [Algebra K F] :
+  Plucker.Kept (Box.nil F (Monomial.Var m) e n) (Box.kernelAt L hx) ∧
+    n + Module.finrank F ↥(Box.kernelAt L hx) = Fintype.card (Box.Idx (Monomial.Var m) e n) ∧
+      Parameters.count K x ≤ Plucker.cost K (Box.kernelAt L hx)
+HilbertQuarter.QuotScheme.box_iff (K : Type) [Field K] (m e n : ℕ) [NeZero n] (b : ℕ) :
+  topologicalKrullDim ↥(QuotScheme.scheme K true m e n) ≤ ↑b ↔
+    ∀ (L : Type) [inst : Field L] [inst_1 : Algebra K L] (W : Submodule L (Box.Idx (Monomial.Var m) e n → L)),
+      Plucker.Kept (Box.nil L (Monomial.Var m) e n) W →
+        n + Module.finrank L ↥W = Fintype.card (Box.Idx (Monomial.Var m) e n) → Plucker.cost K W ≤ ↑b
+HilbertQuarter.QuotScheme.via_band (K : Type) [Field K] (m e n : ℕ) [NeZero n] (he : 0 < e) {D b : ℕ} [NeZero D]
+  (h : QuotScheme.BandEstimate K m e n D b) :
+  topologicalKrullDim ↥(QuotScheme.scheme K true m e n) ≤ ↑b ∧
+    topologicalKrullDim ↥(QuotScheme.scheme K false m e n) ≤ ↑((m + 1) * n + b)
+HilbertQuarter.Box.contains_tail {F : Type} [Field F] {n e m : ℕ} [NeZero n]
+  (W : Submodule F (Box.Idx (Monomial.Var m) e n → F)) (hw : Plucker.Kept (Box.nil F (Monomial.Var m) e n) W)
+  (hd : n + Module.finrank F ↥W = Fintype.card (Box.Idx (Monomial.Var m) e n)) :
+  Box.tailSpace F (Monomial.Var m) e n n ≤ W
+HilbertQuarter.Echelon.Best.borel {F K I J : Type} [Field F] [Field K] [Algebra K F] [Fintype J] [DecidableEq J]
+  {a : I → ℕ} {p : J → I} {M : Matrix I J F} {P : Submodule F (I → F) → Prop} [Fintype I] {A : K → Matrix I I F}
+  [Infinite K] (h : Echelon.Best P a p M) (ha : Function.Injective a) (hc : Echelon.Contracts a A)
+  (hp : ∀ (t : K), P (Plucker.space (A t * M))) (hd : ∀ (i : I), A 1 i i ≠ 0)
+  (ht : ∀ (i j : I), A 1 i j ≠ 0 → a i ≤ a j) {l : I} {k : J} (hl : A 1 l (p k) ≠ 0) : l ∈ Set.range p
+HilbertQuarter.Box.shear_kept {U F : Type} [Fintype U] [DecidableEq U] [Field F] {n e : ℕ} [NeZero n] {i j : U}
+  {w : U → ℕ} {c : Fin e → ℕ} {W : Submodule F (Box.Idx U e n → F)} (ha : Function.Injective (Box.weight w c))
+  (h : w i < w j) (t : F) (hw : Plucker.Kept (Box.nil F U e n) W) (ht : Box.tailSpace F U e n n ≤ W) :
+  Plucker.Kept (Box.nil F U e n) (Submodule.map (Box.shear e n i j t).mulVecLin W)
+HilbertQuarter.Box.jet_eq {U F J : Type} [Fintype U] [DecidableEq U] [Field F] [Fintype J] [DecidableEq J] {n e : ℕ}
+  {a : Box.Idx U e n → ℕ} {p : J → Box.Idx U e n} {X : Matrix (Box.Idx U e n) J F} (h : Echelon.Ordered a p X)
+  (ha : ∀ (b c : Box.Idx U e n), Box.degree b < Box.degree c → a b < a c) (d : ℕ) :
+  Box.jetRank (Plucker.space X) d = (Box.early (Echelon.standard p) d).card
+HilbertQuarter.Box.reduce {U F : Type} [Fintype U] [DecidableEq U] [Field F] {n e r : ℕ} [NeZero n] (K : Type) [Field K]
+  [Algebra K F] [Infinite K] (u : U ≃ Fin r) (he : 0 < e) (W : Submodule F (Box.Idx U e n → F))
+  (hw : Plucker.Kept (Box.nil F U e n) W) (ht : Box.tailSpace F U e n n ≤ W)
+  (hd : n + Module.finrank F ↥W = Fintype.card (Box.Idx U e n)) :
+  ∃ O,
+    Box.Down O ∧
+      Box.Borel K u O ∧
+        O.card = n ∧
+          (∀ (d : ℕ), Box.jetRank W d = (Box.early O d).card) ∧
+            ∀ (D : ℕ) [NeZero D] (b : Cardinal.{0}),
+              Invariant.Bound (Band.cut (Box.band O (Box.grid D O)) (Box.nil K U e n)) b →
+                Plucker.cost K W ≤ ↑(Box.bill D O) + b
+HilbertQuarter.Box.tested {U : Type} [Fintype U] [DecidableEq U] {e n : ℕ} (D : ℕ) [NeZero D] {F J : Type} [Field F]
+  [Fintype J] [DecidableEq J] {w : U → ℕ} {c : Fin e → ℕ} {p : J → Box.Idx U e n} {X : Matrix (Box.Idx U e n) J F}
+  (K : Type) [Field K] [Algebra K F] (ha : Function.Injective (Box.weight w c))
+  (h : Echelon.Ordered (Box.weight w c) p X) (hw : Plucker.Kept (Box.nil F U e n) (Plucker.space X)) {d : Cardinal.{0}}
+  (hb :
+    Invariant.Bound (Band.cut (Box.band (Echelon.standard p) (Box.grid D (Echelon.standard p))) (Box.nil K U e n)) d) :
+  Plucker.cost K (Plucker.space X) ≤ ↑(Box.bill D (Echelon.standard p)) + d
+HilbertQuarter.Box.grid_card {U : Type} [Fintype U] [DecidableEq U] {e n : ℕ} (D : ℕ) [NeZero D]
+  (hD : Fintype.card U * 4 = D) (O : Finset (Box.Idx U e n)) : (Box.grid D O).card ^ 4 ≤ e ^ 3 * (3 ^ D * (e + O.card))
+HilbertQuarter.Box.bill_small {U : Type} [Fintype U] [DecidableEq U] {e n : ℕ} (D : ℕ) [NeZero D]
+  (O : Finset (Box.Idx U e n)) (hD : Fintype.card U * 4 = D) (k : ℕ) (he : e ≤ O.card)
+  (hn : k ^ 12 * Box.gridFactor D (Fintype.card U) ^ 3 * e ≤ O.card) : (k * Box.bill D O) ^ 12 ≤ e ^ 8 * O.card ^ 16
+HilbertQuarter.Box.upper_out {U : Type} [Fintype U] [DecidableEq U] {e n : ℕ} (D : ℕ) [NeZero D]
+  {O : Finset (Box.Idx U e n)} (h : Box.Down O) {b : Box.Idx U e n} (hb : b ∈ Box.band O (Box.grid D O))
+  {y : Box.Idx U e n} (hy : y ∈ O) (he : b.1 = y.1) : ¬∀ (i : U), PowerGrid.ceil D (Box.size O b.1) ↑(b.2 i) ≤ ↑(y.2 i)
+HilbertQuarter.Box.outer_product {U : Type} [Fintype U] [DecidableEq U] {e n : ℕ} (D : ℕ) [NeZero D]
+  {O : Finset (Box.Idx U e n)} (h : Box.Down O) {b : Box.Idx U e n} (hb : b ∈ Box.outer O (Box.grid D O)) :
+  ∏ i, (↑(b.2 i) + 1) ≤ Box.size O b.1 * (2 ^ D) ^ Fintype.card U
+HilbertQuarter.Box.sparse {U F J : Type} [Field F] [Fintype U] [DecidableEq U] [Fintype J] [DecidableEq J] {e n : ℕ}
+  {w : U → ℕ} {c : Fin e → ℕ} {p : J → Box.Idx U e n} {X : Matrix (Box.Idx U e n) J F} (K : Type) [Field K]
+  [Algebra K F] (ha : Function.Injective (Box.weight w c)) (h : Echelon.Ordered (Box.weight w c) p X)
+  (hw : Plucker.Kept (Box.nil F U e n) (Plucker.space X)) (G : Finset (Box.Idx U e n)) {d : Cardinal.{0}}
+  (hb : Invariant.Bound (Band.cut (Box.band (Echelon.standard p) G) (Box.nil K U e n)) d) :
+  Plucker.cost K (Plucker.space X) ≤
+    ↑((Echelon.high p G).card * (Echelon.standard p).card +
+          (Echelon.low p G).card * (Box.outer (Echelon.standard p) G).card) +
+      d
+HilbertQuarter.Box.down {U F J : Type} [Field F] [Fintype U] [DecidableEq U] [Fintype J] [DecidableEq J] {e n : ℕ}
+  {w : U → ℕ} {c : Fin e → ℕ} {p : J → Box.Idx U e n} {X : Matrix (Box.Idx U e n) J F}
+  (ha : Function.Injective (Box.weight w c)) (h : Echelon.Ordered (Box.weight w c) p X)
+  (hw : Plucker.Kept (Box.nil F U e n) (Plucker.space X)) : Box.Down (Echelon.standard p)
+HilbertQuarter.Box.convex {U : Type} [Fintype U] [DecidableEq U] {e n : ℕ} (O G : Finset (Box.Idx U e n))
+  {x y z : Box.Idx U e n} (hxy : Box.Below x y) (hyz : Box.Below y z) (hx : x ∈ Box.band O G) (hz : z ∈ Box.band O G) :
+  y ∈ Box.band O G
+HilbertQuarter.QuotScheme.moving (K : Type) [Field K] (m e n : ℕ) (hn : 0 < n) :
+  topologicalKrullDim ↥(QuotScheme.scheme K false m e n) ≤
+    ↑((m + 1) * n) + topologicalKrullDim ↥(QuotScheme.scheme K true m e n)
+HilbertQuarter.HilbertScheme.moving (K : Type) [Field K] (m n : ℕ) (hn : 0 < n) :
+  topologicalKrullDim ↥(HilbertScheme.scheme K false m n) ≤
+    ↑((m + 1) * n) + topologicalKrullDim ↥(HilbertScheme.scheme K true m n)
+HilbertQuarter.Invariant.filtered_point {K L I U : Type} [Field K] [Field L] [Algebra K L] [Fintype I] [DecidableEq I]
+  {A : U → Matrix I I K} {a : I → ℕ} {b c : U → ℕ} (h : Invariant.Filtered A a b c) (W : Submodule L (I → L))
+  (hw : Plucker.Kept (Invariant.extend A L) W) :
+  ∃ F x x_1 Z,
+    Plucker.Kept (Invariant.extend (Invariant.initial A a b c) F) Z ∧
+      Module.finrank L ↥W = Module.finrank F ↥Z ∧ Plucker.cost K W ≤ Plucker.cost K Z
+HilbertQuarter.Invariant.subquotient {K L I J U V : Type} [Field K] [Field L] [Algebra K L] [Fintype I] [DecidableEq I]
+  [Fintype J] [DecidableEq J] {A : U → Matrix I I L} {B : V → Matrix J J L} (T : (I → L) →ₗ[L] J → L)
+  (hT : Invariant.Rational K T) (Z : Submodule L (J → L)) (hZ : Plucker.Kept B Z) (inj : ∀ (v : I → L), T v ∈ Z → v = 0)
+  (h : ∀ (W : Submodule L (I → L)), Plucker.Kept A W → ∀ (u : V), ∀ v ∈ W, (B u).mulVec (T v) ∈ Submodule.map T W ⊔ Z) :
+  Invariant.Dominates K A B
+HilbertQuarter.HilbertScheme.all_fields_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
+  ∃ C,
+    ∀ (n : ℕ),
+      C ≤ n →
+        ∃ d,
+          (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
+              (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
+            ∀ (K : Type) [inst : Field K] (p : Bool), ↑d ≤ topologicalKrullDim ↥(HilbertScheme.scheme K p m n)
+HilbertQuarter.QuotScheme.upper_iff (K : Type) [Field K] (p : Bool) (m e n b : ℕ) :
+  topologicalKrullDim ↥(QuotScheme.scheme K p m e n) ≤ ↑b ↔
+    ∀ (L : MatrixChart.Frame m e) [inst : Finite (Jets.Col L)],
+      ChartRing.Valid L n →
+        ∀ (F : Type) [inst_1 : Field F] [inst_2 : Algebra K F] (x : MatrixChart.Cell L → F),
+          ChartPoints.Normal L n p (ChartPoints.ops L x) (ChartPoints.generators L x) → Parameters.count K x ≤ ↑b
+HilbertQuarter.QuotScheme.punctual_le (K : Type) [Field K] (m e n : ℕ) :
+  topologicalKrullDim ↥(QuotScheme.scheme K true m e n) ≤ topologicalKrullDim ↥(QuotScheme.scheme K false m e n)
+HilbertQuarter.AffineRank.specialize {K A : Type} [Field K] [CommRing A] [Algebra K A] [Algebra.FiniteType K A] {d : ℕ}
+  [IsDomain A] (o : A →ₐ[K] K) (t : A) (ht : o t = 0) (h : ↑d + 1 ≤ Algebra.trdeg K A) :
+  ∃ L x x_1 f, f t = 0 ∧ ↑d ≤ Algebra.trdeg K ↥f.range
+HilbertQuarter.Plucker.specialize {K L I J U : Type} [Field K] [Field L] [Algebra K L] [Fintype I] [Fintype J]
+  [DecidableEq J] (A : U → Matrix I I (Polynomial K)) (t : L) (ht : Transcendental K t) {V : Matrix I J L} {p : J → I}
+  (hp : Plucker.rows p V = 1) (hs : Plucker.Stable (Plucker.atParam A t) V) :
+  ∃ F x x_1 q W,
+    Plucker.rows q W = 1 ∧
+      Plucker.Stable (Plucker.atParam A 0) W ∧
+        Parameters.count (↥(Parameters.generated K fun x => t)) (Plucker.entries V) ≤
+          Parameters.count K (Plucker.entries W)
+HilbertQuarter.QuotScheme.uniform_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
+  ∃ C,
+    ∀ (e n : ℕ),
+      0 < e →
+        C * e ≤ n →
+          ∃ d,
+            e ^ 2 * (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
+                (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
+              ∀ (K : Type) [inst : Field K] [Infinite K] (p : Bool),
+                ↑d ≤ topologicalKrullDim ↥(QuotScheme.scheme K p m e n)
+HilbertQuarter.HilbertScheme.uniform_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
+  ∃ C,
+    ∀ (n : ℕ),
+      C ≤ n →
+        ∃ d,
+          (Lower.fac (m + 1) * n) ^ (2 * m) * k ^ (2 * m * (m + 1)) ≤
+              (4 * Lower.fac m ^ 2 * d) ^ (m + 1) * (k + 1) ^ (2 * m * (m + 1)) ∧
+            ∀ (K : Type) [inst : Field K] [Infinite K] (p : Bool),
+              ↑d ≤ topologicalKrullDim ↥(HilbertScheme.scheme K p m n)
+HilbertQuarter.QuotScheme.dim_eq (K : Type) [Field K] (p : Bool) (m e n : ℕ) :
+  topologicalKrullDim ↥(QuotScheme.scheme K p m e n) = Atlas.dimension K m e n p
+HilbertQuarter.QuotScheme.equal_iff (K : Type) [Field K] {m e n : ℕ} (p : Bool) {T : AlgebraicGeometry.Scheme}
+  (i j : Overlap.Index m e n) (a : T ⟶ QuotScheme.patch K p i) (b : T ⟶ QuotScheme.patch K p j) :
+  CategoryTheory.CategoryStruct.comp a (QuotScheme.ι K p i) =
+      CategoryTheory.CategoryStruct.comp b (QuotScheme.ι K p j) ↔
+    QuotScheme.data K p i a = QuotScheme.data K p j b
+HilbertQuarter.QuotScheme.fieldEquiv (K : Type) [Field K] (p : Bool) (F : Type) [Field F] [Algebra K F] (m e n : ℕ) :
+  QuotScheme.Points K p F m e n ≃ { N // Coverage.QuotPoint n p N }
+HilbertQuarter.HilbertScheme.fieldEquiv (K : Type) [Field K] (p : Bool) (F : Type) [Field F] [Algebra K F] (m n : ℕ) :
+  QuotScheme.Points K p F m 1 n ≃ { I // HilbertScheme.HilbertPoint n p I }
+HilbertQuarter.QuotFunctor.represents.{u_2} {m e n : ℕ} (L : MatrixChart.Frame m e) [Finite (Jets.Col L)] (K : Type)
+  [Field K] (A : Type u_2) [CommRing A] [Algebra K A] (h : ChartRing.Valid L n) (p : Bool) :
+  (ChartRing.Ring K L n p →ₐ[K] A) ≃ QuotFunctor.Kernels L A n p
+HilbertQuarter.Change.natural.{u_1, u_2} {m e n : ℕ} {A : Type u_1} {B : Type u_2} [CommRing A] [CommRing B]
+  (L : MatrixChart.Frame m e) [Finite (Jets.Col L)] {K : Type} [Field K] [Algebra K A] [Algebra K B]
+  (h : ChartRing.Valid L n) (p : Bool) (g : A →ₐ[K] B) (x : ChartRing.Ring K L n p →ₐ[K] A) :
+  ↑((QuotFunctor.represents L K B h p) (g.comp x)) = Change.extend g.toRingHom ↑((QuotFunctor.represents L K A h p) x)
+HilbertQuarter.Coverage.covered_iff.{u_1} {m e n : ℕ} {p : Bool} {K : Type u_1} [Field K] (N : PolyModule.Kernel K m e)
+  (k : Type) [Field k] [Algebra k K] :
+  Coverage.QuotPoint n p N ↔
+    ∃ L,
+      ∃ (v : ChartRing.Valid L n),
+        Coverage.Short L n ∧
+          have x := ChartRing.colType L v;
+          ∃ x_1, ↑((QuotFunctor.represents L k K v p) x_1) = N
 HilbertQuarter.Atlas.uniform_lower (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
   ∃ C,
     ∀ (e n : ℕ),
@@ -19,6 +311,50 @@ HilbertQuarter.ChartRing.quotient_iff {m e n : ℕ} {K : Type} [Field K] (L : Ma
   (h : ChartRing.Valid L n) (p : Bool) (d : ℕ) :
   Dimension.chain (Congruence.opens L p) d ↔ ↑d ≤ ringKrullDim (ChartRing.Ring K L n p)
 'HilbertQuarter.KrullChart.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Parameters.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Join.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.LinearIndex.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Join.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.any_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.punctual_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.box_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.via_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.contains_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Echelon.Best.borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.shear_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.jet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.bill_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.upper_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Echelon.Best.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Echelon.Ordered.card_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Band.Forced.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Pins.Data.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Pins.Data.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Echelon.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Echelon.Ordered.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.punctual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Box.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.HilbertScheme.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.defined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.cost_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.grassmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Invariant.subquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Invariant.Bound.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Invariant.filtered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Invariant.filtered_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.WordFiltration.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.WordFiltration.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.ChartRing.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,3 +365,35 @@ HilbertQuarter.ChartRing.quotient_iff {m e n : ℕ} {K : Type} [Field K] (L : Ma
 'HilbertQuarter.Atlas.iff_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Atlas.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertQuarter.Atlas.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.ChartPoints.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.PolyModule.power_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotFunctor.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Coverage.covered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Border.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Change.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Overlap.isUnit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.OpenAtlas.glue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.OpenAtlas.dim_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.equal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.dim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.realize_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.fieldEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.HilbertScheme.fieldEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.HilbertScheme.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.AffineRank.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.AffineRank.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.AffineRank.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Parameters.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.ChartRank.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Atlas.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.punctual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.upper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.QuotScheme.all_fields_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.HilbertScheme.all_fields_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Parameters.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Cone.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.rank_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertQuarter.Plucker.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]

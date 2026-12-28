@@ -1,26 +1,35 @@
 \documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,pdfauthor={Jason Gray and Nick Etz},pdftitle={The asymptotic dimension of Hilbert and Quot schemes of points}]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,64,99}
+\usepackage[colorlinks=true,allcolors=ink,pdfdisplaydoctitle,pdfauthor={Jason Gray and Nick Etz},pdftitle={The asymptotic dimension of Hilbert and Quot schemes of points}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{cor}[theorem]{Corollary}
 \title{The asymptotic dimension of Hilbert and Quot schemes of points}
 \author{Jason Gray \and Nick Etz}
-\date{December 2026}
+\date{28 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the leading coefficient of the dimension of the Hilbert scheme of $n$ points on a smooth variety of fixed dimension $r\ge3$. The punctual locus already attains the full asymptotic. For quotients of a bundle of rank $e=o(n)$ the answer is multiplied by $e^{2/r}$. The estimates are uniform in the characteristic. For bounded rank we prove that a general member of every asymptotically maximal family surjects onto the full jet module at one point, of length $(1-o(1))n$. We identify the replacement for this conclusion when the rank grows. The upper bound comes from interpolating monomial subquotients on two families of plane branches and optimizing a continuous assignment on the limiting boundary of a generic initial module.
+On a smooth variety of fixed dimension $r\ge3$, the Hilbert scheme of $n$ points and its punctual locus at any fixed point both have dimension asymptotic to
+\[
+ \frac{(r!n)^{2-2/r}}{4((r-1)!)^2}.
+\]
+For length $n$ quotients of a bundle of rank $e=o(n)$ the answer is multiplied by $e^{2/r}$, uniformly in the characteristic. A general member of every asymptotically maximal Hilbert family contains an ordinary fat point of length $(1-o(1))n$. We give a criterion in terms of the Hilbert function that extends this rigidity to growing rank, where even one free jet quotient can fail. The upper bound interpolates monomial subquotients on two families of plane branches and optimizes their assignment on the limiting boundary of a generic initial module.
 \end{abstract}
 
 \section{Introduction}
 How many parameters can a scheme of length $n$ carry at a single point? On a smooth $r$-fold a simple construction is to keep every monomial below some degree and to choose half of the next layer freely. If that layer has width $b$, this gives about $b^2/4$ parameters. It is less clear why relations spread across many degrees, including relations with long nonhomogeneous tails, should give no advantage at leading order.
 
-Brian\c con and Iarrobino \cite{BI} established the order of growth $n^{2-2/r}$ for fixed $r\ge3$ (see also \cite[Remark 12.3]{Poonen}). We show that the half-layer construction gives the exact leading coefficient. We also prove a converse in terms of the subscheme common to the low degrees of a general member.
+Iarrobino's construction \cite[\S3, pp.~74--76]{I} gives this half-layer lower bound. The order of growth $n^{2-2/r}$ for fixed $r\ge3$ goes back to Iarrobino and to Brian\c con and Iarrobino \cite{BI}. Granger \cite[p.~6]{G} records the punctual lower and the global upper bound over $\mathbb C$ and Poonen \cite[Remark~12.3]{Poonen} recalls the two-sided estimate. We prove a matching upper bound with the exact half-layer coefficient and determine which low-degree terms must survive near equality.
 
-Throughout, dimensions are Krull dimensions over an algebraically closed field. All statements apply after extension to an algebraic closure. Let $X$ be a nonempty smooth quasi-projective variety of pure dimension $r\ge3$, $p\in X$ a closed point, and $E$ a vector bundle of rank $e\ge1$. Write $Q_n=\operatorname{Quot}^n_X(E)$ for the scheme of length $n$ quotients and $Q_{n,p}$ for the punctual locus at $p$. Set
+We take Krull dimensions over an algebraically closed field $K$. Over other fields the statements are geometric, with a specified geometric point for the punctual assertion. Let $X$ be a nonempty smooth quasi-projective variety of pure dimension $r\ge3$, $p\in X$ a closed point, and $E$ a vector bundle of rank $e\ge1$. Write $Q_n=\operatorname{Quot}^n_X(E)$ for the scheme of length $n$ quotients and $Q_{n,p}$ for the punctual locus at $p$. Set
 \[
  m=r-1,\qquad \alpha=m/r,\qquad
  L(v)=\frac{(r!v)^\alpha}{m!},\qquad k=(r!n/e)^{1/r}.
@@ -32,14 +41,16 @@ For fixed $r$ as $n/e\to\infty$,
  :=\frac14 e^{2/r}L(n)^2
  =\frac14\left(\frac{ek^m}{m!}\right)^2 .
 \]
-The relative error is uniform in the field, the variety, the point and the bundle.
+For every $\epsilon>0$ the two ratios to $D_e(n)$ lie in $[1-\epsilon,1+\epsilon]$ once $n/e\ge H_0(r,\epsilon)$. The field, variety, point and bundle may all vary.
 \end{theorem}
 For a line bundle the two schemes identify with the punctual and full Hilbert schemes. In particular
 \[
  \dim\operatorname{Hilb}^n_p(X)\sim\dim\operatorname{Hilb}^n(X)
  \sim\frac{(r!)^{2-2/r}}{4((r-1)!)^2}\, n^{2-2/r}.
 \]
-In dimension three the coefficient is $6^{4/3}/16$. For comparison, the upper bound obtained via tangent spaces in \cite[Corollary 4.4]{RS} is $3.64n^{4/3}$ for large $n$. Even the exact tangent dimension at the ideal $\mathfrak m^j$ is already asymptotic to four times our answer at the corresponding lengths. Indeed maps of its degree-$j$ generators into the degree-$(j-1)$ socle are unrestricted, and linear syzygies force the lower components to vanish. A homogeneous component of output degree below $j-1$ satisfies the linear relations already in the polynomial ring. Along every exchange of one variable the ratios of the images to their monomials therefore agree. The degree-$j$ monomials have greatest common divisor one, so this common ratio is a polynomial of negative degree and vanishes. For maximal tangent dimensions in three variables see \cite{MR}. For Quot schemes the commuting matrix description \cite{JS} retains a generating frame, an important restriction when $e=o(n)$.
+In dimension three the coefficient is $6^{4/3}/16$. Ramkumar and Sammartano \cite[Corollary~4.4 and Remark~4.5]{RS} obtained the upper bound $3.64n^{4/3}$ for large $n$ in affine three-space by bounding tangent dimensions. Even the tangent dimension at the ideal $\mathfrak m^j$ in $r$ variables is asymptotic to four times our answer at the corresponding lengths. Indeed maps of its degree-$j$ generators into the degree-$(j-1)$ socle are unrestricted, and linear syzygies force the lower components to vanish. A homogeneous component of output degree below $j-1$ satisfies the linear relations already in the polynomial ring. Along every exchange of one variable the ratios of the images to their monomials therefore agree. The degree-$j$ monomials have greatest common divisor one, so this common ratio is a polynomial of negative degree and vanishes. For the Brian\c con--Iarrobino question on maximal \emph{tangent} dimension in three variables see \cite[Corollary~1]{MR} and \cite[Corollary~5.2]{ReS}. The dimension in Theorem~\ref{dim} is that of the largest component. The smallest punctual component poses a different problem \cite[Problem~XXII]{Je}.
+
+Two restrictions matter here. On a smooth projective surface the two dimensions are $en-1$ and $(e+1)n$ respectively \cite[Theorem~1]{EL}, so the range of ambient dimensions is essential. In higher dimension the generating frame in the commuting matrix description \cite[Lemma~3.16 and Example~3.17]{JS} imposes a genuine condition when $e<n$. For instance the zero tuple needs $n$ generators. The limit $n/e\to\infty$ also makes the cost of specifying the frame negligible on our scale.
 
 \begin{theorem}[Rigidity]\label{rigid}
 In the same limit let $Y_n\subset Q_n$ be irreducible locally closed of dimension $(1-o(1))D_e(n)$. A general member has a local summand $M$ at a point $x$ with $\ell(M)=(1-o(1))n$. Put $R=\widehat{\mathcal O}_{X,x}$, $\mathfrak m=\mathfrak m_xR$ and $A_s=R/\mathfrak m^s$. There are integers $s\sim k$ and $a\sim e$ for which
@@ -48,13 +59,13 @@ In the same limit let $Y_n\subset Q_n$ be irreducible locally closed of dimensio
 \]
 For bounded $e$ the kernel in $R^e$ lies in $\mathfrak m^sR^e$. In rank one the scheme contains the ordinary fat point $\operatorname{Spec} A_s$ of length $(1-o(1))n$.
 \end{theorem}
-Equivalently, the conclusion about the injection can be expressed entirely in terms of the Hilbert function. With $t=\lfloor k\rfloor$ we have
+Here \emph{general} means on a dense open for each member of the sequence of families. The integers $a,s$ and the lower bound for $\ell(M)$ can be chosen before choosing a quotient in this open. Equivalently, the injection conclusion can be expressed entirely in terms of the Hilbert function. With $t=\lfloor k\rfloor$ we have
 \[
  \sum_{i\ge0}\left|
  \dim_K(\mathfrak m^i M/\mathfrak m^{i+1}M)
  -e\binom{i+r-1}{r-1}{\bf1}_{i<t}\right|=o(n),
 \]
-where $K$ is the ground field. We prove the equivalence in Section~\ref{profile}. The point $x$ may move. When $e\to\infty$ even a single free quotient at a much smaller depth may fail to exist, as we show in Section~\ref{sharpness}.
+with the same local summand $M$. We prove the equivalence in Section~\ref{profile}. The point $x$ may move. When $e\to\infty$ even a single free quotient at a much smaller depth may fail to exist, as we show in Section~\ref{sharpness}.
 
 \subsection{Idea of the proof}
 A sparse list of relations and coordinate functionals confines the unknown kernel to a subquotient. One simultaneous degeneration replaces this subquotient by thin bands along the boundaries of monomial staircases. The task is to estimate all invariant subspaces in the sum of these bands, including those mixing the summands.
@@ -62,11 +73,19 @@ A sparse list of relations and coordinate functionals confines the unknown kerne
 We interpolate each piece on truncated curves. A common degeneration lets us distribute the curves between two coordinate planes. On either plane a flag calculation bounds the dimension by a sum of pairwise intersection multiplicities. Recording the flags also pays for the homomorphisms joining the two planes. The resulting quadratic bound is half the squared norm of a pair of tails. Its square root is subadditive, which allows the number of generators to grow.
 
 The two planes permit a choice at every regular boundary point. A continuous minimization shows that this choice saves the second factor of two, even when the local slopes vary. Equality forces the limiting staircase to be a simplex. Positive characteristic enters through a carry condition on Borel moves. The exceptional facets where the normal ordering can fail contribute zero at the leading scale.
-\paragraph{Sharpness at every length.}
+
+\subsection{Sharpness at every length}\label{lower}
+In rank one, retaining the binomial counts in \cite[(9), (9$'$), (10)]{I} gives the leading lower constant along a sequence. Iarrobino also treats intermediate lengths in \cite[(12)--(16)]{I}. In his adjustment a deficit of $O_r(j^{r-1})$ costs only $O_r(j^{(r-1)^2/r})$ top monomials, by taking the degree gap $O_r(j^{(r-1)/r})$. The rounding error is of this same smaller order. Thus the leading lower constant is already implicit there. We give a variant for arbitrary rank that reserves a single monomial in one position.
+
+Use parameters $z_1,\ldots,z_r$ and a local frame at $p$.
 Set $N_j=\binom{j+r-1}{r}$ for $j\ge1$, zero otherwise, and $B_j=N_{j+1}-N_j$ for $j\ge0$. Take the largest $j\ge1$ with
 $n_j=eN_j-\lfloor eB_{j-1}/2\rfloor\le n$.
-Since $n_j=e j^r/r!+O_r(ej^{r-1}+1)$, $j\sim k$.
-In degree $j-1$ impose a variable $a=\lfloor eB_{j-1}/2\rfloor$ dimensional relation space in the hyperplane missing the coefficient of $z_r^{j-1}$ in position one. Kill every higher term except the next $n-n_j$ pure powers in that position, beginning in degree $j$. Multiplication preserves the relations. This is a flat Grassmannian family since the graded quotients are bundles, and restriction to degree $j-1$ recovers its parameter. Its dimension $a(eB_{j-1}-1-a)$ is asymptotic to $D_e(n)$. Thus imposing a depth bound of order $k$ in the upper estimate would need justification even near the optimum.
+For $n/e$ large this exists, and $n_j\le n<n_{j+1}$ gives $j=k+O_r(1)$ by the binomial formula, uniformly in $e$.
+In degree $j-1$ impose a variable $a=\lfloor eB_{j-1}/2\rfloor$ dimensional relation space in the hyperplane missing the coefficient of $z_r^{j-1}$ in position one. Kill every higher term except the next $n-n_j$ pure powers in that position, beginning in degree $j$. A multiple of a monomial outside the reserved ray never re-enters it. This proves stability even for arbitrary linear combinations in the relation space. The quotient has length $eN_j-a+(n-n_j)=n$. Over the Grassmannian the degree-$(j-1)$ quotient is the universal quotient of the hyperplane plus a trivial line, and all other surviving layers are constant. Thus the resulting finite jet quotient is flat, and intersection of the kernel with degree $j-1$ recovers the parameter after every base change. In particular the image has dimension
+\[
+ a(eB_{j-1}-1-a)=\tfrac14(eB_{j-1})^2+O(eB_{j-1})\sim D_e(n).
+\]
+The extra ray can extend much farther than degree $k$. A depth cutoff of order $k$ in an upper estimate would need justification.
 
 \section{From a punctual family to a thin set of monomials}
 \label{sec:bands}
@@ -91,11 +110,18 @@ In particular the arguments below concern dimensions over algebraically
 closed fields. Semicontinuity alone gives no corresponding inequality
 for counts over a fixed finite field.
 
-A length $n$ quotient supported at the origin is killed by
-$\mathfrak m^n$ by Nakayama's lemma applied to successive powers.
-Thus for dimension we can work inside $F/\mathfrak m^n F$. The closed
-condition of factoring through this truncation captures all the
-geometric points of the punctual locus. For initial terms give priority
+\subsection{Which scheme is being bounded?}\label{charts}
+A quotient supported at the origin and of length $n$ over a field is killed by $\mathfrak m^n$. Indeed every step in the $\mathfrak m$-adic filtration before zero is strict by Nakayama's lemma. Requiring a quotient to factor through $F/\mathfrak m^n F$ is a closed condition. It identifies the resulting functor with the stable Grassmannian of codimension-$n$ subspaces of this finite vector space. On a smooth variety one uses $E/\mathfrak m_p^n E$ in the same way. The completed stalk and a local frame identify it with the polynomial truncation. This closed condition and the punctual locus have the same geometric points and hence the same reduced scheme. It is unnecessary to assert that the $n$th power kills every infinitesimal punctual family.
+
+Here is an affine description, also useful for small $n/e$. On affine space choose an ordered list $\mathcal B$ of $n$ vector monomials $z^\beta e_j$ of degree $<n$. Use variables for $r$ matrices $T_i$ of size $n$ and $e$ columns $v_j$ of height $n$. Impose
+\begin{equation}\label{frame}
+ [T_i,T_l]=0,\qquad T^\beta v_j=\mathbf e_b
+       \quad\text{if } z^\beta e_j\text{ is entry }b\text{ of }\mathcal B ,
+\end{equation}
+where $\mathbf e_b$ denotes a coordinate vector. For the truncation add $T^\gamma=0$ for $|\gamma|=n$. Over any commutative $K$-algebra the commuting actions give a free rank-$n$ target over the base and the list gives surjectivity. The target is finite over the base, as is its support by Cayley--Hamilton. Conversely, on the open where the chosen images form a basis, this basis uniquely supplies those matrices and columns. The constructions are inverse under base change. The extra equations are exactly the factorization condition. These charts cover since on a field fiber the spans generated in degrees $\le i$ grow strictly until they stabilize under all variables, and so fill the target by degree $n-1$. Thus the maximum of the Krull dimensions of these affine rings gives the dimension in question on affine space. There is no frame group to subtract in \eqref{frame}.
+
+\subsection{One common initial module}
+Work in the fixed truncation. For initial terms give priority
 to lowest total degree, then to earlier basis position, then to
 lexicographically larger monomials with $z_1$ first. This finite
 order respects multiplication whenever the leading term survives.
@@ -104,7 +130,7 @@ $w\cdot\beta+c_j$ on $z^\beta e_j$, larger first, by taking a mixed
 radix encoding with a sufficiently large negative coefficient of
 total degree.
 
-For a kernel $I$ generic linear coordinates make the pivot submodule
+For a kernel $I$, generic linear coordinates make the pivot submodule
 Borel fixed. Here is a direct justification that also covers small
 characteristic. First take the lowest homogeneous parts, so in each
 degree we have a subspace of forms with positions. For $g$ in a common
@@ -135,10 +161,10 @@ For any nonempty constructible family $Y\subset Q_{n,p}$ there exist Borel stair
  \dim Y\le C_r ne\log^{2r}(2+n/e)+
       \dim\mathcal I\left(\bigoplus_{j=1}^e M(S_j)\right).
 \]
-Each staircase is the standard set in its position for one common kernel in the family in suitable coordinates. Each nonempty band satisfies $\beta^-\in O_j$, $\beta^+\notin O_j$ for the grid below. Empty positions have empty bands.
+All the staircases arise together from one kernel in the family in suitable coordinates. Each nonempty band satisfies $\beta^-\in O_j$, $\beta^+\notin O_j$ for the grid below. Empty positions have empty bands.
 \end{prop}
 \begin{proof}
-Smoothness identifies the local truncation with the polynomial one by a regular system of parameters. We may take a largest stratum among the finitely many initial data just described.
+Use the finite truncation of Section~\ref{charts}. For each Borel pivot set take the stratum of transformed kernels with these pivots that are carried into $Y$ by some inverse coordinate change. This is constructible by projection. The images of these strata times $\mathrm{GL}_r$ cover $Y$ on geometric points. Hence some such stratum has dimension at least $\dim Y-r^2$.
 Fix the pivot sets. In position $j$ with $h=h_j>0$ start at zero
 and take steps
 $\max(1,\lfloor(1+a)/\log(2+h)\rfloor)$ from the current integer
@@ -152,7 +178,7 @@ For each nonstandard grid term record the coefficients expressing it
 in the standard basis of $F/I$. Only later terms occur. Subtract the
 expression and generate $J_-\subset I$ by these lifts together with
 $\mathfrak m^n F$. Terms of degree at least $n$ need no record.
-Every standard term for $J_-$ in position $j$ has each exponent
+The lifts have the recorded grid terms as leading terms even after multiplication whenever these terms survive. Every standard term for $J_-$ in position $j$ has each exponent
 less than $h_j$ by the pure powers, and its lower rounding lies in
 $O_j$ by multiplication of the lifts. A zero position disappears
 entirely. Since $\lfloor\beta/2\rfloor\le\beta^-$ entrywise,
@@ -195,7 +221,7 @@ and stability under variables extend by closedness. Their quotient
 is locally free, hence flat, with special fiber
 $\bigoplus_j M(S_j)$ where $M(S)$ has basis $S$ and multiplication
 by a variable is zero on leaving $S$. Away from zero the changes
-are simultaneous variable and position scalings. The two principles
+are simultaneous variable and position scalings. The special quotient has the asserted action because a surviving unit increment of a pivot of $J_+$ is again a pivot of $J_+$ and vanishes in the quotient exactly on entering the pivots of $J_-$. The two principles
 above and the fiber dimension theorem give the record cost plus
 $\dim\mathcal I(\bigoplus_j M(S_j))$ as an upper bound on each
 stratum, taking the largest band bound if the records vary.
@@ -308,7 +334,7 @@ $x$. Indeed the two graph maps differ by a shear on $A\oplus B$. This shear pres
 \[
  \Phi(Z)=T_BZ-ZT_A\in\Lambda.
 \]
-Both terms preserve $\Lambda$ as operators on maps. On the
+Both terms preserve $\Lambda$ as operators on maps, since the two induced flags are stable. We additionally require $ZA\subset\bigoplus_{j\ne1}E_j$ for an embedded lattice. This is well defined modulo $\Lambda$. On the
 fraction spaces the characteristic polynomial on branch $i$ is
 $X^{a_i}-c_i^{-d_i}x^{d_i}$ since the first $a_i$ powers of
 $u$ have distinct orders modulo $a_i$. Triangularizing over an
@@ -324,7 +350,7 @@ the distinct constants. Thus $\Phi$ is invertible and
 \]
 by elementary divisors. Containment in the ambient lattice can
 only decrease the count. All these fiber estimates are algebraic.
-A colength bound $v$ permits reduction modulo $x^{v+1}E$ to
+A colength bound $v$ gives $x^vE\subset L$ and permits reduction modulo $x^{v+1}E$ to
 record the lattice and its flag, with projection and intersection
 computed on rank strata. For fixed data the finite dimensional
 space of representatives can be lifted linearly with bounded poles,
@@ -368,7 +394,7 @@ we have proved
 \]
 Define $b(S)$ as the infimum of the square root of this right
 side for a single set over all the allowed choices, and set
-$b(\varnothing)=0$. By the triangle inequality with separate
+$b(\varnothing)=0$. A direct sum of choices for the individual bands is allowed because the common change of variables was made for the entire finite list of coefficient spaces and branch constants can be separated across all copies. By the triangle inequality with separate
 orthogonal coordinates for the square roots of the errors, the
 bound for a sum is at most $(\sum_j b(S_j))^2$ after taking
 infima. In particular there is no error proportional to the
@@ -392,7 +418,7 @@ $0\le\theta\le1$ form the two tails
 \]
 Let $J$ be the infimum of their joint $L^2([0,\infty))$ norm.
 
-\begin{lemma}
+\begin{lemma}[Optimal assignment]\label{assign}
 The minimum exists and $J\le L(V)/\sqrt2$. For $V>0$ equality
 holds precisely for $D=\{X+Y\le(r!V)^{1/r}\}$ and $A=B=1$,
 up to null sets.
@@ -492,7 +518,7 @@ gradient of the defining function
 $\phi(z)=z\cdot{\bf e}/r-H(\pi z)$ with $\pi$ orthogonal projection
 onto $ {\bf e}^\perp$.
 
-\begin{lemma}
+\begin{lemma}[Limiting normals]\label{normals}
 Almost everywhere on the graph in the open orthant, either
 $\nu_1\ge\cdots\ge\nu_r$ or $\nu$ is a coordinate vector.
 \end{lemma}
@@ -704,8 +730,8 @@ and $O(N^m)$ copies, so the extra constants divided by $N^{2m}$
 vanish. Removing errors in reverse order proves the asserted bound.
 \end{proof}
 
-\paragraph{Consequence of saturation.}
-Subsequences give $b(S)\le L(h)/2+o(h^{m/r})$ uniformly.
+\subsection{Consequence of saturation}\label{sat}
+The compactness argument uses an arbitrary sequence of fields. After passing to a subsequence one is in one of the three characteristic regimes of Lemma~\ref{normals}. Proposition~\ref{mesh} therefore gives $b(S)\le L(h)/2+o(h^{m/r})$ uniformly.
 If $b(S)\ge(1-o(1))L(h)/2$, each convergent subsequence forces
 $V=1$ and equality in the continuous lemma. Put $R=(r!)^{1/r}$.
 The base is the simplex $\sum u_i\le R$ up to null sets, with
@@ -720,7 +746,8 @@ If a monomial of degree at most $(R-\epsilon)N$ were missing,
 the box above it of scaled side $\epsilon/(2r)$ would be missing
 up to its boundary by the downset property, contradicting convergence.
 Thus all degrees below $(1-o(1))(r!h)^{1/r}$ are full.
-\section{Passing to arbitrary frame rank}
+
+\section{Passing to arbitrary frame rank}\label{rank}
 We now prove Theorem~\ref{dim}. Write $H=n/e$, $c=L(1)/2$, so $D_e(n)=c^2e^2H^{2\alpha}$. The relative record cost is
 $O_r(H^{1-2\alpha}\log^{2r}(2+H))=o(1)$.
 The scalar bound gives $\sum_j (b(S_j)-ch_j^\alpha)_+=o(eH^\alpha)$.
@@ -732,24 +759,67 @@ $\epsilon\sum h_j^\alpha\le\epsilon eH^\alpha$ by concavity. Below it the cost i
 \]
 Each position can optimize its grid separately. There is no simultaneous convergence assumption on a growing list of graphs.
 
-\paragraph{Moving support.}
-For local lengths $v_i$ mark ordered distinct points. At each use the jets of order $v_i-1$ of $E$ along the diagonal of $X\times X$. These are vector bundles by smoothness, with local algebra actions. Relative Grassmannians of stable kernels give the punctual choices. The disjoint thickened graphs carry the direct sum quotient, flat of length $n$ over this parameter space. This covers the stratum on geometric points. Completion gives precisely the polynomial truncations used above. The points cost at most $rn$.
-For $v_i\le Ce$ use $r$ commuting nilpotent matrices and $e$ generating vectors on a fixed $v_i$-space. Evaluation gives a surjection on points, costing at most $rv_i^2+ev_i$. Together these supports cost $O_{r,C}(en)=o(D_e(n))$. For larger ones take $C$ large enough for the punctual bound with factor $1+\epsilon$. Since
+\subsection{Moving support}\label{move}
+Write $d_e(v)$ for the dimension of the punctual scheme of length $v$ at the origin of $\mathbb A^r$ with $e$ generators. In fact
+\begin{equation}\label{parts}
+ \dim Q_n=\max_{\substack{v_1+\cdots+v_l=n\\ v_i\ge1}}
+       \left(rl+\sum_{i=1}^l d_e(v_i)\right).
+\end{equation}
+Mark $l$ ordered distinct points in $X$, a base of pure dimension $rl$. For the $i$th point use the jets of order $v_i-1$ of $E$ along the diagonal in $X\times X$. These are vector bundles with an action of the corresponding algebra of jets of the structure sheaf. Locally one may choose a frame and \'etale coordinates. The differences of these coordinates generate the diagonal ideal near the section and the monomials of degree $<v_i$ form a basis of the jets, by the associated graded of the smooth diagonal. Thus the product of relative stable Grassmannians is locally a product with the fixed truncated parameter spaces of Section~\ref{charts}. Its dimension is the displayed summand.
+
+The thickened graphs are pairwise disjoint. Push the universal local quotients forward from them and take the direct sum. This is a flat family of length $n$ and hence gives a morphism to $Q_n$. Its image consists on geometric points of precisely the indicated support type, by decomposition into local summands. The only choices over a geometric point are the finitely many compatible orderings. Thus image and source have equal dimension by the fiber dimension theorem. This proves \eqref{parts} even when the punctual scheme carries extra nilpotents.
+
+Here is a direct estimate for the dimension alone. It also gives a finite-length comparison independent of the bundle rank.
+\begin{prop}[Cost of moving support]\label{companion}
+For all $e,n\ge1$ one has
+\[
+                    d_e(n)\le\dim Q_n\le d_e(n)+rn .
+\]
+\end{prop}
+\begin{proof}
+By \eqref{parts} we may work on affine space with the trivial bundle.
+Record the $r$ monic characteristic polynomials $f_i$ of multiplication by $z_i$.
+Their coefficients are regular by \eqref{frame} and give at most $rn$ parameters.
+For fixed polynomials Cayley--Hamilton makes every quotient factor through
+\[
+ B^e,\qquad B=K[z_1,\ldots,z_r]/(f_1(z_1),\ldots,f_r(z_r)).
+\]
+This holds for families. Hence the fiber is a closed subscheme of the Grassmannian
+of codimension-$n$ subspaces stable under multiplication on $B^e$, cut out by
+the specified characteristic polynomials on the quotient.
+
+Replace $f_i(z_i)$ by $t^n f_i(z_i/t)$, interpreted polynomially at $t=0$.
+The box of monomials with each exponent below $n$ is a basis over $K[t]$.
+Away from zero, rescaling the variables identifies all the stable Grassmannians.
+Projectivity and upper semicontinuity bound their dimension by that at zero.
+There the variables satisfy $z_i^n=0$, so every geometric quotient is punctual.
+Conversely all punctual quotients of length $n$ satisfy these relations, by
+Section~\ref{charts}. The special Grassmannian thus has dimension $d_e(n)$.
+The fiber dimension bound proves the upper inequality. The lower one follows
+by fixing the support.
+\end{proof}
+
+We use \eqref{parts} also to locate the largest support.
+By \eqref{frame} one has $d_e(v)\le rv^2+ev$. For fixed $C$, supports with $v_i\le Ce$ therefore cost $O_{r,C}(en)$ in total. Even including $rl\le rn$ this is $o(D_e(n))$ since $2\alpha>1$. Given $\epsilon>0$, choose $C$ so that for $v_i>Ce$ the punctual upper bound holds with factor $1+\epsilon$. Since
 \[
  \sum_i(v_i/n)^{2\alpha}\le(\max_i v_i/n)^{2\alpha-1},
 \]
-letting $\epsilon$ decrease proves the unrestricted bound and forces a largest support of length $v\sim n$ at near equality. The remaining supports cost $o(D_e(n))$, by the same split with fixed sufficiently large $C$.
+letting $\epsilon$ decrease proves the unrestricted upper bound and forces a largest support of length $v\sim n$ on every support stratum of near-maximal dimension. The remaining supports cost $o(D_e(n))$ by the same split with a fixed sufficiently large $C$. Together with Section~\ref{lower} this proves Theorem~\ref{dim}.
 
 \section{Which fat point survives?}
+The estimates give a uniform gap. Fix $0<\epsilon<1/2$. Call a quotient good if it has a support of length at least $(1-\epsilon)n$ whose local summand, truncated at $s_\epsilon=\lfloor(1-\epsilon)k\rfloor$, contains a free $A_{s_\epsilon}$-submodule of rank $\lceil(1-\epsilon)e\rceil$. These are constructible conditions. In the marked parameter spaces of Section~\ref{move} stratify by ranks to form the truncation, solve the equations for module maps and project the open condition of full column rank in their incidence space. We claim that the complementary locus has dimension at most $(1-\delta)D_e(n)$ for some $\delta=\delta(r,\epsilon)>0$ and all sufficiently large $n/e$.
+
+Otherwise choose a sequence of bad loci of normalized dimension tending to one and, on each, a support type attaining this dimension. The largest support has length $v\sim n$. Pull back to the marked parameters and fix the points and the other local quotients. Some fiber still has dimension $(1-o(1))D_e(n)$ since all these choices together cost $o(D_e(n))$. We are left with a constructible punctual family of this dimension consisting entirely of failures at the selected point. Apply Proposition~\ref{sparse} to this family, and take the common kernel and staircases it supplies.
+
 At the largest support put $H=v/e$ and $x_j=h_j/H$. On strata attaining the leading dimension both signs of the errors $b(S_j)-ch_j^\alpha$ sum separately in absolute value to $o(eH^\alpha)$ by the preceding estimates. Also
 \[
  e^{-1}\sum_j [1+\alpha(x_j-1)-x_j^\alpha]=o(1).
 \]
 The summand is positive off one and grows linearly at infinity. Thus for all but $o(e)$ positions, simultaneously $h_j/H\to1$ and $b(S_j)/(ch_j^\alpha)\to1$ uniformly, by discarding violations at fixed tolerances and then decreasing the tolerances diagonally. Scalar rigidity gives all terms below some common $s\sim k$ in the remaining positions. Otherwise a sequence of offending positions contradicts the scalar conclusion.
 
-Read the module structure directly. The span of those positions over $A_s$ maps injectively to $M/\mathfrak m^sM$. Any nonzero relation there lifts to a relation with the same terms below $s$, and its first term would be standard. This uses the lowest-degree order. For bounded rank there are eventually no discarded positions and the injection is onto. In every rank the inverse image of this free copy in $M$ has colength $o(n)$ and maps onto the copy with kernel of length $o(n)$, since its free length is already asymptotic to $n$.
+Read the module structure directly. The span of those positions over $A_s$ maps injectively to $M/\mathfrak m^sM$. Any nonzero relation there lifts to a relation with the same terms below $s$, and its first term would be standard. This uses the lowest-degree order. For bounded rank there are eventually no discarded positions. The map from $A_s^e$ is already onto, so its injectivity places the local kernel inside $\mathfrak m^s R^e$. In every rank the inverse image of this free copy in $M$ has colength $o(n)$ and maps onto the copy with kernel of length $o(n)$, since its free length is already asymptotic to $n$.
 
-At fixed relative tolerance the tests for a large support and for an injection of the required rank at depth $\lfloor(1-\epsilon)k\rfloor$ are constructible by marking points, taking ranks and projecting the incidence of module maps. The standard terms argument works at every smaller depth as well. If the bad locus had normalized dimension tending to one along a subsequence, repeat the bounds on that locus, taking a maximal stratum and records realizing its upper estimate. The good positions just obtained would give the injection there, a contradiction. A dense constructible subset of an irreducible family contains a dense open. Diagonalizing the tolerances proves Theorem~\ref{rigid}.
+In particular the same standard positions work at every smaller depth. For large $n/e$ the selected kernel therefore passes the test at $s_\epsilon$, a contradiction. This proves the gap. In any irreducible family as in Theorem~\ref{rigid}, the good constructible set consequently contains a dense open for each fixed tolerance once $n/e$ is large enough. Choosing tolerances tending to zero by a diagonal argument gives the stated conclusion.
 
 \subsection{An intrinsic criterion}\label{profile}
 For any local quotient $M$ of $R^e$ of length at most $n$, the injection conclusion is equivalent to
@@ -778,18 +848,43 @@ The authors used OpenAI Codex for mathematical exploration, proof reconstruction
 
 \begin{thebibliography}{99}
 \bibitem{BI} J. Brian\c con and A. Iarrobino,
-Dimension of the punctual Hilbert scheme,
-\emph{J. Algebra} \textbf{55} (1978), 536--544.
+\href{https://doi.org/10.1016/0021-8693(78)90236-3}{Dimension of the punctual Hilbert scheme},
+\emph{J. Algebra} \textbf{55} (1978), no.~2, 536--544.
+
+\bibitem{EL} G. Ellingsrud and M. Lehn,
+\href{https://doi.org/10.1007/BF02412213}{Irreducibility of the punctual quotient scheme of a surface},
+\emph{Ark. Mat.} \textbf{37} (1999), 245--254.
+
+\bibitem{G} M. Granger,
+\href{https://doi.org/10.24033/msmf.293}{G\'eom\'etrie des sch\'emas de Hilbert ponctuels},
+\emph{M\'em. Soc. Math. France (N.S.)} \textbf{8} (1983).
+
+\bibitem{I} A. Iarrobino,
+\href{https://doi.org/10.1007/BF01418644}{Reducibility of the families of $0$-dimensional schemes on a variety},
+\emph{Invent. Math.} \textbf{15} (1972), 72--77.
+
+\bibitem{Je} J. Jelisiejew,
+Open problems in deformations of Artinian algebras, Hilbert schemes and around,
+\href{https://arxiv.org/abs/2307.08777v2}{arXiv:2307.08777v2} (2026).
+
 \bibitem{JS} J. Jelisiejew and K. \v Sivi\'c,
-Components and singularities of Quot schemes and varieties of commuting matrices,
-\href{https://arxiv.org/abs/2106.13137}{arXiv:2106.13137}.
+\href{https://doi.org/10.1515/crelle-2022-0018}{Components and singularities of Quot schemes and varieties of commuting matrices},
+\emph{J. Reine Angew. Math.} \textbf{788} (2022), 129--187.
+
 \bibitem{MR} O. Mackenzie and F. Rezaee,
-A proof of the Brian\c con--Iarrobino conjecture in three dimensions,
-\href{https://arxiv.org/abs/2508.21717}{arXiv:2508.21717}.
-\bibitem{Poonen} B. Poonen, The moduli space of commutative algebras of finite rank,
-\href{https://arxiv.org/abs/math/0608491}{arXiv:math/0608491}.
+A proof of the 1978 Brian\c con--Iarrobino conjecture in three dimensions,
+\href{https://arxiv.org/abs/2508.21717v1}{arXiv:2508.21717v1} (2025).
+
+\bibitem{Poonen} B. Poonen,
+\href{https://doi.org/10.4171/JEMS/131}{The moduli space of commutative algebras of finite rank},
+\emph{J. Eur. Math. Soc.} \textbf{10} (2008), 817--836.
+
 \bibitem{RS} R. Ramkumar and A. Sammartano,
-On the tangent space to the Hilbert scheme of points in $\mathbb P^3$,
-\href{https://arxiv.org/abs/1910.07662}{arXiv:1910.07662}.
+\href{https://doi.org/10.1090/tran/8657}{On the tangent space to the Hilbert scheme of points in $\mathbb P^3$},
+\emph{Trans. Amer. Math. Soc.} \textbf{375} (2022), 6179--6203.
+
+\bibitem{ReS} F. Rezaee and P. Saberi,
+An obstruction to the maximal singularity of the Hilbert scheme of points on threefolds,
+\href{https://arxiv.org/abs/2609.04054v1}{arXiv:2609.04054v1} (2026).
 \end{thebibliography}
 \end{document}

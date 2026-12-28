@@ -13,7 +13,9 @@ assert pin == "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", pin
 PY
 if [[ ${1:-} == --cache ]]; then
     [[ $# -eq 1 ]]
-    (cd "$shared" && lake exe cache get Mathlib.RingTheory.Nullstellensatz Mathlib.RingTheory.KrullDimension.NonZeroDivisors Mathlib.RingTheory.KrullDimension.Polynomial Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Dimension.Constructions)
+    mapfile -t imports < <(python3 -B module-order.py --imports)
+    [[ ${#imports[@]} -gt 0 ]]
+    (cd "$shared" && lake exe cache get "${imports[@]}")
 elif [[ $# -ne 0 ]]; then
     echo "Usage: bash replay-public-geometry.sh [--cache]" >&2
     exit 2

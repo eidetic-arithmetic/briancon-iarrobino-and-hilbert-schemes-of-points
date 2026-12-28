@@ -9,7 +9,10 @@ shared="${HILBERT_MATHLIB:-../../../tools/lean}"
 cmp lean-toolchain "$shared/lean-toolchain"
 bash verify.sh
 export LEAN_PATH="$PWD/.build:$(cd "$shared" && lake env printenv LEAN_PATH)"
-for name in KrullChart WordFiltration ChartRing Atlas GeometryAudit; do
+python3 -B module-order.py > .build/geometry-modules
+echo "Geometry modules in dependency order"
+cat .build/geometry-modules
+while read -r -u 3 name; do
     out=".build/$name.olean"
     stamp=".build/$name.verified"
     dirty=0
@@ -38,4 +41,4 @@ for name in KrullChart WordFiltration ChartRing Atlas GeometryAudit; do
         leanchecker "$name"
         touch "$stamp"
     fi
-done
+done 3< .build/geometry-modules

@@ -13,7 +13,7 @@ dimension vanish. Neither statement requires commutation.
 noncomputable section
 namespace HilbertQuarter.WordFiltration
 
-variable {K U G V : Type} [Field K] [AddCommGroup V] [Module K V]
+variable {K U G V : Type*} [Field K] [AddCommGroup V] [Module K V]
   (T : U → V →ₗ[K] V) (v : G → List U → V)
   (step : ∀ j i w, v j (i :: w) = T i (v j w))
 
