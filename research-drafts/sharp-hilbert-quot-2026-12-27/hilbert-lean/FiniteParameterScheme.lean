@@ -14,13 +14,17 @@ namespace HilbertQuarter
 /-- A map from a finite type algebra into a parameter fraction field is
 defined over one principal open of the parameter ring. The lift has
 exactly the original kernel. -/
-theorem finiteType_fractionField_factors_away
+theorem finiteType_fractionField_factors_away_with_lift
     {K R S : Type} [Field K] [CommRing R] [CommRing S] [IsDomain S]
     [Algebra K R] [Algebra K S] [Algebra.FiniteType K R]
     (f : R →ₐ[K] FractionRing S) :
     ∃ a : S, a ≠ 0 ∧
       ∃ g : R →ₐ[K] Localization.Away a,
-        RingHom.ker g.toRingHom = RingHom.ker f.toRingHom := by
+        RingHom.ker g.toRingHom = RingHom.ker f.toRingHom ∧
+        ∃ j : Localization.Away a →ₐ[K] FractionRing S,
+          Function.Injective j ∧
+          (∀ s : S, j (algebraMap S (Localization.Away a) s) = algebraMap S (FractionRing S) s) ∧
+          j.comp g = f := by
   let F := FractionRing S
   obtain ⟨t, ht⟩ := (inferInstance : Algebra.FiniteType K R).out
   choose p hp using (fun i : t =>
@@ -65,11 +69,56 @@ theorem finiteType_fractionField_factors_away
   have hgf (r : R) : j (g r) = f r := by
     change ((AlgEquiv.ofInjective j hj) ((AlgEquiv.ofInjective j hj).symm ⟨f r, hg r⟩)).val = f r
     rw [AlgEquiv.apply_symm_apply]
-  refine ⟨a, ha, g, ?_⟩
+  refine ⟨a, ha, g, ?_, j, hj, hjs, AlgHom.ext hgf⟩
   ext r
   simp only [RingHom.mem_ker]
   change g r = 0 ↔ f r = 0
   rw [← hgf r, map_eq_zero_iff j hj]
+
+/-- The lift over a principal open has the same kernel as the fraction-field point. -/
+theorem finiteType_fractionField_factors_away
+    {K R S : Type} [Field K] [CommRing R] [CommRing S] [IsDomain S]
+    [Algebra K R] [Algebra K S] [Algebra.FiniteType K R]
+    (f : R →ₐ[K] FractionRing S) :
+    ∃ a : S, a ≠ 0 ∧
+      ∃ g : R →ₐ[K] Localization.Away a,
+        RingHom.ker g.toRingHom = RingHom.ker f.toRingHom := by
+  obtain ⟨a, ha, g, hk, _⟩ := finiteType_fractionField_factors_away_with_lift f
+  exact ⟨a, ha, g, hk⟩
+
+/-- The principal-open parameter scheme maps dominantly to the prime
+evaluation closure. -/
+theorem finiteType_fractionField_dominant_closure_with_lift
+    {K R S : Type} [Field K] [CommRing R] [CommRing S] [IsDomain S]
+    [Algebra K R] [Algebra K S] [Algebra.FiniteType K R]
+    (f : R →ₐ[K] FractionRing S) :
+    ∃ a : S, a ≠ 0 ∧
+      ∃ g : R ⧸ RingHom.ker f.toRingHom →ₐ[K] Localization.Away a,
+        Function.Injective g ∧
+        DenseRange (Spec.map (CommRingCat.ofHom g.toRingHom)) ∧
+        ∃ j : Localization.Away a →ₐ[K] FractionRing S,
+          Function.Injective j ∧
+          (∀ s : S, j (algebraMap S (Localization.Away a) s) = algebraMap S (FractionRing S) s) ∧
+          (j.comp g).comp (Ideal.Quotient.mkₐ K (RingHom.ker f.toRingHom)) = f := by
+  obtain ⟨a, ha, g, hk, j, hj, hjs, hgf⟩ := finiteType_fractionField_factors_away_with_lift f
+  let P := RingHom.ker f.toRingHom
+  let G := Ideal.Quotient.liftₐ P g fun r hr => RingHom.mem_ker.mp (hk.symm ▸ hr)
+  have hG : Function.Injective G := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
+    apply Ideal.Quotient.eq_zero_iff_mem.mpr
+    change r ∈ RingHom.ker f.toRingHom
+    rw [← hk]
+    exact RingHom.mem_ker.mpr hx
+  refine ⟨a, ha, G, hG, ?_, j, hj, hjs, ?_⟩
+  · change DenseRange (PrimeSpectrum.comap G.toRingHom)
+    rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical,
+      ((RingHom.injective_iff_ker_eq_bot G.toRingHom).mp hG)]
+    exact bot_le
+  · apply AlgHom.ext
+    intro r
+    exact DFunLike.congr_fun hgf r
 
 /-- The principal-open parameter scheme maps dominantly to the prime
 evaluation closure. -/
@@ -81,20 +130,7 @@ theorem finiteType_fractionField_dominant_closure
       ∃ g : R ⧸ RingHom.ker f.toRingHom →ₐ[K] Localization.Away a,
         Function.Injective g ∧
         DenseRange (Spec.map (CommRingCat.ofHom g.toRingHom)) := by
-  obtain ⟨a, ha, g, hk⟩ := finiteType_fractionField_factors_away f
-  let P := RingHom.ker f.toRingHom
-  let G := Ideal.Quotient.liftₐ P g fun r hr => RingHom.mem_ker.mp (hk.symm ▸ hr)
-  have hG : Function.Injective G := by
-    rw [injective_iff_map_eq_zero]
-    intro x hx
-    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
-    apply Ideal.Quotient.eq_zero_iff_mem.mpr
-    change r ∈ RingHom.ker f.toRingHom
-    rw [← hk]
-    exact RingHom.mem_ker.mpr hx
-  refine ⟨a, ha, G, hG, ?_⟩
-  change DenseRange (PrimeSpectrum.comap G.toRingHom)
-  rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical, ((RingHom.injective_iff_ker_eq_bot G.toRingHom).mp hG)]
-  exact bot_le
+  obtain ⟨a, ha, g, hg, hdense, _⟩ := finiteType_fractionField_dominant_closure_with_lift f
+  exact ⟨a, ha, g, hg, hdense⟩
 
 end HilbertQuarter

@@ -21,6 +21,27 @@ variable {K : Type} [Field K] {X : Scheme.{0}} {q : X ⟶ affine K}
 
 local notation "Y" => pullback (Spec.algebraMap K B) q
 local notation "E" => Functor.obj (Scheme.Modules.pullback (pullback.snd (Spec.algebraMap K B) q)) N
+local notation "R" => CommRingCat.of (B ⊗[K] (Pol K A.a ⧸ A.J))
+local notation "P" => ModuleCat.of R (Fin e → R)
+
+/-- The ambient family of a framed point is carried by the original
+annihilator subscheme inside the base-changed framed open. -/
+theorem affinePoint_hasRelativeFamily_on_annihilator
+    [IsSeparated q] [SheafOfModules.IsQuasicoherent E]
+    (hE : ∀ W : Scheme.affineOpens Y, Module.Finite Γ(Y, W) Γ(E, W))
+    (u : AffinePresentedPoints (A := B) (e := e) (n := n) A.J) :
+    let V := ModuleCat.of R
+      ((Fin e → R) ⧸ AffineSheafQuotient.kernelEquiv P (presentedAffineSheafPoints A.J u).val)
+    let k := annihilatorSupportι V ≫ A.baseChangeAmbientMap B
+    let Q := (Scheme.Modules.pushforward k).obj (tilde (annihilatorSupportModule V))
+    IsClosedImmersion k ∧
+      ∃ p : E ⟶ Q, Epi p ∧ IsRelativeQuotFamily (pullback.fst (Spec.algebraMap K B) q) Q n ∧
+        ∃ a : Q.restrict (A.baseChangeAmbientMap B) ≅ (presentedAffineMarkedFamily A.J u).target,
+          (Scheme.Modules.restrictFunctor (A.baseChangeAmbientMap B)).map p ≫ a.hom =
+            (A.baseChangeAmbientTildeFrame B).hom ≫ (presentedAffineMarkedFamily A.J u).hom :=
+  presentedAffineMarkedFamily_extends_on_annihilator A.J u (A.baseChangeAmbientMap B)
+    (pullback.fst (Spec.algebraMap K B) q) (A.baseChangeAmbientMap_over B) hE
+    (A.baseChangeAmbientTildeFrame B)
 
 /-- A point of a framed Quot model over an affine test gives a marked
 relative family on the actual base-changed ambient scheme. The family

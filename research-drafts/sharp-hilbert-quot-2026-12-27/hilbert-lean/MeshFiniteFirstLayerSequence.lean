@@ -32,21 +32,17 @@ private theorem half_layer_parameters (b : ℕ) :
     rw [hs, Nat.mul_add_div (by decide : 0 < 4)]
     simp
 
-/-- At every admissible length, the reserved-ray construction gives a
-scheme map from its Grassmannian and has the three first-layer conditions
-throughout the prime evaluation closure of its graph chart. -/
-theorem finiteDepth_obstructed_chart_and_grassmannian_family (K : Type) [Field K]
+/-- At every admissible length, the graph restriction of the reserved-ray
+Grassmannian map agrees with the normalized chart closure of the prescribed
+dimension and with its three first-layer conditions. -/
+theorem finiteDepth_obstructed_chart_graphClosure (K : Type) [Field K]
     (m e d j n : ℕ) (hm : 0 < m) (he : 0 < e) (hd : 0 < d) (hdj : d < j)
     (hn : e*(jetExponents (Var m) (j+1) (j+1)).card ≤ n) :
     let q := e ⌈/⌉ Fintype.card (FirstLayer (Var m) d)
     let b := e*layer m j-q*layer m (j-d)
-    FirstLayerChartWithClosure K (Fin e) m d n q ((b-1)^2/4) ∧
     ∃ cap : ℕ,
-      let J₀ := (idealOfVars (Var m) K)^cap
-      let D := presentedConditions (e := e) (n := n) J₀
-      let a := (b-1)/2
-      ∃ f : grassmannianScheme K (b-1) ((b-1)-a) ⟶ D.cutScheme,
-        f ≫ D.cutBase = grassmannianBase K (b-1) ((b-1)-a) ∧ Mono f := by
+      FirstLayerChartWithGraphClosure K (Fin e) m d n (b-1) ((b-1)/2)
+        cap q ((b-1)^2/4) := by
   let i := (Box.order m).symm ⟨0, by omega⟩
   let i' := (Box.order m).symm ⟨1, by omega⟩
   have hi : i' ≠ i := by
@@ -121,21 +117,44 @@ theorem finiteDepth_obstructed_chart_and_grassmannian_family (K : Type) [Field K
   have hparam : a*(finrank K H-a) = (b-1)^2/4 := by
     rw [hdimH]
     exact half_layer_parameters _
-  have hchart : FirstLayerChartWithClosure K (Fin e) m d (finrank K M-a)
-      (Fintype.card (Fin q)) (a*(finrank K H-a)) :=
-    finiteBlock_generic_chart_first_layer (K := K) (J := Fin e) (B := Fin q)
+  let cap := max (k+1+d) (1+(k+d+t))
+  have hgraph :=
+    finiteBlock_generic_chart_with_graphClosure (K := K) (J := Fin e) (B := Fin q)
       (m := m) (d := d) block ex hdegree p i i' hi hd hzero k t a hk huni hB hcard ha
-  rw [hlength, Fintype.card_fin, hparam] at hchart
-  refine ⟨hchart, max (k+1+d) (1+(k+d+t)), ?_⟩
-  have hmap := finiteBlock_grassmannian_map (K := K) block ex hdegree p i i' hi hd hzero k t a ha
-  let J₀ := (idealOfVars (Var m) K)^max (k+1+d) (1+(k+d+t))
-  let D (length : ℕ) := presentedConditions (e := Fintype.card (Fin e)) (n := length) J₀
-  change (∃ f : grassmannianScheme K (finrank K H) (finrank K H-a) ⟶ (D (finrank K M-a)).cutScheme,
-    f ≫ (D (finrank K M-a)).cutBase = grassmannianBase K (finrank K H) (finrank K H-a) ∧ Mono f) at hmap
-  rw [hlength, hdimH] at hmap
-  dsimp only [D] at hmap
-  rw [Fintype.card_fin] at hmap
-  exact hmap
+  change FirstLayerChartWithGraphClosure K (Fin e) m d (finrank K M-a)
+    (finrank K H) a cap (Fintype.card (Fin q)) (a*(finrank K H-a)) at hgraph
+  rw [hlength, Fintype.card_fin, hparam, hdimH] at hgraph
+  exact ⟨cap, hgraph⟩
+
+/-- At every admissible length, the reserved-ray construction gives a
+scheme map from its Grassmannian and has the three first-layer conditions
+throughout the prime evaluation closure of its graph chart. -/
+theorem finiteDepth_obstructed_chart_and_grassmannian_family (K : Type) [Field K]
+    (m e d j n : ℕ) (hm : 0 < m) (he : 0 < e) (hd : 0 < d) (hdj : d < j)
+    (hn : e*(jetExponents (Var m) (j+1) (j+1)).card ≤ n) :
+    let q := e ⌈/⌉ Fintype.card (FirstLayer (Var m) d)
+    let b := e*layer m j-q*layer m (j-d)
+    FirstLayerChartWithClosure K (Fin e) m d n q ((b-1)^2/4) ∧
+    ∃ cap : ℕ,
+      let J₀ := (idealOfVars (Var m) K)^cap
+      let D := presentedConditions (e := e) (n := n) J₀
+      let a := (b-1)/2
+      ∃ f : grassmannianScheme K (b-1) ((b-1)-a) ⟶ D.cutScheme,
+        f ≫ D.cutBase = grassmannianBase K (b-1) ((b-1)-a) ∧ Mono f := by
+  let q := e ⌈/⌉ Fintype.card (FirstLayer (Var m) d)
+  let b := e*layer m j-q*layer m (j-d)
+  obtain ⟨cap, h⟩ := finiteDepth_obstructed_chart_graphClosure K m e d j n hm he hd hdj hn
+  refine ⟨h.toFirstLayerChartWithClosure (half_layer_parameters (b-1)).symm, cap, ?_⟩
+  unfold FirstLayerChartWithGraphClosure at h
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, G, hbase, hmono, _⟩ := h
+  let I := (idealOfVars (Var m) K)^cap
+  let r := (b-1)-((b-1)/2)
+  let Family (generators rank : ℕ) :=
+    let D := presentedConditions (e := generators) (n := n) I
+    ∃ f : grassmannianScheme K (b-1) rank ⟶ D.cutScheme,
+      f ≫ D.cutBase = grassmannianBase K (b-1) rank ∧ Mono f
+  have hG : Family (Fintype.card (Fin e)) (Fintype.card (Fin r)) := ⟨G, hbase, hmono⟩
+  exact (congrArg₂ Family (Fintype.card_fin e) (Fintype.card_fin r)).mp hG
 
 /-- The normalized chart and all three first-layer properties at every
 admissible length. -/

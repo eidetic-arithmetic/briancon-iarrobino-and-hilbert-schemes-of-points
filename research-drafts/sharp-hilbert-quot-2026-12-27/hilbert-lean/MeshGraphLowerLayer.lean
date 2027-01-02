@@ -29,7 +29,8 @@ variable {K M A J : Type} [Field K] [AddCommGroup M] [Module K M]
 local notation "F" => GraphField K A J
 
 /-- A normalized generic graph quotient admits any equivariant lower-layer
-quotient of the scalar extension whose map kills the graph vectors. -/
+quotient of the scalar extension whose map kills the graph vectors. The
+normalized comparison still has exactly the graph relations as its kernel. -/
 theorem generic_graph_chart_with_lower_layer
     (hc : ∀ i j, Commute (T i) (T j)) (hg : Generates T g) (he : Ends T g)
     (u : A → M) (v : J → M) (hlin : LinearIndependent K (Sum.elim u v))
@@ -48,6 +49,8 @@ theorem generic_graph_chart_with_lower_layer
       ∃ (x : Cell L → F) (R : (F ⊗[K] M) →ₗ[F] Space L F)
         (Q : Space L F →ₗ[F] N),
         Normal L n true (ops L x) (generators L x) ∧ Function.Surjective R ∧
+        LinearMap.ker R = GraphRelationSubmodule (fun a => (1 : F) ⊗ₜ[K] u a)
+          (fun j => (1 : F) ⊗ₜ[K] v j) (graphParameters K A J) ∧
         (∀ i y, R ((T i).baseChange F y) = ops L x i (R y)) ∧
         (∀ j, R ((1 : F) ⊗ₜ[K] g j) = generators L x j) ∧ Function.Surjective Q ∧
         (∀ i y, Q (ops L x i y) = S i (Q y)) ∧
@@ -63,7 +66,7 @@ theorem generic_graph_chart_with_lower_layer
   let Q := R.liftOfSurjective hR ⟨b, hb⟩
   have hQ (z : F ⊗[K] M) : Q (R z) = b z :=
     LinearMap.equivOfSurjective_apply hR hb
-  refine ⟨L, hL, x, R, Q, hnorm, hR, hcoord, hgen, ?_, ?_, ?_, hcount, hdim⟩
+  refine ⟨L, hL, x, R, Q, hnorm, hR, hker, hcoord, hgen, ?_, ?_, ?_, hcount, hdim⟩
   · intro y
     obtain ⟨z, hz⟩ := hs y
     exact ⟨R z, (hQ z).trans hz⟩

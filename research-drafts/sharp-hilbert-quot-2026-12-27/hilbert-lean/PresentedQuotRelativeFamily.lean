@@ -31,7 +31,39 @@ def presentedAffineMarkedFamily (u : AffinePresentedPoints (A := A) (e := e) (n 
 
 /-- An affine test point of a presented chart gives an actual marked
 relative family in a separated ambient scheme with the stated affine frame.
-Restriction recovers the represented marked quotient. -/
+Restriction recovers the represented marked quotient. The target is the
+pushforward from its original affine annihilator support. -/
+theorem presentedAffineMarkedFamily_extends_on_annihilator
+    (u : AffinePresentedPoints (A := A) (e := e) (n := n) J)
+    {X : Scheme} (j : Spec R ⟶ X) [IsOpenImmersion j]
+    (f : X ⟶ Spec (CommRingCat.of A)) [IsSeparated f]
+    (hj : j ≫ f = Spec.map (CommRingCat.ofHom (algebraMap A S)))
+    {E : X.Modules} [E.IsQuasicoherent]
+    (hE : ∀ W : X.affineOpens, Module.Finite Γ(X, W) Γ(E, W))
+    (b : E.restrict j ≅ tilde P) :
+    let V := ModuleCat.of R ((Fin e → S) ⧸ kernelEquiv P (presentedAffineSheafPoints J u).val)
+    let k := annihilatorSupportι V ≫ j
+    let Q := (Scheme.Modules.pushforward k).obj (tilde (annihilatorSupportModule V))
+    IsClosedImmersion k ∧
+      ∃ p : E ⟶ Q, Epi p ∧ IsRelativeQuotFamily f Q n ∧
+        ∃ a : Q.restrict j ≅ (presentedAffineMarkedFamily J u).target,
+          (Scheme.Modules.restrictFunctor j).map p ≫ a.hom =
+            b.hom ≫ (presentedAffineMarkedFamily J u).hom := by
+  let _ := ChartRing.varType m
+  let _ : Algebra.FiniteType K (Pol K m ⧸ J) :=
+    Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K J) Ideal.Quotient.mk_surjective
+  let W := kernelEquiv P (presentedAffineSheafPoints J u).val
+  let V := ModuleCat.of R ((Fin e → S) ⧸ W)
+  have h := (presentedAffineSheafPoints J u).property
+  let _ : Module.Finite A V := h.1
+  let _ : Module.Projective A V := h.2.1
+  let _ : Epi (presentedAffineMarkedFamily J u).hom := (presentedAffineMarkedFamily J u).epi
+  let p := b.hom ≫ (presentedAffineMarkedFamily J u).hom
+  let _ : Epi p := inferInstanceAs (Epi (b.hom ≫ (presentedAffineMarkedFamily J u).hom))
+  exact exists_marked_relativeQuotFamily_on_affine_annihilator V n h.2.2 j f hj hE p
+
+/-- An affine test point extends to the separated ambient scheme and
+restriction recovers its marked quotient. -/
 theorem presentedAffineMarkedFamily_extends
     (u : AffinePresentedPoints (A := A) (e := e) (n := n) J)
     {X : Scheme} (j : Spec R ⟶ X) [IsOpenImmersion j]
@@ -44,18 +76,9 @@ theorem presentedAffineMarkedFamily_extends
       ∃ a : Q.restrict j ≅ (presentedAffineMarkedFamily J u).target,
         (Scheme.Modules.restrictFunctor j).map p ≫ a.hom =
           b.hom ≫ (presentedAffineMarkedFamily J u).hom := by
-  let _ := ChartRing.varType m
-  let _ : Algebra.FiniteType K (Pol K m ⧸ J) :=
-    Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K J) Ideal.Quotient.mk_surjective
-  let W := kernelEquiv P (presentedAffineSheafPoints J u).val
-  let V := ModuleCat.of R ((Fin e → S) ⧸ W)
-  have h := (presentedAffineSheafPoints J u).property
-  let _ : Module.Finite A V := h.1
-  let _ : Module.Projective A V := h.2.1
-  let _ : Epi (presentedAffineMarkedFamily J u).hom := (presentedAffineMarkedFamily J u).epi
-  let p := b.hom ≫ (presentedAffineMarkedFamily J u).hom
-  let _ : Epi p := inferInstanceAs (Epi (b.hom ≫ (presentedAffineMarkedFamily J u).hom))
-  exact exists_marked_relativeQuotFamily_of_affine V n h.2.2 j f hj hE p
+  obtain ⟨_, p, hp, hQ, a, ha⟩ :=
+    presentedAffineMarkedFamily_extends_on_annihilator J u j f hj hE b
+  exact ⟨_, p, hp, hQ, a, ha⟩
 
 /-- Restrict a supported relative quotient to the affine framed open and
 recover its affine test point, together with the marked comparison. -/

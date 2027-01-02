@@ -107,7 +107,9 @@ private theorem pullbackTrivialization_inv_ι {M : (Spec RS).Modules}
     inv c ≫ (P).map (SheafOfModules.ιFree j ≫ b.inv)
   rw [← Category.assoc, h, Category.assoc, Functor.map_comp]
 
-private theorem sectionsFrame_pullback {M : (Spec RS).Modules}
+/-- Pulling back the sections of a free frame gives the sections of the
+pulled-back sheaf frame. -/
+theorem sectionsFrame_pullback {M : (Spec RS).Modules}
     (b : M ≅ SheafOfModules.free (Fin e)) (j : Fin e) :
     pullbackAffineSections f M (sectionsFrame b j) =
       sectionsFrame (pullbackTrivialization f b) j := by

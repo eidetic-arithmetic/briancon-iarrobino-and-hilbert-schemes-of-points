@@ -1,5 +1,6 @@
 import MeshBasisGraphChart
 import MeshGraphLowerLayer
+import MeshGraphMarkedKernel
 import MeshChartFirstLayer
 import MeshBlockCoefficientMap
 import MeshPolynomialCoefficientTensor
@@ -11,7 +12,7 @@ import FiniteParameterScheme
 noncomputable section
 open scoped Classical TensorProduct Cardinal
 namespace HilbertQuarter.Mesh
-open Algebra AlgebraicGeometry Box ChartPoints ChartRing CoordinateChart Jets MatrixChart Module Monomial MvPolynomial
+open Algebra AlgebraicGeometry Box ChartPoints ChartRing CoordinateChart Jets MatrixChart Module Monomial MvPolynomial PolyModule
 attribute [local instance] varType
 
 /-- The first-layer conditions expressed on the polynomial module of a
@@ -53,7 +54,7 @@ set_option maxHeartbeats 1200000 in
 /-- A socle graph chart built from a finite block presentation has the
 minimum first relation dimension, the free lower jet and the scalar
 obstruction on the same normalized module. -/
-theorem blockGraphChart_first_layer (K : Type) [Field K] {H M J B : Type} {m d a : ℕ}
+theorem blockGraphChart_first_layer_with_kernel (K : Type) [Field K] {H M J B : Type} {m d a : ℕ}
     [AddCommGroup H] [Module K H] [Module.Finite K H]
     [AddCommGroup M] [Module K M] [Module.Finite K M]
     [Module (MvPolynomial (Var m) K) M] [IsScalarTower K (MvPolynomial (Var m) K) M]
@@ -76,10 +77,21 @@ theorem blockGraphChart_first_layer (K : Type) [Field K] {H M J B : Type} {m d a
     (hcard : Fintype.card B = Fintype.card J ⌈/⌉ Fintype.card (FirstLayer (Var m) d)) :
     let b := finrank K H
     let n := finrank K M - a
+    let F := GraphField K (Fin a) (Fin (b-a))
+    let E := Fintype.equivFin J
+    let reindex : (Fin (Fintype.card J) → Pol K m) →ₗ[Pol K m]
+        (J → Pol K m) := LinearMap.pi fun j => LinearMap.proj (E j)
+    let C : Fin a ⊕ Fin (b-a) ≃ Fin b :=
+      finSumFinEquiv.trans (finCongr (Nat.add_sub_of_le ha))
+    let w : Fin a ⊕ Fin (b-a) → M := fun z => f (finBasis K H (C z))
     ∃ (L : Frame m (Fintype.card J)) (hL : Valid L n),
       let _ := colType L hL
-      ∃ (F : Type) (_ : Field F) (_ : Algebra K F)
-        (x : Cell L → F) (hx : Normal L n true (ops L x) (generators L x)),
+      ∃ (x : Cell L → F) (hx : Normal L n true (ops L x) (generators L x)),
+        (PolyModule.kernel (ops L x) hx.1 (generators L x)).restrictScalars F =
+          (GraphRelationSubmodule (fun i => (1 : F) ⊗ₜ[K] w (.inl i))
+            (fun j => (1 : F) ⊗ₜ[K] w (.inr j))
+            (graphParameters K (Fin a) (Fin (b-a)))).comap
+              (tensorMarkedRead (p.comp reindex) F) ∧
         Parameters.count K x = ((a*(b-a) : ℕ) : Cardinal) ∧
         ((a*(b-a) : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (ChartRing.Ring K L n true) ∧
         ChartFirstLayerConditions (d := d) L (Fintype.equivFin J) hx (Fintype.card B) ∧
@@ -131,7 +143,7 @@ theorem blockGraphChart_first_layer (K : Type) [Field K] {H M J B : Type} {m d a
     rw [LinearMap.baseChange_tmul]
     change (1 : F) ⊗ₜ[K] ρ (f z) = 0
     rw [hρzero, TensorProduct.tmul_zero]
-  obtain ⟨L,hL,x,Rq,Q,hN,_,hR,hG,_,hQcoord,hQgen,hCount,hDim⟩ :=
+  obtain ⟨L,hL,x,Rq,Q,hN,_,hker,hR,hG,_,hQcoord,hQgen,hCount,hDim⟩ :=
     generic_graph_chart_with_lower_layer T g (moduleCoordinates_commute (K := K) (M := M))
       hg he u v hlin htu htv U V hU hV (fun i => (S i).baseChange F) β hβs hβ
       (fun j => hβzero (Hbasis (C (.inl j)))) (fun j => hβzero (Hbasis (C (.inr j))))
@@ -139,6 +151,27 @@ theorem blockGraphChart_first_layer (K : Type) [Field K] {H M J B : Type} {m d a
   have hL' : Valid L (finrank K M-a) := by simpa only [Fintype.card_fin] using hL
   have hN' : Normal L (finrank K M-a) true (ops L x) (generators L x) := by
     simpa only [Fintype.card_fin] using hN
+  let reindex : (Fin (Fintype.card J) → Pol K m) →ₗ[Pol K m]
+      (J → Pol K m) := LinearMap.pi fun j => LinearMap.proj (E j)
+  have hmarked (j : Fin (Fintype.card J)) :
+      Rq (tensorMarkedGenerators (p.comp reindex) F j) = generators L x j := by
+    have hgen : moduleGenerators (Equiv.refl (Fin (Fintype.card J))) (p.comp reindex) j =
+        moduleGenerators E p j := by
+      let _ : DecidableEq J := fun a b => Classical.propDecidable (a = b)
+      let _ : DecidableEq (Fin (Fintype.card J)) := fun a b => Classical.propDecidable (a = b)
+      simp only [moduleGenerators, Equiv.refl_symm, Equiv.refl_apply, LinearMap.comp_apply]
+      congr 1
+      funext l
+      simp only [reindex, LinearMap.pi_apply, LinearMap.proj_apply]
+      by_cases hl : l = E.symm j
+      · subst l
+        simp only [Equiv.apply_symm_apply, Pi.single_eq_same]
+      · have hl' : E l ≠ j := fun h => hl (E.eq_symm_apply.mpr h)
+        rw [Pi.single_eq_of_ne, Pi.single_eq_of_ne] <;> assumption
+    rw [tensorMarkedGenerators, hgen]
+    exact hG j
+  have hPolynomial := normalizedMarkedKernel_eq_comap (p.comp reindex) L x hN'
+    Rq hR hmarked _ hker
   have hcount : Parameters.count K x = ((a*(b-a) : ℕ) : Cardinal) := by
     have hupper := trdeg_le_of_injective (Algebra.adjoin K (Set.range x)).val Subtype.val_injective
     exact le_antisymm (hupper.trans_eq (graphField_trdeg K a (b-a)))
@@ -219,7 +252,49 @@ theorem blockGraphChart_first_layer (K : Type) [Field K] {H M J B : Type} {m d a
   obtain ⟨s, hs, morph, _, hdense⟩ := finiteType_fractionField_dominant_closure (S := MvPolynomial (Fin a × Fin (b-a)) K) ev
   have hmorph : GraphParameterMap K A₀ (a*(b-a)) :=
     ⟨Fin a × Fin (b-a), inferInstance, by simp, s, hs, morph, hdense⟩
-  exact ⟨L,hL',F,inferInstance,inferInstance,x,hN',hcount,hdim,
+  exact ⟨L,hL',x,hN',hPolynomial,hcount,hdim,
     hconditions hN' hrel' Q hQcoord hQgen', hclosed, hmorph⟩
+
+/-- A socle graph chart built from a finite block presentation has the
+minimum first relation dimension, the free lower jet and the scalar
+obstruction on the same normalized module. -/
+theorem blockGraphChart_first_layer (K : Type) [Field K] {H M J B : Type} {m d a : ℕ}
+    [AddCommGroup H] [Module K H] [Module.Finite K H]
+    [AddCommGroup M] [Module K M] [Module.Finite K M]
+    [Module (MvPolynomial (Var m) K) M] [IsScalarTower K (MvPolynomial (Var m) K) M]
+    [Fintype J] [Fintype B] [DecidableEq J] [DecidableEq B]
+    (block : J → B) (exp : J → Var m →₀ ℕ)
+    (hd : ∀ j, (exp j).degree = d)
+    (hu : ∀ j l, block j = block l → exp j = exp l → j = l)
+    (p : (J → MvPolynomial (Var m) K) →ₗ[MvPolynomial (Var m) K] M)
+    (hp : Function.Surjective p)
+    (hrel : ∀ b, p (jetBlockRelation block exp b) = 0)
+    (cap : ℕ)
+    (hcap : ∀ z ∈ (idealOfVars (Var m) K)^cap, ∀ x : M, z • x = 0)
+    (f : H →ₗ[K] M) (hf : Function.Injective f)
+    (hzero : ∀ r : Var m, ∀ z : H, (X r : MvPolynomial (Var m) K) • f z = 0)
+    (ha : a ≤ finrank K H)
+    (ρ : M →ₗ[MvPolynomial (Var m) K] BlockJetQuotient (F := K) block exp hd 1)
+    (hρ : ∀ v, ρ (p v) = blockJetQuotientMap block exp hd 1 v)
+    (hρzero : ∀ z, ρ (f z) = 0)
+    (hB : 0 < Fintype.card (FirstLayer (Var m) d))
+    (hcard : Fintype.card B = Fintype.card J ⌈/⌉ Fintype.card (FirstLayer (Var m) d)) :
+    let b := finrank K H
+    let n := finrank K M - a
+    ∃ (L : Frame m (Fintype.card J)) (hL : Valid L n),
+      let _ := colType L hL
+      ∃ (F : Type) (_ : Field F) (_ : Algebra K F)
+        (x : Cell L → F) (hx : Normal L n true (ops L x) (generators L x)),
+        Parameters.count K x = ((a*(b-a) : ℕ) : Cardinal) ∧
+        ((a*(b-a) : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (ChartRing.Ring K L n true) ∧
+        ChartFirstLayerConditions (d := d) L (Fintype.equivFin J) hx (Fintype.card B) ∧
+        FirstLayerOnClosure K J (d := d) L hL x hx (Fintype.card B) ∧
+        GraphParameterMap K (ChartRing.Ring K L n true ⧸ RingHom.ker
+          ((ChartPoints.points K F L hL true).symm ⟨x, hx⟩).toRingHom) (a*(b-a)) := by
+  obtain ⟨L,hL,x,hN,_,hcount,hdim,hfirst,hclosed,hmap⟩ :=
+    blockGraphChart_first_layer_with_kernel K block exp hd hu p hp hrel cap hcap
+      f hf hzero ha ρ hρ hρzero hB hcard
+  exact ⟨L,hL,GraphField K (Fin a) (Fin (finrank K H-a)),inferInstance,inferInstance,
+    x,hN,hcount,hdim,hfirst,hclosed,hmap⟩
 
 end HilbertQuarter.Mesh

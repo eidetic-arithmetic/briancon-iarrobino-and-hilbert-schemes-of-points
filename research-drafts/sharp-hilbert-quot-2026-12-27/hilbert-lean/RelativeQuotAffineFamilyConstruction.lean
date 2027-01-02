@@ -14,8 +14,9 @@ namespace HilbertQuarter.RelativeQuotRestriction
 
 /-- A marked quotient over an affine ambient open, finite projective of
 constant residue-field rank over the affine test, extends to a relative Quot
-family on the separated ambient scheme with the original marking. -/
-theorem exists_marked_relativeQuotFamily_of_affine {A : Type} [CommRing A]
+family on the separated ambient scheme with the original marking. The
+target is carried by the image of the original annihilator support. -/
+theorem exists_marked_relativeQuotFamily_on_affine_annihilator {A : Type} [CommRing A]
     {R : CommRingCat.{0}} [Algebra A R] [Algebra.FiniteType A R]
     (V : ModuleCat.{0} R) [Module A V] [IsScalarTower A R V]
     [Module.Finite A V] [Module.Projective A V] (n : ℕ)
@@ -27,8 +28,11 @@ theorem exists_marked_relativeQuotFamily_of_affine {A : Type} [CommRing A]
     {E : X.Modules} [E.IsQuasicoherent]
     (hE : ∀ W : X.affineOpens, Module.Finite Γ(X, W) Γ(E, W))
     (p : E.restrict j ⟶ tilde V) [Epi p] :
-    ∃ (Q : X.Modules) (q : E ⟶ Q), Epi q ∧ IsRelativeQuotFamily f Q n ∧
-      ∃ e : Q.restrict j ≅ tilde V, (Scheme.Modules.restrictFunctor j).map q ≫ e.hom = p := by
+    let k := annihilatorSupportι V ≫ j
+    let Q := (Scheme.Modules.pushforward k).obj (tilde (annihilatorSupportModule V))
+    IsClosedImmersion k ∧
+      ∃ q : E ⟶ Q, Epi q ∧ IsRelativeQuotFamily f Q n ∧
+        ∃ e : Q.restrict j ≅ tilde V, (Scheme.Modules.restrictFunctor j).map q ≫ e.hom = p := by
   obtain ⟨hclosed, _, q, hq, e, he⟩ := exists_marked_affine_annihilator_extension V j f hj p
   let k := annihilatorSupportι V ≫ j
   let L := tilde (annihilatorSupportModule V)
@@ -69,7 +73,27 @@ theorem exists_marked_relativeQuotFamily_of_affine {A : Type} [CommRing A]
   have hM (S : X.affineOpens) : Module.Finite Γ(X, S) Γ(M, S) := by
     let _ := hE S
     exact finiteSections_of_quasicoherent_epi q S
-  exact ⟨M, q, hq, isRelativeQuotFamily_of_affine_restriction V n hrank j f hj M hM C hC
+  exact ⟨hclosed, q, hq, isRelativeQuotFamily_of_affine_restriction V n hrank j f hj M hM C hC
     hinside hzero e, e, he⟩
+
+/-- A marked quotient over an affine ambient open extends to the relative
+ambient scheme with the original marking. -/
+theorem exists_marked_relativeQuotFamily_of_affine {A : Type} [CommRing A]
+    {R : CommRingCat.{0}} [Algebra A R] [Algebra.FiniteType A R]
+    (V : ModuleCat.{0} R) [Module A V] [IsScalarTower A R V]
+    [Module.Finite A V] [Module.Projective A V] (n : ℕ)
+    (hrank : ∀ a : PrimeSpectrum A, Module.finrank a.asIdeal.ResidueField
+      (a.asIdeal.ResidueField ⊗[A] V) = n)
+    {X : Scheme.{0}} (j : Spec R ⟶ X) [IsOpenImmersion j]
+    (f : X ⟶ Spec (CommRingCat.of A)) [IsSeparated f]
+    (hj : j ≫ f = Spec.map (CommRingCat.ofHom (algebraMap A R)))
+    {E : X.Modules} [E.IsQuasicoherent]
+    (hE : ∀ W : X.affineOpens, Module.Finite Γ(X, W) Γ(E, W))
+    (p : E.restrict j ⟶ tilde V) [Epi p] :
+    ∃ (Q : X.Modules) (q : E ⟶ Q), Epi q ∧ IsRelativeQuotFamily f Q n ∧
+      ∃ e : Q.restrict j ≅ tilde V, (Scheme.Modules.restrictFunctor j).map q ≫ e.hom = p := by
+  obtain ⟨_, q, hq, hQ, e, he⟩ :=
+    exists_marked_relativeQuotFamily_on_affine_annihilator V n hrank j f hj hE p
+  exact ⟨_, q, hq, hQ, e, he⟩
 
 end HilbertQuarter.RelativeQuotRestriction
